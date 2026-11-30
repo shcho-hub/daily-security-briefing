@@ -173,6 +173,14 @@ items = [
 },
 ]
 
+# 문자열에 남은 이스케이프(\" , \n)를 실제 문자로 정규화
+def _norm(s):
+    return s.replace('\\"', '"').replace('\\n', '\n')
+
+for _it in items:
+    for _k in ("severityLabel", "pocLabel", "title", "summary", "pocDetail", "action"):
+        _it[_k] = _norm(_it[_k])
+
 CATS = {"incident", "vuln", "global"}
 SEVS = {"critical", "high", "medium", "low"}
 POCS = {"exploited", "poc", "none"}
