@@ -180,6 +180,8 @@ def _norm(s):
 for _it in items:
     for _k in ("severityLabel", "pocLabel", "title", "summary", "pocDetail", "action"):
         _it[_k] = _norm(_it[_k])
+    for _l in _it["links"]:
+        _l["label"] = _norm(_l["label"])
 
 CATS = {"incident", "vuln", "global"}
 SEVS = {"critical", "high", "medium", "low"}
