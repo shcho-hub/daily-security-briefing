@@ -695,5 +695,36 @@
    }
   ],
   "date": "2026-12-05"
+ },
+ {
+  "id": "2026-12-05-zimbra-9-flaws-mailbox-persistence",
+  "category": "vuln",
+  "severity": "high",
+  "severityLabel": "Rapid7, Zimbra 결함 9건 공개·5건 미패치 — loginAs 위임 악용 시 비밀번호 변경·세션 폐기 후에도 사서함 접근 유지(CVE-2026-137843) · Classic·Modern 웹메일 저장형 XSS 각 9.3, Classic Scheduler CVE-2026-93648 미패치 · 캘린더 위조 3건 CVSS 5.3(무상호작용) · 10.1.22는 번들 NGINX 결함 5건만 수정",
+  "pocStatus": "none",
+  "pocLabel": "공개 PoC·실제 악용 보고 없음(Rapid7·Zimbra, 2026-12-04 기준) · 9건 중 5건은 벤더 패치 미제공 · 10.1.20·10.1.21에서 일부 수정됐으나 우회 경로 CVE-2026-137843은 미수정(2026-12-05 22:00 KST 기준)",
+  "title": "Zimbra 결함 9건 중 5건 미패치…비밀번호 바꿔도 사서함 접근 유지되는 위임 악용",
+  "summary": "자체 구축형 메일·캘린더 플랫폼 Zimbra Collaboration Suite에서 결함 9건이 공개됐고, 그중 5건은 공개된 수정 버전이 없다. 보안기업 Rapid7이 12월 3일 공개한 보고서에 따르면 공격자는 사서함을 한 번 장악한 뒤 비밀번호를 바꾸고 세션을 끊어도 접근을 유지할 수 있다. 사서함 위임 권한인 loginAs를 악용하는 방식이다.\n\n구체적으로 피해자의 웹메일 세션에서 실행되는 스크립트가 공격자가 통제하는 로컬 계정에 loginAs 권한을 부여할 수 있다. 권한을 받은 계정은 자기 자격증명으로 로그인하므로 피해자의 비밀번호나 세션과 무관하게 접근이 유지된다. Rapid7은 '비밀번호 변경과 세션 폐기만으로는 이 접근이 끝나지 않는다'고 밝혔다. Zimbra는 7월 20일 10.1.20에서 위임 권한 부여의 주 경로를 막았지만, 레거시 요청 경로가 같은 권한을 계속 받아들여 우회가 가능하다(CVE-2026-137843). 이 권한 부여는 관리 화면의 위임 목록에도 표시되지 않는다.\n\n최초 침투 경로는 Classic·Modern 웹 클라이언트의 저장형 XSS 2건(CVSS 9.3)이다. 조작한 메일·캘린더 메시지를 로그인 사용자가 열면 스크립트가 실행된다. 4건 중 3건은 9월 24일 10.1.21에서 수정됐고, Classic Scheduler의 CVE-2026-93648은 수정 버전이 없다. 캘린더 위조 3건(CVE-2026-93627·93628·93629, CVSS 5.3)은 상호작용이나 계정 없이도 성립해, 외부 발신자가 회의를 취소·변경하거나 다른 참석자의 RSVP를 위조하고 가짜 회의를 넣을 수 있다. Zimbra는 같은 날 10.1.22를 냈지만 번들 NGINX 프록시 결함 5건만 고쳤고 Rapid7이 지적한 항목은 포함되지 않았다.",
+  "pocDetail": "이 사고의 핵심은 '침해 후 지속성'이다. 대부분의 메일 사고 대응은 비밀번호 변경과 세션 종료로 끝나는데, loginAs 위임이 걸려 있으면 그 두 조치가 무력해진다. 게다가 위임 목록에 보이지 않아 관리자가 남아 있는 접근을 발견하기 어렵다. 사서함을 되찾았다고 판단한 뒤에도 공격자가 계속 메일을 읽는 상황이 생길 수 있다.\n\n전제 조건은 있다. 위임 권한을 만들려면 대상 사서함에 대한 권한이 이미 있어야 하고, 권한을 받는 계정은 같은 서버의 로컬 계정이어야 한다. 외부의 무관한 사용자가 임의로 남의 사서함에 접근하는 것은 아니다. 그러나 저장형 XSS로 관리자나 상위 권한 계정의 세션을 잡으면 이 조건은 쉽게 채워진다. XSS 9.3점이 먼저 문을 열고, 위임이 뒷문을 만드는 구조다.\n\nZimbra는 국내 대학·공공기관·기업이 자체 메일로 쓰는 경우가 있다. 패치 격차가 큰 제품이라 '최신 버전'만 확인하지 말고, 실제로 어떤 위임 권한이 걸려 있는지 계정별로 점검해야 한다.",
+  "action": "① Zimbra를 10.1.22 이상으로 올리되, 이번 업데이트가 번들 NGINX 결함만 다룬다는 점을 전제로 남은 항목은 벤더 권고와 Rapid7 보고서로 별도 확인한다. ② 관리자·사용자 계정의 loginAs 위임 권한을 전수 조사하고, 설명되지 않는 위임은 즉시 해제한다. 화면에 안 보이는 위임도 있으므로 DB·관리 API 수준에서 확인한다. ③ 최근 비밀번호 변경·세션 종료 후에도 비정상 접근이 있었는지 메일 서버 로그를 점검한다. ④ 웹메일의 저장형 XSS를 막기 위해 메일 본문·캘린더 렌더링에 CSP를 적용하고, 의심 메일의 스크립트 실행을 제한한다. ⑤ 자동 처리되는 iCalendar 초대를 제한하거나 '자동 일정 추가'를 끄고, 외부 발신자의 회의 변경 요청은 별도 확인한다. ⑥ 인터넷에 직접 노출된 Zimbra 관리 콘솔을 신뢰망·VPN 뒤로 옮긴다.",
+  "links": [
+   {
+    "label": "The Hacker News — New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets(2026-12-04)",
+    "url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html"
+   },
+   {
+    "label": "Rapid7 — Breaking Zimbra Identity Boundaries(Part 1)",
+    "url": "https://www.rapid7.com/blog/post/ve-breaking-zimbra-identity-boundaries-part-1/"
+   },
+   {
+    "label": "Zimbra — Security Advisories",
+    "url": "https://wiki.zimbra.com/wiki/Zimbra_Security_Advisories"
+   },
+   {
+    "label": "Zimbra — 10.1.22 릴리스 노트",
+    "url": "https://wiki.zimbra.com/wiki/Zimbra_Releases/10.1.22"
+   }
+  ],
+  "date": "2026-12-05"
  }
 ]
