@@ -900,5 +900,32 @@
         "url": "https://mattermost.com/security-updates/"
       }
     ]
+  },
+  {
+    "id": "2026-12-07-teamviewer-client-rce-chain-cve-2026-125690",
+    "date": "2026-12-07",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "TeamViewer 클라이언트 취약점 체인 — 인증 없이 네트워크에서 접근한 공격자가 기기에서 코드 실행(CVE-2026-125690, CVSS 10.0) · Full Client·Host·QuickSupport·Portable 및 Android/iOS·Assist AR 앱 영향, DEX·Frontline·Engage는 제외 · 수정 15.84.7(데스크톱)·15.64.12·14.7.48883·13.2 라인, 12/7 19:10 KST 공개",
+    "pocStatus": "none",
+    "pocLabel": "공개 PoC·실제 악용 보고 없음 · 다만 인증·사용자 조작 없이 네트워크에서 악용 가능하다고 평가돼(CVSS 10.0) 노출 기기는 즉시 업데이트 대상",
+    "title": "TeamViewer 클라이언트 최대 등급 RCE 체인(CVE-2026-125690, CVSS 10.0)…15.84.7 등에서 수정",
+    "summary": "원격 제어·지원 소프트웨어 TeamViewer의 클라이언트에서 인증 없이 원격 코드를 실행할 수 있는 취약점 체인이 공개됐다. CVE-2026-125690은 CVSS 10.0(최고 등급)으로 평가됐고, 12월 7일 18시 57분(한국시간) 공개돼 19시 10분경 국내 보안 매체에 확인됐다.\n\n영향을 받는 제품은 TeamViewer Full Client, Host, QuickSupport, Portable과 Android·iOS용 QuickSupport, Host, Assist AR(Pilot), 스마트글래스용 Assist AR, Android TeamViewerSDK다. TeamViewer DEX, Frontline, Engage는 영향 범위에서 제외된다.\n\n수정 버전은 15.84 데스크톱 라인의 15.84.7 이상이며, 구버전 라인도 15.64.12(Windows 7·8), 14.7.48883, 13.2.36233(Windows)·13.2.154025(Linux)·13.2.154024(macOS), Android/iOS 앱의 15.84.3xx 이상으로 함께 배포됐다. 벤더는 업데이트를 즉시 적용할 수 없으면 영향받는 기기의 TeamViewer 앱과 서비스를 중지해 두라고 권고했고, 서버 측 보호 조치가 업데이트를 대신하지 않는다고 밝혔다.\n\n공개 시점 기준 실제 악용이나 공개 PoC는 확인되지 않았다. 다만 인증과 사용자 조작 없이 네트워크에서 악용 가능하다고 평가된 최고 등급 결함이라, 인터넷에 노출된 원격 지원 클라이언트는 즉시 패치 대상이다. 국내 기업·공공기관의 원격 지원·유지보수 환경에 널리 깔려 있는 제품이라는 점에서 파급 범위가 넓다.",
+    "pocDetail": "TeamViewer 같은 원격 지원 프로그램은 '밖에서 들어오는 통로'로 설계된다. 그래서 클라이언트 측 결함이 인증 전 단계에서 악용되면, 공격자는 사용자가 연결을 수락하지 않아도 기기에서 코드를 실행할 수 있다. CVSS 10.0은 공격 경로가 네트워크이고 권한·사용자 상호작용이 필요 없으며 기밀성·무결성·가용성 모두 최대 영향을 준다는 평가다. '취약점 체인'이라는 표현은 단일 결함이 아니라 여러 결함을 조합해 실행까지 이어진다는 뜻으로, 개별 결함만 패치하면 남는 경로가 있을 수 있음을 시사한다. 벤더가 제시한 버전 단위 일괄 업데이트를 따르는 것이 안전하다.\n\n이 사고가 특히 실무적으로 무거운 이유는 자산 위치다. 원격 지원 도구는 재택·협력사 유지보수·헬프데스크에 쓰이면서 방화벽 예외와 상시 실행 서비스로 등록돼 있는 경우가 많다. 즉 '업무용 앱 하나'가 아니라 외부에서 상시 접근 가능한 실행 통로다. 공격자가 이 통로를 잡으면 그 기기를 발판으로 내부망 측면 이동이 가능하다.\n\n대응에서 흔한 실수는 서버·정책만 손보는 것이다. 벤더가 밝혔듯 서버 측 보호 조치는 클라이언트 패치를 대신하지 않는다. 반대로 업데이트가 어려운 구형 OS(Windows 7·8) 기기는 별도 라인(15.64.12)이 나와 있으므로, '지원 종료라 못 한다'는 이유로 방치하지 말고 그 라인이라도 적용해야 한다.",
+    "action": "① TeamViewer 버전을 확인해 15.84.7 이상(구버전 라인은 15.64.12·14.7.48883·13.2 라인 최신)으로 즉시 업데이트하고, Android/iOS 앱도 15.84.3xx 이상으로 올린다. ② 즉시 업데이트가 불가능한 기기는 TeamViewer 앱과 서비스를 중지하고, 필요할 때만 켠다. ③ 인터넷에서 직접 접근 가능한 원격 지원 포트·방화벽 예외를 목록화하고, 가능하면 VPN·허용 IP 뒤로 옮긴다. ④ 자산 목록에서 TeamViewer Host·QuickSupport·Portable의 비인가 설치를 찾아 회수하거나 버전을 확인한다. ⑤ 원격 지원 도구를 '상시 외부 접근 통로'로 분류해 패치 주기를 앞당기고, 실행 프로세스·자식 프로세스 모니터링을 적용한다. ⑥ 업데이트 후에도 원격 지원 세션의 비정상 연결·파일 전송 로그를 점검한다.",
+    "links": [
+      {
+        "label": "TeamViewer 보안 공지 TV-2026-1017(수정 버전 목록)",
+        "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+      },
+      {
+        "label": "BleepingComputer — TeamViewer urges customers to patch max severity RCE chain(2026-12-07)",
+        "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/"
+      },
+      {
+        "label": "CVE.org — CVE-2026-125690",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-125690"
+      }
+    ]
   }
 ]
