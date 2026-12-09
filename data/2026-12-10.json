@@ -1,0 +1,203 @@
+[
+ {
+  "id": "2026-12-10-cisa-kev-batch-f5-bigip-cisco-seg-nemesiis",
+  "date": "2026-12-10",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "CISA KEV 카탈로그 2026.12.09(12/9 17:20 UTC = 한국 12/10 02:20) 6건 추가 — F5 BIG-IP APM **CVE-2026-145717**(9.8·**실제 악용**·VDI 프로파일 구성 시) · Cisco Secure Email Gateway **CVE-2026-131530**(무인증 SMTP 헤더 주입→**root 권한 RCE**) · .NET Framework NemesIIS CVE-2026-142748(9.8) · F5 AI Guardrails/Red Team SSRF CVE-2026-144435 · Linux 커널 BPF CVE-2026-52910(7.8) · WhatsApp CVE-2026-23871 · **연방기관 조치 시한 12/12(72시간)**, F5 AI Guardrails·WhatsApp만 12/23",
+  "pocStatus": "exploited",
+  "pocLabel": "F5가 BIG-IP APM 결함이 '활발히 악용 중'이라고 확인(네덜란드 NCSC-NL 권고 NCSC-2026-0552, 12/9 16:40 CET) · Cisco·F5 AI Guardrails도 '악용 확인' · NemesIIS는 공개 수시간 만에 대량 스캔·악용 · Linux 커널 BPF·WhatsApp은 실제 악용 근거로 등재",
+  "title": "CISA, 하루에 KEV 6건 등재…F5 BIG-IP APM(CVSS 9.8)·Cisco 메일 게이트웨이 root RCE '실제 악용', 연방 12/12 시한",
+  "summary": "미국 CISA가 12월 9일(현지) 실제 악용이 확인된 취약점 6건을 한꺼번에 KEV(Known Exploited Vulnerabilities) 카탈로그에 올렸다. 카탈로그는 2026.12.09 버전(총 1,819건)으로, 17:20:06 UTC에 배포됐다. 이 중 4건이 엔터프라이즈 경계 장비·플랫폼 결함이고, 3건(.NET Framework·F5 BIG-IP APM·Cisco Secure Email Gateway)은 연방기관에 **12월 12일까지** 조치하라는 가장 짧은 72시간 시한이 붙었다.\\n\\n가장 눈에 띄는 것은 **F5 BIG-IP APM CVE-2026-145717**(CVSS 3.1 9.8, NCSC-NL v4 9.3)이다. 'APM이 프로비저닝되고 가상데스크톱(VDI) 프로파일이 구성된' 환경에서 조작된 요청으로 트래픽 관리 마이크로커널(TMM)이 공격자 코드를 실행한다. 인증이 필요 없고, 컨트롤 플레인이 아닌 데이터 플레인 문제다. F5가 직접 '활발히 악용 중'이라고 밝혔고 CISA가 이를 근거로 KEV에 올렸다.\\n\\n**Cisco Secure Email Gateway(AsyncOS) CVE-2026-131530**은 안티스팸 엔진의 메일 헤더 파싱 결함이다. 인증 없이 특정 SMTP 헤더에 임의 코드를 넣은 메일 한 통으로 기저 OS에서 **root 권한 명령 실행**이 가능하다. NVD CVSS는 6.5로 낮게 매겨졌지만 CISA는 실제 악용을 확인해 12/12 시한을 붙였다. 메일 게이트웨이는 인터넷에 상시 노출되는 경계 장비라 위험도가 점수보다 크다.\\n\\n나머지는 ① .NET Framework NemesIIS CVE-2026-142748(9.8, 아래 항목 참조) ② F5 AI Guardrails·Red Team SSRF CVE-2026-144435(6.5, 비기본 설정 `CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL=True`일 때 고권한 관리자가 내부망 요청 가능, F5 '악용 확인', 시한 12/23) ③ Linux 커널 BPF reuseport 경쟁조건 CVE-2026-52910(7.8, cBPF 프로그램 분리 중 use-after-free, 로컬 권한상승) ④ Meta WhatsApp 입력검증 CVE-2026-23871(3.5, 공격자 URL 미디어가 포함된 Click-to-WhatsApp 광고 답장을 렌더링할 때 대상 기기 IP 노출)이다.",
+  "pocDetail": "KEV 등재는 '공격자가 이미 쓰고 있다'는 뜻이라 패치 우선순위 판단의 기준이 된다. 이번 묶음은 성격이 서로 다르다. F5 BIG-IP APM은 원격에서 인증 없이 TMM 코드 실행이 가능해, APM이 VDI·업무포털의 인증 관문으로 쓰이는 조직(금융·공공·대기업 계열사 VDI 환경)에서는 사실상 경계 붕괴와 같다. Cisco 메일 게이트웨이는 root 실행이라 메일 한 통으로 어플라이언스가 장악되고, 이후 내부 메일 흐름·첨부 검사 정책을 공격자가 통제할 수 있다.\\n\\nF5 AI Guardrails는 'AI 안전 장비' 자체가 SSRF로 내부망 요청을 보내는 문제이고, Linux 커널 BPF는 로컬 접근이 필요해 컨테이너 탈출·권한상승 단계에서 쓰인다. WhatsApp 건은 등급(3.5)이 낮고 영향이 IP 노출에 그치지만, 실제 악용이 확인돼 KEV에 올랐다는 점에서 표적형 캠페인의 정찰 단계로 읽어야 한다.\\n\\n국내 관점에서는 KISA가 12/9자로 .NET Framework(NemesIIS)·MS 12월 정기 업데이트·TeamViewer·SAP 권고를 이미 게시했지만, F5 BIG-IP APM과 Cisco Secure Email Gateway 건은 아직 보호나라 공지로 확인되지 않았다(12/10 06:45 기준 목록에 12/10자 공지 없음). 두 제품을 쓰는 조직은 제조사 권고를 직접 확인해 선조치하는 편이 빠르다.",
+  "action": "① F5 BIG-IP APM을 쓰는 조직은 APM에 VDI 프로파일이 구성돼 있는지부터 확인한다(구성돼 있으면 노출 조건 충족). F5 보안 권고의 수정 버전으로 올리고, 즉시 불가하면 APM 데이터 플레인의 외부 노출을 줄이고 VDI 접속 정책·세션을 최소화한 뒤 로그에서 TMM 비정상 요청을 본다. ② Cisco Secure Email Gateway(AsyncOS)는 Cisco 권고의 수정 릴리스로 업그레이드하고, 안티스팸 엔진 로그에서 비정상 SMTP 헤더·명령 실행 흔적을 점검한다. ③ .NET Framework는 12월 보안 업데이트 설치 후 **재시작**까지 해야 NemesIIS가 막힌다. ④ F5 AI Guardrails는 해당 설정값을 끄고, Linux 커널 BPF는 배포판 커널 패치를 적용하며 컨테이너 권한을 최소화한다. ⑤ WhatsApp 앱을 최신 버전으로 업데이트한다. ⑥ 연방 조달·미국 정부 협력 사업이 있으면 KEV 12/12 시한이 계약 요구사항으로 내려올 수 있으니 자산 목록에 이 6건을 매핑해 둔다.",
+  "links": [
+   {
+    "label": "CISA — Known Exploited Vulnerabilities Catalog(2026.12.09)",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+   },
+   {
+    "label": "TSN — CISA adds exploited F5 BIG-IP APM flaw to KEV(12/9)",
+    "url": "https://tsnmedia.org/f5-big-ip-apm-rce/"
+   },
+   {
+    "label": "NVD — CVE-2026-145717(F5 BIG-IP APM, CVSS 9.8)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
+   },
+   {
+    "label": "NVD — CVE-2026-131530(Cisco Secure Email Gateway)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530"
+   },
+   {
+    "label": "QPulse — CISA adds three exploited vulnerabilities(F5 APM·F5 AI Guardrails·Cisco SEG, 12/9)",
+    "url": "https://qpulse.quasarcybertech.com/news/10231/cisa-adds-three-exploited-vulnerabilities-to-kev-catalog-f5-big-ip-apm-f5-ai-guardrails-and-cisco-secure-email-gateway"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-10-nemesiis-mass-exploitation-webshell-1500-servers",
+  "date": "2026-12-10",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "NemesIIS CVE-2026-142748(.NET Framework ASP.NET 런타임 컴파일 파이프라인 코드 주입, CVSS 9.8) — 공개 수시간 만에 **무차별 대량 악용** · Huntress 집계 **1,579대 서버·약 1,437개 조직**(12/9 21:00 UTC) · 웹셸·자격증명 탈취·채굴 악성코드 배포 관측 · KISA 12/9 권고·CISA KEV 등재(12/12 시한)",
+  "pocStatus": "exploited",
+  "pocLabel": "GreyNoise 12/8 23:24 UTC 첫 악용 관측 → watchTowr·Previdian·Defused Cyber·Huntress·Coalition 모두 악용 확인 · Coalition 허니팟 12/9 07~15시 UTC 6,251건 요청·61개 IP·22개국 · 공격자는 공개 PoC 변형 사용, 일부는 2단계 악성코드 다운로드까지",
+  "title": "NemesIIS, 공개 하루 만에 '대량 악용' 국면…1,579대 서버 뚫려 웹셸·채굴코드, 2.2백만 노출 호스트",
+  "summary": "12월 9일 19시 회차에서 'PoC 공개·악용 시도 관측' 단계로 전했던 NemesIIS(CVE-2026-142748)가 밤사이 **무차별 대량 악용** 국면으로 넘어갔다. ASP.NET(.NET Framework) 런타임 컴파일 파이프라인의 코드 주입 결함으로, 인증 없이 HTTP 요청 한 번으로 IIS 워커 프로세스 권한의 코드 실행이 가능하다. .NET Framework 3.5와 4.6.2~4.8.1이 영향 대상이고 .NET 5+·ASP.NET Core는 해당 없다. Exchange·SharePoint·RD Web Access·Citrix 등 클래식 ASP.NET 위에 올라간 서드파티 애플리케이션도 함께 노출된다.\\n\\n집계가 빠르게 늘었다. Huntress는 12/9 21:00 UTC 기준 **약 1,437개 조직(950개 파트너)의 1,579대 서버**에서 악용을 확인했고, 15분마다 20~40대가 추가로 영향받는 추세라고 밝혔다. 같은 시각 The Register가 인용한 Huntress 수치는 788개 조직·877대였으니, 몇 시간 만에 두 배로 늘어난 셈이다. 초기 집계는 '200개 조직·400대'였다. Coalition은 12/9 07~15시 UTC 사이 허니팟에 **6,251건의 악용 요청이 22개국 61개 IP**에서 들어왔다고 밝혔고, VulnCheck는 IIS·ASP.NET·Exchange(111,094대)·SharePoint(6,046대) 등 인터넷 노출 호스트가 **최소 220만 대**로 추정된다고 밝혔다.\\n\\n공격 후 활동도 확인됐다. 대부분은 `whoami`·`hostname`·`ipconfig`·`tasklist`·`net user`·`route print` 같은 정찰 명령으로 코드 실행을 확인하는 단계였지만, 일부 서버에서는 **ASPX 웹셸 배포, 자격증명(클라우드 자격증명 포함) 탈취 스크립트, 채굴 악성코드** 설치가 관측됐다. Huntress는 조사한 범위에서 측면 이동·데이터 유출은 아직 확인하지 못했다고 밝혔다.",
+  "pocDetail": "기술적 사슬은 경로 순회 + 쿠키리스 세션 URL 재작성 + VB.NET 컴파일 주입의 결합이다. 요청 URL 경로에 넣은 특수 문자가 ASP.NET이 요청 처리 중 생성·컴파일하는 소스 코드로 흘러들어가 공격자 코드가 실행된다. 성공 조건은 ① 레거시 경로 처리(4.6.2의 경로 정규화 변경이 순회 단계를 막음) ② 공격자가 경로를 예측할 수 있는 위치의 압축된 .aspx 페이지 ③ 사이트 디렉터리 깊이(기본 IIS 사이트는 2) 파악이다.\\n\\n방어자에게 유용한 흔적이 있다. 컴파일러까지 도달한 요청마다 IIS 워커가 `vbc.exe`를 **두 번** 띄운다. Huntress는 이 패턴으로 탐지·차단에 성공했다고 밝혔다. 또한 `/default.aspx` 경로 스캔이 폭증하는 양상이 관측돼 WAF·웹로그에서 이 경로 요청 급증을 보면 대량 스캔 단계임을 알 수 있다. watchTowr는 공격이 '양성 프로빙·테스트'에서 '무차별 분사(spray)'로 옮겨갔고, Tor 출구·VPN·VPS 등 익명 IP를 섞어 쓰며 성공률이 꾸준히 올라간다고 전했다.\\n\\n국내 관련성: KISA가 12/9 'Microsoft 제품 보안 업데이트 권고'로 CVE-2026-142748과 영향 버전(.NET 3.5/4.6.2~4.8.1 조합) 및 해결 버전을 상세히 게시했고, CISA는 같은 날 KEV에 올려 연방기관 12/12 시한을 붙였다. 공공·금융의 레거시 ASP.NET 업무 시스템(그룹웨어·전자결재·RD Web 등)은 '패치 대상 서버를 다 찾는 일' 자체가 난제라, 자산 목록 없이 대응하기 어렵다.",
+  "action": "① Windows Server 2016~2025, Windows 10·11에 설치된 .NET Framework 3.5·4.6.2~4.8.1 보안 업데이트를 적용하고 **반드시 재시작**한다(기본 IIS 사이트는 깊이 2라 기본 설정도 공격 대상). ② 패치 전 사후 흔적 헌팅: IIS 워커가 `vbc.exe`를 짧은 간격으로 두 번 띄운 로그, `/default.aspx` 등 예측 경로 요청 급증, `C:\\Windows\\Temp`의 `KB.tmp`류 파일, 신규 .aspx 웹셸, w3wp.exe의 PowerShell·외부 HTTP 연결. ③ 인터넷에 직접 노출된 IIS·ASP.NET 서버를 인벤토리화하고, 불필요한 노출은 역프록시·VPN 뒤로 옮긴다. ④ 서드파티 업체 제품(Exchange·SharePoint·RD Web·Citrix 등)은 벤더 패치 일정을 별도로 확인한다 — 프레임워크 패치만으로 끝나지 않는다. ⑤ 익스플로잇 성공 시 애플리케이션 풀 계정 권한으로 코드가 돌므로, IIS 앱풀 계정을 최소 권한으로 분리하고 측면 이동 흔적(원격 서비스 생성·클라우드 자격증명 파일 접근)을 점검한다.",
+  "links": [
+   {
+    "label": "Huntress — Exploitation of NemesIIS targets IIS servers running ASP.NET(12/9, 1,579대 집계)",
+    "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+   },
+   {
+    "label": "The Hacker News — Critical ASP.NET NemesIIS flaw draws exploitation attempts hours after disclosure(12/9)",
+    "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
+   },
+   {
+    "label": "CyberScoop — NemesIIS: hackers scanning servers(Coalition 허니팟 6,251건, 12/9)",
+    "url": "https://cyberscoop.com/nemesiis-cve-2026-142748-microsoft-aspnet-vulnerability-exploited/"
+   },
+   {
+    "label": "KISA 보호나라 — Microsoft 제품 보안 업데이트 권고(CVE-2026-142748, 12/9)",
+    "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73307"
+   },
+   {
+    "label": "NVD — CVE-2026-142748",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-10-iis2bleed-cve-2026-145705-http-sys-machinekey",
+  "date": "2026-12-10",
+  "category": "vuln",
+  "severity": "high",
+  "severityLabel": "IIS2Bleed CVE-2026-145705 — Windows HTTP.sys(HTTP 커널 드라이버) 범위 처리의 '오래된 범위 카운트' 결함으로 **인증 없이 서버 메모리 유출** · CVSS 3.1 **7.5**(NVD) · 유출된 ASP.NET machineKey로 인증 티켓 위조·조건 충족 시 **RCE** 가능 · 12월 패치데이에 수정, 실제 악용 보고 아직 없음",
+  "pocStatus": "none",
+  "pocLabel": "공개 PoC·실제 악용 보고 없음(CISA 평가 시점에도 미확인) · 연구자 Pietro Foroni(HWG Sababa)가 11/21 MS에 제보, 12/8 패치 · 다만 패치해도 이미 유출된 machineKey는 무효화되지 않음",
+  "title": "IIS2Bleed CVE-2026-145705…http.sys 메모리 유출로 ASP.NET 키 탈취, 조건 갖추면 RCE",
+  "summary": "12월 패치데이에 함께 수정된 Windows HTTP 커널 드라이버(http.sys) 결함이 'IIS2Bleed'라는 이름으로 공개됐다. CVE-2026-145705로, 범위 처리의 오래된(stale) 범위 카운트 때문에 인증되지 않은 원격 공격자가 서버 메모리를 읽어 민감 정보를 빼낼 수 있다(NVD CVSS 7.5, 네트워크·저복잡도·인증 불필요).\\n\\n핵심은 '무엇이 새는가'다. ASP.NET 구성에 따라 **ASP.NET machineKey** 같은 암호화·검증 키가 메모리에서 유출될 수 있고, 이 키로 인증 티켓·뷰스테이트·쿠키를 위조하면 인증 우회와 함께 조건이 맞으면 원격 코드 실행으로 이어진다. 연구자는 Windows Server 2022·2025, Windows 11 24H2(KB5132061), Windows 11 Insider(Canary)에서 영향을 확인했고, IIS 전용 문제가 아니라 HTTP/2·HTTP/3 범위 처리를 위해 http.sys를 쓰는 다른 애플리케이션도 노출될 수 있다고 밝혔다.\\n\\n현재까지 실제 악용은 보고되지 않았다. 다만 패치가 '이미 새나간 키'를 되돌리지는 않으므로, 노출 이력이 의심되면 패치와 별개로 machineKey 회전이 필요하다.",
+  "pocDetail": "http.sys는 IIS가 요청을 받는 커널 단계의 문이다. 커널 드라이버에서 메모리를 읽을 수 있다는 것은 같은 호스트의 다른 프로세스·세션 데이터가 섞여 나올 수 있다는 뜻이고, 웹 애플리케이션 프레임워크가 메모리에 올려 둔 키·토큰이 표적이 된다. 공격 조건이 '특정 IIS/ASP.NET 구성'으로 한정되지만, 국내 공공·금융의 레거시 ASP.NET 업무 시스템은 구성이 제각각이라 일괄 판단이 어렵다.\\n\\n완화책은 명확하다. 패치 적용이 1순위이고, 즉시 어려우면 http.sys의 HTTP/2와 HTTP/3를 모두 비활성화한다(HTTP/1.1만 쓰면 범위 처리 경로를 타지 않는다). 패치 후에는 machineKey 회전, ASP.NET 애플리케이션의 뷰스테이트 암호화 설정 점검, 비정상 인증 쿠키·티켓 사용 로그 확인을 함께 하는 것이 안전하다.",
+  "action": "① 12월 Microsoft 보안 업데이트를 적용한다(Windows Server 2016~2025, Windows 10·11). ② 즉시 패치가 어려운 인터넷 노출 IIS는 http.sys에서 HTTP/2·HTTP/3를 끈다. ③ 노출 이력이 의심되면 ASP.NET machineKey를 회전하고, 웹팜·다중 서버는 동시 교체 계획을 세운다(교체 시 세션·폼인증 티켓이 무효화됨). ④ 인증 쿠키·뷰스테이트 위조 흔적(비정상 티켓, 예상 밖 사용자 권한)을 웹로그·WAF 로그에서 점검한다. ⑤ NemesIIS(CVE-2026-142748)와 같은 달 패치에 포함돼 있으니 .NET Framework 업데이트를 함께 적용해 두 건을 한 번에 닫는다.",
+  "links": [
+   {
+    "label": "BleepingComputer — Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE(12/9)",
+    "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/"
+   },
+   {
+    "label": "NVD — CVE-2026-145705",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+   },
+   {
+    "label": "Microsoft MSRC — CVE-2026-145705 업데이트 가이드",
+    "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-10-latitudesh-megaport-breach-5-servers-compromised",
+  "date": "2026-12-10",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "호주 Megaport 계열 베어메탈·GPU 클라우드 **Latitude.sh** 침해 — 고객 물리서버 13,000대 분석 중 **20대 무단 접근·5대 침해 확인** · 백오피스 DB(제한적 고객정보) 접근 정황 · API·VM 접속 중단 후 부분 복구 · 전체 자격증명·인증키 일괄 재설정",
+  "pocStatus": "exploited",
+  "pocLabel": "12/7 15:16 UTC부터 플랫폼 장애 → 12/9 Megaport ASX 공시로 침해 인정 · 원인·초기 침투 경로·공격자 미공개, 주장 조직 없음 · ACSC(호주 사이버안보센터) 통보 · 고객사 Fly.io가 자사 호스트 손상 여부 점검 중",
+  "title": "Megaport 계열 Latitude.sh 침해…고객 물리서버 20대 접근·5대 침해, 백오피스 DB까지",
+  "summary": "호주 상장사 Megaport가 인수한 클라우드 인프라 사업자 Latitude.sh(고성능 CPU·GPU 베어메탈, VM, 쿠버네티스)가 사이버 침해로 12월 7일부터 관리 평면을 내렸다. 12월 9일 Megaport가 호주증권거래소(ASX)에 공시하며 거래 정지가 해제됐고, 공시 내용은 Latitude.sh 상태 페이지와 일치한다.\\n\\n확인된 피해는 이렇다. **활성 고객 서버 16,000여 대 중 약 13,000대의 로그를 분석해 20대에 무단 접근, 그중 5대가 실제 침해**된 것으로 확인됐다. 나머지 약 3,000대 분석은 진행 중이어서 추가 피해가 나올 수 있다. 제한적 고객정보를 담은 **백오피스 데이터베이스에도 접근 정황**이 있다. VM 접속은 중단됐고, API·포털은 12/9 05:47 UTC부터 제한적 기능으로 복구됐지만 VM 복구는 아직 시작되지 않았다(12/9 17:29 UTC 기준).\\n\\nMegaport는 영향 VM이 전체 컴퓨트 매출의 약 0.3%(2026년 11월 기준)라 재무적 영향은 크지 않을 것으로 봤고, 핵심 네트워크(Megaport Network)는 별도 시스템이라 영향이 없다고 밝혔다. 회사는 예방 조치로 **모든 사용자 인증키·자격증명 재설정**, 내부 모니터링 강화를 진행했다. 원인·초기 침투 경로·공격자, 유출된 DB 필드와 고객 수는 아직 공개되지 않았고, 아직 어떤 조직도 공격을 주장하지 않았다.",
+  "pocDetail": "베어메탈·GPU 클라우드는 AI 학습·추론 수요로 국내에서도 대체 인프라로 쓰인다. 이번 사고의 특징은 '관리 평면(control plane)이 뚫리면 고객 서버 여러 대가 한 번에 노출된다'는 점이다. 로그 분석 대상 1만3천 대 중 20대 접근·5대 침해는 비율로는 작지만, 침해된 5대에서 고객 워크로드·키·데이터가 노출됐을 수 있다.\\n\\nMegaport가 권고한 고객 조치는 실무적으로 그대로 참고할 만하다: root 비밀번호 변경, SSH authorized_keys에 예상치 못한 키가 추가됐는지 검토, 서버에 저장한 시크릿 회전, 계정·서버의 의심 활동 모니터링. 국내 기업이 해외 GPU 클라우드를 단기 실험·학습에 쓰는 경우가 많은데, 이런 사고가 나면 '누가 우리 키를 갖게 됐는지'를 자체적으로 판단해야 한다.",
+  "action": "① Latitude.sh를 쓰는 조직은 root 비밀번호·SSH 키·서버 내 시크릿(클라우드 자격증명, API 키, DB 비밀번호)을 즉시 회전하고 authorized_keys·cron·systemd 유닛의 미확인 항목을 점검한다. ② 공격자 통신으로 지목된 IP(84.32.70[.]155, 66.165.226[.]43)와의 아웃바운드 연결 흔적을 로그에서 확인한다. ③ VM 복구 전 스냅샷·이미지에 백도어가 없는지 확인하고, 복구 후에는 클린 이미지로 재배포하는 편이 안전하다. ④ GPU 클라우드·베어메탈 임대 계약을 검토할 때는 사업자의 사고 공지 채널(상태 페이지·ASX/IR 공시)과 자격증명 회전 절차를 계약·운영 요건에 넣는다.",
+  "links": [
+   {
+    "label": "BleepingComputer — Bare metal host Latitude.sh breach led to customer server hacks(12/9)",
+    "url": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/"
+   },
+   {
+    "label": "Latitude.sh — 상태 페이지(사고 타임라인·12/9 17:29 UTC 업데이트)",
+    "url": "https://status.latitude.sh/incidents/a723910e3e094c11b727e16b53f2265f"
+   },
+   {
+    "label": "DataCenterFeed — Megaport: five Latitude.sh servers compromised, API restored(12/9)",
+    "url": "https://datacenterfeed.com/article/megaport-latitude-sh-five-servers-compromised-api-restored-december-2026"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-10-clickfix-opencode-ai-agent-data-theft",
+  "date": "2026-12-10",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "ClickFix 캠페인이 정품 AI 코딩 에이전트 **OpenCode**를 원격 실행기로 악용 — 가짜 CAPTCHA로 PowerShell 실행 유도 → 브라우저 확장 'PDF Viewer 1.0.5' + OpenCode 설치 → **예약작업 'PDFViewerMaintenance'로 1시간마다 복구** · 쿠키·비밀번호·지갑 파일 탈취 프롬프트 · Microsoft 위협 인텔리전스 분석",
+  "pocStatus": "exploited",
+  "pocLabel": "실제 캠페인 관측(암호화폐 사용자 표적) · 확장/OpenCode를 지워도 예약작업이 1시간 뒤 되살림 → **예약작업을 먼저 삭제해야** 함 · 지갑 시드·2FA 탈취 프롬프트도 발견됐으나 실제 사용은 미확인",
+  "title": "ClickFix, 정품 OpenCode AI 에이전트 악용해 쿠키·지갑 탈취…'가짜 CAPTCHA'로 PowerShell 실행",
+  "summary": "Microsoft 위협 인텔리전스가 12월 9일 공개한 사례다. 암호화폐 시세 사이트에서 **가짜 CAPTCHA**를 띄워 사용자가 Windows 실행창에 PowerShell 명령을 붙여넣게 만드는 ClickFix 수법으로, 감염 PC에 정품 오픈소스 AI 코딩 에이전트 **OpenCode**와 Chrome 계열 브라우저 확장(위장명 'PDF Viewer 1.0.5')을 설치한다.\\n\\n특이점은 악성 동작을 코드에 하드코딩하지 않고 **자연어 프롬프트로 AI 에이전트를 조종**한다는 점이다. 공격자는 작업 러너를 통해 '긴급 백업'처럼 위장한 지시를 내려 시스템 정보와 Chrome·Edge 쿠키 DB를 모아 압축·업로드하게 한다. 러너는 작업 완료 확인, 실패 시 자동 재시도, 모델 장애 시 대체 모델 전환까지 구현돼 있고, C2에 닿지 않으면 GitHub 저장소에서 다른 프롬프트를 받아온다.\\n\\n지속성은 예약작업 `PDFViewerMaintenance`가 담당한다. 1시간마다 새 복사본을 받아 확장을 복구하고 AI 러너를 재실행한다. 그래서 **확장이나 OpenCode만 지워서는 막히지 않고 예약작업을 먼저 삭제해야** 한다. 악성 확장은 쿠키·방문기록·폼 입력값 수집, 스크린샷, 원격에서 받은 JS 주입, 교차 출처 요청을 수행한다. 프롬프트에는 비밀번호·지갑 파일·시드 구문·개인키·세션·2FA 시크릿 탈취 지시도 들어 있었지만 이번 캠페인에서 실제로 쓰인 것은 확인되지 않았다.",
+  "pocDetail": "이 사례가 주는 실무 신호는 두 가지다. 첫째, '정품 AI 에이전트'가 공격 도구로 재활용된다. EDR·프록시 화이트리스트가 OpenCode 같은 개발 도구를 신뢰하면, 그 도구가 받은 자연어 지시는 정상 트래픽처럼 보인다. 둘째, 악성코드 서명·해시 기반 탐지가 약해진다. 악성 행위가 '코드'가 아니라 '지시문'으로 내려오기 때문에 행위 기반 탐지(파일 대량 압축 후 외부 업로드, 브라우저 쿠키 DB 접근, 스크린샷 연속 생성)가 더 중요해진다.\\n\\nClickFix 자체는 몇 년째 이어지는 수법이지만, 최근 캠페인은 암호화폐 사용자를 겨냥해 지갑 파일·시드 탈취로 목표가 좁혀져 있다. 국내에서도 개발자·가상자산 사용자를 중심으로 같은 유인 페이지가 나타날 수 있다.",
+  "action": "① 감염 의심 PC는 **예약작업 'PDFViewerMaintenance'를 먼저 삭제**한 뒤 브라우저 확장 'PDF Viewer 1.0.5'와 OpenCode를 제거한다. ② 개발자 단말·가상자산 사용 단말에서 OpenCode 등 AI 에이전트의 실행 이력과 예약작업 생성 로그를 점검한다. ③ 'CAPTCHA 확인'을 이유로 실행창(Win+R)·PowerShell 명령 붙여넣기를 요구하는 페이지는 전부 사기다 — 정상 CAPTCHA는 명령 실행을 요구하지 않는다. ④ 조직 프록시·EDR에서 브라우저 쿠키 DB(Local State, Cookies) 대량 접근 후 외부 업로드, 스크린샷 연속 생성, 신규 예약작업 생성 패턴을 탐지 규칙으로 둔다. ⑤ AI 코딩 에이전트는 승인된 배포 경로로만 설치하게 하고, 무료 모델·외부 프롬프트 소스를 쓰는 비인가 설치를 차단한다.",
+  "links": [
+   {
+    "label": "BleepingComputer — ClickFix attacks install OpenCode AI agent to steal victim's data(12/9)",
+    "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/"
+   },
+   {
+    "label": "Microsoft Security Blog — ClickFix·OpenCode 캠페인 분석(원문)",
+    "url": "https://www.microsoft.com/en-us/security/blog/"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-10-lg-energy-solution-all-15-plants-restarted",
+  "date": "2026-12-10",
+  "category": "incident",
+  "severity": "high",
+  "severityLabel": "[후속] LG에너지솔루션 **15개 공장 전면 재가동**(한국시간 12/9 22시) — 셧다운 **87시간** 만, 마지막은 중국 난징 2공장 · 자체 조사 '기술·정보 탈취, 공장 제어권 상실 등 직접 피해 미확인' · 경찰청 사이버테러수사대 **정식 수사** · 생산 차질 규모 미산정(단순 환산 하루 약 1,000억원)",
+  "pocStatus": "exploited",
+  "pocLabel": "12/6 07시 랜섬웨어 추정 침해로 전 공장 중단 → 12/9 22시 전체 복구 · 침투 경로·공격 주체 미규명 · 정부(KISA·국정원)와 경찰이 LG CNS VDI 침해와의 연관성 조사 중",
+  "title": "[후속] LG엔솔 15개 공장 전면 재가동…셧다운 87시간 만, 난징 2공장 마지막",
+  "summary": "LG에너지솔루션이 한국시간 12월 9일 22시 기준 세계 6개국 15개 생산시설 모두 시스템 복구를 마치고 생산을 재개했다. 12월 6일 오전 7시 전 공장 가동을 중단한 지 **87시간(사흘 반)** 만이다. 마지막까지 멈춰 있던 곳은 **중국 난징 2공장**으로, 데이터 백업 작업이 다른 사업장보다 더뎌 재가동이 늦어진 것으로 전해졌다.\\n\\n회사는 자체 조사에서 침투한 악성코드가 활성화되기 전에 네트워크를 차단해 **기술·정보 탈취나 공장 제어권 상실 등 직접 피해는 확인되지 않았다**고 밝혔다. 생산 차질 규모는 공장별 재고·가동률에 따라 달라 아직 산정하기 어렵다는 입장이다. 증권가 단순 환산으로는 하루 약 1,000억원 수준이 거론되고, 사전에 우려됐던 최대 3,000억원보다는 적을 것으로 보는 시각이 많다.\\n\\n수사는 본격화됐다. 경찰청 국가수사본부 사이버테러수사대가 12/8 사건을 내사에서 **정식 수사**로 전환했다. 과학기술정보통신부·KISA는 LG CNS의 클라우드PC(VDI) 침해와 LG엔솔 공격이 **연관됐을 가능성이 높다**고 보고 조사 중이다.\\n\\n한편 LG CNS '유클라우드' VDI 차질은 계열사별로 온도차가 뚜렷하다(한겨레 12/10 00:37 보도). LG전자·LG이노텍은 나흘째 클라우드PC 접속을 끊고 로컬PC로 업무 중이고, LG디스플레이는 사고 당일 점검 후 재개했으며, 자체망 비중이 큰 LG유플러스는 영향이 없는 것으로 파악됐다. 삼성전자·SK하이닉스·현대차 등 다른 대기업들도 VDI 보안 점검·정책 변경에 나선 것으로 전해졌다.",
+  "pocDetail": "이번 사건의 본질은 '생산 제어와 IT가 붙어 있는 제조 현장에서, 공통 IT 인프라 한 곳이 뚫리면 그룹 전체 생산이 멈춘다'는 것을 실제로 보여준 데 있다. LG엔솔은 피해 확산을 막겠다며 전 공장을 동시에 세웠고, 그 판단은 피해를 줄였을 수 있지만 87시간의 생산 공백을 만들었다. 반대로 계열사 공통 VDI는 사고 후에도 복구 판단이 계열사별로 갈렸다.\\n\\n실무 교훈은 세 가지다. ① VDI 관리 서버·접근권한은 '업무 편의 인프라'가 아니라 '그룹 공통 경계'로 분류해야 한다. ② 백업은 온라인·도메인 조인 상태로 두면 복구 속도가 곧 공격자의 협상 카드가 된다 — 난징 2공장이 백업 때문에 늦어진 사례가 보여주듯 오프라인·격리 백업과 복구 리허설이 핵심이다. ③ 제조 OT와 IT의 연결 지점(엔지니어링 워크스테이션, 원격 유지보수 계정)을 목록화해야 한다.",
+  "action": "① 계열사·협력사가 공유하는 IT 인프라(VDI 관리서버, SSO, 클라우드 관리 콘솔)를 자산 목록에 '공통 경계'로 표시하고, 관리자 계정에 MFA·접속 IP 제한을 적용한다. ② VDI 관리 평면과 업무 평면의 네트워크·권한을 분리하고, 관리 도구 API는 외부 노출을 없앤다. ③ 오프라인·격리 백업과 복구 리허설을 정기화하고, 복구 우선순위(생산 직결 시스템)를 문서로 정한다. ④ 제조 현장은 IT-OT 경계에서 원격 유지보수 계정·세션을 점검하고, 이상 징후 시 네트워크 분리 절차를 미리 정해 둔다. ⑤ 국내 기업은 이번 사건을 '공급망 침해 대응' 사례로 삼아 협력사 보안 요구사항(원격접속 통제·MFA·백업)을 계약에 반영한다.",
+  "links": [
+   {
+    "label": "연합뉴스 — LG엔솔 글로벌 공장 15곳 모두 재가동…셧다운 87시간만(12/9 22:17)",
+    "url": "https://www.yna.co.kr/view/AKR20261209061551003"
+   },
+   {
+    "label": "한겨레 — 엘지 계열사가 쓰는 '유클라우드'…모인 만큼 커지는 해킹 위험(12/10 00:37 수정)",
+    "url": "https://www.hani.co.kr/arti/economy/it/1291301.html"
+   },
+   {
+    "label": "세계일보 — LG엔솔, 전 세계 공장 15곳 모두 재가동(12/10 06:00)",
+    "url": "https://www.segye.com/newsView/20261209515677"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-10-korea-finance-51-companies-7m-records-two-months",
+  "date": "2026-12-10",
+  "category": "incident",
+  "severity": "high",
+  "severityLabel": "[종합] 한국일보 집계 — 최근 두 달여 새 **금융사 최소 51곳** 침해, 유출 **700만 건 이상** 추정 · 페이코 606만·현대카드 80만·삼성증권 계좌비밀번호까지 · 금융위 회의 8차례에도 확산, 금감원 TF는 인력 한계 · 산은 사고 원인 '인증·권한 제어 미흡'이 이미 점검 지적 항목",
+  "pocStatus": "exploited",
+  "pocLabel": "실제 침해·유출 확인된 사건들의 집계 · 예탁원·NHN페이코·현대카드 등이 12/8~9 연이어 공개 · 금감원 전수점검(연말까지 580여 개사) 진행 중",
+  "title": "[종합] 두 달 새 금융사 51곳 뚫렸다…유출 700만 건 넘을 듯, '자본시장 인프라' 신뢰 균열",
+  "summary": "한국일보가 12월 10일자로 금융권 해킹 피해를 집계해 보도했다. 지난 두 달여 동안 피해 금융사가 **최소 51곳**, 개인정보 유출 규모는 **700만 건을 넘어설 것**으로 추정된다. 유출 범위도 개인정보에서 계좌·결제 정보로 넓어졌다. 페이코는 개인 가입자 570만 명과 가맹점 36만 명 등 606만 명, 현대카드는 가맹점주 80만 명 규모다.\\n\\n특히 지난달 23일 침해된 삼성증권에서는 성명·주민등록번호·계좌번호·카드번호는 물론 **계좌비밀번호까지** 유출된 것으로 보도됐고, NH투자증권 유출 정보에도 계좌번호가 포함됐다. 금융권 보안을 관제하는 금융보안원이 금융당국의 대응 발표 나흘 만인 11월 9일 뚫렸고, 금융투자협회·한국거래소·한국예탁결제원까지 연이어 침해됐다. '자본시장 인프라에 대한 신뢰에 금이 갔다'는 비판이 나오는 배경이다.\\n\\n당국 대응도 지적받는다. 금융위원회는 이 기간 관련 회의를 여덟 차례 열었지만 피해는 오히려 확산했고, 금감원은 IT검사국 인력에 타 권역 파견인력을 붙여 긴급 TF를 꾸려 현장점검에 나섰으나 확산 속도를 따라가기 어렵다는 지적이 나온다. 산업은행은 사고 원인을 '일부 페이지의 인증 및 권한 제어 미흡'으로 보고했는데, 이는 당국이 그동안 금융권에 점검을 주문했던 취약점 중 하나였다. 전문가들은 금융보안원이 '취약점을 고쳤는지'를 직접 확인하고, 인력이 부족하면 민간 보안업체와 협력해 점검해야 한다고 제언했다.",
+  "pocDetail": "연쇄 침해의 공통 패턴은 '인증·권한 제어의 빈틈'과 '공급망·공통 인프라 경유'다. 산은은 로그인 없이 고객정보가 반환되는 허점이 12시간 방치됐고, 페이코는 클라우드 하이퍼바이저(NHN클라우드 GPU 드라이버 취약점)에서 시작돼 판교 IDC로 번졌으며, 예탁원은 증권대행 홈페이지가 표적이 됐다. 개별 기업이 자기 경계만 점검해서는 막기 어려운 구조다.\\n\\n실무적으로 중요한 것은 '이미 유출된 정보의 2차 악용'이다. 계좌번호·계좌비밀번호·주민번호 조합은 보이스피싱·명의도용·계좌 탈취의 재료가 되고, 유출 데이터는 다크웹에서 재유통된다. 기업 입장에서는 유출 공지에서 끝내지 않고 재인증·이상거래 탐지·피싱 모니터링을 연계해야 한다.",
+  "action": "① 금융 서비스 이용자 관점: 계좌·카드 비밀번호와 비밀번호를 다른 사이트와 다르게 바꾸고, 금융사 사칭 문자·전화의 링크를 누르지 않으며, 이상거래 알림을 켠다. ② 기업 보안 담당자 관점: 자사 웹 서비스의 '로그인 없이 반환되는 개인정보 페이지'를 전수 점검하고, 인증·권한 제어 미흡 항목을 정기 모의점검에 넣는다. ③ 클라우드·공급망 의존 구간(하이퍼바이저, VDI, 관리대행)의 패치 수준을 계약·SLA로 확인한다. ④ 유출 사고 대응 절차에 재인증 유도, 이상거래 탐지 강화, 고객 피싱 모니터링을 포함한다. ⑤ 규제 대응: 개보위·금감원 신고와 정보주체 통지 일정, 전수점검 요구에 대비해 자산·취약점 목록을 최신화한다.",
+  "links": [
+   {
+    "label": "한국일보 — 두 달 새 금융사 51곳 뚫렸다…AI 해킹 '도장 깨기'에 속수무책인 당국(12/10 04:30)",
+    "url": "https://www.hankookilbo.com/news/article/A2026120915500000474"
+   },
+   {
+    "label": "뉴스1 — \"점검 끝냈는데 또 터졌다\"…금융권 해킹 안전지대 '無'(12/9)",
+    "url": "https://www.news1.kr/finance/insurance-card/6381679"
+   },
+   {
+    "label": "보안뉴스 — 웅진씽크빅 개인정보 추가 유출·웅진프리드라이프 해킹 정황(12/9)",
+    "url": "https://www.boannews.com/news/articleList.html?sc_serial_code=SRN2"
+   }
+  ]
+ }
+]
