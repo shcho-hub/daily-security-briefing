@@ -751,5 +751,148 @@
         "url": "https://patchticker.com/i/CVE-2026-86329"
       }
     ]
+  },
+  {
+    "id": "2026-12-09-ivanti-itsm-cve-2026-126124-cvss10-unauth-rce",
+    "date": "2026-12-09",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "Ivanti CNA(CVE-2026-126124) — Ivanti IT Service Management(Neurons for ITSM) 역직렬화로 **인증 없이 원격 코드 실행** · CVSS 3.1 **10.0**(S:C·권한 불필요·사용자 조작 불필요) · 12/8 제조사 권고, 클라우드는 11/8 이미 2026.3.1.3으로 수정",
+    "pocStatus": "none",
+    "pocLabel": "공개 PoC·실제 악용 보고 없음 · Ivanti \"공개 시점에 고객 악용은 인지하지 못했다\" · 다만 Ivanti 제품은 2021년 이후 CISA KEV에 38건(그중 12건 랜섬웨어 연계) 오른 이력이 있어 패치 후보 1순위로 두는 것이 안전",
+    "title": "Ivanti Neurons for ITSM CVE-2026-126124(CVSS 10.0)…인증 없이 RCE, 온프렘 4개 분기 패치 필요",
+    "summary": "Ivanti가 12월 8일 보안 권고를 내고 IT 서비스 관리 제품(Ivanti IT Service Management, 브랜드명 Neurons for ITSM)의 취약점을 공개했다. 핵심은 CVE-2026-126124로, 신뢰할 수 없는 데이터의 역직렬화(CWE-502) 때문에 **인증되지 않은 원격 공격자가 낮은 복잡도로 서버에서 임의 코드를 실행**할 수 있다. CVSS 3.1 점수는 10.0(네트워크·저복잡도·권한 불필요·사용자 조작 불필요, 범위 변경 S:C)이다.\n\n같은 권고에는 SQL 인젝션 3건(CVE-2026-126125·126126·126127, 낮은 권한의 원격 공격자가 임의 SQL 실행)과, 가상 트래픽 관리자(Virtual Traffic Manager)의 관리자 인증 누락(CVE-2026-141275)·관리자 권한 OS 명령 주입(CVE-2026-142393)도 포함됐다. Ivanti는 공개 시점까지 이 취약점들이 실제로 악용됐다는 증거는 확인하지 못했다고 밝혔고, 클라우드(호스팅) 인스턴스는 11월 8일자로 2026.3.1.3에 자동 업데이트돼 고객 조치가 필요 없다고 안내했다.\n\n문제는 **온프레미스**다. 2025.3·2025.4·2026.1·2026.2 네 개 분기 모두 해당 '2026년 11월 보안 패치'를 각각 적용해야 하고, 클라우드판 2026.3 계열은 2026.3.1.3으로 올려야 한다. ITSM은 서비스데스크·자산·워크플로가 한 곳에 모이는 시스템이라 티켓·계정·내부 문서가 함께 있어, 한 번 뚫리면 내부 정찰의 출발점이 되기 쉽다.",
+    "pocDetail": "CVSS 10.0은 실무에서 흔치 않다. 공격 경로가 네트워크이고, 계정도 필요 없고, 사용자가 무언가를 눌러야 하는 조건도 없으며, 범위 변경(S:C)이라 취약한 서비스에서 호스트·연계 시스템으로 영향이 번질 수 있다는 평가다. 즉 '인터넷에 노출된 온프렘 ITSM'은 지금 가장 먼저 패치할 대상이다.\n\n아직 공개 PoC나 실제 악용 정황은 없지만, Ivanti 제품군은 최근 몇 년간 VPN·게이트웨이 제로데이가 반복해서 대규모로 악용돼 왔다. CISA가 2021년 11월 이후 Ivanti 취약점 38건을 실제 악용 목록(KEV)에 올렸고 그중 12건은 랜섬웨어 공격에 쓰였다. 새 결함이 공개된 직후 역공학으로 악용 코드가 만들어지는 속도도 빨라, '악용 보고가 없다'를 여유로 해석하기 어렵다.",
+    "action": "① 온프레미스 ITSM을 쓰는 조직은 설치 분기(2025.3·2025.4·2026.1·2026.2)를 확인하고 각 '2026년 11월 보안 패치'를 즉시 적용한다(클라우드는 조치 불필요). ② Ivanti Virtual Traffic Manager는 22.9R7 이상으로 올린다. ③ ITSM 접속이 인터넷에 직접 노출돼 있는지 확인해 VPN·관리망으로 좁히고, 불가능하면 앞단 인증·IP 허용목록을 둔다. ④ 패치 전후로 ITSM 웹 로그에서 역직렬화 요청·비정상 POST, 예상치 못한 계정 생성·SQL 오류 급증을 점검한다. ⑤ 함께 공개된 SQL 인젝션 3건도 같은 패치에 포함되므로 별도 조치 없이 한 번에 해결된다.",
+    "links": [
+      {
+        "label": "BleepingComputer — Ivanti warns of max-severity ITSM remote code execution flaw(12/9)",
+        "url": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/"
+      },
+      {
+        "label": "CVE.org — CVE-2026-126124 레코드(CNA: Ivanti, CVSS 3.1 10.0)",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-126124"
+      },
+      {
+        "label": "Ivanti — Security Advisory: Ivanti ITSM Multiple CVEs(원문)",
+        "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs?language=en_US"
+      },
+      {
+        "label": "CIS(MS-ISAC) — Multiple Vulnerabilities in Ivanti Products Could Allow for Remote Code Execution(2026-148, 12/8)",
+        "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-ivanti-products-could-allow-for-remote-code-execution_2026-148"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-09-emperador-systemkiller-byovd-disable-security-30-vendors",
+    "date": "2026-12-09",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "Symantec 분석(12/9 공개) — 마이크로소프트 서명 커널 드라이버(KSLDriver.sys)를 악용하는 BYOVD 도구로 **보안제품 30개사·프로세스 1,210종 무력화** · 실제 침해 3건 이상에서 사용 · 유출 사이트 피해 63곳",
+    "pocStatus": "exploited",
+    "pocLabel": "도구가 실제 랜섬웨어 공격에 쓰인 정황(Symantec 텔레메트리 3건) · 특정 CVE가 아니라 '취약 드라이버 악용(BYOVD)' 수법 · 드라이버 차단 목록·HVCI로 완화 가능, 공개 IoC 배포",
+    "title": "랜섬웨어 '엠페라도르', MS 서명 드라이버 악용 'SystemKiller'로 백신 30종 무력화",
+    "summary": "시만텍 위협 헌터 팀이 12월 9일, 비교적 최근 등장한 랜섬웨어 조직 '엠페라도르(Emperador)'가 마이크로소프트가 서명한 커널 드라이버를 악용해 보안 제품을 한 번에 무력화하는 도구 'SystemKiller'를 쓰고 있다고 공개했다. SystemKiller는 공개 도구 DefenderKiller를 변형·확장한 것으로, 정상 서명된 커널 드라이버 KSLDriver.sys로 커널 모드 접근을 얻은 뒤 보안 제품 프로세스를 강제 종료하고 재시작을 막는다. 종료를 5초마다 반복하며, 대상 목록에는 해시 처리된 프로세스 이름 1,210개가 들어 있고 연구진은 그중 138개를 식별했다. 마이크로소프트·크라우드스트라이크·센티넬원·소포스·ESET·카스퍼스키·맥아피·트렌드마이크로·비트디펜더 등 최소 30개 벤더 제품이 포함됐다.\n\n시만텍이 관찰한 최근 공격에서는 금융서비스 기업을 먼저 침해한 뒤 같은 기업집단의 '첨단 제조사'로 옮겨가 양쪽에 러스트(Rust) 기반 암호화기를 배포했다. 암호화기는 ChaCha20에 고정 32바이트 키와 파일별 난스를 쓰고, Windows·Linux 빌드를 모두 제공하며, 백업·섀도 복사본·안전 모드·작업 관리자·레지스트리 편집기를 끄고 데이터베이스·백업·Exchange 서비스를 종료한 뒤 네트워크 공유까지 암호화한다. CIS 12개국을 제외 대상으로 둬 러시아 연계 가능성이 제기된다.\n\n이 조직은 최소 8월부터 활동했고 유출 사이트에 63곳을 올렸다. 12월 8일 대시보드에 수록한 네슬레 8,000만 달러 갈취 주장도 이 조직의 건이다. 시만텍은 공격에 쓰인 스크립트 일부에서 빠른 반복 수정 같은 AI 지원 개발 정황도 봤다고 밝혔지만 결론적 증거는 확보하지 못했다고 했다.",
+    "pocDetail": "이 건의 핵심은 새 취약점이 아니라 '보안 제품을 지워버리는 순서'다. 통상 랜섬웨어는 취약한 드라이버로 커널 권한을 얻은 뒤(1단계) 별도 도구로 백신을 끄는데(2단계), SystemKiller는 커널 접근만으로 종료와 재시작 차단을 한 번에 처리한다. 방어자가 EDR 무력화 알림을 볼 시간을 줄이는 설계다.\n\n완화는 드라이버 통제에서 나온다. KSLDriver.sys의 로드 자체를 막는 드라이버 차단 목록(WDAC·HVCI/메모리 무결성 정책), 서명된 취약 드라이버 목록 관리, 그리고 '보안 서비스가 5초 간격으로 반복 종료'되는 패턴에 대한 알림이 실제 방어선이다. 시만텍은 관찰된 공격의 IoC 목록도 함께 공개했다.",
+    "action": "① 취약 드라이버 악용(BYOVD) 대응으로 KSLDriver.sys 해시·이름을 드라이버 차단 목록에 추가하고, HVCI(메모리 무결성)와 WDAC를 켤 수 있는 서버부터 적용한다. ② EDR 변조 방지(tamper protection)와 커널 드라이버 로드 이벤트 로깅을 켜고, 보안 프로세스가 짧은 간격으로 반복 종료되는지 탐지 규칙을 둔다. ③ 백업은 네트워크에서 분리·오프라인으로 유지하고 섀도 복사본 의존을 줄인다. ④ 엠페라도르는 RaaS 형태로 유출 사이트에 63곳을 올린 상태이므로, 계열사·M&A 대상까지 포함한 자산 파악과 사고 대응(협상 창구·보험)을 미리 점검한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — Emperador ransomware uses new SystemKiller tool to disable security(12/9)",
+        "url": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/"
+      },
+      {
+        "label": "CyberScoop — Emerging ransomware gang uses custom tool to take out security software(12/9)",
+        "url": "https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-09-lg-cns-ucloud-vdi-third-day-govt-links-lgensol",
+    "date": "2026-12-09",
+    "category": "incident",
+    "severity": "high",
+    "severityLabel": "한겨레 취재(12/9 21:37) — LG전자·LG이노텍 **클라우드PC(유클라우드 VDI) 접속 사흘째 중단**, 로컬 PC로 업무 · 과기정통부·KISA \"LG엔솔 공격과 **연관 가능성 높다**\" 보고 조사 · 개인정보 유출은 아직 미확인",
+    "pocStatus": "exploited",
+    "pocLabel": "LG CNS가 12/6 클라우드PC 관리서버 침해 의심 정황을 확인해 KISA 신고·시스템 차단 · 정부가 LG엔솔 사고와의 연계성·최초 침투 경로 조사 중 · 유출 정황은 현재까지 없음",
+    "title": "[후속] LG CNS '유클라우드' VDI 사흘째 차질…정부 \"LG엔솔 공격과 연관 가능성 높아\"",
+    "summary": "한겨레가 12월 9일 밤 보도한 내용에 따르면, LG그룹에 IT 서비스를 제공하는 LG CNS의 사이버 침해 여파로 LG전자와 LG이노텍은 6일 사고 발생 이후 이날까지 **클라우드PC(가상 데스크톱, '유클라우드') 접속을 끊고 개별 로컬 PC로 업무**를 보고 있다. LG전자 관계자는 \"클라우드PC 연결을 끊고 악성코드가 사내로 침투하지 않게 보안을 강화 중\"이라고 설명했고, LG이노텍도 접속 제한을 유지하고 있다. LG디스플레이는 사고 당일 개별 PC로 전환했다가 같은 날 클라우드PC 사용을 재개했고, 자체망 비중이 높은 LG유플러스는 별다른 영향을 받지 않은 것으로 파악됐다.\n\n가장 중요한 변화는 정부의 판단이다. 과학기술정보통신부와 KISA가 **LG CNS와 LG에너지솔루션이 받은 사이버 공격이 서로 연관됐을 가능성이 높다고 보고 조사**를 진행 중이다. 경찰청 국가수사본부 사이버테러수사대도 이날 LG엔솔 사건을 내사에서 정식 수사로 전환했다.\n\nLG엔솔은 9일 오후 7시 기준 글로벌 생산시설 15곳 중 14곳이 가동 중이고, 중국 난징 2공장만 데이터 백업 지연으로 아직 재개하지 못했다(전자신문 19:12). 회사 자체 조사로는 악성코드가 활성화되기 전에 시스템을 차단해 기술·정보 탈취나 공장 제어권 상실 같은 직접 피해는 확인되지 않았지만, 전면 중단에 따른 손실은 1,000억원 안팎으로 전해진다.",
+    "pocDetail": "이 사고가 보여주는 구조는 '공통 인프라 한 곳이 뚫리면 계열사 전체가 멈춘다'는 점이다. VDI는 중앙 서버의 가상 PC에 임직원이 원격 접속하는 방식이라, 관리 서버 권한이 넘어가면 여러 계열사의 업무 환경으로 접근 경로가 넓어진다. NHN클라우드 광주 AI 데이터센터에서 시작된 침해가 판교로 번져 NHN페이코 606만 명 유출로 이어진 사례와 같은 달에 겹쳤다는 점도 눈여겨볼 부분이다.\n\n다만 아직 확인된 것은 '침해 의심 정황'과 '차단 조치'이고, 개인정보·고객정보 유출은 확인되지 않았다. LG디스플레이가 당일 복귀하고 LG유플러스가 영향을 받지 않은 것처럼, 계열사별로 노출 범위와 정상화 속도가 다르다. 정부의 '연관 가능성' 판단은 조사 중인 잠정 평가이므로 확정 결론으로 다루지 말아야 한다.",
+    "action": "① VDI·클라우드PC 관리 서버는 업무망과 분리하고, 관리 콘솔 접근에 다중 인증·IP 허용목록을 적용한다. ② 골든 이미지·VDI 템플릿의 무결성(해시)을 확인하고, 사고 후 재배포 시 템플릿 자체를 신뢰할 수 있는지 점검한다. ③ 계열사·자회사가 공유하는 IT 인프라의 신뢰 경계를 다시 그린다(공통 관리 계정·에이전트 배포 권한 최소화). ④ VDI 에이전트·관리 서버의 비정상 원격 접속, 대량 세션 생성, 원격제어 도구 설치 흔적을 점검한다. ⑤ LG엔솔·LG CNS 사고의 정부 조사 결과(과기정통부·KISA)와 난징 2공장 재가동 공식 발표를 계속 추적한다.",
+    "links": [
+      {
+        "label": "한겨레 — 엘지 계열사가 쓰는 '유클라우드'…모인 만큼 커지는 해킹 위험(12/9 21:37)",
+        "url": "https://www.hani.co.kr/arti/economy/it/1291301.html"
+      },
+      {
+        "label": "전자신문 — LG에너지솔루션, 글로벌 공장 14곳 재가동…경찰 정식 수사 착수(12/9 19:12)",
+        "url": "https://www.etnews.com/20261209000149"
+      },
+      {
+        "label": "연합뉴스 — LG엔솔, 공장 15곳 중 14곳 재가동…오후 중 전체 생산 재개(12/9 10:19)",
+        "url": "https://www.yna.co.kr/view/AKR20261209061500003"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-09-wowow-karte-5-31m-customer-info-second-notice",
+    "date": "2026-12-09",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "WOWOW 2차 공지(12/9) — 위탁 마케팅도구 KARTE 침해로 **531만2,081건** 유출 가능 · 생년월일·성별·내부관리ID, 이메일·우편번호는 대상 아님으로 정정 · 카드·계좌·비밀번호는 처음부터 제외",
+    "pocStatus": "exploited",
+    "pocLabel": "PLAID의 KARTE가 11/13 새벽 실제 침해(탈취한 인증정보로 DB 접근) · WOWOW는 11/17 1차 공지 후 12/9 2차 공지에서 규모 확정 · 이 사건으로 인한 2차 피해는 아직 미확인",
+    "title": "[일본] WOWOW, KARTE 침해 2차 공지…고객정보 531만 건 유출 가능성",
+    "summary": "일본 방송사 WOWOW가 12월 9일, 프로그램·서비스 안내 메일과 앱·웹 알림에 쓰던 마케팅 도구 'KARTE(플레이드 제공)'가 부정 접근을 당한 사건의 2차 공지를 냈다. 유출 가능 정보는 **생년월일·성별·내부 관리용 ID**이고 대상은 **5,312,081건**이다. 11월 17일 1차 공지에서 유출 가능 항목으로 봤던 이메일 주소와 우편번호는 조사 결과 대상에 포함되지 않은 것으로 확인됐고, 신용카드·계좌·로그인 비밀번호는 처음부터 대상이 아니었다. 현재까지 이 사건으로 인한 부정 이용이나 2차 피해는 확인되지 않았다.\n\n사건은 11월 13일 새벽 플레이드(KARTE) 서버에 대한 제3자 부정 접근에서 시작됐다. 플레이드는 탈취한 인증정보를 이용해 데이터베이스에서 정보를 빼냈고, 같은 인증정보로 KARTE 관리 화면에 로그인한 것으로 설명했다. 플레이드 조사에서는 KARTE에 연계된 데이터가 유출된 기업이 570개사에 이르고, 방문자 행동 분석 데이터 487개사분, 외부 서비스 연계 인증정보 754개사분도 함께 노출된 것으로 집계됐다. KARTE는 11월 13일부터 전면 중단 상태이며 재개 목표는 2027년 1월 중순이다.\n\n같은 날 ZOZO도 KARTE 2차 공지를 내 ZOZOTOWN 고객 약 6만3,000명을 추가해 대상이 약 1,524만 명으로 늘었고, 직원 673명의 KARTE 계정 정보(2단계 인증 정보 포함) 유출도 밝혔다. 국내에서도 태그·마케팅 도구에 고객 데이터를 연계해 쓰는 구조가 흔해, 같은 형태의 공급망 위험이 남아 있다.",
+    "pocDetail": "이 사건의 교훈은 '마케팅 도구에 무엇까지 붙여 두는가'다. 이번에 노출된 것은 이름·연락처가 아니라 내부 식별번호와 생년월일·성별이었고, 그래서 직접적인 연락형 피싱 위험은 상대적으로 낮다. 반대로 태그 관리 도구는 사이트·앱의 모든 페이지에 스크립트로 붙기 때문에, 같은 도구가 침해되면 여러 기업이 한 번에 영향을 받는다(플레이드 집계 570개사).\n\n방어 관점에서는 위탁사 사고 통지 의무와 데이터 최소화가 핵심이다. KARTE에는 계약 종료 후에도 삭제되지 않은 기업 데이터가 남아 있었고, 플레이드는 운영·관리 미비로 이를 인정했다. 연계 데이터의 보존 기간·삭제 절차를 계약서와 실제 운영 양쪽에서 확인해야 하는 이유다.",
+    "action": "① 마케팅·태그·A/B 테스트 도구에 고객 식별정보를 어디까지 연계하는지 목록화하고, 불필요한 항목(주민번호·계좌·상세 주소)은 즉시 제거한다. ② 위탁사 침해 시 통지 기한·범위를 계약에 명시하고, 위탁사 사고 공지를 구독한다. ③ 사이트에 삽입된 서드파티 스크립트·CDN 경로를 정기적으로 대조해 무단 변경을 확인한다. ④ 일본 서비스 이용 고객에게는 WOWOW·ZOZO 사칭 메일·SMS 주의를 안내한다.",
+    "links": [
+      {
+        "label": "WOWOW — 業務委託先に対する不正アクセスに伴うお客さまの個人情報漏えいの可能性に関するお知らせとお詫び(第2報·원문)",
+        "url": "https://news.wowow.co.jp/5867.html"
+      },
+      {
+        "label": "NHK — WOWOW 531万件余の情報漏えい可能性(12/9 20:47)",
+        "url": "https://news.web.nhk/newsweb/na/nd-20261209de89273"
+      },
+      {
+        "label": "日本経済新聞 — WOWOW、最大531万件の顧客情報が漏洩 委託先に不正アクセス(12/9)",
+        "url": "https://www.nikkei.com/article/DGXZQOUC098QL0Z01C26A2000000/"
+      },
+      {
+        "label": "ZOZO — 外部サービス「KARTE」への不正アクセスについて(第二報·12/9)",
+        "url": "https://corp.zozo.com/information/20261209-08200122/"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-09-2027-dataleaks-australia-healthcare-8-providers",
+    "date": "2026-12-09",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "신생 갈취조직 '2027 Dataleaks'(12/6 첫 게시) — 48시간 안에 호주 의료기관 **8곳** 유출 주장 · 에스티아헬스 '약 1.5만 민감 파일'·4Cyte '검사 2.8만 행' 주장(미검증) · 시스템 암호화는 주장하지 않음",
+    "pocStatus": "exploited",
+    "pocLabel": "에스티아헬스·레지스헬스케어·4Cyte패솔로지가 실제 무단 접근을 확인하고 조사 중(주장이 아닌 회사 확인) · 유출 규모·환자 데이터 포함 여부는 미검증 · 추적 사이트는 신생 조직 주장을 '검증 전 신중' 권고",
+    "title": "[호주] 신생 갈취조직 '2027 Dataleaks', 이틀 만에 의료기관 8곳 유출 주장…에스티아·4Cyte 침해 확인",
+    "summary": "12월 6일 처음 등장한 갈취조직 '2027 Dataleaks'가 이틀(12/6~7) 만에 호주 의료기관 8곳을 유출 사이트에 올렸고, 그중 일부 기관이 실제 침해를 확인했다. 명단에는 에스티아헬스(Estia Health, 호주 2위 요양사업자), 레지스템디컬(Regis Healthcare), 4Cyte패솔로지(전국 1,000여 검사센터), 캐브리니헬스, 포헬스그룹, 에버라이트영상의학, 라트로브지역보건, 앨버리워동가보건, 마인드오스트레일리아 등이 포함됐다.\n\n에스티아헬스는 \"외부 당사자가 시스템에 무단 접근했고 즉시 차단 후 외부 전문가와 조사 중\"이라며, 유출 사이트의 '약 1만5,000개 민감 파일 보유' 주장에 대해 사실 범위를 확인 중이라고 밝혔다. 호주 사이버보안센터(ACSC)와 호주정보위원회(OAIC)에 통지했고 요양 서비스는 정상 운영 중이다. 4Cyte는 \"단일 기기의 침해로 봉쇄됐고 환자 검사 결과가 접근됐다는 증거는 아직 없으며, 제한된 직원 기록이 영향을 받았을 수 있다\"고 했다. 레지스는 12월 1일 사고를 ASX 공시로 알리고 일부 직원·입소자·방문자 데이터가 영향을 받았다고 밝혔다.\n\n조직은 이번 달에만 18곳을 올렸고 대부분이 호주·의료 분야다. 다만 랜섬웨어 추적 사이트들은 이 조직이 활동한 지 며칠 되지 않았고 시스템 암호화를 주장하지도 않는다며, 유출 주장은 독립 검증 전까지 과장 가능성을 염두에 두라고 권고한다.",
+    "pocDetail": "이 사건은 '환자 데이터를 노린 소규모 갈취조직'의 전형적 패턴을 보여준다. 암호화 없이 유출만으로 협박하고(순수 데이터 갈취), 짧은 기간에 여러 기관을 연달아 올려 압박한다. 의료·요양 데이터는 진료·검사·보험 청구가 섞여 있어 한 건만 새도 민감도가 높다.\n\n확인된 사실과 주장을 구분해야 한다. 세 기관이 '무단 접근'을 확인한 것은 사실이지만, 유출 사이트에 적힌 검사 행 수(11,504 요청·검사 행, 2만8,381건 식별 가능 검사 행 등)와 환자 데이터 포함 여부는 공격자 주장일 뿐 회사가 확인한 내용이 아니다. 추적 사이트도 신생 조직의 과장 가능성을 경고한다.",
+    "action": "① 호주 법인·협력사가 있으면 해당 8개 의료기관과의 거래·위탁 관계를 확인하고, 관련 직원·고객에게 사칭 연락 주의를 안내한다. ② 의료·요양·검사 분야 조직은 유출 사이트 모니터링과 함께 '암호화 없는 순수 갈취'에 대비해 대량 조회·다운로드 이상 탐지를 강화한다. ③ 공격자 주장 수치를 사내 보고에 인용할 때는 '미검증 주장'임을 명시한다.",
+    "links": [
+      {
+        "label": "Cyber Daily — Estia Health, Regis Healthcare investigating data breaches as cyber extortionist lists 8 Aussie healthcare providers(12/9)",
+        "url": "https://www.cyberdaily.au/security/14553-exclusive-estia-health-regis-healthcare-investigating-data-breaches-as-cyber-extortionist-lists-8-aussie-healthcare-providers"
+      },
+      {
+        "label": "Cyber Daily — 4Cyte Pathology investigating data breach, hacker claims lab data exposed(12/9)",
+        "url": "https://www.cyberdaily.au/security/14556-exclusive-4cyte-pathology-investigating-data-breach-hacker-claims-lab-data-exposed"
+      },
+      {
+        "label": "Australian Financial Review — Aged care giants Estia, Regis hit by cyberattacks(12/9)",
+        "url": "https://www.afr.com/companies/healthcare-and-fitness/aged-care-giants-estia-regis-hit-by-cyberattacks-20261209-p61l6d"
+      },
+      {
+        "label": "BreachNews — 2027 Dataleaks Claims Cabrini and Australian Healthcare Data(12/8)",
+        "url": "https://breachnews.com/breaches/2027-dataleaks-australian-healthcare-leak-claims/"
+      }
+    ]
   }
 ]
