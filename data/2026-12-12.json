@@ -1,0 +1,285 @@
+[
+  {
+    "id": "2026-12-12-vite-cve-2026-140097-kev-havoc-c2",
+    "date": "2026-12-12",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "CISA KEV 등재(12/11, 한국 21:00) · CVSS 9.1 · Unit 42가 실제 악용 관측 — 노출된 Vite 개발서버에서 임의 파일 읽기→RCE→**Havoc C2** 설치 · 연방기관 시한 **12/14** · 포렌식 트리아지 의무",
+    "pocStatus": "exploited",
+    "pocLabel": "실제 악용 확인(Unit 42, 12/10 관측) · CISA가 12/11 활성 악용 근거로 KEV 등재 · 공개 PoC 코드는 추적되지 않음",
+    "title": "Vite 개발서버 RCE(CVE-2026-140097)가 CISA KEV에…배터리 화학표에 숨긴 셸코드로 Havoc C2 설치",
+    "summary": "미국 CISA가 12월 11일(현지 12:00 UTC, 한국 12/11 21:00) **Vite CVE-2026-140097**을 KEV(Known Exploited Vulnerabilities) 카탈로그에 추가했다. 같은 날 Palo Alto Networks Unit 42가 실제 악용을 관측해 공개했다. 12/10 KEV 4건에 이은 이틀 연속 등재이고, 이번 주 등재분 중 **개발 도구·빌드 체인**을 직접 겨냥한 첫 사례다.\n\n**취약점 구조** — Vite는 프런트엔드 빌드 도구이자 개발 서버다. 4.0.0부터 6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7 미만(vite-plus 1.5.1 미만)에서, 네트워크에 노출된 개발 서버(--host 또는 server.host)가 __vite-browser-external:·__vite-optional-peer-dep: 가상 모듈에 요청에서 온 식별자를 **이스케이프 없이** 신뢰된 JS에 삽입한다(CWE-116). 공격자는 import '/@fs/<경로>'를 주입해 server.fs 허용목록 밖 파일을 모듈 그래프에 끌어오고(GET /@fs/<경로>가 200으로 응답), import.meta.glob(...)·new Worker 값이 eval로 평가되는 지점을 통해 Node.js 프로세스에서 OS 명령을 실행한다. CVSS 9.1, 인증 불필요·원격.\n\n**관측된 공격 체인** — ① 노출된 Vite 개발 서버에 무인증 HTTP GET으로 가상 모듈 주입 → ② 허용목록 우회 임의 파일 읽기 → ③ import.meta.glob에 node:child_process의 execSync를 주입해 명령 실행 → ④ whoami·hostname 정찰 후 167.254.242[.]39:80으로 아웃바운드 HTTP 테스트(curl·PowerShell Net.WebClient) → ⑤ cellbudget.exe 다운로드·실행. 이 파일은 CellBudget v1.6.2(Amp Hour Labs)를 사칭한 Rust PE64로, 본문 .rdata의 **TSV 배터리 화학 데이터표**에 셸코드를 숨겨 두고(Blake2b/Argon2 환경키 파생, Blowfish-OFB 복호화) 메모리에서 실행해 **Havoc Demon** 임플란트를 올린다 → ⑥ C2는 verify.windows-upgrade[.]app/api/v1/pods로 Kubernetes API 트래픽을 위장해 443 포트로 30초마다 비콘 → ⑦ shell.dll을 dllhost.exe에 프로세스 할로잉으로 주입.\n\n공격자 귀속은 아직 없다. 핵심은 **인터넷에 열어 둔 개발 서버가 곧 침투 경로**라는 점이다. 스테이징·개발 서버는 운영 서버보다 패치가 늦고, 그 안에 배포 토큰·레지스트리 자격증명·.env가 함께 있다.",
+    "pocDetail": "공개 PoC 익스플로잇 코드는 추적되지 않지만, 실제 공격이 확인됐으므로 PoC 없음을 안전 신호로 읽으면 안 된다. 공격자는 프레임워크 취약점 하나로 정찰·다운로드·실행까지 자동화했고(SSVC 평가: 악용 활성·자동화 가능·기술적 영향 총체), 탐지 지점은 두 곳이다. 첫째는 웹 로그의 GET /@id/__vite-browser-external:·/@id/__vite-optional-peer-dep:·/@fs/ 요청(정상 개발 트래픽에는 이 패턴이 드물다), 둘째는 개발 서버 프로세스에서 자식 프로세스로 갈라지는 whoami·hostname·curl·powershell 실행이다. 2단계 로더는 파일명(cellbudget.exe)과 C2 도메인(verify.windows-upgrade[.]app, 167.254.242[.]39)이 공개돼 있어 IOC 검색이 가능하다. 셸코드를 배터리 화학 데이터표에 넣는 수법은 파일 스캐너·문자열 탐지를 피하려는 것이므로, EDR이 정적 서명에만 의존하면 놓친다. KEV 시한은 12/14이고 포렌식 트리아지 의무가 붙었다 — 패치 전에 이미 침해됐는지를 확인하라는 뜻이다.",
+    "action": "① 개발·스테이징 서버의 Vite를 6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7 이상, vite-plus 1.5.1 이상으로 올린다. ② --host·server.host로 외부에 열어 둔 개발 서버를 먼저 찾아 127.0.0.1 바인딩으로 되돌리거나 접근 허용 IP를 제한한다(개발 서버를 인터넷에 두는 관행 자체를 없앨 것). ③ 노출 이력이 있으면 웹 로그에서 __vite-browser-external·__vite-optional-peer-dep·/@fs/ 요청과 whoami·hostname·curl·powershell 흔적을 확인하고, IOC(cellbudget.exe, verify.windows-upgrade[.]app, 167.254.242[.]39)로 엔드포인트를 조회한다. ④ 개발 PC·CI 러너에 있던 저장소 토큰·배포 자격증명·클라우드 키·.env를 교체한다(패치해도 이미 빠져나간 자격증명은 돌아오지 않는다). ⑤ 개발 서버에서 운영 계정으로 이어지는 권한 상승 경로를 점검한다. ⑥ KISA 보호나라에는 아직 이 건의 국내 권고가 없으므로(12/11 기준 최신 5건: Citrix·Microsoft·GeoServer·PAN-OS·F5), 벤더 권고·GHSA-p4f5-76q4-ffq7을 기준으로 조치한다.",
+    "links": [
+      {
+        "label": "CISA — CISA Adds One Known Exploited Vulnerability to Catalog (12/11, CVE-2026-140097)",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog"
+      },
+      {
+        "label": "The Hacker News — Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data (12/11)",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+      },
+      {
+        "label": "Unit 42 — 2026-12-10 in-the-wild exploitation of CVE-2026-140097 (기술 타임라인·IOC)",
+        "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt"
+      },
+      {
+        "label": "Vite 보안 권고 — GHSA-p4f5-76q4-ffq7",
+        "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+      },
+      {
+        "label": "CVE 기록 — CVE-2026-140097 (CVSS 9.1, CWE-116)",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-140097"
+      },
+      {
+        "label": "CISA KEV 카탈로그 — CVE-2026-140097 (시한 12/14, 포렌식 트리아지 의무)",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-12-quarkus-authz-bypass-cve-2026-121840-121844",
+    "date": "2026-12-12",
+    "category": "vuln",
+    "severity": "high",
+    "severityLabel": "CVSS 9.1(Red Hat Important) · 무인증 원격 인가 우회 · **Keycloak 인가 집행까지 우회** · 패치 3.33.4.SP4(12/11) · 악용 보고 없음 · Red Hat 조치 기한 12/23",
+    "pocStatus": "none",
+    "pocLabel": "공개 PoC 없음 · 실제 악용 보고 없음 · 상류(커뮤니티) Quarkus 수정 버전은 아직 공지 확인 안 됨(Red Hat이 CNA)",
+    "title": "Quarkus HTTP 보안 우회 2건(CVE-2026-121840·CVE-2026-121844, CVSS 9.1)…경로 해석 차이로 보호 엔드포인트가 열린다",
+    "summary": "Red Hat이 12월 11일(현지 14:00 UTC경, 한국 12/11 23:00경) **Red Hat build of Quarkus 3.33.4.SP4** 보안 업데이트(RHSA-2026:112792)를 내며 인가 우회 2건을 함께 고쳤다. 둘 다 CVSS 3.1 9.1(AV:N/AC:L/PR:N/UI:N/C:H/I:H)이고, Red Hat은 Important로 평가했다 — 원격 무인증으로 보호 엔드포인트에 접근할 수 있지만 코드 실행·시스템 장악까지는 아니라는 판단이다.\n\n**① CVE-2026-121844 (경로 정규화 불일치, CWE-436)** — HttpSecurityUtils.normalizePath가 URL 인코딩된 슬래시(%2F)를 **먼저 디코딩한 뒤** 매트릭스 파라미터를 제거하고 .. 순회를 해석한다. 그 결과 보안 계층은 요청을 매핑되지 않았거나 허용된 경로로 보고, Quarkus REST 라우터는 원래의 보호된 엔드포인트로 라우팅한다. 예: ;x=%2F..%2F..%2Fnowhere 같은 형태. HTTP 경로 규칙(application.properties)과 **Keycloak authorization** 집행 모두 우회된다. 단, @RolesAllowed·@Authenticated 같은 메서드 레벨 보안 애노테이션으로 통제하는 애플리케이션은 이 라우팅 불일치의 영향을 받지 않는다.\n\n**② CVE-2026-121840 (메서드 우선순위로 인증 정책 폐기, CWE-862)** — **CVE-2026-87743 수정의 회귀(regression)**다. 같은 경로에 메서드 무관 인증 필요 정책과 메서드 지정 public 정책이 함께 매칭되면, 메서드 우선순위 로직이 인증 정책을 **버리고** public 정책을 적용한다. 공격자는 public 정책 조건에 맞는 요청을 보내 인가를 우회하고 보호된 핸들러를 실행한다.\n\n두 건 모두 경로 매칭에 인가를 의존한 애플리케이션의 구조적 약점을 찌른다. 최근 쿠팡·NHN클라우드·GA 사고가 모두 정상 계정·정상 API 경로를 통한 과도한 조회였다는 점에서, 인가 경계를 경로 규칙에만 두는 설계의 위험이 같은 주에 반복 확인된 셈이다.",
+    "pocDetail": "공개 PoC와 실제 악용은 확인되지 않았다. 다만 121844는 입력 조작만으로 성립하고(자동화 가능), 우회 대상이 인증이 필요한 관리·내부 API이므로 스캐너가 경로 변형을 무작위로 시도하는 것만으로도 노출 여부가 드러날 수 있다. 상류 커뮤니티 Quarkus의 영향·수정 버전은 공지가 확인되지 않아, Red Hat 배포판이 아닌 순수 커뮤니티 Quarkus 사용자는 벤더 GHSA를 직접 확인해야 한다. Red Hat Bugzilla 조치 기한은 두 건 모두 2026-12-23이다.",
+    "action": "① Red Hat build of Quarkus는 3.33.4.SP4 이상으로 올린다. ② 즉시 올릴 수 없으면 경계에서 막는다 — WAF·로드밸런서·리버스 프록시에서 인코딩된 슬래시(%2F, %5c), 인코딩된 매트릭스 파라미터(%3B), 리터럴 ;를 차단한다(앱이 매트릭스 파라미터를 쓰지 않는 경우). ③ 121840은 permit/public 경로 정책에서 HTTP 메서드 지정(permit.methods=GET,POST)을 제거하면 우선순위 필터가 엄격한 정책을 버리지 않는다. ④ 근본 대책은 경로 규칙 대신 리소스 메서드에 @RolesAllowed·@Authenticated·@PermissionsAllowed를 명시하는 것이다(라우팅 이후에 평가돼 이 결함들의 영향을 받지 않는다). ⑤ Keycloak authorization을 쓰는 서비스는 정책이 실제로 집행되는지 경로 변형 요청으로 자체 점검한다.",
+    "links": [
+      {
+        "label": "Red Hat — RHSA-2026:112792 (Quarkus 3.33.4.SP4, 12/11)",
+        "url": "https://access.redhat.com/errata/RHSA-2026:112792"
+      },
+      {
+        "label": "Red Hat CVE 페이지 — CVE-2026-121844 (경로 정규화 불일치·완화책)",
+        "url": "https://access.redhat.com/security/cve/cve-2026-121844"
+      },
+      {
+        "label": "Red Hat CVE 페이지 — CVE-2026-121840 (메서드 우선순위·완화책)",
+        "url": "https://access.redhat.com/security/cve/cve-2026-121840"
+      },
+      {
+        "label": "Red Hat Bugzilla 2566750 — CVE-2026-121844 기술 설명·조치 기한 12/23",
+        "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2566750"
+      },
+      {
+        "label": "NVD — CVE-2026-121844",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121844"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-12-wordpress-plugins-jetappointment-w3tc-locationweather",
+    "date": "2026-12-12",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "JetAppointment **CVSS 9.8** 무인증 PHP 객체 주입(2.5.3 이하) · W3 Total Cache 저장형 XSS(80만+ 설치) · Location Weather 7.5 · 12/10~12/11 공개 · 악용 관측 없음",
+    "pocStatus": "none",
+    "pocLabel": "공개 PoC·실제 악용 관측 없음(Wordfence) · 다만 JetAppointment는 비로그인 요청 한 번으로 성립해 자동화 스캔에 노출되기 쉽다",
+    "title": "워드프레스 플러그인 3종 긴급 패치…JetAppointment 무인증 객체 주입 9.8, W3 Total Cache 저장형 XSS",
+    "summary": "12월 10~11일 Wordfence를 통해 워드프레스 플러그인 취약점 3건이 공개됐다. 국내에서도 예약·홈페이지용으로 널리 쓰이는 유형이라 함께 정리한다.\n\n**① JetAppointment — CVE-2026-144346, CVSS 9.8** (12/10 공개) 예약 플러그인에서 예약 JSON의 meta 값 처리가 미흡해, **로그인하지 않은** 공격자가 PHP 객체를 주입할 수 있다. 2.5.3 이하가 대상. 객체 주입은 애플리케이션에 쓸 만한 가젯 체인이 있으면 임의 코드 실행으로 확장된다.\n\n**② W3 Total Cache — CVE-2026-118441, CVSS 7.2** 입력 무해화 부족으로 비로그인 공격자가 페이지에 스크립트를 심는 **저장형 XSS**. 2.11.1에서 수정됐고, 80만 개 이상 사이트가 쓰는 캐시 플러그인이다. 12/3에도 같은 유형(CVE-2026-136050, 7.2)이 공개돼 11월부터 연속으로 결함이 나오고 있다 — 최신 버전 유지가 답이다.\n\n**③ Location Weather — CVE-2026-149593, CVSS 7.5** 날씨 표시 플러그인의 블록 속성에서 로컬 파일을 읽어들이게 할 수 있다. 기여자(contributor) 이상 계정이 필요해 무인증 2건보다 등급이 낮다. 3.1.2 이하가 대상이고 12/11에 3.1.3이 배포됐다.\n\n세 건 모두 플러그인을 최신 버전으로 올리는 것으로 끝나지만, 문제는 **누가 무엇을 쓰고 있는지 모른다**는 데 있다. 대학·중소기업 홈페이지는 담당자가 바뀌면 플러그인 목록조차 사라진다.",
+    "pocDetail": "세 건 모두 공개 PoC와 실제 악용은 아직 관측되지 않았다. 다만 JetAppointment는 인증 없이 요청 하나로 성립하고, 예약 폼은 외부에 공개돼 있으므로 자동 스캔이 먼저 찾아낸다. PHP 객체 주입은 단독으로는 이상한 객체 생성에 그치지만, 같은 사이트의 다른 플러그인이 가젯을 제공하면 곧바로 원격 코드 실행이 된다 — 플러그인 여러 개를 쓰는 사이트일수록 조합 위험이 커진다. W3 Total Cache 저장형 XSS는 관리자 브라우저에서 실행되면 세션·권한을 그대로 넘겨줄 수 있어, 7.2라는 점수보다 실효 위험이 크다.",
+    "action": "① JetAppointment 2.5.4 이상, W3 Total Cache 2.11.1 이상, Location Weather 3.1.3 이상으로 즉시 업데이트한다. ② 운영 중인 워드프레스 목록(대학·지사·브랜드 사이트 포함)을 만들어 플러그인·테마 버전을 한 표에 모은다. ③ 바로 못 올리면 WAF 가상 패치로 meta 파라미터 객체 주입과 스크립트 태그를 차단한다. ④ 관리자 계정에 2단계 인증을 걸고, 저장형 XSS 대비 관리자 브라우저 세션을 짧게 유지한다. ⑤ 예약·문의 폼에서 입력값이 역직렬화되는 경로가 있는지 코드·플러그인 설정을 확인한다.",
+    "links": [
+      {
+        "label": "Wordfence — JetAppointment CVE-2026-144346 (CVSS 9.8)",
+        "url": "https://www.wordfence.com/threat-intel/vulnerabilities/search?search=CVE-2026-144346"
+      },
+      {
+        "label": "Wordfence — W3 Total Cache 2.11.1 저장형 XSS(CVE-2026-118441)",
+        "url": "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/w3-total-cache/w3-total-cache-2111-unauthenticated-stored-cross-site-scripting-2"
+      },
+      {
+        "label": "Wordfence — Location Weather CVE-2026-149593",
+        "url": "https://www.wordfence.com/threat-intel/vulnerabilities/search?search=CVE-2026-149593"
+      },
+      {
+        "label": "CHOTTO.NEWS — 12/12 취약점·유출 리포트(플러그인 3건·IIS 대응 절차 정리)",
+        "url": "https://chotto.news/security-report-2026-12-12/"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-12-samsung-cloud-work-system-docs-leak",
+    "date": "2026-12-12",
+    "category": "incident",
+    "severity": "high",
+    "severityLabel": "국내 대기업 클라우드 업무시스템 문서 유출 정황 · **외주 협력사 계정 경유** · 수천 건·10GB 이상 추정 · 삼성전자 경위 확인 중 · **피해 규모·문서 성격 미확인**",
+    "pocStatus": "unknown",
+    "pocLabel": "단독 보도(IT조선 12/11 21:39) 기반 · 삼성전자는 확인 중만 답변 · 유출 문서에 민감정보 포함 여부·공격자 주장 모두 미확인",
+    "title": "삼성전자도 클라우드 업무시스템 문서 유출 정황…외주 협력사 계정 통해 수천 건·10GB+",
+    "summary": "IT조선이 12월 11일 21시 39분 단독으로, 삼성전자의 **클라우드 업무시스템에서 내부 문서 수천 건이 유출된 정황**이 포착됐다고 보도했다. 해커가 삼성전자 사내 핵심 전산망이 아니라 **클라우드 업무시스템을 관리하는 국내 외주 협력사**를 먼저 뚫어 접근 권한을 확보한 뒤, 그 권한으로 삼성전자 클라우드 시스템에 들어간 경로다. 유출된 파일은 오피스 문서 등 업무용 파일이고 전체 용량은 10GB를 넘거나 수십GB에 이를 것으로 추정된다. 삼성전자는 정확한 해킹 경위와 피해 규모를 파악하고 있다고만 답했다.\n\n확인된 것과 확인되지 않은 것을 구분해야 한다. **확인된 것**은 보도된 침해 경로(외주 협력사 경유), 삼성전자의 조사 중 입장, 그리고 이 사고가 **LG전자·LG CNS·LG에너지솔루션 사고(클라우드PC 관리서버 침해, 과기정통부 민관합동조사단 12/11 출범)와는 별건**이라는 점이다. **확인되지 않은 것**은 협력사 이름, 유출 시점, 문서 내용(민감정보·고객정보 포함 여부), 정확한 규모(10GB와 수십GB가 기사 안에서도 엇갈린다), 공격자 귀속(주장 단체 없음)이다.\n\n그럼에도 이 보도가 중요한 이유는 **공격 경로의 모양**이다. LG 3사(클라우드PC 관리서버), 숭실대(클라우드 사업자 인프라), 기아샵(NHN커머스가 이용하는 클라우드), 그리고 삼성전자(외주 협력사)까지 — 이번 주 국내 대형 사고가 전부 고객사 본체가 아니라 **그 위탁·관리 계층**에서 시작됐다.",
+    "pocDetail": "이 항목은 취약점이 아니라 사건 보도이므로 PoC 개념이 적용되지 않는다. 판단 근거의 한계를 밝혀 둔다: 원 보도는 IT조선 단독이고 SamMobile·Android Headlines 등이 이를 재인용했으며, 삼성전자의 공식 입장은 경위를 확인 중이라는 수준이다. 즉 규모와 내용은 아직 회사가 확인한 사실이 아니다. 외신 보도도 10GB와 수십GB를 함께 인용해 수치가 확정되지 않았음을 보여준다. 다음 회차에서 확인할 것: 삼성전자·협력사 공식 공지, 개인정보보호위원회/KISA 신고 여부, 유출 문서에 고객·임직원 개인정보가 포함됐는지.",
+    "action": "① 외주·MSP 계정을 자산 목록이 아니라 **권한 목록**으로 관리한다 — 어떤 협력사 계정이 어떤 공유폴더·API에 접근 가능한지 매핑하고, 관리 목적 외 접근은 조건부(시간·IP·기기)로 제한한다. ② 협력사 계정의 **대량 다운로드·비정상 시간대 접근·권한 변경**을 탐지 규칙으로 올린다(이번 사고들은 모두 정상 계정의 비정상 조회 패턴이다). ③ 클라우드 공유 링크·게스트 권한을 전수 점검하고 기본 만료일을 건다. ④ 계약 종료·담당자 변경 시 계정 회수 절차를 문서로 고정한다. ⑤ 위탁 계층을 우리 보안 경계 밖으로 두지 말고 사고 대응 범위에 포함해 공동 훈련한다.",
+    "links": [
+      {
+        "label": "IT조선 — [단독] 삼성도 뚫렸나… 협력사 통해 클라우드 해킹 정황 포착 (12/11 21:39)",
+        "url": "https://it.chosun.com/news/articleView.html?idxno=3000000003183"
+      },
+      {
+        "label": "SamMobile — Thousands of internal Samsung documents leaked (12/11)",
+        "url": "https://www.sammobile.com/news/thousands-of-internal-samsung-documents-leaked-in-latest-cyberattack/"
+      },
+      {
+        "label": "Android Headlines — Hackers Leak Thousands of Internal Samsung Files (IT조선 인용)",
+        "url": "https://www.androidheadlines.com/2026/12/samsung-cloud-partner-breach-internal-documents.html"
+      },
+      {
+        "label": "뉴시스 — 정부, LG 해킹 합조단 서두른 까닭(클라우드 관리서버 침해 구조·NHN클라우드 대비)",
+        "url": "https://www.newsis.com/view/NISX20261211_0003905712"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-12-globalfinancialsales-webgoms-api-breach",
+    "date": "2026-12-12",
+    "category": "incident",
+    "severity": "high",
+    "severityLabel": "대형 GA 영업지원시스템 API 취약점 · 협력업체 계정 무단 접속 · **설계사 주민등록번호·계좌번호 유출 의심** · 침입→인지 23시간 30분 · 실제 유출 항목·인원 미확정",
+    "pocStatus": "exploited",
+    "pocLabel": "외부 비인가 접근·정보 조회 확인(회사 공지) · 실제 반출 여부·피해 인원은 정밀 조사 중 · 랜섬웨어 언급 없음",
+    "title": "글로벌금융판매 웹곰스 API 뚫려…설계사 주민번호·계좌번호까지 유출 의심",
+    "summary": "데일리시큐가 12월 11일 20시 27분 단독으로, 대형 법인보험대리점(GA) **글로벌금융판매**의 영업지원시스템 웹곰스에 외부 비인가자가 침입한 정황을 보도했다. 회사 공지(개인정보 유출 안내 및 사과문)에 따르면 침입은 **12월 8일 17:30~21:55(약 4시간 25분)** 였고, 회사가 인지한 것은 **9일 17시경 — 최초 침입 후 약 23시간 30분 뒤**다. 공격자는 시스템 **API 취약점**을 이용해 **협력업체 계정**으로 무단 접속한 뒤 일부 고객·사원 정보를 조회했다.\n\n유출 의심 항목은 고객의 경우 성명·생년월일·연락처·보험증권번호·계약명, 임직원과 설계사의 경우 **성명·주민등록번호·생년월일·휴대전화·이메일·자택주소·은행명·계좌번호·예금주**까지다. 실제로 빠져나간 항목과 피해 인원은 아직 확정되지 않았고, 관련 보험사와 고객 규모도 공개되지 않았다. 회사는 9일 공격에 쓰인 계정과 IP 대역을 차단하고 해당 API를 패치했으며, 개인정보보호위원회·금융감독원·금융보안원·KISA에 신고하고 시스템·접근 로그 원본을 보전했다.\n\n무게중심은 고객 정보보다 **설계사 본인의 주민등록번호와 계좌번호**다. 주민번호는 바꿀 수 없어 명의도용·표적 피싱 같은 장기 피해로 이어지고, GA는 여러 생명·손해보험사의 계약정보를 한 시스템에 모으므로 대리점 한 곳이 뚫리면 여러 보험사 고객이 동시에 노출된다. 침입 후 인지까지 하루가 걸렸다는 점도 그대로 남는 문제다.",
+    "pocDetail": "확인된 범위는 비인가 접근과 일부 정보 조회까지이고, 실제 반출량·인원은 회사도 확정하지 못했다. 보도는 회사 공지에 근거하며 랜섬웨어·공격자 귀속 언급이 없다. API 취약점의 기술적 유형과 왜 협력업체 계정에 그런 조회 권한이 있었는지는 공개되지 않았다 — 이 사건의 본질은 취약점 자체보다 **협력업체 계정의 과도한 권한**과 **API 조회 모니터링 부재**다. 다음 회차 확인 대상: 개보위·금감원 조사 결과, 실제 유출 인원·항목, 관련 보험사 명단.",
+    "action": "① 이 GA 소속 설계사·임직원은 영업지원시스템 비밀번호를 즉시 변경하고, 주민번호·계좌번호 노출에 대비해 계좌 이상거래·신용정보 조회 내역을 확인한다(명의도용 확인 서비스 포함). ② 고객은 보험증권번호·계약명을 언급하는 전화·문자·메일을 받으면 보험사 대표번호로 재확인한다 — 이번 유출 항목은 계약을 아는 것처럼 접근하는 사칭에 그대로 쓰인다. ③ 보험사·GA 보안 담당자는 협력업체 계정 권한을 최소화하고, API 단위 인가와 대량 조회 탐지를 적용한다. ④ 대량 조회·비정상 시간대 접근에 대한 실시간 경보를 붙인다(23시간 30분 공백의 직접 원인).",
+    "links": [
+      {
+        "label": "데일리시큐 — [단독] 글로벌금융판매 해킹…고객 보험계약 정보·설계사 주민등록번호·계좌정보 유출 정황 (12/11 20:27)",
+        "url": "https://www.dailysecu.com/"
+      },
+      {
+        "label": "우리의 GA — 글로벌금융판매 해킹, 설계사 주민번호·계좌정보 유출 의심 (회사 안내문 타임라인 정리)",
+        "url": "https://xn--oy2b25tftanujew0m.com/news/20261211-583aa5bd7935b5ee"
+      },
+      {
+        "label": "지금 털린 곳 — 글로벌금융판매 사건 정리(발생 12/8, 첫 보도 12/11)",
+        "url": "https://now-hacked.com/"
+      },
+      {
+        "label": "CyberPlux — 사건 타임라인·기술 요약(12/8 침입~12/11 보도)",
+        "url": "https://cyberplux.com/advisories/kr-global-financial-sales-ga-sales-system-api-flaw-partner-account-customer-agent-data-2026-12"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-12-hatena-blog-ssrf-login-state-leak",
+    "date": "2026-12-12",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "블로그 카드 외부 URL 취득 기능의 SSRF 완화 우회 · 로그인 상태 정보 최대 **1만8,835명** · **128개 계정 실제 부정 이용** · 직원 계정 1개로 관리화면·초안 381건 열람",
+    "pocStatus": "exploited",
+    "pocLabel": "12/6 23:33경부터 실제 침해 발생·12/11 공지 · 비밀번호·카드번호 미포함 · 대상 가능 7만9,574명은 12/8까지 강제 로그아웃",
+    "title": "일본 하테나 블로그 SSRF로 로그인 상태 유출…최대 1만8,835명, 128개 계정 부정 이용",
+    "summary": "일본 하테나가 12월 11일, 하테나 블로그의 **블로그 카드 등 외부 URL 내용을 가져오는 기능**에서 내부 네트워크 접속을 막는 장치를 우회당해 내부 서버에 접근당했다고 공지했다. 침해는 **12월 6일 23:33경** 시작됐고, 처리 중인 통신에서 **로그인 상태를 유지하는 정보와 접속 원 IP**를 읽혔다. 그 결과 **128개 계정이 실제로 부정 이용**됐고, 직원 계정 하나를 통해 **관리화면**까지 열려 검색용 데이터베이스에서 **초안 기사 본문 381건** 등이 읽혔다. 비밀번호와 카드번호는 포함되지 않았고, 대상이 될 수 있는 **7만9,574명은 12/8까지 강제 로그아웃**시켰다. 안내는 cs@hatena.ne.jp에서 발송됐다.\n\n이 사건의 교훈은 기능 하나에 있다. URL을 붙이면 제목·이미지를 가져온다는 편의 기능은 서버가 대신 외부로 요청을 보내는 구조(SSRF)이고, 내부 대역·메타데이터 주소로 가는 경로를 완전히 막지 못하면 **비밀번호를 훔치지 않고도 세션을 통째로 가져갈 수 있다**. 같은 구조가 사내 위키·메신저 미리보기·티켓 시스템·AI 브라우징 도구에 그대로 있다.",
+    "pocDetail": "하테나 공지 기준으로 실제 침해·부정 로그인이 확인된 사건이며, 공격자 신원은 공개되지 않았다. 확인된 피해는 로그인 상태 정보·IP·초안 381건 등이고, 카드·비밀번호는 제외됐다. 주목할 점은 SSRF가 정보 조회에 그치지 않고 **관리자 권한 상승(직원 계정 → 관리화면)** 으로 이어졌다는 것이다. 즉 SSRF 완화 실패 + 서비스 계정의 넓은 권한이 결합된 사례다.",
+    "action": "① URL 미리보기·OG 스크레이퍼·링크 확장 기능이 있는 서비스를 목록화하고, **사설 IP·루프백·링크로컬(169.254.169.254 메타데이터)·IPv6 내부 대역**을 아웃바운드 단계에서 차단한다. ② DNS 리바인딩(검증 시점과 요청 시점의 해석 차이) 방어를 넣고, 리다이렉트를 따라갈 때 매 홉을 재검증한다. ③ 미리보기·수집 프로세스를 **권한 없는 별도 러너**로 분리한다(내부 API에 접근할 수 있는 네트워크에 두지 않는다). ④ 세션 무효화 체계(전 사용자 강제 로그아웃·세션 바인딩)를 미리 준비한다. ⑤ 사용자 조치: 하테나 계정은 재로그인 후 기사·프로필·외부 연동에 모르는 변경이 없는지 확인하고, 공식 도메인(cs@hatena.ne.jp) 사칭 메일에 주의한다.",
+    "links": [
+      {
+        "label": "はてな — 하테나 블로그 취약점 악용 부정접속 정보유출·계정 부정이용 사과 및 보고 (12/11)",
+        "url": "https://hatena-announce.hatenastaff.com/entry/2026/12/11/163000"
+      },
+      {
+        "label": "CHOTTO.NEWS — 12/12 리포트(하테나 SSRF·호스팅 2건·플러그인 정리)",
+        "url": "https://chotto.news/security-report-2026-12-12/"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-12-japan-shared-hosting-anshinwp-webarena",
+    "date": "2026-12-12",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "일본 공유호스팅 2곳 침해 공개 · 안심WP서버 4대·**712계약** 사이트·메일·DB 반출(3대는 가능성) · WebARENA **472계약** 연락처 열람 가능 · 관리화면 11/25부터 중단",
+    "pocStatus": "exploited",
+    "pocLabel": "GMO 안심WP서버는 12/4 관리자 권한 탈취 확인 · NTTPC WebARENA는 자체 진단(11/25)에서 노출 확인 · 카드사 사칭 메일 관측",
+    "title": "일본 공유호스팅 2곳 침해…안심WP서버 712계약·WebARENA 472계약 정보 노출",
+    "summary": "일본에서 같은 시기에 공유호스팅 침해 2건이 공개됐다.\n\n**① 안심WP서버(WADAX by GMO, GMO글로벌사인홀딩스)** — 12월 10일 1차 공지. 일부 이용자 사이트에 악성 프로그램이 심겼고, 서버 측 관리 부실로 **12/4 wps104의 관리자 권한이 탈취**됐다. 해당 서버에서 사이트 데이터, 메일 내용, 메일 주소, 데이터베이스, **DB 접속정보가 담긴 WordPress 설정 파일과 그 백업**이 반출됐다. wps102·103·105에도 같은 흔적이 있어 **4대·712계약**이 영향 범위(1대 확인, 3대 가능성)이고, 4대 이용자의 메일·FTP 비밀번호도 유출 가능성. 7일부터는 서버 장애로 안내했고, 일부에서 카드사를 사칭한 의심 메일이 확인됐다.\n\n**② WebARENA SuiteX / SuiteS(NTTPC커뮤니케이션즈)** — 12월 11일 공지. 보안 진단에서 **11/25** 발견. **11/24 11시~25일 24시**에 계약정보를 변경한 **472계약**의 계약자명·회사명·메일·전화·주소·청구처가 외부에서 보일 수 있었고, 328계약의 DB 서버명, 2만4,656계약의 IP·도메인(공개정보)도 포함된다. 비밀번호·카드정보는 제외. 해당 관리화면은 11/25부터 멈춰 있고 재개 시점이 정해지지 않았다.\n\n공유 서버의 구조적 문제가 그대로 드러났다. 내 사이트를 잘 지켜도 **이웃 사이트와 서버 관리가 뚫리면** 내 메일·DB·설정 파일이 함께 나간다.",
+    "pocDetail": "두 건 모두 이용자 측에서 막을 수 없는 지점에서 발생했다. 안심WP서버는 서버 관리자 권한 탈취에서 출발했고(웹 취약점이 아니라 호스팅 관리 계층), WebARENA는 계약관리 화면의 로그가 외부에서 보이는 노출형 결함이다. 안심WP의 반출 범위에 DB 접속정보가 든 wp-config.php와 백업이 포함된 점이 특히 위험하다 — 이 파일만 있으면 사이트 재구축 없이 DB 전체를 다시 받아갈 수 있다.",
+    "action": "① 안심WP서버 이용자는 WordPress 관리자 비밀번호, DB 비밀번호, 메일 비밀번호, FTP 비밀번호를 **함께** 변경하고, wp-config.php·DB 덤프가 외부에 남아 있지 않은지 확인한다. ② WebARENA 이용자는 NTTPC를 사칭한 메일의 링크를 열지 말고 공식 사이트 공지로 확인한다. ③ 두 서비스 모두 이용 중이라면 사이트 무결성(코어·테마·플러그인 파일 변조)과 예약 작업(cron)·관리자 계정 목록을 점검한다. ④ 호스팅 선택 시 관리 콘솔 접근통제·테넌트 격리를 계약 전 확인 항목으로 넣는다.",
+    "links": [
+      {
+        "label": "GMO글로벌사인홀딩스 — 안심WP서버 부정접속 고객정보 유출 제1보",
+        "url": "https://www.gmogshd.com/news/news-17676"
+      },
+      {
+        "label": "NTTPC — WebARENA SuiteX / SuiteS 고객정보 유출 가능성 사과·보고 (12/11)",
+        "url": "https://www.nttpc.co.jp/press/important/2026/12/202612111000.html"
+      },
+      {
+        "label": "WebARENA — 취약점에 따른 각 관리화면 정지 안내",
+        "url": "https://web.arena.ne.jp/news/2026/1201_4.html"
+      },
+      {
+        "label": "CHOTTO.NEWS — 12/12 리포트(호스팅 2건 상세·렌털서버 동향)",
+        "url": "https://chotto.news/security-report-2026-12-12/"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-12-japan-rakuten-sec-wowow-karte-compensation",
+    "date": "2026-12-12",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "라쿠텐증권 **약 271만 건**에 1인 2,000엔 상당 보상(4차 공지, 12/11) · WOWOW는 위탁사 KARTE 경유 **531만2,081건** 가능(2차 공지) · 카드정보·비밀번호는 제외",
+    "pocStatus": "exploited",
+    "pocLabel": "두 건 모두 침해 자체는 확인된 사건 · 라쿠텐증권은 다크웹 유출 미확인 · KARTE 침해(11/13)의 고객사별 집계",
+    "title": "라쿠텐증권 271만 건에 1인 2,000엔 보상…WOWOW는 KARTE 경유 531만 건",
+    "summary": "일본에서 위탁·클라우드 경유 유출의 보상 국면이 구체화됐다.\n\n**라쿠텐증권(12/11 4차 공지)** — 이름·주소 등 기본 정보에 더해 **상품별 자산, 신고한 연봉, 신고한 자산 중 일부**까지 유출된 **약 271만 건**을 사과·보상 대상으로 확정하고 **1인당 2,000엔 상당**을 지급하기로 했다. 지급 방법은 확정되는 대로 개별 안내. 스테이징 환경은 전면 중단했고 앞으로 본번 데이터를 쓰지 않겠다고 밝혔으며, 다크웹 유출은 확인되지 않았다고 한다.\n\n**WOWOW(12/9 2차 공지)** — 위탁사 **KARTE(플레이드)**의 11/13 부정접속과 관련해 **531만2,081건**의 생년월일·성별·내부관리 ID가 유출됐을 가능성을 알렸다. 1차 공지에서 대상으로 삼았던 메일 주소·우편번호는 조사 결과 **대상에서 제외**됐다. 카드정보·로그인 비밀번호는 포함되지 않았다. KARTE 경유 건수는 서비스별 집계라 KARTE 전체 사고 규모와는 다르다.\n\n공통점은 **자산·연봉·생년월일처럼 바꿀 수 없는 정보**가 대상이 됐다는 것이다. 보상은 금전으로 끝나지만, 이 정보들은 이후 표적 사칭의 재료로 오래 남는다.",
+    "pocDetail": "두 사건 모두 침해 자체는 확인됐고, 이번 항목은 규모·보상 확정이라는 후속 진전이다. 라쿠텐증권은 유출 항목이 자산·연봉까지 확장됐음을 4차 공지로 인정했고(1~3차보다 범위 확대), WOWOW는 반대로 메일·우편번호를 대상에서 제외해 범위를 좁혔다. 보상 결정이 곧 유출 규모의 최종 확정은 아니라는 점(추가 조사로 변동 가능)을 함께 봐야 한다.",
+    "action": "① 두 서비스를 쓰는 국내 이용자는 보상·환급을 빙자한 메일·SMS·전화의 링크를 열지 말고 공식 앱·사이트에서 직접 확인한다. ② 라쿠텐증권 이용자는 자산·연봉 정보가 노출된 만큼 투자 권유·대출 권유형 표적 사칭에 주의한다. ③ 기업 관점: 고객 분석·마케팅 위탁사(KARTE 같은 SaaS)에 넘긴 데이터 범위를 목록화하고, 위탁사 사고 시 통지·보상 책임 조항을 계약에 명시한다.",
+    "links": [
+      {
+        "label": "라쿠텐증권 — 고객정보 유출 대응 진척 및 고객 대응 안내(제4보, PDF)",
+        "url": "https://www.rakuten-sec.co.jp/web/company/newsrelease/pdf/press2026121101.pdf"
+      },
+      {
+        "label": "WOWOW — 업무위탁처 부정접속에 따른 고객 개인정보 유출 가능성 안내·사과(제2보)",
+        "url": "https://news.wowow.co.jp/5867.html"
+      },
+      {
+        "label": "CHOTTO.NEWS — 12/12 리포트(라쿠텐증권·WOWOW·ALLU·총무성 e-Micro 정리)",
+        "url": "https://chotto.news/security-report-2026-12-12/"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-12-weekend-kev-deadlines-and-iis-machinekey",
+    "date": "2026-12-12",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "이번 주말 KEV 시한 집중 — **오늘(12/12)** Cisco SEG·.NET Framework·BIG-IP APM·Linux 커널, **내일(12/13)** IIS·TeamCity·FortiAnalyzer, **12/14** Vite · IIS는 패치 후 **ASP.NET 머신키 교체**까지",
+    "pocStatus": "exploited",
+    "pocLabel": "전부 CISA가 실제 악용 근거로 KEV 등재 · .NET Framework는 랜섬웨어 캠페인 사용 Known · 각 건 상세는 12/9~12/12 대시보드 항목 참조",
+    "title": "주말 전 점검: 오늘·내일이 KEV 시한인 7건…IIS는 패치 후 머신키 교체까지 해야 끝난다",
+    "summary": "이미 개별 보도로 전한 항목들이지만, **시한이 주말에 몰려 있어** 한 번에 정리한다. CISA KEV는 실제 악용이 확인된 취약점 목록이므로, 시한을 넘긴 자산은 패치 안 한 자산이 아니라 공격 대상으로 공개된 자산이다.\n\n**오늘(12/12) 시한** — ① **CVE-2026-131530 Cisco Secure Email Gateway**(동적 평가 코드의 지시문 중화 미흡) ② **CVE-2026-142748 Microsoft .NET Framework**(ASP.NET 동적 컴파일 파이프라인 코드 주입, **랜섬웨어 사용 Known**) ③ **CVE-2026-145717 F5 BIG-IP APM**(Eval Injection) ④ **CVE-2026-52910 Linux 커널**(BPF reuseport 경쟁 조건).\n\n**내일(12/13) 시한** — ⑤ **CVE-2026-105519 Windows IIS**(경로 동등성 오해석, ASP.NET Forms 인증 구성 시 무인증 RCE) ⑥ **CVE-2026-136858 JetBrains TeamCity**(빌드 에이전트 인계) ⑦ **CVE-2026-147577 FortiAnalyzer/FortiManager**(무인증 관리자 명령 실행). **12/14**에는 오늘 등재된 **Vite CVE-2026-140097**.\n\n**IIS·.NET 대응 절차(중요)** — CISA는 12/9 .NET Framework 주의보에 **12/11자로 IIS 건을 추가**했고 **JPCERT/CC도 12/11 주의 환기**를 갱신했다. 안내된 조치는 순서가 있다: **12/8 .NET Framework 업데이트 + 12/10 Windows 업데이트를 적용하고 재부팅 → ASP.NET 머신키(machineKey)를 교체 → IIS 재시작**. 패치만 하고 머신키를 그대로 두면, 이미 유출됐을 수 있는 키로 위조된 인증 티켓·뷰스테이트가 계속 통한다. KISA도 12/11 Microsoft 제품 보안 업데이트 권고에서 IIS 영향 버전별 해결 버전(예: Windows Server 2016 14393.9784, 2019 17763.9625, 2022, 2025 26100.34034 등)을 명시했다.",
+    "pocDetail": "이 항목은 새 취약점이 아니라 **시한·절차 정리**다. 각 취약점의 기술 상세·PoC 상태는 12/9(KEV 4건)·12/10~12/11(IIS 긴급 패치·KISA 권고)·12/12(Vite) 항목에 있다. 여기서 새로 확인된 것은 두 가지다: (1) CISA가 .NET 주의보에 IIS 건을 12/11자로 추가하고 JPCERT/CC가 같은 날 주의 환기를 갱신했다는 점, (2) 권고 조치가 패치 + 머신키 교체 + IIS 재시작으로 구체화됐다는 점. KISA 보호나라 목록에는 12/12 07시 기준 Cisco SEG(CVE-2026-131530) 권고가 아직 없으므로(최신 5건은 12/11 Citrix·Microsoft·GeoServer·PAN-OS·F5), 국내 조치는 벤더 권고를 기준으로 해야 한다.",
+    "action": "① 오늘 안에 Cisco SEG, .NET Framework 구동 서버, BIG-IP APM, Linux 커널 자산을 확인해 패치 여부를 표로 만든다. ② IIS·ASP.NET 서버는 12/8·12/10 업데이트 적용 → 재부팅 → **머신키 교체** → IIS 재시작까지 마치고, 교체 전후 인증서·세션 영향(다중 서버 간 키 공유)을 확인한다. ③ TeamCity는 패치와 함께 **빌드 에이전트 등록 로그(12/2 이후)** 와 빌드 시크릿을 점검·교체한다. ④ FortiAnalyzer/FortiManager는 관리 포트 외부 노출을 차단하고 FG-IR-26-290을 적용한다. ⑤ KEV는 패치 완료가 끝이 아니다 — 포렌식 트리아지 의무가 붙은 항목은 패치 전 침해 흔적(웹셸·키 탈취·비정상 로그인)을 먼저 확인한다.",
+    "links": [
+      {
+        "label": "CISA — Critical Vulnerabilities Impacting ASP.NET and .NET Framework Require Immediate Patching (12/10, IIS 건 12/11 추가)",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching"
+      },
+      {
+        "label": "JPCERT/CC — .NET Framework 원격 코드 실행 취약점 주의 환기(12/11 갱신)",
+        "url": "https://www.jpcert.or.jp/at/2026/at260039.html"
+      },
+      {
+        "label": "KISA 보호나라 — Microsoft 제품 보안 업데이트 권고(12/11, IIS CVE-2026-105519 버전표)",
+        "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&categoryCode=&menuNo=205020&nttId=73321&pageIndex=1&searchCnd=&searchWrd="
+      },
+      {
+        "label": "Daily CISO — 2026년 12월 KEV 등재 전체 목록(건별 시한·조치 기한)",
+        "url": "https://www.dailyciso.com/kev/2026-12"
+      },
+      {
+        "label": "CISA KEV 카탈로그(원문)",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  }
+]
