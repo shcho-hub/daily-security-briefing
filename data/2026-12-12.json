@@ -533,5 +533,28 @@
         "url": "https://policyquant.com/news/dhs-oig-cisa-cdm-cyber-tools-untested-96-agencies-oig-27-05-2026/"
       }
     ]
+  },
+  {
+    "id": "2026-12-12-darksword-ios-news-site-cdn-injection-nine-countries",
+    "date": "2026-12-12",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "iOS 익스플로잇 체인 **DarkSword·Coruna**가 해외 언론사 **9곳** 추가 감염 · 카타르·UAE khaleejtimes CDN에서 **11/28~12/10 12일간** 모든 JS에 iframe 주입 · Optimizely 사건 포함 **9개국 19개 매체** · iOS 18.7.2 이하만 표적",
+    "pocStatus": "exploited",
+    "pocLabel": "iVerify가 실제 감염 페이지·주입 코드 확인(12/11 공개) · 새 iOS 취약점이 아니라 구버전(iOS 18.7.2 이하) 표적 · 12/11 기준 1개 사이트는 여전히 주입 상태",
+    "title": "iOS 공격킷 DarkSword, 해외 언론사 9곳으로 확산…카타르 일간지 CDN에서 12일간 주입",
+    "summary": "iOS 익스플로잇 체인 **DarkSword와 Coruna**를 퍼뜨리는 주입 코드가 해외 언론사 사이트 9곳에서 추가로 확인됐다. iVerify 위협정보팀이 12월 11일 공개한 보고서에 따르면 UAE·튀르키예·아르헨티나·베네수엘라·나이지리아·조지아의 뉴스 사이트 9곳과 국제학교 네트워크 sabis[.]net 홈페이지가 감염된 상태로 독자에게 제공됐다. 11월 Optimizely 공급망 침해로 CNN·BBC·Fox News·NPR 등 10개 브랜드에 도달한 것과 합치면 **9개국 19개 매체**다.\n\n가장 오래 지속된 사례는 걸프 지역 최대 영자지 중 하나인 **khaleejtimes[.]com**이다. 11월 28일부터 12월 10일까지 **CDN에서 불러오는 37개 JavaScript 파일 전부** 앞머리에 같은 4,794바이트 주입 코드(숨은 iframe과 'Safari에서 열기' 유인)가 붙었다. 파일 저장소 자체는 바뀌지 않았고 응답 검증자만 제거된 형태로, 사이트 빌드가 아니라 **CDN 엣지에서 응답을 다시 쓴 것**으로 보인다. 같은 CDN을 쓰는 다른 매체는 영향을 받지 않았다.\n\n감염되면 무엇을 가져가는가 — 주입된 iframe은 라우터(`2tk1o2d6xrebzjo[.]icu`, 채널 코드 L.A.OJ)로 보내고, 익스플로잇 성공 후 **키체인·키백, SMS·iMessage·왓츠앱·텔레그램·메일, 메모·연락처·통화기록, 위치 이력, Safari 쿠키·방문기록, 저장된 와이파이 비밀번호, iCloud 드라이브·숨김 사진, 암호화폐 지갑(OKX·Bitget·Solflare 등)** 을 수집하는 스틸러를 실행한다. 아이폰 한 대가 통째로 넘어가는 구성이다.\n\n중요한 단서 — **새로운 iOS 취약점이 아니다.** 관측된 모든 체인은 **iOS 18.7.2 이하**를 겨냥하고 iOS 26 기기에는 아무것도 제공하지 않는다. 즉 위험은 업데이트하지 않은 아이폰에 집중된다. iVerify는 금전 목적의 중국어권 생태계가 키트를 공유하는 것으로 '중간 정도 확신'으로 평가했고, 11월 Optimizely 사건과 도구를 공유할 가능성도 같은 수준으로 봤다(같은 운영자라는 증거는 없음).\n\n지난 12월 5일 국내 언론사 4곳의 스크립트 변조로 전한 캠페인과 같은 계열이다. 국내 매체명은 여전히 공개되지 않았고, 이번 보고서도 국내 매체를 지목하지 않았다.",
+    "pocDetail": "실제 감염이 관측된 사건이며, 근거는 iVerify가 공개한 주입 코드·라우터 도메인·파일 해시 수준의 기술 관측이다. 다만 감염 사이트 방문자 중 실제로 익스플로잇에 성공한 기기 수는 공개되지 않았다. iVerify는 중국어권 생태계 귀속을 '중간 정도 확신'으로만 표시했고, Optimizely 사건과의 연결도 도구 공유 수준이다. 확인되지 않은 것: 운영자 신원, 국내 언론사 4곳과의 직접 연결, 감염 기기 규모. 12/11 기준 1개 사이트는 여전히 키트를 제공하고 있어 완전 정화도 끝나지 않았다.",
+    "action": "① 아이폰·아이패드를 **iOS 18.7.2 초과**(가능하면 최신)로 올린다 — 이 캠페인의 방어는 취약점 패치가 아니라 버전 올리기다. ② 언론·미디어 사이트를 운영한다면 CDN 응답 무결성(파일 해시·서브리소스 무결성, CDN 설정 변경 알림)을 점검하고, 제3자 스크립트 목록을 최소화한다. ③ 광고·분석 스크립트가 삽입하는 iframe과 외부 리다이렉트를 모니터링한다(이번 사례는 사이트 HTML이 아니라 CDN이 내보내는 JS가 변조됐다). ④ 아이폰에서 암호화폐 지갑을 쓴다면 시드·키를 기기 밖(하드웨어 지갑)에 두고, 의심 시 새 기기로 이전한다. ⑤ 보안 담당자는 '뉴스 사이트 = 워터링홀' 전제로 임직원 모바일 패치 준수율을 점검한다.",
+    "links": [
+      {
+        "label": "iVerify — Above the Fold: iOS Exploit Kits Hide in the Front Pages of Global News Sites (12/11)",
+        "url": "https://www.iverify.com/blog/ios-exploit-kits-global-news-sites"
+      },
+      {
+        "label": "Criminal IP — IOS-Manager·REC ADM 등 Coruna·DarkSword 인프라 추적 (12/10)",
+        "url": "https://www.criminalip.io/ko/knowledge-hub/blog/39706"
+      }
+    ]
   }
 ]
