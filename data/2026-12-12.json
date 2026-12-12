@@ -706,5 +706,32 @@
         "url": "https://www.boannews.com/news/articleView.html?idxno=147959"
       }
     ]
+  },
+  {
+    "id": "2026-12-12-woolworths-14m-outage-stock-gaps",
+    "date": "2026-12-12",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "호주 울워스 **최대 1,400만 명**(인구 절반) 정보 유출 · 이름·주소·이메일·전화·생년월일·리워즈 번호 · **나흘째 웹·앱 오프라인**, 토요일 리워즈 사용만 재개 · 매장 재고 공백",
+    "pocStatus": "exploited",
+    "pocLabel": "회사 발표(12/12) + Guardian·SBS·Brisbane Times 보도 · 공격 주체·침입 경로 미확인 · 울워스·호주우체국 합쳐 1,900만 계정 다크웹 유통 보도",
+    "title": "호주 울워스 '인구 절반' 1,400만 명 유출…나흘째 온라인 셧다운, 주말 매장 재고까지 비었다",
+    "summary": "호주 최대 슈퍼마켓 체인 **울워스(Woolworths)**가 사이버 공격으로 **최대 1,400만 명** — 호주 인구의 절반 수준 — 의 개인정보가 유출됐다. 이름, 주소, 이메일, 전화번호, 생년월일, **에브리데이 리워즈(로열티) 번호**가 포함됐다.\n\n공격은 일주일 넘게 이어지고 있다. 울워스는 **주문·창고관리 등 상당 부분 자동화된 시스템을 12월 8일(화) 전격 차단**했고, 그 여파로 물류센터 배송이 끊기면서 매장 재고까지 비었다. 온라인 몰과 **BIG W·MILKRUN·에브리데이 리워즈 앱·웹사이트**는 12월 12일 현재까지 오프라인이다.\n\n토요일(12/12) 회사는 일부 서비스를 단계적으로 되살렸다. **에브리데이 리워즈 달러·'Bank for Christmas' 적립금과 월 10% 할인을 매장 계산대에서 다시 쓸 수 있게** 했고, 전국 물류센터가 입고·출고를 재개했으며 1,000개가 넘는 전 매장이 24시간 안에 최소 한 번 배송을 받았다고 밝혔다. 다만 **퀸즐랜드·빅토리아·사우스오스트레일리아·노던테리토리**는 재고 공백이 두드러지고, 온라인 주문·홈배달·Direct to Boot는 여전히 불가다(도어대시 주문은 가능). 매장 결제(EFTPOS·카드·현금)는 정상이다.\n\n울워스는 **에브리데이 리워즈를 사칭한 피싱**이 돌고 있다며 \"비밀번호나 계좌정보를 묻는 연락은 하지 않는다\"고 경고했다.\n\n호주는 지난 2주간 **기업 20여 곳과 정부 부처 2곳**이 공격을 받았다. 같은 주에 **NAB**(호주 4대 은행)가 수시간 오프라인이었고, **번닝스·호주우체국·콜스·데이비드존스**(금요일 밤 주소·생년월일 유출 통지)·모나시 IVF가 줄줄이 피해를 공개했다. 보도에 따르면 울워스와 호주우체국을 합쳐 **1,900만 계정** 정보가 다크웹에 유통된 것으로 전해졌다. 연방정부 대응이 충분했는지를 두고 정치 공방도 붙었다.",
+    "pocDetail": "회사가 확인한 사건이다. 확인된 사실: 최대 1,400만 명 규모(Guardian), 유출 항목(이름·주소·이메일·전화·생년월일·리워즈 번호), 12/8 자동화 시스템 차단, 12/12 리워즈 매장 사용 재개·물류 재개·온라인 여전히 중단. 미확인: 공격 주체와 침입 경로, 정확한 유출 인원과 항목, 랜섬웨어 여부, 다크웹 유통 규모(1,900만 계정은 언론 보도). 다음 회차 확인: 온라인 복구 시점, 호주 ACSC·OAIC 조사, 정부 규제 대응.",
+    "action": "① 호주에서 울워스·BIG W를 이용했거나 에브리데이 리워즈 계정이 있으면 비밀번호를 바꾸고, 리워즈 사칭 문자·메일의 링크를 누르지 않는다. ② 기업·기관 관점 — 이 사고의 파급은 데이터 유출보다 **물류·주문 자동화 시스템을 내리면서 매장 재고까지 끊긴 것**이다. 핵심 운영 시스템에 '수동 대체 절차'와 단계적 재기동 순서를 문서로 준비한다. ③ OT·물류 제어망과 인터넷 업무망의 분리 수준을 점검한다. ④ 로열티·앱 계정에 MFA와 이상 로그인 탐지를 적용한다.",
+    "links": [
+      {
+        "label": "The Guardian — Supermarkets, banks, government departments: Australia reels from a week of relentless cyber-attacks (12/11, 12/12 수정)",
+        "url": "https://www.theguardian.com/technology/2026/dec/12/supermarkets-banks-government-departments-australia-reels-from-a-week-of-relentless-cyber-attacks"
+      },
+      {
+        "label": "SBS News — Woolworths warns of grocery shortages as cyber attack continues to disrupt services (12/12 16:49 AEDT)",
+        "url": "https://www.sbs.com.au/news/article/woolworths-warns-grocery-shortages-cyber-attack-disrupts-services/3hmma05a1"
+      },
+      {
+        "label": "Brisbane Times — Woolworths restores distribution as shoppers face ongoing supply gaps (12/12 13:24)",
+        "url": "https://www.brisbanetimes.com.au/business/companies/woolworths-restores-everyday-rewards-spending-as-political-fight-erupts-over-hacking-20261212-p61lxa.html"
+      }
+    ]
   }
 ]
