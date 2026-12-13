@@ -448,5 +448,32 @@
         "url": "https://www.panewslab.com/ko/articles/01a26d03-57b0-7112-b2fc-feabc95f8db5"
       }
     ]
+  },
+  {
+    "id": "2026-12-13-ukaea-nuclear-agency-microsoft-services-incident",
+    "date": "2026-12-13",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "영국 원자력청(핵융합 연구) · 12/9부터 이어진 침해로 MS 서비스 일부 차단 · 12/12 '격리' 발표 · 원인·데이터 영향 미공개 · NCSC 공동 대응",
+    "pocStatus": "unknown",
+    "pocLabel": "침해 경로·악용 결함 미공개 · 데이터 유출 여부 미확인",
+    "title": "영국 원자력청도 뚫렸다…핵융합 연구소 MS 서비스 차단, 사흘 만에 '격리'",
+    "summary": "영국의 핵융합 연구기관 **영국 원자력청(UK Atomic Energy Authority, UKAEA)** 이 사이버 침해로 **마이크로소프트 서비스 일부를 차단**하고 운영을 중단했다가 **12월 12일 '격리(contained)'** 를 선언했다. 가디언·알자지라·스트레이츠타임스가 12/12 보도했고, 국내에는 12/13 들어 전해졌다.\n\n**경위** — UKAEA는 **12월 10일** 홈페이지에 침해 사실을 처음 알리고 \"예방 조치로 일부 마이크로소프트 서비스를 닫았다\"고 밝혔다. 사고는 **12월 9일(수)** 시작된 것으로 전해졌고, 직원들은 마이크로소프트 이메일·팀즈 같은 서비스에 접속하지 못했다. 12/12 업데이트에서 \"사고는 격리됐고, 단계적 정상화 작업이 진행 중\"이라고 밝혔다.\n\n**대응** — 영국 국가사이버안전센터(NCSC, GCHQ 산하)와 외부 전문가가 함께 대응하고 있다. NCSC는 알자지라에 \"UKAEA와 협력해 대응 중\"이라고 확인했다. UKAEA는 **모든 운영 시설과 활동은 안전**하다고 밝혔지만, **침해 경로·영향받은 서비스·데이터 유출 여부·복구 완료 시점은 공개하지 않았다**. 배후도 지목되지 않았다.\n\n**맥락** — NCSC는 이달 초 영국 조직에 **마이크로소프트 .NET Framework의 치명적 결함(CVE-2026-142748)** 에 '즉시 조치'하라고 경고한 바 있다. UKAEA 사고와 이 결함의 연관성은 확인되지 않았지만, 같은 시기 영국 정부·정치권·기업을 겨냥한 침해가 잇따르고 있다.\n\n**의미** — 핵융합 연구기관은 설계·실험 데이터와 협력 연구망이 모이는 곳이다. 운영 시설이 안전하다는 발표와 별개로, **협력기관·연구 파트너가 쓰는 서비스의 복구 시점**이 공개되지 않아 외부 협업 일정에는 불확실성이 남는다.",
+    "pocDetail": "확인된 것: UKAEA가 12/10 침해를 공지하고 MS 서비스 일부를 예방 차단, 사고는 12/9(수) 시작, 12/12 '격리'·단계적 정상화 발표, NCSC·외부 전문가 공동 대응, 운영 시설 안전. 확인되지 않은 것: 침해 경로, 영향 서비스 목록, 데이터 유출 여부, 배후, 복구 완료 시점, .NET 결함(CVE-2026-142748)과의 연관성.",
+    "action": "① UKAEA·STEP Fusion과 협업 중인 조직은 담당자에게 개별 서비스 가용성을 확인하고, 일정·자료 교환을 대체 경로로 잡아 둔다. ② 마이크로소프트 365·팀즈·메일을 쓰는 조직은 사고 대비로 관리자 계정 MFA·조건부 액세스와 외부 공유 링크 만료를 점검하고, 침해 시 서비스 단위로 끊을 수 있는 차단 절차를 문서화한다. ③ NCSC가 경고한 .NET Framework(CVE-2026-142748) 패치 여부를 함께 확인한다(12월 패치, KEV 시한 12/12). ④ 연구·핵심기반 시설은 실험망과 업무망(메일·협업)을 분리해, 업무 서비스가 멈춰도 실험·운영이 이어지게 한다.",
+    "links": [
+      {
+        "label": "UKAEA — Temporary IT disruption: 12 December update (12/12)",
+        "url": "https://www.ukaea.org/news/incident-update-12/"
+      },
+      {
+        "label": "The Guardian — UK's nuclear agency forced to suspend operations after cybersecurity breach (12/12)",
+        "url": "https://www.theguardian.com/technology/2026/dec/12/uk-nuclear-research-agency-cybersecurity-breach"
+      },
+      {
+        "label": "Al Jazeera — UK Atomic Energy Authority hit by 'cybersecurity incident' (12/12)",
+        "url": "https://www.aljazeera.com/news/2026/12/12/uk-atomic-energy-authority-hit-by-cybersecurity-incident"
+      }
+    ]
   }
 ]
