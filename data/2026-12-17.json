@@ -625,5 +625,32 @@
       }
     ],
     "date": "2026-12-17"
+  },
+  {
+    "id": "2026-12-17-cabrini-health-2027-dataleaks-published-followup",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "호주 캐브리니 헬스, 2027 Dataleaks에 유출 데이터 게시 확인 · 직원 계정 1개 무단 접근이 경로 · 환자에게는 주소·생년월일·메디케어·계좌·건강정보 노출 가능성 통지 · 유출 범위·인원 미공개",
+    "pocStatus": "na",
+    "pocLabel": "캐브리니 헬스 공식 업데이트(12/17 09:05 AEDT)로 데이터 온라인 게시 인정 · 2027 Dataleaks 주장은 미검증(그룹 활동 수일) · Cyber Daily·The Age 보도",
+    "title": "[후속] 호주 캐브리니 헬스, 2027 Dataleaks 유출 데이터 게시 확인…계좌·건강정보 노출 가능성",
+    "summary": "추적 중이던 호주 민간 의료기관 **캐브리니 헬스(Cabrini Health)** 가 12월 17일(현지 09:05 AEDT) **\"이번 사고와 관련된 데이터가 온라인에 게시된 것을 인지했고 외부 전문가와 검토 중\"** 이라고 공식 업데이트를 냈다. 12월 11일 \"조사 완료\"라고 했던 입장을 뒤집고 조사를 **\"진행 중\"** 으로 바꿨다.\n\n**확인된 사실** — 사고는 직원 1명의 **관리 계정 1개에 대한 무단 접근**으로 발생했고, **핵심 진료기록은 접근되지 않았지만 환자 건강정보의 행정 관리와 관련된 일부 정보**가 포함됐다. 결제 카드 정보가 영향을 받았다는 증거는 없다. 회사는 ACSC(호주 사이버보안센터)와 OAIC(호주정보위원회)에 신고했고, 개인정보가 관련된 대상자에게 직접 연락 중이다. 시스템은 \"안전하고 정상 운영 중\"이라고 밝혔다.\n\n**환자에게 통지된 범위** — The Age 보도에 따르면 수 CEO가 12월 15일 환자들에게 **주소·전화번호·생년월일·메디케어 정보·계좌 정보·고용 및 건강 데이터·치료 및 처방 관련 정보**가 접근됐을 수 있다고 안내했다. 핵심 진료기록은 아니지만 **치료·요양 정보 일부**가 포함될 수 있다는 것이다.\n\n**유출 주장(미검증)** — 신생 갈취 그룹 **2027 Dataleaks**는 12월 7일 캐브리니를 게시하고 **2018·2019 회계연도 환자 방문 기록 약 17만8,500행, 사망자 명단 3,087건, 비상연락처 3,049건, 환자 크레딧·환급 파일** 등을 보유했다고 주장했다. 그룹은 활동한 지 며칠 안 된 조직으로, 데이터가 600회 이상 내려받혔다는 주장도 검증되지 않았다. 같은 날 호주 의료기관 **8곳**(Albury Wodonga Health, Latrobe Community Health Service 등)이 함께 게시됐다.\n\n**확인되지 않은 것** — 게시된 데이터가 그룹 주장과 일치하는지, 실제 피해 인원, 침해 시점·기간, 그룹과 SRG 연관성.",
+    "pocDetail": "확인된 것: 캐브리니 헬스 공식 업데이트(12/17 09:05 AEDT) — 데이터 온라인 게시 인지·조사 진행 중, 직원 관리 계정 1개 무단 접근, 핵심 진료기록 미접근·건강정보 행정 관리 정보 포함, 카드정보 영향 증거 없음, ACSC·OAIC 신고, 대상자 직접 연락. The Age(12/15 환자 메일) — 주소·전화·생년월일·메디케어·계좌·고용·건강·치료·처방 정보 노출 가능성. 미검증: 2027 Dataleaks 주장(방문기록 약 17만8,500행·사망자 3,087건·비상연락처 3,049건·600회 이상 다운로드), 동시 게시 호주 의료기관 8곳. 확인되지 않은 것: 게시 데이터 진위, 피해 인원, 침해 기간, SRG 연관성.",
+    "action": "① 호주 캐브리니 헬스 이용자·교민은 메디케어·계좌 정보 노출을 전제로 금융기관 사칭 연락을 주의하고, 필요하면 계좌 모니터링·비밀번호 변경을 한다. ② 의료기관은 환자 건강정보의 **행정 관리 데이터**(예약·수납·보험청구)에 대해서도 접근 최소화·암호화·마스킹을 적용하고, 퇴사자·장기 미사용 관리 계정을 즉시 회수한다. ③ 갈취 그룹 게시만으로 유출이 확정되지는 않으므로, 자사 관련 주장은 게시 파일 검증과 별개로 침해사고 조사 결과로 판단한다.",
+    "links": [
+      {
+        "label": "Trust Nothing — Cabrini Health says data from its cyber incident has been published online (12/17 업데이트)",
+        "url": "https://trustnothing.au/blog/cabrini-health-december-2026"
+      },
+      {
+        "label": "Cyber Daily — Exclusive: Cabrini Health investigating cyber incident following 2027 Dataleaks hack claims (2026-12-16)",
+        "url": "https://www.cyberdaily.au/security/14599-exclusive-cabrini-health-investigating-cyber-incident-following-2027-dataleaks-hack-claims"
+      },
+      {
+        "label": "BreachNews — 2027 Dataleaks Claims Cabrini and Australian Healthcare Data (2026-12-08)",
+        "url": "https://breachnews.com/breaches/2027-dataleaks-australian-healthcare-leak-claims/"
+      }
+    ],
+    "date": "2026-12-17"
   }
 ]
