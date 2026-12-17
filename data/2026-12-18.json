@@ -1,0 +1,393 @@
+[
+  {
+    "id": "2026-12-18-sap-netweaver-saml-cve-2026-120017-exploited",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "SAP NetWeaver AS ABAP SAML 2.0 SP 인증 우회(CVE-2026-120017) 실제 악용 · 무권한 원격에서 내장 특권 계정 로그온 · CISA KEV(연방 시한 12/19) · SAP Note #3849308",
+    "pocStatus": "exploited",
+    "pocLabel": "Onapsis가 2026-12-15 실제 악용 관측 보고(11월 패치 약 한 달 후) · 자동화 요청·전용 User-Agent로 무기화 도구 정황 · CISA KEV 12/16 등재 · 공개 PoC는 미확인",
+    "title": "SAP NetWeaver 'SAML 인증 우회'(CVE-2026-120017) 실제 악용 시작…무권한으로 특권 계정 로그온",
+    "summary": "SAP NetWeaver AS ABAP·ABAP Platform의 **SAML 2.0 Service Provider(내장 인증 모듈)** 에 있는 인증 우회 결함 **CVE-2026-120017** 이 실제 공격에 쓰이기 시작했다. 취약점 분석업체 **오나프시스(Onapsis)** 가 12월 15일 \"패치 공개 약 한 달 뒤부터 악용이 관측됐다\"고 밝혔고, 보안 매체 BleepingComputer가 12월 17일 보도했다.\n\n**원리** — 모듈이 들어오는 **SAML 응답의 암호학적 서명을 제대로 검증하지 않는 것**이 문제다. 대상 시스템에 아무 권한이 없는 원격 공격자가 이 허점으로 **내장된 특권 계정(예: 관리자성 기본 계정)으로 로그온**할 수 있다. 즉 인증 우회가 곧 애플리케이션 관리 권한 획득으로 이어진다.\n\n**악용 정황** — Onapsis는 관측된 요청이 **자동화되어 있고 전용 User-Agent를 달고 있었다**며 \"범용 스캐너가 아니라 이 취약점만을 겨냥해 만든 도구\"라고 설명했다. 침해 단계·피해 조직 수·국가 배후 여부는 공개되지 않았다.\n\n**패치·완화** — SAP는 **2026년 11월 정기 보안 업데이트**(34건 중 하나)에서 이미 수정했다. 적용 대상은 **SAP Security Note #3849308** 이다. Onapsis 권고는 ① 노트 즉시 적용 ② 필요하지 않은 **SAML 엔드포인트의 인터넷 노출 제거** ③ 노출된 시스템의 침해 흔적 점검이다.\n\n**CISA** — 같은 결함을 **12월 16일 KEV(실제 악용 취약점) 목록에 등재**하고, BOD 26-04에 따라 연방기관에 **12월 19일(토)까지** 조치하라고 지시했다. CISA는 지금까지 SAP 결함 16건을 KEV에 올렸고 그중 3건은 랜섬웨어 공격에도 쓰였다.\n\n**왜 중요한가** — SAP는 **세계 100대 기업 중 99곳**이 쓰는 대형 ERP다. 국내에서도 대기업·공공 ERP의 ABAP 스택과 SAML SSO 연동이 흔해, 인터넷에 열린 SAML 엔드포인트가 있으면 즉시 점검 대상이다. 같은 11월 배치에는 Onapsis가 발견한 **ICM2SHELL(웹 디스패처 RCE 2건, CVE-2026-76964·89126)** 과 **PROXYGATE(CVE-2026-89103)** 도 포함돼 있어 함께 확인하는 편이 좋다.",
+    "pocDetail": "확인된 것: 오나프시스 12월 15일 블로그(CVE-2026-120017 SAP NetWeaver SAML 인증 우회) — 패치 공개 약 1개월 후 악용 관측, 자동화 요청·전용 User-Agent, 원격 무권한에서 특권 계정 로그온 가능, SAML 응답 서명 검증 누락. BleepingComputer 2026-12-17 보도(동일 내용, CISA KEV 등재·연방 시한 12월 19일). CISA KEV 등재일 2026-12-16. SAP 11월 2026 보안 업데이트에 포함(Security Note #3849308).\n확인되지 않은 것: 공개 PoC 코드, 실제 피해 조직 수·업종·국가, 공격자 신원·배후, 침해 후 횡적 이동·데이터 유출 여부.",
+    "action": "① SAP NetWeaver AS ABAP에서 SAML 2.0 SSO를 쓰는 시스템은 **SAP Security Note #3849308** 을 즉시 적용한다(11월 정기 업데이트 미적용분 포함). ② 인터넷에 직접 노출된 SAML 서비스 프로바이더 엔드포인트를 찾아, 필요 없는 것은 차단·내부망 제한한다. ③ 이미 노출된 시스템은 특권 계정의 비정상 로그온·권한 변경, SAML 인증 로그의 이상 응답을 조사한다. ④ 같은 11월 배치의 ICM2SHELL(웹 디스패처 RCE)·PROXYGATE 패치 여부도 함께 확인한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — Hackers now exploit max-severity SAP NetWeaver flaw in attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/"
+      },
+      {
+        "label": "Onapsis — CVE-2026-120017 SAP NetWeaver SAML 인증 우회 분석",
+        "url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/"
+      },
+      {
+        "label": "CISA KEV — CVE-2026-120017",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120017"
+      },
+      {
+        "label": "NVD — CVE-2026-120017",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-120017"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-oracle24shell-cve-2026-127507-xdb-preauth-rce",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "Oracle XML DB 'Oracle24Shell'(CVE-2026-127507, CVSS 9.8) · 24년간 기본 설정에 있던 무인증 RCE · 2002년 9.2.0.1 도입~Free 23.26.3.0 · 19.33·23.26.4 이상으로 업데이트",
+    "pocStatus": "none",
+    "pocLabel": "Xint가 최신 Oracle Database Free(리눅스)에서 'oracle' 계정 권한 명령 실행 시연 · Oracle은 '쉽게 악용 가능'으로 평가 · 유통 중인 공개 PoC는 없다고 밝힘 · 실제 악용 정황 미확인",
+    "title": "24년 된 Oracle XML DB 결함 'Oracle24Shell'(CVE-2026-127507, 9.8)…무인증 원격 명령 실행",
+    "summary": "Oracle Database의 기본 구성에 **24년간 숨어 있던 무인증 원격 코드 실행(RCE)** 결함이 공개됐다. 이름은 **'Oracle24Shell'**, CVE는 **CVE-2026-127507**, CVSS는 **9.8** 이다. 취약점 발견 플랫폼 **Xint** 가 12월 16일(미국시간) 기술 분석을 냈고, Oracle은 지난 12월 정기 CPU에서 수정했다. 신고는 10월 28일 ZDI를 통해 들어왔다.\n\n**어디가 문제인가** — 결함은 HTTP·WebDAV 요청을 처리하는 **Oracle XML DB(XDB)** 컴포넌트에 있다. 원격의 무인증 공격자가 **조작된 HTTP Authorization 헤더**를 보내면, 엔드포인트 수준의 부적절한 파싱으로 **정수 언더플로 → 범위를 벗어난 메모리 쓰기(out-of-bounds write)** 가 일어난다.\n\n**영향 범위** — 결함은 **Oracle Database 9.2.0.1(2002년)** 에 들어와 **Oracle Database Free 23.26.3.0까지** 이어졌다. 즉 사실상 20여 년간 모든 주류 릴리스가 영향을 받았다. Xint 연구원 Taisic Yun은 **최신 Oracle Database Free(리눅스)** 에서 데이터베이스 자격증명 없이 **'oracle' OS 서비스 계정 권한으로 임의 명령을 실행**하는 것을 시연했다.\n\n**공격 조건** — 취약 컴포넌트는 기본 설정에서 **TCP 8080 또는 1521 포트**로 접근 가능하다. 공격자는 대상의 **XDB 서비스 이름**을 알아야 하지만, Oracle Database Free는 **기본값이 예측 가능**하다고研究者는 지적했다. Oracle 스스로도 이 결함을 \"쉽게 악용 가능(easily exploitable)\"으로 분류했다.\n\n**PoC·실제 악용** — 분석업체 Previdian은 \"현재 유통되는 동작하는 PoC 익스플로잇은 없다\"고 밝혔고, Xint 시연도 최신 Free 리눅스 단일 브랜치에 한정됐다. **실제 악용 정황은 아직 확인되지 않았다.** 다만 CVSS 9.8·무인증·기본 포트 노출이라는 조건 때문에 패치 전 스캔·시도가 늘어날 가능성이 크다.\n\n**대응** — Oracle 권고는 **19.33 또는 23.26.4 이상으로 업그레이드**, 21.x는 **2026년 12월 보안 업데이트** 적용이다. 즉시 적용이 어려우면 **1521 포트를 신뢰 클라이언트로 제한**하고 **사용하지 않는 XDB HTTP 접근을 비활성화·차단**한다.",
+    "pocDetail": "확인된 것: Xint 블로그 'Oracle24Shell' 기술 분석(2026-12-16), CVE-2026-127507 CVSS 9.8, Oracle XML DB의 HTTP Authorization 헤더 파싱 결함으로 정수 언더플로·OOB write, 9.2.0.1~Free 23.26.3.0 영향, 기본 8080/1521 포트 노출, XDB 서비스명 필요(Free는 기본값 예측 가능), 최신 Free 리눅스에서 'oracle' 계정 권한 명령 실행 시연. Oracle 12월 CPU에서 수정(19.33·23.26.4·21.x 12월 업데이트), ZDI 신고 2026-10-28. Previdian: 동작하는 공개 PoC 없음.\n확인되지 않은 것: 실제 악용 정황·스캔 관측, 국내 Oracle DB 버전 분포, root 권한 상승으로 이어지는 후속 체인(연구진은 'oracle' 계정 권한까지 시연).",
+    "action": "① Oracle Database는 **19.33·23.26.4 이상** 또는 21.x 12월 CPU로 올린다(9i~23ai Free 포함 전 버전 확인). ② 업그레이드 전 임시 조치로 **1521·8080 포트를 신뢰 대역으로 제한**하고, 쓰지 않는 **XDB HTTP/WebDAV 리스너를 끈다**. ③ 인터넷에 직접 노출된 Oracle 리스너가 있는지 인벤토리를 점검하고, 노출 구간은 WAF·방화벽 로그에서 조작된 Authorization 헤더 요청 흔적을 확인한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — 24-year-old Oracle24Shell database flaw lets remote hackers run commands",
+        "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/"
+      },
+      {
+        "label": "Xint — Oracle24Shell 기술 분석",
+        "url": "https://xint.io/blog/oracle24shell-remote-code-execution"
+      },
+      {
+        "label": "Oracle — 2026년 12월 CPU 권고",
+        "url": "https://www.oracle.com/security-alerts/cspudec2026verbose.html"
+      },
+      {
+        "label": "ZDI-26-1268",
+        "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1268/"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-php-mod-php-two-critical-rce-cve-2026-151113-150630",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "PHP mod_php 무인증 RCE 2건(CVE-2026-151113·CVE-2026-150630, 각 CVSS 9.2) · Apache ErrorDocument·virtual()/SSI 구성이 조건 · 20년 넘은 결함(PHP 4.x 유래) · PHP-FPM·CGI는 영향 없음",
+    "pocStatus": "none",
+    "pocLabel": "PHP 보안팀 12/17 사전 공지 후 지원 전 버전 업데이트 발표 · 명령 실행 시연됨(HTTP 400 에러 페이지 경로, ASLR 우회 필요) · 공개 PoC 유통·실제 악용 보도는 확인되지 않음",
+    "title": "PHP, Apache mod_php 무인증 RCE 2건(CVSS 9.2) 긴급 수정…20년 넘은 결함",
+    "summary": "PHP 개발팀이 **12월 17일** 지원 중인 전 버전에 대한 보안 업데이트를 내고, **치명적(critical) 결함 2건**을 포함해 여러 취약점을 고쳤다. 두 결함 모두 **무인증 원격 코드 실행**으로 이어질 수 있고 CVSS는 **9.2** 다. 다만 조건이 있다 — **PHP를 Apache 모듈(mod_php)로 올린 서버 중 비기본 구성이나 흔치 않은 설정**에서만 영향을 받는다. **PHP-FPM·PHP-CGI 방식은 두 결함의 영향을 받지 않는다.**\n\n**CVE-2026-151113 (use-after-free)** — PHP 요청이 처리되는 도중 Apache가 내부적으로 요청을 다른 PHP 핸들러로 리다이렉트할 때 발생한다. 대표적인 공격 형태는 **`ErrorDocument` 지시어로 PHP 스크립트를 HTTP 400 에러 페이지로 쓰는 구성**이다. 이때 조작된 HTTP 요청이 메모리 손상을 일으켜 Apache 워커 프로세스를 죽이거나 임의 코드 실행으로 이어질 수 있다. **PHP 기반 HTTP 500 에러 페이지**를 쓰면서 애플리케이션이 공격자 제어 데이터를 응답 헤더에 넣고 Apache가 이를 거부하는 경우에도 트리거된다.\n\n**CVE-2026-150630 (메모리 손상)** — PHP의 `virtual()` 함수나 **Apache SSI(Server Side Includes)** 로 이미 실행 중인 PHP 스크립트 안에서 다른 PHP 스크립트를 실행하는 애플리케이션에 영향을 준다. 공격자가 포함된 스크립트를 조기에 종료시키면 원래 스크립트가 **손상된 메모리 상태로 계속 실행**돼 크래시·메모리 노출·코드 실행으로 이어질 수 있다.\n\n**얼마나 오래된 결함인가** — CVE-2026-151113은 **PHP 4.4.1·5.0.5**, CVE-2026-150630은 **PHP 4.3.4** 까지 거슬러 올라간다. 즉 20년 넘게 남아 있던 구조적 문제다.\n\n**완화** — HTTP 400·500 에러 페이지를 PHP 스크립트 대신 **Apache 내장·정적 페이지**로 바꾸면 CVE-2026-151113의 대표 경로는 막을 수 있지만 모든 공격 경로를 막지는 못한다. 명령 실행이 실제로 시연된 것은 HTTP 400 에러 처리 경로이며, 이때도 **ASLR 우회**가 필요하다고 알려졌다. 결국 **8.2.37 등 지원 브랜치 최신 버전으로 업데이트**가 정답이다. 이번 업데이트에는 SQL 인젝션·명령 주입·XSS 등 다른 결함도 함께 포함됐다.",
+    "pocDetail": "확인된 것: php.net 2026-12-17 보안 릴리스 공지와 GHSA-6mvj-rw88-vq2q·GHSA-q3c8-9r63-7m6r 권고, BleepingComputer 2026-12-17 보도. CVE-2026-151113(use-after-free, HTTP 400/500 PHP 에러 페이지 구성)과 CVE-2026-150630(virtual()·SSI 중첩 실행) 모두 CVSS 9.2·무인증, PHP 4.x대부터 존재. mod_php 한정, PHP-FPM·CGI 미영향. 8.2.37 등 지원 버전 패치.\n확인되지 않은 것: 공개 PoC 코드 유통, 실제 악용 정황, 국내 mod_php 사용 비중, ASLR 우회를 포함한 안정적 익스플로잇 성립 여부.",
+    "action": "① PHP를 **Apache 모듈(mod_php)** 로 운영 중이면 지원 브랜치 최신 버전(8.2.37 등)으로 즉시 업데이트한다. ② 당장 올릴 수 없으면 **`ErrorDocument` 400·500 페이지를 PHP 스크립트가 아닌 정적·내장 페이지로 교체**하고, `virtual()`·SSI 기반 include 사용처를 점검한다(임시 완화일 뿐 전체 차단은 아님). ③ 가능하면 **PHP-FPM으로 전환**해 영향 범위에서 벗어난다. ④ 웹서버 로그에서 비정상 400 요청 폭주·워커 크래시 반복 여부를 확인한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — PHP fixes two critical RCE flaws in Apache mod_php",
+        "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/"
+      },
+      {
+        "label": "php.net — 2026-12-17 보안 릴리스",
+        "url": "https://www.php.net/archive/2026.php#2026-12-17-1"
+      },
+      {
+        "label": "GHSA-6mvj-rw88-vq2q (CVE-2026-151113)",
+        "url": "https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q"
+      },
+      {
+        "label": "GHSA-q3c8-9r63-7m6r (CVE-2026-150630)",
+        "url": "https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-cisa-kev-three-additions-pingam-barracuda-drupal",
+    "category": "vuln",
+    "severity": "high",
+    "severityLabel": "CISA KEV 12/17 3건 추가 — PingAM CVE-2026-133146(자가등록 권한 상승)·Barracuda ESG CVE-2026-151754·Drupal Core CVE-2026-154269 · 연방 조치 시한 모두 12/20",
+    "pocStatus": "exploited",
+    "pocLabel": "CISA가 2026-12-17 실제 악용 근거와 함께 KEV 등재(3건 모두) · 세 건 모두 랜섬웨어 사용은 '미확인'으로 표기 · Barracuda·Drupal은 12/17 대시보드에 이미 등재, PingAM이 신규",
+    "title": "CISA KEV, 12/17 하루 3건 추가…PingAM 신규, Barracuda·Drupal은 KEV 등재로 격상(시한 12/20)",
+    "summary": "CISA가 **2026년 12월 17일** 실제 악용 근거가 확인된 취약점 **3건**을 KEV 카탈로그에 추가하고, 연방 민간기관에 **12월 20일까지** 조치하라고 지시했다. 세 건 모두 CISA는 \"랜섬웨어 공격에 사용된 것으로 알려진 바 없다\"고 표기했다.\n\n**① Ping Identity PingAM — CVE-2026-133146 (신규)** — '금지 입력 목록 불완전' 결함(CWE-184)이다. **기본 설정 그대로(하드닝 안 된) 셀프호스팅 배포**에서 최상위 realm에 **자가 등록(self-service registration)** 이 열려 있으면, 공격자가 **예약된(reserved) 사용자명과 일치하는 계정을 등록**해 **일시적이지만 의도치 않은 상위 권한**을 얻을 수 있다. PingIDM·ForgeOps 기반 일부 배포도 해당된다. IAM(통합 인증) 제품의 권한 상승 결함이라 SSO로 묶인 하위 서비스까지 영향 범위가 넓어질 수 있다.\n\n**② Barracuda Email Security Gateway(ESG) — CVE-2026-151754** — 웹 인터페이스에 접근 가능한 **무인증 원격 공격자가 OS 명령을 실행**할 수 있다(CWE-78·CWE-306). 성공하면 **어플라이언스 root 권한**까지 이어진다. 9.4.0.033 이상으로 업데이트하는 것이 권고이며, 어제 10시 회차에 권고 자체는 이미 등재했다.\n\n**③ Drupal Core — CVE-2026-154269** — **JSON:API** 컴포넌트의 권한 검사 누락(CWE-862). 무인증 원격 공격자가 **제한돼 있어야 할 데이터를 조회·노출**할 수 있다. 12.0.1·11.5.1·11.4.15·10.6.24로 업데이트하며, 이 역시 어제 파일에 권고로 들어가 있다.\n\n**읽는 법** — Barracuda·Drupal은 '권고'에서 **'실제 악용 확인(KEV)'** 으로 상태가 올라간 것이 오늘의 새 정보이고, **PingAM은 완전히 새 항목**이다. 연방 시한(12/20)은 국내 기관에도 우선순위 신호로 쓸 수 있다.",
+    "pocDetail": "확인된 것: CISA KEV 카탈로그 2026.12.17 릴리스(2026-12-17T20:04Z), 3건 추가(PingAM CVE-2026-133146 / Barracuda ESG CVE-2026-151754 / Drupal Core CVE-2026-154269), 각 항목 연방 조치 시한 2026-12-20, 랜섬웨어 사용 미확인 표기. CWE-184·CWE-78/306·CWE-862. PingAM은 자가등록이 열린 기본 배포 한정.\n확인되지 않은 것: 각 결함의 공개 PoC 유통, 실제 피해 조직·침해 지표, 국내 PingAM·Barracuda ESG·Drupal 사용 현황.",
+    "action": "① **PingAM**은 최신 패치로 올리고, 최상위 realm의 **셀프 서비스 등록을 닫거나 예약 사용자명 검증**을 적용한다. ② **Barracuda ESG**는 9.4.0.033 이상으로 올리고, 웹 인터페이스 노출을 최소화하며 root 권한 획득 흔적(신규 계정·cron·SSH 키)을 점검한다. ③ **Drupal**은 12.0.1·11.5.1·11.4.15·10.6.24로 업데이트하고, JSON:API 엔드포인트의 비인가 조회 로그를 확인한다. ④ 세 건 모두 '실제 악용 확인' 상태이므로 인터넷 노출 자산부터 우선 처리한다.",
+    "links": [
+      {
+        "label": "CISA KEV 카탈로그(2026.12.17)",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "iPCRIME — CISA adds 3 exploited flaws (Barracuda·Drupal·PingAM)",
+        "url": "https://www.ipcrime.com/2026/12/17/cisa-kev-2026-12-17-2-exploited-vulnerabilities/"
+      },
+      {
+        "label": "NVD — CVE-2026-133146",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-vmware-esxi-workstation-fusion-svga-cve-2026-149556",
+    "category": "vuln",
+    "severity": "high",
+    "severityLabel": "VMware ESXi·Workstation·Fusion SVGA 10건(CVE-2026-149556·149557·149558·149559·149568 외) · 게스트에서 호스트 하이퍼바이저로 코드 실행 가능 · ESXi-9.1.2.0-25946735 등으로 수정",
+    "pocStatus": "none",
+    "pocLabel": "Broadcom·VMware 권고로 2026-12-18 02:40 KST 무렵 공개 · NVD 집계 기준 위험도 '긴급' · 실제 악용·공개 PoC 보도는 확인되지 않음",
+    "title": "VMware ESXi·Workstation·Fusion SVGA 결함 10건…게스트에서 호스트로 코드 실행 가능",
+    "summary": "VMware가 **ESXi·Workstation·Fusion** 의 **SVGA(가상 그래픽) 장치**에서 나온 결함 **10건**을 고쳤다. 대표 CVE는 **CVE-2026-149556·149557·149558·149559·149568** 이고, 성격은 **메모리 손상 계열**로 **게스트 가상머신 쪽에서 호스트(하이퍼바이저)에서 코드를 실행**할 수 있는 유형이다. 패치 정보는 **2026년 12월 18일 02:40 KST** 무렵 공개됐다.\n\n**왜 위험한가** — 가상화 환경에서 '게스트 → 호스트' 경계를 넘는 결함은 **한 대의 VM이 뚫리면 같은 호스트의 다른 VM과 하이퍼바이저 전체가 위험해진다**는 뜻이다. 다중 테넌트·VDI·개발용 가상화를 쓰는 조직은 경계 침해로 취급해야 한다.\n\n**수정 버전** — ESXi는 **ESXi-9.1.2.0-25946735**(빌드 번호 기준) 이상으로 올린다. Workstation·Fusion도 같은 배치의 신버전이 나왔다. 세부 빌드·영향 버전은 Broadcom 권고에서 확인해야 한다.\n\n**아직 모르는 것** — 실제 악용 정황과 공개 PoC는 확인되지 않았다. 다만 가상화 경계 결함은 PoC가 나오면 곧바로 악용되는 패턴이 반복돼 왔으므로, 패치 주기를 기다리지 말고 이번 주에 처리하는 편이 안전하다.",
+    "pocDetail": "확인된 것: VMware·Broadcom 권고(2026-12-18 02:40 KST 무렵 공개, NVD 집계 '긴급'), SVGA 메모리 결함 10건(CVE-2026-149556·149557·149558·149559·149568 외 5건), ESXi 수정 빌드 ESXi-9.1.2.0-25946735, Workstation·Fusion 동시 패치, 게스트→호스트 코드 실행 가능 유형.\n확인되지 않은 것: 실제 악용 정황, 공개 PoC, 각 CVE 개별 CVSS·영향 버전 전체 목록(1차 권고 본문 미확인), 국내 ESXi 버전 분포.",
+    "action": "① ESXi 호스트를 **ESXi-9.1.2.0-25946735** 이상으로, Workstation·Fusion도 최신 빌드로 업데이트한다. ② 패치 전에는 신뢰하지 않는 사용자가 만든 VM·스냅샷·템플릿의 SVGA 3D 가속 사용을 제한한다. ③ 호스트에 예상치 못한 VM 생성·VMX 프로세스 변조·하이퍼바이저 로그 이상이 있는지 확인한다.",
+    "links": [
+      {
+        "label": "Patch Ticker — 2026-12-18 VMware ESX·Workstation·Fusion SVGA 결함",
+        "url": "https://patchticker.com/d/2026-12-18"
+      },
+      {
+        "label": "Broadcom 지원 포털(보안 권고)",
+        "url": "https://support.broadcom.com/"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-servicenow-ai-platform-sandbox-escape-exploited",
+    "category": "vuln",
+    "severity": "high",
+    "severityLabel": "ServiceNow AI Platform 샌드박스 탈출(CVE-2026-138442·129922·133518) · '실제 공격 발생' 표기 · Yokohama Patch 13 Hot Fix 5a로 수정",
+    "pocStatus": "exploited",
+    "pocLabel": "NVD 집계 현황판이 12/18 05:00 KST 항목에 '공격 발생(exploited)'으로 표기 · 벤더·주요 매체의 상세 보도는 아직 확인되지 않음 · 공개 PoC 미확인",
+    "title": "ServiceNow AI Platform 샌드박스 탈출(CVE-2026-138442 등)…'실제 공격 발생' 표기, HF5a로 긴급 수정",
+    "summary": "ServiceNow **AI Platform** 의 **샌드박스 탈출(sandbox escape)** 결함 3건이 **실제 공격에 사용된 것으로 표기**됐다. CVE는 **CVE-2026-138442·CVE-2026-129922·CVE-2026-133518** 이고, 성격은 **샌드박스 경계를 벗어나 임의 코드 실행**으로 이어질 수 있는 유형이다. 수정 버전은 **Yokohama Patch 13 Hot Fix 5a** 다.\n\n**의미** — 생성형 AI 기능을 얹은 SaaS 플랫폼에서 **격리 경계(샌드박스)가 깨지는 결함**은, 플랫폼에 입력·스크립트를 넣을 수 있는 사용자라면 **플랫폼 내부 실행 권한**까지 올라갈 수 있다는 뜻이다. AI 에이전트·자동화를 붙여 쓰는 조직일수록 검토 대상이다.\n\n**주의해서 읽을 부분** — 현재 확인된 것은 **NVD 데이터를 집계하는 취약점 현황판의 '공격 발생' 표기**이며, ServiceNow의 공식 성명이나 주요 보안 매체의 상세 보도, 공개 PoC는 아직 확인하지 못했다. KEV 등재 여부도 별도로 확인되지 않았다. 즉 **'실제 악용 표기'는 확인됐지만 피해 규모·공격자는 미상**인 상태다.\n\n**국내 관점** — ServiceNow는 국내 대기업·금융의 ITSM/워크플로 플랫폼으로 쓰이는 곳이 있어, 클라우드 인스턴스라면 벤더가 패치를 적용했는지, 온프레미스·커스텀 앱이 있다면 HF5a 적용 여부를 확인해야 한다.",
+    "pocDetail": "확인된 것: 취약점 현황판(Patch Ticker, NVD API 집계) 2026-12-18 05:00 KST 항목 — ServiceNow AI Platform 샌드박스 탈출로 임의 코드 실행 가능, '공격 발생' 표기, CVE-2026-138442·CVE-2026-129922·CVE-2026-133518, 수정 버전 Yokohama Patch 13 Hot Fix 5a.\n확인되지 않은 것: ServiceNow 공식 보안 권고 본문, 실제 악용 정황의 1차 출처, 피해 조직·규모, 공개 PoC, CISA KEV 등재 여부.",
+    "action": "① ServiceNow 인스턴스의 패치 레벨을 확인해 **Yokohama Patch 13 Hot Fix 5a** 이상인지 점검한다(클라우드는 벤더 패치 일정 확인). ② 샌드박스에서 실행되는 스크립트·커스텀 앱·통합(AI 에이전트 포함)의 실행 이력을 확인하고, 비인가 스크립트 실행·권한 상승 흔적을 조사한다. ③ 공식 권고가 나오면 영향 범위·완화책으로 이 항목을 갱신한다.",
+    "links": [
+      {
+        "label": "Patch Ticker — 2026-12-18 ServiceNow AI Platform 샌드박스 탈출",
+        "url": "https://patchticker.com/d/2026-12-18"
+      },
+      {
+        "label": "NVD — CVE-2026-138442",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-vendor-patch-roundup-chrome-nodejs-websphere-vertx",
+    "category": "vuln",
+    "severity": "medium",
+    "severityLabel": "12/18 새벽 벤더 패치 묶음 — Chrome 159.0.8154.112(16건)·Node.js 26.15.1(CVE-2026-143945 JSON.parse RCE)·IBM WebSphere 9.0.5.30(인증 누락)·Eclipse Vert.x 5.2.5(LDAP 빈 비밀번호 인증)",
+    "pocStatus": "none",
+    "pocLabel": "각 벤더 정기·긴급 패치로 12/18 00:00~05:00 KST 사이 공개 · '공격 발생' 표기 항목 없음 · 공개 PoC·실제 악용 보도 미확인",
+    "title": "[패치 묶음] Chrome 16건·Node.js RCE·WebSphere 인증 누락·Vert.x LDAP 인증 우회…12/18 새벽 업데이트",
+    "summary": "12월 18일 새벽(00:00~05:00 KST) 사이 여러 벤더가 보안 업데이트를 냈다. 개별 사건보다 **개발·운영 스택에 바로 닿는 항목** 위주로 묶어 정리한다.\n\n**① Chrome 159.0.8154.112** — **CVE-2026-155242·155243·155249·155253·155254 외 총 16건**. FileAPI 메모리 오류로 **원격 코드 실행**이 가능한 유형이 포함됐다. 브라우저는 자동 업데이트되지만, 고정 버전을 쓰는 사내 이미지·키오스크·자동화 환경은 수동 확인이 필요하다.\n\n**② Node.js 26.15.1 — CVE-2026-143945** — **`JSON.parse` 메모리 손상으로 원격 코드 실행** 가능. JSON을 외부 입력으로 받는 API 서버·CLI 도구가 대상이라 영향 범위가 넓다. Node 26 계열을 쓰는 서비스는 즉시 올린다.\n\n**③ IBM WebSphere Application Server 9.0.5.30 — CVE-2026-137661** — **인증 누락** 결함으로 **파일 삭제·서비스 중단** 위험이 있다. 국내 공공·금융 레거시 웹애플리케이션에 여전히 많이 남아 있는 제품이다.\n\n**④ Eclipse Vert.x 5.2.5 — CVE-2026-153857·153824·150091·150090** — **LDAP 로그인이 빈 비밀번호를 받아들여 다른 사용자로 로그인**할 수 있는 문제. LDAP 인증을 Vert.x로 직접 붙인 서비스는 확인이 필요하다.\n\n**⑤ 기타** — OpenShift O-RAN O2 IMS(CVE-2026-155066), Kernel Module Management 운영자 노드 권한 상승(CVE-2026-155139), Landray OA treexml.tmpl 무인증 RCE(CVE-2022-51036, 실제 공격 표기)도 같은 배치에 올랐다.\n\n이 묶음은 **'실제 악용 확인' 단계는 아니지만**, Node.js·Chrome처럼 노출面이 넓은 제품이 포함돼 있어 오늘 패치 창에서 함께 처리하는 편이 효율적이다.",
+    "pocDetail": "확인된 것: 취약점 현황판(Patch Ticker, NVD API 집계) 2026-12-18 00:00~05:00 KST 항목 — Chrome 159.0.8154.112(16건, CVE-2026-155242·155243·155249·155253·155254 포함), Node.js 26.15.1(CVE-2026-143945, JSON.parse 메모리 손상 RCE), IBM WebSphere 9.0.5.30(CVE-2026-137661 인증 누락), Eclipse Vert.x 5.2.5(CVE-2026-153857·153824·150091·150090 LDAP 빈 비밀번호), OpenShift O-RAN O2 IMS(CVE-2026-155066), KMM 운영자(CVE-2026-155139), Landray OA(CVE-2022-51036, 실제 공격 표기).\n확인되지 않은 것: 각 벤더 권고 본문·개별 CVSS, 실제 악용 정황, 공개 PoC, 국내 사용 버전 분포.",
+    "action": "① Node.js 26 계열 서비스는 **26.15.1** 로 올리고, 외부 JSON 입력을 받는 API의 프로세스 격리·메모리 제한을 점검한다. ② Chrome은 **159.0.8154.112** 이상으로 확인(고정 이미지·자동화 환경 수동 반영). ③ WebSphere는 9.0.5.30, Vert.x는 5.2.5로 업데이트하고 LDAP 인증 설정에서 빈 비밀번호 허용 여부를 확인한다. ④ OpenShift·KMM 운영자는 최신 패치 채널로 동기화한다.",
+    "links": [
+      {
+        "label": "Patch Ticker — 2026-12-18 보안 사건 목록",
+        "url": "https://patchticker.com/d/2026-12-18"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-lg-four-affiliates-portal-id-leak-named-followup",
+    "category": "incident",
+    "severity": "high",
+    "severityLabel": "[후속] LG 4개 계열사 임직원 포털 ID 유출 — 동아일보 단독으로 4사 실명(LG CNS·LG에너지솔루션·LG전자·LG화학) 확인 · 15~16일 인지 후 개보위 신고·임직원 통지 · 6일 클라우드PC 침해와 연관",
+    "pocStatus": "na",
+    "pocLabel": "동아일보 2026-12-18 00:31 단독(재계 관계자·각 사 확인 기반) · 4사가 15~16일 유출 정황 확인 후 개보위 신고, 임직원에 통지·비밀번호 변경 요청 · 4사 공식 입장문은 미확인",
+    "title": "[후속] LG 4개 계열사 임직원 포털 ID 유출…LG CNS·LG에너지솔루션·LG전자·LG화학으로 확인",
+    "summary": "동아일보가 **12월 18일 00:31** 단독으로, **LG CNS·LG에너지솔루션·LG전자·LG화학 4개 계열사**의 임직원 포털 계정 **아이디(ID) 유출 정황**이 확인됐다고 보도했다. 17일 재계에 따르면 이들 4사는 **12월 15~16일** 유출 정황을 확인했고, 인지 직후 **개인정보보호법에 따라 개인정보보호위원회에 신고**했다. 어제 19시 회차에서 'LG 4개 계열사 ID 유출 정황·개보위 신고'로 다룬 사안이 **회사 이름까지 구체화된 것**이 오늘의 새 정보이다.\n\n**경위로 지목된 것** — 이번 신고는 **12월 6일 LG CNS가 관리하는 클라우드PC가 침해된 정황**과 관련 있는 것으로 알려졌다. 같은 6일 사이버 공격 여파로 **LG에너지솔루션은 충북 오창을 비롯해 중국·폴란드 등 글로벌 공장 15곳 가동을 일시 중단**한 바 있다. 이후 조기 수습으로 전면 재가동했지만, 클라우드PC 침해에 이어 임직원 계정 유출 정황까지 나오면서 **추가 피해 범위와 당국 조사 결과**가 관심사가 됐다.\n\n**각 사 조치** — 4사는 신고와 함께 아이디가 유출된 임직원에게 사실을 통지하고, **비밀번호 변경**과 **유출 정보를 이용한 사칭 주의**를 당부했다. 구체적 유출 경로와 규모는 조사 중이며, 확인되는 대로 투명하게 공유하고 관계기관 조사에 협조하겠다는 입장을 전한 것으로 전해졌다.\n\n**아직 확인되지 않은 것** — 유출된 **아이디 건수**, 아이디 외에 비밀번호·사번 등이 함께 나갔는지, 4사의 공식 입장문, 개보위 조사 착수 여부. 아이디 단독 유출이라도 **재사용 비밀번호·사내 SSO와 결합하면 2차 침해**로 이어질 수 있어, 임직원 계정 대상 **크리덴셜 스터핑**과 사칭 메일을 함께 경계해야 한다.",
+    "pocDetail": "확인된 것: 동아일보 2026-12-18 00:31 단독 보도(네이트 재전송 00:31) — LG CNS·LG에너지솔루션·LG전자·LG화학 4사가 12월 15~16일 임직원 포털 계정 ID 유출 정황 확인, 개인정보보호법에 따라 개보위 신고, 해당 임직원 통지·비밀번호 변경·사칭 주의 당부, 12월 6일 LG CNS 클라우드PC 침해 정황과 연관, 경로·규모 조사 중. 배경: 12월 6일 공격으로 LG에너지솔루션 글로벌 공장 15곳 일시 중단 후 재가동.\n확인되지 않은 것: 유출 건수·유출 항목 상세(비밀번호 포함 여부), 4사 공식 입장문, 개보위 조사·과징금 여부, 공격자 정체·랜섬웨어 연계 여부, 백업 감염(어제 19시 회차 보도)의 최종 확인.",
+    "action": "① LG 계열사 시스템과 연동된 협력사·파트너는 **임직원 계정 사칭 메일·메신저**를 경계하고, 송신자 검증 절차를 강화한다. ② 해당 계정과 같은 비밀번호를 쓰는 외부 서비스가 있으면 즉시 변경하고 **MFA**를 켠다. ③ 사내 SSO·포털 로그에서 비정상 위치·반복 로그인 실패(크리덴셜 스터핑)를 모니터링한다. ④ 개보위 조사 결과·유출 규모가 나오면 이 항목을 갱신한다.",
+    "links": [
+      {
+        "label": "동아일보(네이트 재전송) — [단독]LG 계열사 4곳서 임직원 포털 아이디 유출",
+        "url": "https://news.nate.com/view/20261218n00290"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-golfzon-cloud-county-member-info-leak-notice",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "골프존클라우드·골프존카운티, 개인정보 유출 가능성 공지 — 12/3·12/1 비정상 접근, 이름·휴대전화·이용정보(동반자·스코어·그린피) · 골프존은 2023년 221만 명 유출로 과징금 75억원",
+    "pocStatus": "na",
+    "pocLabel": "각 사 홈페이지 공지(골프존클라우드 12/15, 골프존카운티 12/3) · 유출 '가능성' 단계로 인원 미공개 · 뉴시스·파이낸셜뉴스 2026-12-18 05:03 보도",
+    "title": "골프존클라우드·골프존카운티, 고객정보 유출 가능성 공지…이름·휴대전화·동반자·스코어까지",
+    "summary": "골프존 계열사 **골프존클라우드**와 **골프존카운티**가 잇달아 **고객 개인정보 유출 가능성**을 공지했다. 뉴시스·파이낸셜뉴스가 **12월 18일 05:03** 보도했다.\n\n**골프존클라우드** — **12월 14일 외부로부터의 비정상 접근을 인지해 차단**했고, 긴급 점검에서 **일부 고객 개인정보가 유출될 가능성**을 확인했다고 **12월 15일 홈페이지**에 공지했다. 회사는 **12월 3일** 신원 미상 공격자가 비정상 경로로 서버에 접근해 일부 고객 정보를 조회한 것으로 추정했다. 유출 가능 항목은 **이름(닉네임), 휴대전화번호, 골프장 이용 정보(이용 골프장·일시·동반자·스코어)** 다. 골프존의 자회사로 골프장 운영 디지털 전환(스마트 골프장 솔루션)을 하는 회사다.\n\n**골프존카운티** — **12월 1일** 비정상 접근을 인지해 차단하고, **12월 3일** 일부 고객 정보 유출 가능성을 공지했다. 항목은 **라운드 일자·티타임·코스 정보·동반자명·연락처·성별·프로필 이미지·그린피(금액)** 다.\n\n**왜 눈여겨볼 만한가** — 골프 플랫폼은 이름·연락처 같은 기본 정보에 더해 **방문 장소·시간·동반자**라는 **여가행적 정보**까지 갖고 있어, 유출되면 **개인의 행적과 인적 관계가 드러날 수 있다.** 게다가 골프존은 **2023년 고객 221만 명의 이름·전화번호·계좌번호가 유출**돼 **2024년 5월 개보위로부터 과징금 75억원·과태료 540만원**을 받은 이력이 있다. 회사는 사고 후 정보보호 투자를 늘려 2025년 45억원(2023년 대비 68% 증가), 전담 인력 85.5명을 뒀지만, **자회사·계열사 보안 역량으로 직결되지는 않았다**는 지적이 나온다.\n\n회사 측은 \"골프존클라우드는 자체 금액·인력으로 별도 운용되는 별개 법인이며, 별도 고객 DB와 전담 인력을 두고 있어 골프존의 투자·인력과 무관하다\"는 입장을 밝혔다.\n\n**아직 모르는 것** — 유출 **인원**, 실제 유출 확정 여부(현재는 '가능성'), 공격자 정체·랜섬웨어 연계, 개보위 신고·조사 여부.",
+    "pocDetail": "확인된 것: 골프존클라우드 홈페이지 공지(2026-12-15, 12/14 비정상 접근 인지·차단, 12/3 공격자 서버 접근 추정, 이름·휴대전화·이용정보(골프장·일시·동반자·스코어) 유출 가능), 골프존카운티 공지(2026-12-03, 12/1 인지, 라운드일자·티타임·코스·동반자명·연락처·성별·프로필 이미지·그린피). 뉴시스·파이낸셜뉴스 2026-12-18 05:03 보도. 배경: 골프존 2023년 221만 명 유출, 2024-05 개보위 과징금 75억원·과태료 540만원, 2025년 정보보호 투자 45억원·전담 85.5명.\n확인되지 않은 것: 유출 인원·확정 여부, 공격자·랜섬웨어 연계, 개보위 신고·조사, 골프존 본사 시스템과의 데이터 공유 여부(회사는 '별개' 입장).",
+    "action": "① 골프존 계열 앱·웹에서 받은 예약 확인·환불 안내 문자·링크는 **공식 도메인인지 확인**하고, 동반자 이름·티타임을 언급하는 사칭 메시지를 경계한다. ② 같은 비밀번호를 재사용한 계정은 변경하고, 골프장 예약 계정에 2차 인증이 있으면 켠다. ③ 관련 기업은 노출된 서버의 접근 로그와 조회 이력을 확인하고, 유출 인원 산정이 나오면 공지·신고 절차를 이행한다.",
+    "links": [
+      {
+        "label": "파이낸셜뉴스(뉴시스) — \"잊을만하면 또\"…골프존 계열사들 잇단 '정보유출'",
+        "url": "https://www.fnnews.com/news/202612180503077768"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-booking-com-third-party-id-verification-breach",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "Booking.com, 서드파티 신원확인 업체 침해로 고객 신분증(ID 문서) 데이터 노출 경고 · 예약 고객 대상 피싱 2차 위험 · 노출 규모 미공개",
+    "pocStatus": "na",
+    "pocLabel": "Booking.com이 고객 대상 경고문 발송 · 침해는 외부 신원확인(신분증 검증) 파트너사에서 발생 · BleepingComputer 2026-12-18 05:19 KST 보도 · 노출 인원·업체명 미공개",
+    "title": "Booking.com, 신원확인 파트너사 침해로 고객 신분증 데이터 노출 경고",
+    "summary": "**Booking.com** 이 **서드파티 신원확인(identity verification) 업체의 침해**로 고객의 **신분증 문서(ID document) 데이터**가 노출됐을 수 있다고 경고했다. BleepingComputer가 **12월 18일 05:19 KST**(미국 동부 12월 17일 오후) 보도했다.\n\n**무엇이 나갔나** — 회사가 밝힌 것은 **신분증 확인 과정에서 맡긴 신분증 문서 데이터**가 포함될 수 있다는 수준이다. 여권·신분증 사본처럼 **바꿀 수 없는 신원 정보**라 피해가 길게 남는다.\n\n**왜 위험한가** — Booking.com은 **예약 정보와 결합된 사칭**이 이미 반복적으로 문제가 된 서비스다. 신분증 데이터까지 더해지면 **'예약 재확인'·'결제 문제'를 빙자한 정교한 피싱**과 **계정 탈취**의 재료가 된다. 실제로 지난달에도 호스텔월드 예약 고객 30만 명 정보가 유출돼 왓츠앱으로 '예약 재확인'을 요구하는 사칭이 확인된 바 있다.\n\n**아직 모르는 것** — 노출된 **인원**, 해당 신원확인 업체의 **이름**, 침해 시점과 경로, Booking.com이 규제 당국에 신고했는지 여부. 회사는 \"조사 중\"이라는 입장만 밝힌 것으로 전해졌다.\n\n**국내 이용자 관점** — 해외 숙소 예약에 Booking.com을 쓰면서 **신분증 업로드**를 요청받은 적이 있다면, 예약 관련 메일·문자의 링크를 직접 누르지 말고 **앱에서 직접 예약 내역을 확인**하는 습관이 안전하다.",
+    "pocDetail": "확인된 것: BleepingComputer 2026-12-18 05:19 KST 보도 — Booking.com이 서드파티 신원확인 업체 침해로 신분증 문서 데이터를 포함한 민감 개인정보가 노출됐을 수 있다고 고객에게 경고.\n확인되지 않은 것: 노출 인원·국가 분포, 침해 업체명, 침해 시점·경로, 규제 신고 여부, 2차 피해(계정 탈취·사칭) 발생 여부.",
+    "action": "① 최근 Booking.com에서 신분증 업로드를 요청받은 이용자는 **메일·문자 링크 대신 앱·공식 사이트에서 예약 상태를 직접 확인**한다. ② '예약 재확인'·'결제 실패'를 이유로 카드 정보·인증번호를 요구하는 연락은 사칭으로 간주한다. ③ Booking.com 계정 비밀번호를 변경하고 2차 인증을 켠다.",
+    "links": [
+      {
+        "label": "BleepingComputer — Booking.com warns of third-party breach exposing ID verification data",
+        "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-candiru-zero-click-wechat-exploit",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "스파이웨어 업체 Candiru, WeChat 사용자 겨냥 제로클릭 익스플로잇 개발 정황 · 연구진 분석 · 감염에 사용자 동작 불필요 · 표적·피해 규모 미공개",
+    "pocStatus": "unknown",
+    "pocLabel": "보안 연구진 분석 결과(The Record 2026-12-17 보도) · Candiru는 이스라엘 상용 스파이웨어 벤더 · 악용 정황·표적 국가·피해 규모는 미확인",
+    "title": "Candiru, WeChat 사용자 겨냥 '제로클릭' 익스플로잇 개발 정황…연구진 분석",
+    "summary": "이스라엘 상용 스파이웨어 업체 **Candiru** 가 **WeChat(위챗) 사용자를 겨냥한 제로클릭(zero-click) 익스플로잇**을 개발한 정황이 연구진 분석으로 나왔다. The Record가 **12월 17일** 보도했다.\n\n**제로클릭이란** — 피해자가 **링크를 누르거나 파일을 열 필요 없이**, 메시지를 받거나 수신하는 것만으로 감염되는 공격 방식이다. 상용 스파이웨어 시장에서 가장 값비싼 등급으로, 표적이 **고위 공직자·기자·활동가**인 경우가 많다.\n\n**의미** — 위챗은 중국 본토와 화교권에서 광범위하게 쓰이는 메신저다. 제로클릭 익스플로잇이 실제로 쓰였다면 **앱 버전·OS 패치와 무관하게 표적이 노출**될 수 있어, 방어 측면에서는 **앱 자체의 최신 버전 유지·불필요한 계정 노출 최소화·기기 포렌식 점검** 외에 뚜렷한 대비가 어렵다.\n\n**아직 모르는 것** — 실제 익스플로잇이 **누구에게 사용됐는지**, 표적 국가·인원, Candiru의 고객이 누구인지, 위챗 측(텐센트)의 패치 여부. 연구진 분석 단계로, **실제 악용 정황은 확인되지 않았다.**\n\n**참고** — Candiru는 2021년 마이크로소프트·시민단체 조사로 이름이 알려진 이래 여러 차례 제재·차단 대상이 된 업체다.",
+    "pocDetail": "확인된 것: The Record 2026-12-17 보도 'Spyware maker Candiru developed zero-click exploit targeting WeChat users, researchers say' — 연구진이 Candiru의 위챗 제로클릭 익스플로잇 개발 정황을 분석.\n확인되지 않은 것: 표적·피해 규모·국가, 실제 악용 정황, 익스플로잇 기법·취약점 CVE, 텐센트의 대응·패치 여부, Candiru 고객사.",
+    "action": "① 고위험 표적(정책·언론·활동가) 사용자는 위챗 앱과 OS를 최신으로 유지하고, 낯선 발신자의 메시지·그룹 초대를 최소화한다. ② 고위험군 기기는 주기적으로 **모바일 포렌식 점검**(비정상 프로세스·프로파일·MDM 설치)을 한다. ③ 공식 패치·IOC가 공개되면 이 항목을 갱신한다.",
+    "links": [
+      {
+        "label": "The Record — Spyware maker Candiru developed zero-click exploit targeting WeChat users",
+        "url": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-alberta-canada-citizen-data-stolen",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "캐나다 앨버타주, 사이버 공격으로 주민 데이터 유출 확인 · 주정부 서비스 영향 · 유출 규모·항목 미공개",
+    "pocStatus": "na",
+    "pocLabel": "앨버타주 정부가 사이버 공격 피해와 주민 데이터 유출을 확인 · The Record 2026-12-17 보도 · 인원·항목·공격자 미공개",
+    "title": "캐나다 앨버타주, 사이버 공격으로 주민 데이터 유출 확인",
+    "summary": "캐나다 **앨버타주 정부**가 사이버 공격을 받아 **주민 데이터가 유출됐다**고 확인했다. The Record가 **12월 17일** 보도했다.\n\n**내용** — 주정부는 공격 사실과 함께 **주민 정보 일부가 탈취됐다**고 밝혔다. 어떤 서비스가 영향을 받았는지, 유출된 **인원과 항목**은 공개되지 않았다. 공격자 정체와 랜섬웨어 연계 여부, 몸값 요구 여부도 확인되지 않았다.\n\n**맥락** — 최근 몇 주 사이 북미 공공기관 침해가 이어지고 있다. 같은 날 미 **오마하시·더글러스카운티**가 사이버 공격으로 보건·복지 창구를 폐쇄했고, 체코 내무부는 여권·신분증 발급이 중단되는 공격을 겪었다(모두 어제 13시·19시 회차에 등재). 공공 부문이 **주민 서비스 중단과 데이터 유출을 동시에** 떠안는 패턴이 반복되고 있다.\n\n**국내 시사점** — 지방정부·공공기관은 대민 서비스(증명서·복지·세무)와 주민 DB가 한 몸으로 연결돼 있어, 한 번 뚫리면 **서비스 중단과 개인정보 유출이 함께** 발생한다. 백업 분리 보관과 대민 서비스의 **단계적 복구 계획**이 핵심이다.",
+    "pocDetail": "확인된 것: The Record 2026-12-17 보도 — 앨버타주가 사이버 공격으로 주민 데이터가 탈취됐다고 확인.\n확인되지 않은 것: 유출 인원·항목, 영향 서비스 범위, 공격자·랜섬웨어 연계, 몸값 요구, 규제 신고 여부.",
+    "action": "① 공공기관 담당자는 대민 서비스와 주민 DB의 **백업 분리 보관·복구 리허설** 상태를 점검한다. ② 외부에 노출된 원격접속(VPN·RDP)·웹서비스의 계정 정책과 MFA를 확인한다. ③ 사고 발생 시 '서비스 중단+유출' 동시 대응을 위한 공지·신고 절차를 미리 정해 둔다.",
+    "links": [
+      {
+        "label": "The Record — Canada's Alberta province says citizen data stolen during cyberattack",
+        "url": "https://therecord.media/canada-alberta-cyberattack-data"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-italian-fashion-houses-ransomware-suspected",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "이탈리아 명품 패션하우스들, 랜섬웨어 공격 의심 조사 · 럭셔리 브랜드 공급망·VIP 고객정보 노출 우려 · 공격 그룹·피해 규모 미확인",
+    "pocStatus": "unknown",
+    "pocLabel": "복수 이탈리아 명품 브랜드가 '랜섬웨어 공격 의심' 조사 중 · The Record 2026-12-17 보도 · 침해 확정·공격 그룹·유출 규모는 미확인",
+    "title": "이탈리아 명품 패션하우스들, 랜섬웨어 공격 의심…조사 착수",
+    "summary": "이탈리아 **명품 패션하우스 여러 곳**이 **랜섬웨어 공격을 의심**하고 조사에 들어갔다. The Record가 **12월 17일** 보도했다.\n\n**내용** — 복수 브랜드가 공격 정황을 인지하고 조사 중이라는 수준으로, **어느 브랜드인지·유출 규모·공격 그룹**은 공개되지 않았다. 업계·규제 당국 확인도 아직 없다.\n\n**왜 눈여겨볼 만한가** — 럭셔리 패션은 **VIP 고객 정보·미공개 컬렉션·공급망 일정**을 다룬다. 랜섬웨어가 유통·생산 라인을 멈추면 매출 손실이 크고, 고객 명단은 그 자체로 고가 표적 정보가 된다. 최근 몇 달간 유통·럭셔리 업종 침해가 잇따랐다(같은 날 미 보험사 메트라이프, 12월 초 호주 울워스 등).\n\n**아직 모르는 것** — 실제 침해·암호화 여부, 유출 데이터 항목, 공격 그룹과 몸값 요구, 이탈리아 당국(개인정보보호청 Garante) 조사 여부.",
+    "pocDetail": "확인된 것: The Record 2026-12-17 보도 'Italian luxury fashion houses investigating suspected ransomware attacks'.\n확인되지 않은 것: 피해 브랜드명, 침해 확정 여부, 유출 규모·항목, 공격 그룹·몸값 요구, 규제 당국 조사 여부.",
+    "action": "① 럭셔리·유통 업종 협력사는 공급망 계정·EDI 연동의 접근 권한과 MFA를 재점검한다. ② VIP 고객 명단·미공개 상품 정보의 접근 로그를 확인한다. ③ 랜섬웨어 대비 **오프라인 백업·복구 시간 목표(RTO)** 를 재확인하고, 유통 라인 수동 대체 절차를 문서화한다.",
+    "links": [
+      {
+        "label": "The Record — Italian luxury fashion houses investigating suspected ransomware attacks",
+        "url": "https://therecord.media/italy-fashion-ransomware-cyberattacks"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-onamae-conoha-progress-20-percent-php-maintenance-followup",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[후속] お名前.com·ConoHa WING, 12/18 06:00 JST에도 재개 진행률 20% 정체 · 전 서버 완료 시점 미정 · 17일 22:00부터 PHP 취약점 대응 긴급 점검으로 서버별 수 분~수십 분 중단",
+    "pocStatus": "na",
+    "pocLabel": "GMO 인터넷 공식 공지(2026-12-18 06:00 JST 시점) · 2:00·22:00 보고와 동일한 20% · 다음 보고 12/18 10:00 JST · 일부 고객 서버 데이터 제3자 열람 가능성(12/16 공지) 유지",
+    "title": "[후속] お名前.com·ConoHa WING 재개 진행률 20%에서 정체…PHP 취약점 대응 긴급 점검까지 겹쳐",
+    "summary": "GMO 인터넷이 **12월 18일 06:00 JST 시점**의 **お名前.com 레نتال서버·ConoHa WING** 복구 상황을 공지했다. **웹 표시 재개 진행률은 20%** 로, 전날 **18:00·22:00, 이날 02:00 보고와 같은 수치**다. 즉 **8시간 넘게 진행률이 멈춰 있다.** 전 서버 재개 완료 시점은 여전히 \"목표가 서면 알리겠다\"는 상태이고, 다음 정기 보고는 **12월 18일 10:00 JST**다.\n\n**겹친 변수** — GMO는 **12월 17일 22:00부터 PHP 취약점(12/17 공개된 mod_php critical RCE 2건) 대응을 위한 긴급 유지보수**를 별도로 진행 중이다. 이 시간대에는 **수용 호스트별로 수 분~수십 분 서비스 불가**가 발생한다. 복구가 끝나지 않은 상태에서 보안 패치 작업이 겹쳐 **재개 속도에 영향**을 줄 수 있는 국면이다.\n\n**복구 방식** — 영향받은 서버 환경은 쓰지 않고 **새로 구축한 환경에 데이터를 복원**한다. 복원 기준 시점은 **불법 접근을 탐지한 12월 12일 19:50 이전** 최신 백업이다. 그래서 재개 후 **12일 이후 사이트 변경분은 사라질 수 있다.**\n\n**확인된 피해 범위** — 회원 정보(주소·이름 등)와 메일 서버 침해 흔적은 확인되지 않았고, 카드 정보는 보관하지 않는다. 다만 **12월 16일 공지에서 일부 고객 서버에 저장된 데이터가 제3자에게 열람됐을 가능성**을 밝혔고, 원인·영향 범위는 여전히 조사 중이다.\n\n**이용자 조치** — 재개 후 **FTP·SSH·DB·WordPress 비밀번호 변경**, SSH 계정 재생성, 컨트롤패널 2차 인증 설정이 권고된다. 사이트 표시 오류도 일부 보고되고 있다.",
+    "pocDetail": "확인된 것: GMO 인터넷 공식 공지 2026-12-18 06:00 JST(진행률 20%, 12/17 08:00부터 순차 재개, 완료 시점 미정, 재개 후 일부 사이트 표시 오류 대응 중, 다음 보고 12/18 10:00 JST), 02:00·12/17 22:00 보고도 20%, 14:00은 10%. 12/17 22:00부터 PHP 취약점 대응 긴급 유지보수(호스트별 수 분~수십 분 중단). 12/12 19:50 이전 백업으로 새 환경에 복원, 회원정보·메일서버 침해 흔적 없음, 카드정보 미보관, 12/16 '일부 고객 서버 데이터 제3자 열람 가능성' 공지.\n확인되지 않은 것: 전체 완료 예상 시점, 열람 가능성 데이터의 실제 범위·확정 여부, 침입 경로, 국내 이용자 영향 규모.",
+    "action": "① 재개 알림을 받은 사이트는 **12월 12일 이후 변경분이 반영됐는지** 확인하고, 필요하면 다시 배포한다. ② FTP·SSH·DB·WordPress **비밀번호를 모두 변경**하고 SSH 계정은 재생성, 컨트롤패널 2차 인증을 켠다. ③ PHP 취약점 대응 점검 시간대(호스트별 수 분~수십 분)를 피해 작업 일정을 잡고, 웹셸·비인가 파일 흔적을 점검한다.",
+    "links": [
+      {
+        "label": "GMO 인터넷 — 재개 상황 정기 보고(12/18 06:00 JST)",
+        "url": "https://internet.gmo/info/news/6"
+      },
+      {
+        "label": "お名前.com — 레ンタルサーバー 재개 안내",
+        "url": "https://www.onamae.com/news/article/11718/"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-vanda-vortex-deadline-pending-followup",
+    "category": "global",
+    "severity": "low",
+    "severityLabel": "[추적] Vanda Pharmaceuticals(Vortex) — 마감 12/18 01:23 UTC는 아직 미도래(한국시간 10:23) · 리크사이트 게시 전 상태 · 회사·언론 확인 없음 → 보류 유지",
+    "pocStatus": "unknown",
+    "pocLabel": "Vortex 리크사이트 2026-12-16 03:15 UTC 등재, 마감 2026-12-18 01:23:01 UTC · 12/18 07:00 KST 현재 게시 전(Release unconfirmed) · 회사 공식 입장·주요 매체 보도 없음",
+    "title": "[추적] Vanda Pharmaceuticals, Vortex 마감(한국시간 10:23) 아직 지나지 않아…게시 전 상태 유지",
+    "summary": "어제 파일에서 추적 항목으로 올린 **Vanda Pharmaceuticals**(미국 상장 제약사) 건은 **아직 결론이 나지 않았다.** Vortex 랜섬웨어 그룹이 **12월 16일 03:15 UTC** 리크사이트에 회사를 올리고 **12월 18일 01:23:01 UTC** 를 데이터 공개 마감으로 걸었는데, 이 시각은 **한국시간 12월 18일 10:23** 으로 **지금(07:00 KST) 기준 아직 도래하지 않았다.**\n\n**현재 상태** — 리크사이트 항목은 **게시 전(Release unconfirmed)** 이며, 데이터 용량·파일 목록은 애초에 표기되지 않았다. **회사(Vanda)의 공식 성명은 없고, 주요 매체 보도도 확인되지 않았다.** 즉 **공격자 주장만 있는 미확인 단계**다.\n\n**판단 기준** — 리크사이트 등재만으로 침해가 확정되지는 않는다. 마감이 지난 뒤에도 ① 실제 데이터가 게시됐는지 ② 회사가 공식 확인·부인하는지 ③ 1차 매체 보도가 나오는지를 순서로 확인해, 셋 중 최소 하나가 확인될 때 등재하는 것이 이 대시보드의 원칙이다.\n\n**다음 확인** — **12월 18일 10시 회차**에서 마감 이후 실제 게시 여부를 재확인한다.",
+    "pocDetail": "확인된 것: Vortex 리크사이트 등재 2026-12-16 03:15 UTC, 마감 2026-12-18 01:23:01 UTC(한국시간 10:23), 데이터 용량·항목 미표기, Release unconfirmed 상태, 회사 공식 성명·주요 매체 보도 부재(Skylance·Prompt IT Intel·DeXpose·OffSet7 등 집계 사이트 교차 확인).\n확인되지 않은 것: 마감 후 실제 게시 여부, 침해 확정 여부, 유출 데이터 범위, 회사 대응.",
+    "action": "① 국내 제약·바이오 협력사 중 Vanda와 거래가 있으면 공급망 계정·메일 보안을 점검한다. ② 10시 회차에서 마감 이후 게시 여부·회사 입장을 재확인하고, 확인되면 이 항목을 격상해 갱신한다.",
+    "links": [
+      {
+        "label": "Skylance — Vanda Pharmaceuticals: Vortex Ransomware Group Claims Attack (Unconfirmed)",
+        "url": "https://skylancesecurity.com/briefings/global-2026-12-16-vanda-pharma-ransomware"
+      },
+      {
+        "label": "cybercrime.works — Vanda Pharmaceuticals (vortex) 리크사이트 추적",
+        "url": "https://cybercrime.works/leaks/c7e766b7-564c-4480-9f41-1197acd249df"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-eset-randreaper-uefi-wiper-analysis",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "ESET, Rust UEFI 와이퍼 'RandReaper' 상세 분석 — 이스라엘 기업 파괴 공격(2026년 3월) · 가짜 CHKDSK 화면으로 위장 · 서명 안 돼 Secure Boot가 차단 · 설치 프로그램 결함으로 수동 배포",
+    "pocStatus": "na",
+    "pocLabel": "ESET이 5월 APT 리포트에서 언급했던 공격을 12월 상세 분석으로 공개 · 실제 사용 확인(2026년 3월 이스라엘 기업) · 공개 도구·재사용 정황 미확인",
+    "title": "ESET, 파괴형 UEFI 와이퍼 'RandReaper' 분석…CHKDSK 화면 위장해 드라이브 덮어써",
+    "summary": "ESET이 **2026년 3월 이스라엘 기업을 겨냥한 파괴 공격**에 쓰인 **Rust 기반 UEFI 와이퍼 'RandReaper'** 의 상세 기술 분석을 공개했다. 12월 17일 BleepingComputer가 보도했다.\n\n**구성** — Windows 설치 프로그램 **`Outlook_Installer.exe`** 와 악성 UEFI 애플리케이션 **`uefi_eraser.efi`** 로 이뤄진다. 펌웨어 종류에 따라 지우는 방식이 다르다.\n- **레거시 BIOS**: 주 디스크를 지우고 **MBR을 파괴 안내 문구를 띄우는 코드로 교체**한다.\n- **UEFI**: **정상 부트로더를 교체**해 **Windows가 뜨기 전에** 와이퍼가 실행되게 한다.\n\n**덮어쓰기 방식** — UEFI 구성요소는 CPU의 **RDRAND 명령**으로 난수를 만들어 **고정·이동식 저장장치를 덮어쓴다.** RDRAND를 지원하지 않는 CPU에서는 지우지 않는다.\n\n**위장** — 덮어쓰는 동안 **진짜 Windows 디스크 검사(CHKDSK)처럼 보이는 가짜 화면**을 띄운다. 또 설치 여부와 무관하게 **히브리어 배경화면**으로 바꿔 \"우리는 너를 죽일 생각이 없다. 통지가 있을 때까지 출입 금지\"라는 문구를 띄운다.\n\n**실제 동작의 한계** — ESET은 설치 프로그램의 **파일 핸들 처리 오류로 EFI 시스템 파티션을 찾지 못해 UEFI 와이퍼 설치가 실패**했고, 공격자들이 이를 인지하고 **수동으로 배포**하려 한 흔적(C: 루트·바탕화면·문서 폴더의 단독 사본)을 확인했다. 또한 **서명되지 않은 바이너리**라 **UEFI Secure Boot가 실행을 막았고**, 공격자들이 Secure Boot 우회에 취약점을 쓴 정황도 발견되지 않았다.\n\n**방어** — **Secure Boot 활성화**, **펌웨어 업데이트**, **지원 종료 하드웨어 교체**, **부트체인·EFI 시스템 파티션 변경 모니터링**이 권고된다. 초기 침투 경로는 확인되지 않았다.",
+    "pocDetail": "확인된 것: ESET 기술 분석·BleepingComputer 2026-12-17 보도 — 2026년 3월 이스라엘 기업 공격에 사용된 Rust UEFI 와이퍼 RandReaper, Outlook_Installer.exe + uefi_eraser.efi, BIOS는 MBR 교체·UEFI는 부트로더 교체, RDRAND로 고정·이동식 드라이브 덮어쓰기, 가짜 CHKDSK 화면·히브리어 배경화면, 설치 프로그램 파일 핸들 결함으로 ESP 탐색 실패 후 수동 배포 정황, 미서명으로 Secure Boot 차단, Secure Boot 우회 취약점 사용 정황 없음, 초기 침투 경로 미상.\n확인되지 않은 것: 공격자 정체, 국내 유사 사례, 동일 도구의 재사용·유포 여부.",
+    "action": "① 엔드포인트에서 **Secure Boot 활성화** 상태를 점검하고, 펌웨어·부트 매니저를 최신으로 올린다. ② **EFI 시스템 파티션·부트로더 변경**과 `uefi_eraser.efi`·`Outlook_Installer.exe` 유사 파일명을 모니터링·검색한다. ③ 파괴 공격 대비 **오프라인 백업**(부팅과 분리된 매체)을 유지하고, BIOS/UEFI 펌웨어 쓰기 보호·관리자 암호를 설정한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — RandReaper UEFI data wiper poses as Windows CHKDSK",
+        "url": "https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/"
+      },
+      {
+        "label": "ESET — RandReaper UEFI wiper targets Israeli company",
+        "url": "https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-eu-tiktok-dsa-fine-ftc-google-gemini",
+    "category": "global",
+    "severity": "low",
+    "severityLabel": "EU 집행위, 틱톡에 DSA 위반 €19.1억(약 2조8,700억원) 과징금 · FTC는 아동용 Gemini COPPA 위반으로 구글에 10억 달러 합의 추진 · 규제·과징금 동향",
+    "pocStatus": "na",
+    "pocLabel": "EU 집행위 2026-12-17 발표(기록적 DSA 과징금) · FTC-구글 10억 달러 합의 추진 보도 · 보안 취약점 사안 아님(규제 동향)",
+    "title": "EU, 틱톡에 €19.1억 DSA 과징금…FTC는 구글 '아동용 Gemini'로 10억 달러 합의 추진",
+    "summary": "플랫폼 규제 과징금이 같은 날 잇따라 나왔다. 보안 취약점 사안은 아니지만 **플랫폼 거버넌스·아동 보호 규제의 방향**을 보여줘 함께 정리한다.\n\n**EU 집행위 → 틱톡: €19.1억(약 2조8,700억원)** — EU **디지털서비스법(DSA)** 위반으로 **역대 최대 규모** 과징금이다. 이유는 **중독적(addictive) 설계가 이용자 복지에 미치는 영향에 제대로 대응하지 않았다**는 점이다. 12월 17일 발표됐다.\n\n**FTC → 구글: 10억 달러 합의 추진** — 미국 연방거래위원회가 **아동용 Gemini** 가 **아동 온라인 개인정보보호법(COPPA)** 과 FTC법을 위반했다며 **10억 달러 규모 합의**를 추진 중이다. 같은 날 보도됐다.\n\n**국내 시사점** — 플랫폼의 **설계·알고리즘·미성년자 보호**가 과징금의 직접 사유가 되는 흐름이 굳어지고 있다. 보안 조직 입장에서는 **개인정보 최소 수집·아동 계정 보호·연령 확인 절차**가 규제 리스크 관리 항목으로 함께 올라온다는 뜻이다.",
+    "pocDetail": "확인된 것: EU 집행위가 틱톡에 DSA 위반으로 €1.91억 유로(약 20억 달러) 과징금 부과(2026-12-17, 중독적 설계 대응 미흡) — BleepingComputer·The Record 보도. FTC가 아동용 Gemini의 COPPA·FTC법 위반으로 구글에 10억 달러 합의 추진 — BleepingComputer·The Record 보도.\n확인되지 않은 것: 항소·최종 확정 여부, 국내 사업자에 대한 적용 범위.",
+    "action": "① 플랫폼 서비스 기획·운영 시 **미성년자 계정·연령 확인·개인정보 최소 수집** 요건을 규제 체크리스트에 넣는다. ② DSA·COPPA 대응 문서(설계 영향 평가)를 최신화한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — EU fines TikTok record €1.91B over addictive design",
+        "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/"
+      },
+      {
+        "label": "The Record — Google agrees to $1 billion fine for requiring AI search for children",
+        "url": "https://therecord.media/google-ai-overview-ftc"
+      }
+    ],
+    "date": "2026-12-18"
+  }
+]
