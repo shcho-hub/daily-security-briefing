@@ -406,13 +406,13 @@
     "id": "2026-12-18-vanda-vortex-deadline-pending-followup",
     "category": "global",
     "severity": "low",
-    "severityLabel": "[추적] Vanda Pharmaceuticals(Vortex) — 마감 후 19시 회차(18:50) 확인도 '게시 미확인' · 회사·언론 확인 없음 → 등재 보류 유지 · Vortex, 12/18 TeamInc·Caliburn 추가 등재(별개)",
+    "severityLabel": "[추적] Vanda Pharmaceuticals(Vortex) — 마감 후 22시 회차(21:50) 확인도 '게시 미확인' · 회사·언론 확인 없음 → 등재 보류 유지 · Vortex, 12/18 TeamInc·Caliburn 추가 등재(별개)",
     "pocStatus": "unknown",
-    "pocLabel": "Vortex 리크사이트 2026-12-16 03:15 UTC 등재, 마감 2026-12-18 01:23:01 UTC(한국시간 10:23) · 마감 후·16시·19시 회차 확인에도 Publication Status 'Release unconfirmed' · 회사 공식 입장·주요 매체 보도 없음 · Vortex가 12/18 TeamInc·Caliburn을 새로 등재(별개, 미확인)",
-    "title": "[추적] Vanda Pharmaceuticals, Vortex 마감 후 19시 회차 확인도 '게시 미확인'…회사 입장·보도 없음",
-    "summary": "어제 파일에서 추적 항목으로 올린 **Vanda Pharmaceuticals**(미국 상장 제약사) 건은 **마감이 지났는데도 결론이 나지 않았다.** Vortex 랜섬웨어 그룹이 **12월 16일 03:15 UTC** 리크사이트에 회사를 올리고 **12월 18일 01:23:01 UTC**(한국시간 10:23)를 공개 마감으로 걸었고, 마감 시각이 지난 뒤 확인한 리크사이트 추적 정보에서도 상태는 여전히 **‘게시 미확인(Release unconfirmed)’** 이다. **회사(Vanda)의 공식 성명도, 주요 매체의 확인 보도도 없다.** 공격자 주장만 있는 미확인 단계가 이어지고 있다.\n\n**현재 상태** — 리크사이트 항목은 마감 뒤에도 **게시 전(Release unconfirmed)** 이고, 데이터 용량·파일 목록은 애초에 표기되지 않았다. Vortex가 마감 시각을 나중에 바꿔 표기했다는 추적기록(등재 12/16 01:28 UTC 관측 vs 12/18 01:31 UTC '2026-12-18T01:23:01Z' 표기)도 있어, 마감일 자체도 공격자 주장으로만 확인된다.\n\n**판단 기준** — 리크사이트 등재만으로 침해가 확정되지는 않는다. 마감이 지난 뒤에도 ① 실제 데이터가 게시됐는지 ② 회사가 공식 확인·부인하는지 ③ 1차 매체 보도가 나오는지를 순서로 확인해, 셋 중 최소 하나가 확인될 때 등재하는 것이 이 대시보드의 원칙이다.\n\n**다음 확인** — **12월 18일 16시 회차**에서 게시 여부와 회사 입장을 다시 확인한다. 셋 중 하나가 확인되면 격상해 등재한다.\n\n**연쇄 등재** — 같은 Vortex 그룹이 임상시험수탁기관(CRO) **ClinChoice**도 **같은 마감(2026-12-18 01:23:01 UTC)** 으로 등재한 것이 확인됐다. 제약사와 임상시험 수행기관이 함께 올라온 형태로, 제약·의료 공급망을 겨냥한 연쇄 등재인지 여부는 아직 판단할 수 없다(둘 다 조직의 단독 주장).\n\n**16시 회차 재확인(15:50)** — 여전히 리크사이트 상태는 **'게시 미확인(Release unconfirmed)'** 이고 회사 성명·주요 매체 보도는 없다. 같은 Vortex가 12월 18일 **TeamInc·Caliburn**을 새로 등재했으나 Vanda와 별개 사안이며, Vanda·ClinChoice에 대한 추가 정보는 확인되지 않았다. 다음 확인은 **19시 회차**다.\n\n**19시 회차 재확인(18:50)** — 여전히 리크사이트 상태는 **'게시 미확인(Release unconfirmed)'** 이고, Vanda의 공식 성명·주요 매체 보도도 없다. Vortex 리크사이트는 계속 온라인이며 12월 18일 TeamInc·Caliburn을 추가 등재했으나 Vanda·ClinChoice와는 별개다. 다음 확인은 **22시 회차**다.",
-    "pocDetail": "확인된 것: Vortex 리크사이트 등재 2026-12-16 03:15 UTC, 마감 2026-12-18 01:23:01 UTC(한국시간 10:23), 데이터 용량·항목 미표기, 마감 후에도 Publication Status 'Release unconfirmed'(cybercrime.works 추적, 12/18 01:31 UTC 갱신), 회사 공식 성명·주요 매체 보도 부재, 같은 그룹이 ClinChoice에 동일 마감 부여(2026-12-16 등재).\n확인되지 않은 것: 마감 후 실제 게시 여부, 침해 확정 여부, 유출 데이터 범위, 회사 대응, ClinChoice 건의 진위와 피해 범위.",
-    "action": "① 국내 제약·바이오·임상시험(CRO) 협력사 중 Vanda·ClinChoice와 거래가 있으면 공급망 계정·메일 보안과 협력사 접속 권한을 점검한다. ② 22시 회차에서 게시 여부·회사 입장을 재확인하고, 확인되면 이 항목을 격상해 갱신한다.",
+    "pocLabel": "Vortex 리크사이트 2026-12-16 03:15 UTC 등재, 마감 2026-12-18 01:23:01 UTC(한국시간 10:23) · 마감 후·16시·19시·22시 회차 확인에도 Publication Status 'Release unconfirmed' · 회사 공식 입장·주요 매체 보도 없음 · Vortex 최신 게시물은 12/18 07:11 UTC TeamInc·Caliburn(별개, 미확인)",
+    "title": "[추적] Vanda Pharmaceuticals, Vortex 마감 후 22시 회차까지 '게시 미확인'…회사 입장·보도 없음",
+    "summary": "어제 파일에서 추적 항목으로 올린 **Vanda Pharmaceuticals**(미국 상장 제약사) 건은 **마감이 지났는데도 결론이 나지 않았다.** Vortex 랜섬웨어 그룹이 **12월 16일 03:15 UTC** 리크사이트에 회사를 올리고 **12월 18일 01:23:01 UTC**(한국시간 10:23)를 공개 마감으로 걸었고, 마감 시각이 지난 뒤 확인한 리크사이트 추적 정보에서도 상태는 여전히 **‘게시 미확인(Release unconfirmed)’** 이다. **회사(Vanda)의 공식 성명도, 주요 매체의 확인 보도도 없다.** 공격자 주장만 있는 미확인 단계가 이어지고 있다.\n\n**현재 상태** — 리크사이트 항목은 마감 뒤에도 **게시 전(Release unconfirmed)** 이고, 데이터 용량·파일 목록은 애초에 표기되지 않았다. Vortex가 마감 시각을 나중에 바꿔 표기했다는 추적기록(등재 12/16 01:28 UTC 관측 vs 12/18 01:31 UTC '2026-12-18T01:23:01Z' 표기)도 있어, 마감일 자체도 공격자 주장으로만 확인된다.\n\n**판단 기준** — 리크사이트 등재만으로 침해가 확정되지는 않는다. 마감이 지난 뒤에도 ① 실제 데이터가 게시됐는지 ② 회사가 공식 확인·부인하는지 ③ 1차 매체 보도가 나오는지를 순서로 확인해, 셋 중 최소 하나가 확인될 때 등재하는 것이 이 대시보드의 원칙이다.\n\n**다음 확인** — **12월 18일 16시 회차**에서 게시 여부와 회사 입장을 다시 확인한다. 셋 중 하나가 확인되면 격상해 등재한다.\n\n**연쇄 등재** — 같은 Vortex 그룹이 임상시험수탁기관(CRO) **ClinChoice**도 **같은 마감(2026-12-18 01:23:01 UTC)** 으로 등재한 것이 확인됐다. 제약사와 임상시험 수행기관이 함께 올라온 형태로, 제약·의료 공급망을 겨냥한 연쇄 등재인지 여부는 아직 판단할 수 없다(둘 다 조직의 단독 주장).\n\n**16시 회차 재확인(15:50)** — 여전히 리크사이트 상태는 **'게시 미확인(Release unconfirmed)'** 이고 회사 성명·주요 매체 보도는 없다. 같은 Vortex가 12월 18일 **TeamInc·Caliburn**을 새로 등재했으나 Vanda와 별개 사안이며, Vanda·ClinChoice에 대한 추가 정보는 확인되지 않았다. 다음 확인은 **19시 회차**다.\n\n**19시 회차 재확인(18:50)** — 여전히 리크사이트 상태는 **'게시 미확인(Release unconfirmed)'** 이고, Vanda의 공식 성명·주요 매체 보도도 없다. Vortex 리크사이트는 계속 온라인이며 12월 18일 TeamInc·Caliburn을 추가 등재했으나 Vanda·ClinChoice와는 별개다. **22시 회차 재확인(21:50)** — 리크사이트 추적상 마감 뒤에도 게시물은 올라오지 않았고, RansomLook 기준 Vortex 리크사이트의 최신 게시물은 12월 18일 07:11 UTC의 TeamInc·Caliburn(별개)이다. Vanda·ClinChoice 데이터 게시는 확인되지 않으며 회사 성명·주요 매체 보도도 없다. 마감 시각은 이미 지났으므로 다음 확인은 **12월 19일 07시 회차**다.",
+    "pocDetail": "확인된 것: Vortex 리크사이트 등재 2026-12-16 03:15 UTC, 마감 2026-12-18 01:23:01 UTC(한국시간 10:23), 데이터 용량·항목 미표기, 마감 후에도 Publication Status 'Release unconfirmed'(cybercrime.works 추적, 12/18 01:31 UTC 갱신), 회사 공식 성명·주요 매체 보도 부재, 같은 그룹이 ClinChoice에 동일 마감 부여(2026-12-16 등재).\n확인되지 않은 것: 마감 후 실제 게시 여부, 침해 확정 여부, 유출 데이터 범위, 회사 대응, ClinChoice 건의 진위와 피해 범위.\n22시 회차(21:50) 재확인: 게시 미확인 유지, RansomLook 기준 Vortex 최신 게시물 2026-12-18 07:11 UTC TeamInc·Caliburn(별개), Vanda·ClinChoice 게시물 없음, 회사 공식 성명·주요 매체 보도 없음.",
+    "action": "① 국내 제약·바이오·임상시험(CRO) 협력사 중 Vanda·ClinChoice와 거래가 있으면 공급망 계정·메일 보안과 협력사 접속 권한을 점검한다. ② 12월 19일 07시 회차에서 게시 여부·회사 입장을 재확인하고, 확인되면 이 항목을 격상해 갱신한다.",
     "links": [
       {
         "label": "Skylance — Vanda Pharmaceuticals: Vortex Ransomware Group Claims Attack (Unconfirmed)",
@@ -421,6 +421,14 @@
       {
         "label": "cybercrime.works — Vanda Pharmaceuticals (vortex) 리크사이트 추적",
         "url": "https://cybercrime.works/leaks/c7e766b7-564c-4480-9f41-1197acd249df"
+      },
+      {
+        "label": "Ransomware.live — Vanda Pharmaceuticals (Vortex)",
+        "url": "https://www.ransomware.live/id/VmFuZGEgUGhhcm1hY2V1dGljYWxzQFZvcnRleA"
+      },
+      {
+        "label": "RansomLook — Vortex 그룹 리크사이트 게시물 목록",
+        "url": "https://www.ransomlook.io/group/vortex"
       }
     ],
     "date": "2026-12-18"
@@ -506,8 +514,8 @@
     "pocStatus": "na",
     "pocLabel": "유출 사이트 주장 + 회사 침해 확인 · 유출 데이터 범위·샘플 진위는 미확인(로이터가 인증 실패)",
     "title": "프랑스 사모펀드 아르디앙, '중대 사이버 사고' 확인…화이트아머 581GB 고객 CRM 탈취 주장",
-    "summary": "프랑스 대형 사모펀드 운용사 **아르디앙(Ardian)** 이 **2026년 12월 17일(현지)** 자사 내부 시스템 일부에 영향을 준 **'중대한 사이버 보안 사고'** 에 대응 중이라고 공식 확인했다. 로이터·블룸버그·AFP가 보도했다.\n\n**공격자 주장(미확인)** — 갈취 조직 **화이트아머(WhiteArmor)** 가 12월 16일 유출 사이트에 아르디앙을 등재하고, **마이크로소프트 Dynamics 365 CRM 전체(개발·테스트·운영 13개 환경, 총 581GB)** 를 보유했다고 주장했다.\n- 투자자 연락처 **135,934건**, 이메일 **232,518건**, **KYC(고객확인) 기록**, 펀드 출자 약정·공동투자 제안, 포트폴리오 기업 데이터를 포함한다고 한다.\n- **비트코인 1,000만 달러** 몸값을 요구하고, **2027년 1월 5일** 데이터 공개 카운트다운을 걸었다.\n\n**회사 확인 범위** — 아르디앙은 \"내부 시스템 일부에 영향을 준 중대한 사이버 사고에 대응 중이며, 투자자·파트너 데이터 보호가 최우선\"이라며 \"즉시 필요한 조치를 취했고 관계 당국과 연락하고 있다\"고 밝혔다. **투자자 포털 '트러스트뷰(Trustview)'는 추후 공지까지 접속 중단**, 홈페이지에는 회사를 사칭한 사기 메시지에 주의하라는 경고를 올렸다. 다만 **유출 데이터의 종류·규모, 침입 경로, 침해 시점은 밝히지 않았고 화이트아머 지목이나 몸값 요구도 확인·부인하지 않았다.** 로이터는 조직이 공개한 샘플의 진위를 확인하지 못했고, 파리 검찰청과 프랑스 개인정보 감독기구(CNIL)는 즉시 답변하지 않았다.\n\n**규모** — 아르디앙은 **2,000억 달러**를 운용·자문하고 임직원 1,100여 명, 22개 사무소를 둔 프랑스 최대 대체투자 운용사 중 하나다. 사모펀드의 CRM·KYC 자료는 어떤 기관이 어느 펀드에 얼마를 약정했는지, 실무자가 누구인지를 그대로 드러내는 데이터라 유출 시 투자자 대상 표적 피싱·사칭 위험이 크다.\n\n**맥락** — 최근 몇 주 사이 금융권 침해가 잇따르는 가운데 나온 사안으로, 로이터는 AI 도구가 취약점 탐색과 공격 속도를 높이면서 금융기관 피해가 넓어지고 있다는 분석과 함께 전했다.",
-    "pocDetail": "확인된 것: 아르디앙의 공식 성명(로이터·블룸버그·AFP 보도, 2026-12-17) — 내부 시스템 일부 침해, 즉시 조치·당국 통보, 트러스트뷰 접속 중단, 사칭 메시지 주의 경고. 화이트아머의 유출 사이트 등재 사실(12/16)과 주장 수치 581GB·13개 환경·연락처 135,934건·이메일 232,518건·KYC·1,000만 달러·2027-01-05 공개 예고는 조직의 단독 주장.\n확인되지 않은 것: 실제 탈취 파일의 존재·내용(로이터가 샘플 진위 확인 실패), 침입 경로, 침해 시점, 국내 투자자·기관 영향, 국내 유포 정황.",
+    "summary": "프랑스 대형 사모펀드 운용사 **아르디앙(Ardian)** 이 **2026년 12월 17일(현지)** 자사 내부 시스템 일부에 영향을 준 **'중대한 사이버 보안 사고'** 에 대응 중이라고 공식 확인했다. 로이터·블룸버그·AFP가 보도했다.\n\n**공격자 주장(미확인)** — 갈취 조직 **화이트아머(WhiteArmor)** 가 12월 16일 유출 사이트에 아르디앙을 등재하고, **마이크로소프트 Dynamics 365 CRM 전체(개발·테스트·운영 13개 환경, 총 581GB)** 를 보유했다고 주장했다.\n- 투자자 연락처 **135,934건**, 이메일 **232,518건**, **KYC(고객확인) 기록**, 펀드 출자 약정·공동투자 제안, 포트폴리오 기업 데이터를 포함한다고 한다.\n- **비트코인 1,000만 달러** 몸값을 요구하고, **2027년 1월 5일** 데이터 공개 카운트다운을 걸었다.\n\n**회사 확인 범위** — 아르디앙은 \"내부 시스템 일부에 영향을 준 중대한 사이버 사고에 대응 중이며, 투자자·파트너 데이터 보호가 최우선\"이라며 \"즉시 필요한 조치를 취했고 관계 당국과 연락하고 있다\"고 밝혔다. **투자자 포털 '트러스트뷰(Trustview)'는 추후 공지까지 접속 중단**, 홈페이지에는 회사를 사칭한 사기 메시지에 주의하라는 경고를 올렸다. 다만 **유출 데이터의 종류·규모, 침입 경로, 침해 시점은 밝히지 않았고 화이트아머 지목이나 몸값 요구도 확인·부인하지 않았다.** 로이터는 조직이 공개한 샘플의 진위를 확인하지 못했고, 파리 검찰청과 프랑스 개인정보 감독기구(CNIL)는 즉시 답변하지 않았다.\n\n**규모** — 아르디앙은 **2,000억 달러**를 운용·자문하고 임직원 1,100여 명, 22개 사무소를 둔 프랑스 최대 대체투자 운용사 중 하나다. 사모펀드의 CRM·KYC 자료는 어떤 기관이 어느 펀드에 얼마를 약정했는지, 실무자가 누구인지를 그대로 드러내는 데이터라 유출 시 투자자 대상 표적 피싱·사칭 위험이 크다.\n\n**맥락** — 최근 몇 주 사이 금융권 침해가 잇따르는 가운데 나온 사안으로, 로이터는 AI 도구가 취약점 탐색과 공격 속도를 높이면서 금융기관 피해가 넓어지고 있다는 분석과 함께 전했다.\n\n**22시 회차 후속(12/18 19:38 KST)** — 화이트아머가 **12월 18일 10:38 UTC(19:38 KST)** 리크사이트에 '최근 CloudSEK 기사에 대한 입장(Response regarding the recent CloudSEK article)'이라는 게시물을 올렸다. 12월 17일 CloudSEK가 분석한 자사 제휴 패널의 랜섬웨어 빌드에 대해 \"유출 사이트(DLS)의 어느 피해자에게도, 누구에게도 사용된 적이 없다\", \"버그투성이라 개발자가 패치할 생각이 없고 우리도 신경 쓰지 않는다\", \"우리는 암호화는 하지 않고 데이터 갈취만 하는 모델\"이라고 주장했다. 이 게시물은 피해자 등재가 아닌 **성명 게시물**이며, 추적기는 화이트아머의 다른 최근 등재 피해자로 아르디앙 외에 **미디어(Midea)·스포키오(Spokeo)·클릭버스(Clickbus)·엑슨모빌(ExxonMobil)** 등을 나열하지만 별도 확인은 없다. 아르디앙 데이터의 진위·침해 경로·규모는 여전히 미확인이다.",
+    "pocDetail": "확인된 것: 아르디앙의 공식 성명(로이터·블룸버그·AFP 보도, 2026-12-17) — 내부 시스템 일부 침해, 즉시 조치·당국 통보, 트러스트뷰 접속 중단, 사칭 메시지 주의 경고. 화이트아머의 유출 사이트 등재 사실(12/16)과 주장 수치 581GB·13개 환경·연락처 135,934건·이메일 232,518건·KYC·1,000만 달러·2027-01-05 공개 예고는 조직의 단독 주장.\n확인되지 않은 것: 실제 탈취 파일의 존재·내용(로이터가 샘플 진위 확인 실패), 침입 경로, 침해 시점, 국내 투자자·기관 영향, 국내 유포 정황.\n추가(12/18 10:38 UTC): Whitearmor가 리크사이트에 CloudSEK 기사(12/17) 반박 성명 게시 — 제휴 패널의 랜섬웨어 빌드는 어떤 피해자에게도 사용되지 않았고 암호화 없이 데이터 갈취만 한다고 주장(공격자 주장, 독립 검증 없음).",
     "action": "① 아르디앙·아르디앙 펀드와 거래·투자 관계가 있는 기관은 **'트러스트뷰'·아르디앙 사칭 메일·메신저**를 표적으로 한 스피어피싱을 경계하고, 송금·계좌 변경 요청은 별도 채널로 재확인한다. ② 아르디앙을 사칭한 투자·공동투자 제안, KYC 서류 재제출 요구를 사기 신호로 모니터링한다. ③ 자사가 대체투자 운용사와 CRM·KYC 데이터를 공유한다면 공유 범위와 최소 권한을 재점검한다.",
     "links": [
       {
@@ -521,6 +529,14 @@
       {
         "label": "BreachNews — Ardian Confirms Major Cyber Incident After WhiteArmor Claim",
         "url": "https://breachnews.com/ransomware/ardian-confirms-major-cybersecurity-incident-whitearmor/"
+      },
+      {
+        "label": "QPulse — Whitearmor Ransomware Group Issues Public Statement Denying Use of Ransomware (2026-12-18)",
+        "url": "https://qpulse.quasarcybertech.com/news/11262/whitearmor-ransomware-group-issues-public-statement-denying-use-of-ransomware"
+      },
+      {
+        "label": "CloudSEK — Cracks in the Armor: Inside the WhiteArmor Ransomware Affiliate Panel (2026-12-17)",
+        "url": "https://www.cloudsek.com/blog/whitearmor-ransomware-affiliate-panel-inside-extortion-operations"
       }
     ],
     "date": "2026-12-18"
@@ -902,6 +918,215 @@
       {
         "label": "The Record — Russian hacker jailed for attacks on U.S. and European energy facilities",
         "url": "https://therecord.media/russian-hacker-artem-revenskii-sentenced"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-savings-bank-federation-ad-review-system-breach",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "저축은행중앙회 광고심의시스템 회원 계정 해킹 · 소속 저축은행 직원 성명·부서·직함·이메일·휴대전화 등 조회 · 11/28 침해 인지, 12/18 공개 · 비밀번호 미유출, 규모 확인 중",
+    "pocStatus": "na",
+    "pocLabel": "저축은행중앙회 12/18 발표(뉴시스·이데일리·뉴스1·아주경제·연합인포맥스) · 11/28 외부 공격자가 광고심의시스템 회원 계정 해킹 후 비인가 접속해 등록 회원 정보 조회 · 외주업체가 유지·관리, 의심 계정·해외 IP 차단, 금융위·금감원·KISA 신고",
+    "title": "저축은행중앙회 광고심의시스템도 해킹…소속 저축은행 직원 성명·연락처 등 유출",
+    "summary": "**저축은행중앙회**가 **12월 18일** 광고심의시스템에서 해킹으로 인한 개인정보 유출 사고가 발생한 것을 확인했다고 밝혔다. **뉴시스·이데일리·뉴스1·아주경제·연합인포맥스**가 보도했다. 이데일리가 **18:19** 단독 보도한 뒤 19~20시 언론사 보도가 이어졌다.\n\n**경위** — 저축은행중앙회는 **지난달 28일(11월 28일)** 외부 공격자가 광고심의시스템 회원 계정을 해킹해 시스템에 비인가 접속한 뒤 등록 회원들의 개인정보를 조회한 것으로 파악했다. 해당 시스템은 중앙회가 **외주업체에 맡겨 구축·유지·관리**해 온 것으로, OK·웰컴저축은행 등 일부 대형사 광고의 심의를 담당한다.\n\n**유출 항목** — 소속 저축은행명, 성명, 부서명, 직함, 아이디, 이메일 주소, 사무실 전화번호, 휴대전화 번호 등이다(연합인포맥스는 주소도 언급). **비밀번호는 유출되지 않은 것으로 파악됐다.** 정확한 피해 규모·인원은 아직 확인되지 않았다.\n\n**조치** — 중앙회는 해킹 의심 계정 차단과 해외 IP 접근 차단 조치를 하고, 금융위원회·금융감독원·한국인터넷진흥원(KISA) 등 관계기관에 사고 사실을 신고해 유출 규모를 확인 중이다. \"재발 방지를 위한 보안 강화에 최선을 다하겠다\"고 밝혔다.\n\n**맥락** — 같은 날 상상인플러스저축은행의 고객 계좌번호·통장 비밀번호 유출이 추가 확인되면서 저축은행권 침해는 **7곳째**(하나·예가람·OK·웰컴·DB·한국투자·상상인플러스)가 됐다. 앞서 저축은행 교육 관리 사이트(KG에듀원 운영)도 해킹으로 직원 정보가 일부 유출된 바 있어 중소금융권·외주 관리 시스템의 보안 취약성이 다시 도마에 올랐다.",
+    "pocDetail": "확인된 것: 저축은행중앙회 2026-12-18 발표·금융권 설명(이데일리 18:19 단독, 뉴스1 18:49, 아주경제 19:28, 뉴시스·파이낸셜뉴스 19:29, 연합인포맥스 20:07, 서울경제 영문판) — 11/28 외부 공격자가 광고심의시스템 회원 계정 해킹 후 비인가 접속, 등록 회원 정보 조회. 유출 추정 항목: 소속 저축은행명·성명·부서명·직함·아이디·이메일·사무실 전화번호·휴대전화 번호(비밀번호 미유출). 외주업체 유지·관리, 해킹 의심 계정·해외 IP 차단, 금융위·금감원·KISA 신고, 규모 확인 중.\n확인되지 않은 것: 유출 인원·규모, 침입 경로·악용 취약점(계정 탈취 방식), 계정 탈취가 피싱·유출 어느 경로였는지, 개인정보보호위원회 신고·조사 여부, 국내 저축은행 직원 피해 범위.",
+    "action": "① 저축은행권 임직원은 성명·부서·직함·사무실/휴대전화를 아는 사칭 전화·문자·메일(내부 감사·광고심의·계정 확인 요구)을 표적 피싱으로 경계한다. ② 중앙회·저축은행은 외주업체가 관리하는 광고심의·교육 등 협회 시스템의 접근 계정·권한·IP 허용 범위와 해외 접속 차단을 점검하고, 퇴직자·미사용 계정을 정리한다. ③ 광고심의시스템 등 회원 정보를 조회할 수 있는 계정에 다중인증과 이상 조회 탐지를 적용한다.",
+    "links": [
+      {
+        "label": "파이낸셜뉴스(뉴시스) — 저축은행중앙회 광고심의시스템도 해킹 피해…개인정보 유출",
+        "url": "https://www.fnnews.com/news/202612181929164789"
+      },
+      {
+        "label": "이데일리 — [단독] 저축은행중앙회 광고심의시스템서도 해킹 공격…이용자 이름·연락처 등 유출",
+        "url": "https://www.edaily.co.kr/news/read?newsId=04037686645679832"
+      },
+      {
+        "label": "뉴스1 — 저축은행중앙회 광고심의시스템도 해킹…유출 규모 조사 중",
+        "url": "https://www.news1.kr/finance/general-finance/6392107"
+      },
+      {
+        "label": "아주경제 — Central Savings Bank Association's Advertising Review System Hacked, Employee Personal Data Leaked",
+        "url": "https://www.ajupress.com/view/20261218192870757"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-kyung-hee-university-portal-info21-data-leak",
+    "category": "incident",
+    "severity": "high",
+    "severityLabel": "경희대 포털·인포21 비정상 접근(12/11 17:00~23:56, 약 7시간) · 재학생·졸업생·외국인 유학생 주민등록번호·외국인등록번호 포함 17개 항목 유출 · 12/15 확인, 12/18 18시 이후 통지 · 규모 미파악",
+    "pocStatus": "na",
+    "pocLabel": "경희대 2026-12-18 '개인정보 유출 사고 안내'·대학 발표(연합뉴스 20:50, 아시아경제 19:42, 뉴시스 20:11, 조선비즈 21:28, 중앙일보 21:33, 데일리시큐) · 침입 경로·공격 IP 차단, 교육부·교육부 사이버안전센터·개보위 신고, 서울경찰청 사이버수사대 수사의뢰",
+    "title": "경희대 포털·인포21 해킹…재학생·졸업생·유학생 주민등록번호·외국인등록번호 등 17개 항목 유출",
+    "summary": "**경희대학교**에서 외부인의 비정상적인 시스템 접근으로 재학생·졸업생·외국인 유학생의 개인정보가 유출됐다. 대학은 **12월 18일** 홈페이지에 '개인정보 유출 사고 안내'를 올리고 이날 오후 6시가 넘어 피해자들에게 이메일로 통지했다. **연합뉴스·중앙일보·아시아경제·뉴시스·조선비즈·데일리시큐**가 보도했다.\n\n**경위** — 대학에 따르면 **12월 11일 오후 5시부터 오후 11시 56분까지 약 7시간 동안** 외부 비인가자가 대학 홈페이지와 학사·행정 포털 시스템인 **'인포21'** 에 비정상적인 방법으로 접근했다. 대학은 나흘 뒤인 **12월 15일 오후 5시경** 유출 정황을 확인하고, 사흘이 더 지난 18일 오후 6시 이후에야 통지했다. 아시아경제는 안내문에 적힌 문의 콜센터가 평일 업무시간에만 운영돼 통지 직후에는 연결되지 않았다고 지적했다.\n\n**유출 항목** — 총 **17개 항목**으로 보도됐다. **성명, 사용자 아이디(ID), 암호화된 비밀번호, 중복가입 확인 정보, 최근 로그인 IP 주소**, 신분 구분·소속기관·재직 상태·직급 구분·소속 캠퍼스·재직 구분·직장 전화번호 등 구성원 신분·소속 정보, **휴대전화 번호, 이메일 주소, 주민등록번호, 외국인등록번호**가 포함됐다. 구성원별로 유출된 항목이 다르고, 재학생뿐 아니라 졸업생과 외국인 유학생도 피해 대상에 포함됐다. **정확한 유출 인원과 피해 범위는 아직 파악되지 않았고, 유출 원인·경위도 조사 중**이다.\n\n**대학 조치** — 침입 경로와 공격에 사용된 IP 접근을 차단하고 시스템 모니터링을 강화했다. 교육부, 교육부 사이버안전센터, 개인정보보호위원회에 신고하고 서울경찰청 사이버수사대에 수사를 의뢰했다. 홈페이지에 마련한 조회 사이트에서 구성원이 자신의 피해 여부와 구체적 유출 항목을 확인할 수 있다. 대학은 전화·문자·이메일로 계좌 비밀번호나 송금을 요구하지 않는다며 보이스피싱 등 2차 피해에 주의해 달라고 당부했다.\n\n**의미** — 주민등록번호·외국인등록번호가 포함된 대학 포털 유출로, 명의도용·보이스피싱 등 2차 피해 우려가 크다. 같은 날 보도된 교육 솔루션 자이닉스 CMS(장로회신학대) 건과는 별개 사안이다.",
+    "pocDetail": "확인된 것: 경희대 '개인정보 유출 사고 안내'(2026-12-18 홈페이지 게시·이메일 통지), 연합뉴스 20:50, 아시아경제 19:42, 중앙일보 21:33, 조선비즈 21:28, 머니투데이·아주경제·데일리시큐 보도 — 12/11 17:00~23:56 약 7시간 포털·인포21 비정상 접근, 12/15 17:00경 유출 정황 확인, 12/18 18시 이후 통지, 유출 항목 17개(주민등록번호·외국인등록번호 포함), 재학생·졸업생·외국인 유학생 포함, 규모 미파악, 침입 경로·공격 IP 차단, 교육부·교육부 사이버안전센터·개보위 신고, 서울경찰청 사이버수사대 수사의뢰, 피해 조회 사이트 운영.\n확인되지 않은 것: 유출 인원·규모, 침입 경로·악용 취약점, 암호화된 비밀번호의 해시 방식, 개별 항목별 유출 인원, 주민등록번호 보관 경위, 개보위 조사 착수 여부.",
+    "action": "① 경희대 구성원은 대학 홈페이지의 유출 조회 사이트에서 피해 여부·항목을 확인하고, 같은 비밀번호를 쓰는 다른 사이트의 비밀번호를 변경한다. ② 주민등록번호·휴대전화·소속을 아는 사칭 전화·문자·메일(학사·장학·등록금 환급 등)의 링크를 누르지 말고 대학 공식 창구로 확인하며, 명의도용방지서비스(엠세이퍼)·금융거래 내역을 점검한다. ③ 대학·교육기관은 포털의 주민등록번호 보관 최소화(법적 근거·마스킹), 관리자·외부 접속 다중인증, 대량 조회 탐지와 야간 접속 차단을 점검한다.",
+    "links": [
+      {
+        "label": "연합뉴스 — 경희대서 개인정보 유출 사고…졸업생·유학생까지 피해",
+        "url": "https://www.yna.co.kr/view/AKR20261218173900004?section=society%2Faccident"
+      },
+      {
+        "label": "중앙일보 — 경희대 학사 시스템 뚫렸다…주민번호 등 17개 항목 유출",
+        "url": "https://www.joongang.co.kr/article/25488898"
+      },
+      {
+        "label": "아시아경제 — [단독] \"주민번호도 털렸다\" 경희대 개인정보 유출…사고 일주일 만에 통지",
+        "url": "https://www.asiae.co.kr/article/2026121819421553056"
+      },
+      {
+        "label": "경희대학교 — [중요] 개인정보 유출 사고 안내(2026-12-18)",
+        "url": "https://www.khu.ac.kr/kor/user/main/view.do"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-litellm-proxy-five-advisories-critical-9-9",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "오픈소스 AI 게이트웨이 LiteLLM 프록시 보안권고 5건(GHSA, CVE 미부여) · 최대 CVSS 9.9(가상 키 하나로 제공사 API 키·환경변수·마스터 키 유출) · 구버전 9.8 무인증 경로 · 1.108.33·1.112.9·1.113.7·1.114.1에서 수정",
+    "pocStatus": "none",
+    "pocLabel": "BerriAI/litellm GitHub 보안권고 5건 2026-12-18 공개(GHSA-6g5v-v6mm-qqfv 9.9, GHSA-pr9m-xfj5-j534 9.8, GHSA-w3rf-r5cc-8jcg 8.8 등) · CVE 없음 · 2주 엠바고 후 공개(비공개 레지스트리 이미지로 선배포) · 악용 여부 미공개",
+    "title": "AI 게이트웨이 LiteLLM 프록시 치명 결함 5건(최대 9.9)…가상 키 하나로 제공사 API 키·마스터 키 유출, 관리자 장악",
+    "summary": "오픈소스 **AI 게이트웨이 LiteLLM 프록시**의 유지관리팀(BerriAI)이 **12월 18일** 보안권고 **5건**을 공개했다. 두 건이 크리티컬(**9.9·9.8**)이고, 나머지는 8.8·8.2·7.5다. The Hacker News가 12월 18일 보도했다. LiteLLM은 기업 애플리케이션과 AI 모델 제공사 사이에 앉아 **제공사 API 키**를 보관하고 호출자에게 제한된 **가상 키(virtual key)** 를 발급하는 프록시다.\n\n**① CVSS 9.9 — 단일 모델 가상 키로도 제공사 API 키·마스터 키 유출(GHSA-6g5v-v6mm-qqfv)** — 프록시가 요청 본문을 인증 단계와 라우트 핸들러에서 두 번 읽는데, `Content-Type` 헤더를 대소문자 혼합 폼 타입으로 보내면 인증 단계는 본문을 빈 것으로, 핸들러는 같은 본문을 JSON으로 읽어 **본문 검사가 빈 본문에 대해 실행**된다. 그 결과 **어떤 유효한 가상 키(한 모델로 제한된 키 포함)** 로도 ㉠ 제공사 요청을 공격자가 지정한 주소로 보내 모델에 설정된 **제공자 API 키**를 받고, ㉡ 프록시만 닿는 내부 호스트에 접근하며, ㉢ 프록시 프로세스의 **환경변수(마스터 키·DB URL·클라우드 자격증명)** 를 읽을 수 있다. 마스터 키를 얻으면 프록시 전체 관리자 권한이다.\n\n**② CVSS 9.8 — 인증 실패 요청만으로 spend-log 주입·proxy_admin 장악(GHSA-pr9m-xfj5-j534)** — 구버전(1.108.21·1.111.1 미만)에서 인증에 실패한 요청만으로 spend-log 쿼리 주입에 도달해 `proxy_admin` 계정을 만들 수 있었다. 별개 취약점이 아니라 아래 8.8 체인의 무인증 경로이며, 위험을 줄이려 먼저 별도로 막아둔 경로다.\n\n**③ CVSS 8.8 — spend-log 쿼리 주입→proxy_admin→guardrail 샌드박스 탈출(GHSA-w3rf-r5cc-8jcg)** — DB와 기본 로깅을 쓰는 프록시에서 요청 필드 일부가 타입 검사 없이 spend log에 기록되고, 조작 값이 DB 쿼리를 바꿔 유효한 키 보유자가 **proxy_admin** 을 생성할 수 있다. 이어 `custom_code` guardrail의 코드가 샌드박스를 벗어나 프록시 프로세스 권한으로 명령을 실행해 마스터 키·salt 키·DB URL·제공자 자격증명을 노출한다(컨테이너 내부로 한정).\n\n**④ 8.2 — spend 위조** — 인증 실패 요청의 guardrail 비용을 호출자가 정하게 해 spend로 기록, `litellm_settings.max_budget` 설정 시 예산을 초과시켜 모든 키(마스터 키 포함)의 모델 요청을 거부하게 만들 수 있다. **⑤ 7.5 — MCP OAuth 디스커버리 SSRF** — OAuth를 쓰는 MCP 서버의 디스커버리 문서 주소를 검증하지 않는다.\n\n**수정·주의** — 수정 버전은 **1.108.33, 1.112.9, 1.113.7, 1.114.1** 이다. 이번 주 함께 공개된 다른 권고에서 1.114.0이 수정 버전으로 안내됐지만 **1.114.0도 새 영향 범위에 포함**되므로, 1.114.0으로 올린 환경도 **1.114.1** 로 추가 업그레이드해야 한다. 1.108.21·1.111.1은 무인증 경로만 막은 버전으로 나머지 4건에 취약하다. 4건은 2주 엠바고가 걸려 비공개 레지스트리 이미지(`v1.108.23-lts-enterprise.1`, `v1.112.1-enterprise.1` 이상)로만 수정본이 제공됐다. **CVE 번호는 부여되지 않았고, 악용·침해 여부는 공개되지 않았다.**\n\n**임시조치** — 앞단 리버스 프록시/LB에서 소문자가 아닌 `Content-Type` 요청을 거부하고, `general_settings` 의 `disable_spend_logs`·`disable_error_logs` 를 true로 설정하며 `custom_code` guardrail을 쓰지 않는다. `parse_request_body_like_route` 를 false로 되돌리면 9.9 결함이 다시 열린다.",
+    "pocDetail": "확인된 것: BerriAI/litellm GitHub 보안권고 5건(2026-12-18 공개), The Hacker News 12/18 12:02 UTC 보도, Upwind·Vero Security 분석 — GHSA-6g5v-v6mm-qqfv(CVSS 3.1 9.9, CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H, 영향 <1.108.33 / 1.109.0~<1.112.9 / 1.113.0~<1.113.7 / 1.114.0~<1.114.1, 수정 1.108.33·1.112.9·1.113.7·1.114.1), GHSA-pr9m-xfj5-j534(9.8, <1.108.21 / 1.109.0~<1.111.1), GHSA-w3rf-r5cc-8jcg(8.8), spend 위조(8.2), MCP OAuth 디스커버리(7.5), 2주 엠바고·비공개 이미지 v1.108.23-lts-enterprise.1·v1.112.1-enterprise.1, CVE 없음, 악용·침해 사례 미공개, 1.114.0도 영향.\n확인되지 않은 것: 실제 악용 여부, 국내 LiteLLM 프록시 도입 기관·노출 대수, 업그레이드가 공격자가 이미 만든 계정·흔적을 제거하는지(권고 미기재).",
+    "action": "① LiteLLM 프록시를 운영하는 조직은 **1.108.33·1.112.9·1.113.7·1.114.1 중 해당 계열의 수정 버전(또는 최신)** 으로 즉시 올리고, 1.114.0으로 올렸다면 1.114.1로 추가 조치한다. ② 업그레이드 전에는 앞단에서 소문자가 아닌 Content-Type 거부, `disable_spend_logs`·`disable_error_logs` true, `custom_code` guardrail 미사용으로 완화하고 `parse_request_body_like_route=false` 로 되돌리지 않는다. ③ 업그레이드가 기존 `proxy_admin` 계정·가상 키·guardrail을 지워주지 않으므로 **proxy_admin 사용자, custom_code guardrail, 최근 생성된 키·spend 로그 이상치**를 점검하고 침해 가능성이 있으면 마스터 키·salt 키·DB 자격증명·제공사 API 키를 회전한다. ④ LiteLLM 프록시·관리 UI를 인터넷에 노출하지 말고 신뢰 네트워크로 제한한다.",
+    "links": [
+      {
+        "label": "The Hacker News — Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+        "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
+      },
+      {
+        "label": "GitHub Advisory — GHSA-6g5v-v6mm-qqfv (LiteLLM 9.9, mixed-case Content-Type)",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+      },
+      {
+        "label": "GitHub Advisory — GHSA-pr9m-xfj5-j534 (LiteLLM 9.8, unauthenticated spend-log injection)",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/ghsa-pr9m-xfj5-j534"
+      },
+      {
+        "label": "GitHub Advisory — GHSA-w3rf-r5cc-8jcg (LiteLLM 8.8, authenticated spend-log injection)",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg"
+      },
+      {
+        "label": "Upwind — Multiple GHSAs: LiteLLM Proxy body-check bypass and spend-log injection enable credential theft and admin takeover",
+        "url": "https://www.upwind.io/blog/threat-post/multiple-ghsas-litellm-proxy-body-check-bypass-and-spend-log-injection-enable-credential-theft-and-admin-takeover"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-evening-cve-roundup-totolink-bpfman-vertex-ai",
+    "category": "vuln",
+    "severity": "high",
+    "severityLabel": "12/18 저녁 NVD 신규 크리티컬 — TOTOLINK X6000R 인증 우회·누락 2건(CVSS 10.0, PoC 공개)·Red Hat bpfman 오퍼레이터 권한 상승(9.9)·Google Cloud Vertex AI(9.4, 11/9 서버측 패치)·EticSoft SanalPosPRO(9.8)",
+    "pocStatus": "poc",
+    "pocLabel": "TOTOLINK X6000R 3건(CVE-2026-155293·155294·155295) 공개 익스플로잇 있음(NVD·VulDB) · Red Hat bpfman CVE-2026-154903·Vertex AI CVE-2026-137925·EticSoft CVE-2026-138673 공개 PoC 없음 · 제조사 패치·실제 악용 정황 미확인",
+    "title": "[패치 묶음] TOTOLINK X6000R 무인증 취약점 2건(CVSS 10.0, PoC 공개)·Red Hat bpfman 9.9·Google Vertex AI 9.4…12/18 저녁 신규 CVE",
+    "summary": "**NVD에 12월 18일 19:17~21:18 KST(UTC 10:17~12:18)에 새로 등재된 크리티컬(CVSS 9.0 이상) 가운데 실무 영향이 큰 3묶음**이다. 같은 시간대 WordPress 플러그인 다수(SQLi·역직렬화, 최대 9.8, Patchstack)도 일괄 등재됐으나 널리 쓰이는 코어 제품이 아니라 지면상 생략한다.\n\n**① TOTOLINK X6000R 펌웨어 9.4.0cu.1640_B20260528 — 무인증 취약점 3건(CVE-2026-155294·155295, 10.0)** — 원격에서 인증 없이 라우터 설정을 바꿀 수 있다. NVD·VulDB는 모두 **공개 익스플로잇(PoC)이 공개됐다**고 표기한다.\n- **CVE-2026-155294 (CVSS 3.1 10.0 / 4.0 9.3)** — `/cgi-bin/cstecgi.cgi?t=app` 의 `p` 인자 조작으로 **대체 채널을 통한 인증 우회**.\n- **CVE-2026-155295 (CVSS 3.1 10.0 / 4.0 9.3)** — `getVpnAccountCfg`/`setVpnAccountCfg`/`delVpnAccountCfg` 함수의 **인증 누락**.\n- **CVE-2026-155293 (CVSS 3.1 5.3 / 4.0 5.5)** — `getSysStatusCfg` 의 인증 누락(정보 노출).\n- 제조사 패치 공지·실제 악용 사례는 확인되지 않았다.\n\n**② Red Hat eBPF Manager Operator(bpfman) — CVE-2026-154903 (CVSS 3.1 9.9, CWE-269)** — **OLM v0로 설치하고 역할 집계(role aggregation)가 켜진 클러스터**에서, 네임스페이스 범위 edit/admin 권한을 가진 사용자가 `BpfApplication` 사용자 정의 리소스를 만들 수 있다. 오퍼레이터가 이를 **자체 특권 서비스 계정**으로 처리하므로 공격자가 지정한 OCI 이미지나 노드 파일 경로로 **임의 eBPF 바이트코드를 원하는 노드(컨트롤 플레인 포함) 커널에 적재**, 오퍼레이터의 클러스터 전역 자격증명으로 **타 네임스페이스 Secret을 읽고**, 모든 네임스페이스 파드에 eBPF 프로그램을 붙이며 클러스터 전체 서비스 거부를 일으킬 수 있다. Red Hat은 이 제품을 Tech Preview로 분류하며 위험도를 '중요(Important)'로 평가했다. 같은 **OLMv0 RBAC 집계 권한 상승 클래스(CVE-2026-133354 / 보안권고 RHSB-2026-022)** 의 한 건이며, 완화 절차는 Red Hat KB 7151383에 있다.\n\n**③ Google Cloud Vertex AI 커스텀 학습 작업 — CVE-2026-137925 (CVSS 4.0 9.4)** — 2026년 11월 9일 이전, Google이 제공한 학습 컨테이너 이미지 일부가 내부 이미지로 잘못 설정돼 해당 이미지를 쓰는 커스텀 작업이 **호출자가 지정한 서비스 계정 대신 프로젝트의 Vertex AI Service Agent 자격증명**으로 실행됐다. 커스텀 작업 생성 권한이 있는 인증 사용자가 이 자격증명을 얻어 상위 권한으로 행동할 수 있었다. **Google은 11월 9일 서버 측에서 패치했고 고객 조치는 필요 없다**고 밝혔다(GCP-2026-099).\n\n**④ EticSoft SanalPosPRO PrestaShop 결제 모듈 — CVE-2026-138673 (CVSS 3.1 9.8)** — 핵심 기능 인증 누락으로 인증 우회. 10.1.0 이상 10.1.1 미만이 영향받고 10.1.1에서 수정됐다(터키 사이버보안청 TR-26-1782).",
+    "pocDetail": "확인된 것: NVD 등재 시각(CVE-2026-154903 2026-12-18 19:17 KST, TOTOLINK 3건 20:17 KST, CVE-2026-137925·138673 21:18 KST), CVSS 점수·벡터(CVE-2026-155294/155295 3.1 10.0·4.0 9.3, CVE-2026-155293 3.1 5.3·4.0 5.5, CVE-2026-154903 3.1 9.9 AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H, CVE-2026-137925 4.0 9.4, CVE-2026-138673 3.1 9.8), VulDB 공개 익스플로잇 표기(TOTOLINK), Red Hat CVE 페이지·Bugzilla 2596786·RHSB-2026-022·KB 7151383(Tech Preview·Important), Google Cloud GCP-2026-099(2026-12-16 공지, 11/9 서버측 패치).\n확인되지 않은 것: TOTOLINK 제조사 패치·실제 악용 사례, bpfman·Vertex AI·EticSoft 실제 악용, 국내 영향(국내 X6000R·bpfman 도입 기관).",
+    "action": "① TOTOLINK X6000R 사용자는 웹·앱 관리 인터페이스의 인터넷 노출을 차단하고 제조사 패치·펌웨어 교체를 검토한다. ② 쿠버네티스에서 bpfman 오퍼레이터를 OLMv0·역할 집계로 운영하는 클러스터는 Red Hat KB 7151383 완화 절차를 적용하고, 네임스페이스 edit/admin 권한 보유자를 최소화하며 BpfApplication 생성 이력을 점검한다. ③ Vertex AI는 이미 서버 측에서 패치됐으나(고객 조치 불필요) 11/9 이전 커스텀 학습 작업의 서비스 계정 사용·로그를 확인하고, PrestaShop SanalPosPRO 결제 모듈은 10.1.1로 업데이트한다.",
+    "links": [
+      {
+        "label": "NVD — CVE-2026-155294 (TOTOLINK X6000R, CVSS 10.0)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155294"
+      },
+      {
+        "label": "NVD — CVE-2026-155295 (TOTOLINK X6000R, CVSS 10.0)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155295"
+      },
+      {
+        "label": "Red Hat — CVE-2026-154903 (bpfman Operator, CVSS 9.9)",
+        "url": "https://access.redhat.com/security/cve/cve-2026-154903"
+      },
+      {
+        "label": "Google Cloud — 보안 공지 GCP-2026-099 (CVE-2026-137925)",
+        "url": "https://docs.cloud.google.com/support/bulletins#gcp-2026-099"
+      },
+      {
+        "label": "NVD — CVE-2026-138673 (EticSoft SanalPosPRO PrestaShop, CVSS 9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138673"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-uk-christmas-breach-wave-22-brands",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "영국 10일간 22개 브랜드 고객정보 유출 통지 · 공용 공급사(Yotpo 마케팅·Apexx 결제·Runa 기프트카드 등) 침해에서 연쇄 · 항공 57.5만 명·Boots 온라인 닥터 처방·Sainsbury's 주소 등 · ICO 추가 신고 평가",
+    "pocStatus": "na",
+    "pocLabel": "The Record 2026-12-18 11:31 UTC 보도 · Yotpo 12/10 침해 탐지·4일 후 격리, 공격자가 일부 고객사 접촉(갈취) · ICO, Sainsbury's·CDS Superstores·New Look 등 추가 신고 평가 중 · NCSC 개별 사례 언급 안 함",
+    "title": "영국 '크리스마스 침해 물결'…10일간 22개 브랜드 고객정보 유출 통지, 공용 공급사서 연쇄",
+    "summary": "**The Record** 가 **12월 18일 11:31 UTC** 보도한 바에 따르면, 지난 **10일 동안 영국에서 영업하는 최소 22개 브랜드**가 고객에게 사이버 사고를 통지했다. 집 주소부터 **의료 처방**까지 개인정보가 노출됐을 가능성이 있고, 상당수는 **여러 브랜드가 함께 쓰는 기술 공급업체의 침해**에서 비롯됐다. 단일 캠페인으로 연결된다는 정황은 아직 없다.\n\n**공급사별 침해** — 셔츠 브랜드 **TM Lewin** 이 금요일(18일) 가장 최근에 고객에게 보낸 메일에서 마케팅 소프트웨어 업체 **Yotpo** 침해로 성명·이메일 주소·전화번호가 접근됐을 수 있다고 알렸다. 같은 Yotpo 침해로 **리버풀 FC**, **윔블던 테니스 챔피언십 숍**, **앤 서머스(Ann Summers)** 고객도 영향을 받았다. Yotpo 대표 Tomer Tagrin은 12월 10일 침해를 탐지해 나흘 뒤 격리했고 공격자가 일부 고객사에 접촉했다고(전형적 갈취 수법) 확인했다. 결제 플랫폼 **Apexx** 침해로 **라이언에어·Jet2·버진애틀랜틱 승객 약 57만 5,000명**의 데이터가 노출됐다. 이달 초에는 기프트카드 업체 **Runa** 침해로 **세인즈버리·존 루이스·마크스앤스펜서** 고객 잔액이 소실됐다고 The Record가 보도했다.\n\n**그 밖의 통지** — **부츠(Boots)** 온라인 닥터 서비스가 처방·상담 결과가 접근됐을 수 있다고 환자에게 경고했다. 금융사 **하그리브스 랜스다운·AJ 벨** 도 확인했다. **세인즈버리**는 Food to Order 웹사이트에서 성명·연락처·집 주소가 유출됐을 수 있다고 했고, **트래블로지·검트리·트래비스 퍼킨스**도 사고를 보고했다. **뉴룩(New Look)** 은 조사 중 온라인 판매를 중단했다. **테스코·레이클랜드·어린이 결제앱 하이퍼자·노바디스 차일드·오드 뮤즈**도 공급사 침해를 보고했으나 제3자 이름은 밝히지 않았다. 호주 복권 운영사 **점보 인터랙티브**는 금요일 영국 자회사 **개더웰(Gatherwell)** 이 지자체·자선단체 복권을 위해 운영하는 웹사이트의 관리자 기능에 해커가 접근했다고 밝혔다.\n\n**당국** — 영국 정보위원회(ICO)는 세인즈버리, 더 레인지 운영사 CDS 슈퍼스토어스, 뉴룩 등의 추가 신고를 평가 중이라고 밝혔다. NCSC는 개별 사례를 언급하지 않았지만 소매업계와 정보를 공유하고 있으며, 지난달 NCSC 국장 리처드 혼은 \"앞으로 몇 달간 전례 없는 수준의 사이버 사고 증가 가능성이 현실적\"이라고 경고한 바 있다. NCSC는 9월 이후 AI 보조 공격이 뚜렷하게 늘었다고 보고 있다.",
+    "pocDetail": "확인된 것: The Record 2026-12-18 11:31 UTC 보도 — 최근 10일간 영국 영업 22개 이상 브랜드 통지, TM Lewin·Yotpo(12/10 탐지·4일 후 격리·공격자 고객사 접촉), Liverpool FC·윔블던 숍·Ann Summers, Apexx 57만 5,000명(Ryanair·Jet2·Virgin Atlantic), Runa(기프트카드, Sainsbury's·John Lewis·M&S), Boots Online Doctor 처방·상담 결과, Sainsbury's Food to Order(성명·연락처·집 주소), Travelodge·Gumtree·Travis Perkins, New Look 온라인 판매 중단, Hargreaves Lansdown·AJ Bell, Tesco·Lakeland·HyperJar·Nobody's Child·Odd Muse, Jumbo Interactive/Gatherwell 관리자 기능 접근, ICO 평가(세인즈버리·CDS 슈퍼스토어스·뉴룩), NCSC·리처드 혼 경고, AI 보조 공격 증가.\n확인되지 않은 것: 각 사고의 정확한 피해 규모·유출 항목, 단일 캠페인 연관성, 국내 이용자 영향, ICO 조사 결과.",
+    "action": "① 영국 서비스(TM Lewin·Liverpool FC·Wimbledon 숍·Boots Online Doctor·Sainsbury's 등)를 이용한 사람은 각 기업의 공식 안내를 확인하고, '계정 확인·환불·예약 변경'을 요구하는 사칭 메일·문자의 링크를 누르지 않는다. ② 국내 기업은 마케팅·결제·기프트카드 등 공용 SaaS 공급사 한 곳이 뚫리면 고객사가 연쇄로 통지해야 하는 구조를 공급망 위험으로 보고, 위탁사 접근 범위·OAuth 토큰·웹훅·API 키와 사고 통지 조항을 점검한다. ③ 처방·상담 등 민감정보를 위탁하는 경우 위탁사 침해 통지 절차와 고객 안내 템플릿을 미리 준비한다.",
+    "links": [
+      {
+        "label": "The Record — More than 20 brands hit in 10 days as Britain's Christmas cyber breach wave spreads",
+        "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-jr-east-ekinet-jre-id-leak-13336",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "JR동일본 '에키넷' 부정 접근(12/17 15:55 JST 탐지) · 13,336명 JRE ID(이메일 주소 또는 임의 문자열) 유출 · 12/18 03:30 JST JRE ID 로그인 일시정지 · 이름·주소·전화·카드·비밀번호 유출 미확인",
+    "pocStatus": "na",
+    "pocLabel": "JR동일본 2026-12-18 16:20 JST 공식 발표(PDF) · 12/17 15:55 JST 부정 접근 탐지, 원인 조사 중 · JRE ID 로그인 중지·'합言葉' 설정 방식 임시 로그인 · 대상자 이메일 순차 통지 · Q 티켓·회원정보 변경 제한",
+    "title": "JR동일본 '에키넷' 부정 접근…1만3,336명 JRE ID 유출, JRE ID 로그인 일시정지",
+    "summary": "**JR동일본(東日本旅客鉄道)** 이 **12월 18일** 발표한 바에 따르면, **12월 17일 15시 55분(JST)** '에키넷(えきねっと)'에 대한 **부정 접근**을 탐지했고 이 접근으로 일부 고객의 **JRE ID가 제3자에게 유출**된 것이 확인됐다. **INTERNET Watch·Impress Watch·CNET Japan·ITmedia·닛케이**가 보도했다.\n\n**유출 범위** — 유출된 정보는 **JRE ID**(등록한 이메일 주소 또는 고객이 설정한 임의의 문자열)이며, 현재까지 파악된 대상은 **13,336명**이다. 이름·주소·전화번호·신용카드 정보·에키넷 사용자 ID·비밀번호 등 다른 개인정보의 유출은 확인되지 않았다고 회사는 밝혔다. 유출 경위는 조사 중이다. 대상자에게는 순차적으로 이메일 통지한다.\n\n**서비스 조치** — 피해 확산을 막기 위해 **12월 18일 3시 30분(JST)** 에키넷의 **JRE ID 로그인을 일시정지**했다. JRE ID 이용자는 공식 사이트의 JRE ID 로그인 버튼에서 등록 성명·전화번호·이메일 주소·생년월일을 입력해 **'합言葉(아이고토)'** 를 설정하고, 등록 메일로 온 로그인 메일의 안내대로 합言葉를 입력하면 로그인할 수 있다. 다만 **신규 회원가입, 회원정보 조회·변경, '에키넷 Q 티켓' QR 코드 표시**는 이용할 수 없고, 티켓 예약·변경은 평소처럼 가능하다. 에키넷 사용자 ID로 가입한 이용자는 종전대로 로그인할 수 있지만, 이미 JRE ID로 쓰던 이용자는 에키넷 사용자 ID로 로그인할 수 없다.\n\n**맥락** — JRE ID는 에키넷을 포함한 JR동일본 그룹 온라인 서비스의 공통 ID다. 연말연시 일본 여행에서 JR 열차 예약에 쓰는 서비스의 사고로, 같은 날 여행사 '비요우 트래블(Biyou Travel)' 이용자 일부에게 이메일 주소 변경을 요구하는 수상한 메일이 와 회사가 에키넷 해킹과의 관련성을 확인 중이라고 전해졌다. 불분명한 메일은 링크·첨부를 열지 말라고 JR동일본은 당부했다.",
+    "pocDetail": "확인된 것: JR동일본 공식 발표(2026-12-18 16:20 JST, 20261218_ho01.pdf)·INTERNET Watch 16:34 JST·Impress Watch 17:32 JST·CNET Japan 17:20 JST·ITmedia·닛케이 보도 — 12/17 15:55 JST 에키넷 부정 접근 탐지, 13,336명 JRE ID(등록 이메일 또는 임의 문자열) 유출, 이름·주소·전화번호·신용카드·에키넷 사용자 ID·비밀번호 유출 미확인, 12/18 03:30 JST JRE ID 로그인 중지, 합言葉 로그인 전환, Q 티켓·신규 가입·회원정보 변경 제한, 원인 조사 중, 대상자 이메일 순차 통지, 수상한 메일 링크·첨부 주의.\n확인되지 않은 것: 침입 경로·악용 취약점, 유출 경위, 추가 피해 범위, Biyou Travel 수상 메일과의 연관성, 정상 로그인 복구 시점.",
+    "action": "① 에키넷 JRE ID 이용자는 JR동일본 공지의 새 로그인(합言葉 설정) 방식으로 전환하고, JR동일본·에키넷을 사칭한 '계정 확인·예약 오류·환불' 메일의 링크·첨부를 열지 않는다. ② 연말 여행 일정상 에키넷 예약·Q 티켓을 쓸 예정이면 신규 가입·회원정보 변경·Q 티켓 표시가 제한된 상태임을 고려해 일정을 미리 확인한다. ③ JRE ID 등록 이메일을 다른 계정과 함께 쓰거나 비슷한 비밀번호를 쓰는 곳이 있으면 재사용 여부를 점검한다.",
+    "links": [
+      {
+        "label": "JR東日本 — 「えきねっと」における JRE ID の漏えいについて(2026-12-18 PDF)",
+        "url": "https://www.jreast.co.jp/press/2026/20261218_ho01.pdf"
+      },
+      {
+        "label": "INTERNET Watch — JR東日本、「えきねっと」への不正アクセスで1万3336人分のJRE IDが漏えい",
+        "url": "https://internet.watch.impress.co.jp/docs/news/2166125.html"
+      },
+      {
+        "label": "Impress Watch — JR東日本「えきねっと」に不正アクセス JRE IDログインを一時停止",
+        "url": "https://www.watch.impress.co.jp/docs/news/2166154.html"
+      },
+      {
+        "label": "CNET Japan — JR東日本「えきねっと」に不正アクセス 1万3336人分の「JRE ID」流出",
+        "url": "https://japan.cnet.com/article/35256614/"
+      }
+    ],
+    "date": "2026-12-18"
+  },
+  {
+    "id": "2026-12-18-iran-randapp-fake-atlantic-council-cbs-clickfix",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "이란 연계 의심(Iru, 중간 신뢰도) 'RandApp' 캠페인 · 가짜 애틀랜틱카운슬·CBS 뉴스 페이지 ClickFix로 macOS(DotNetAgent)·Windows(umpdc.dll) 백도어 · 싱크탱크 연구원·전직 공무원 표적",
+    "pocStatus": "na",
+    "pocLabel": "Iru 보고(2026-12-17) · 7/5 가짜 CBS·8/13 가짜 애틀랜틱카운슬 도메인 확인 · 12/8 macOS 빌드 VirusTotal 0/59 탐지(12/10 기준) · 확인된 피해자 없음(12/14 기준)",
+    "title": "이란 연계 의심 'RandApp' 캠페인…가짜 애틀랜틱카운슬·CBS 뉴스 페이지로 macOS·Windows 백도어 유포",
+    "summary": "보안업체 **Iru** 가 **12월 17일** 공개한 보고서에 따르면, **이란 정부 연계 가능성(중간 신뢰도)** 이 있는 첩보 캠페인 **'RandApp'** 이 가짜 **애틀랜틱카운슬(Atlantic Council)** 미팅 포털과 가짜 **CBS 뉴스** 페이지를 이용해 macOS·Windows 백도어를 유포하고 있다. The Hacker News·CyberScoop이 보도했다. 표적은 **싱크탱크 펠로, 전직 공무원, 언론이 코멘트를 구하는 외부 전문가**다.\n\n**수법(ClickFix)** — 가짜 애틀랜틱카운슬 포털(`meet.atlanticcouncil[.]co`)은 가짜 Cloudflare 'Just a moment…' 확인 화면을 띄우고, 방문자가 'I'm not a robot'을 누르면 클립보드에 명령을 복사해 Mac은 **터미널**, Windows는 **실행(Run) 창**에 붙여넣도록 유도한다.\n- **macOS** — 명령이 `RandApp`을 내려받아 실행하고, .NET NativeAOT로 빌드된 백도어 **DotNetAgent** 가 **`com.updatechecker.myrandapp`** 이라는 이름의 LaunchAgent(300초 간격, 매 폴링 전 60~120초 지터)로 설치돼 셸 명령·파일 다운로드·업로드 작업을 수행한다. 디컴파일러가 열기 어려운 네이티브 Mach-O 형식이다.\n- **Windows** — 별개의 C++ 백도어 **`umpdc.dll`** . 가짜 CBS 도메인(`cbsnews[.]date`)이 `umpdc.b` URL을 호스팅했다. PowerShell 스테이저가 XOR(0x51)로 스테이징 파일을 복호화해 `C:\\ProgramData`에 쓰고, COM 하이재킹으로 **'Check System Updates'** 예약 작업을 등록해 5분마다 정상 구성요소 `DataExchangeHost.exe`를 실행하는 형태(DLL 사이드로딩 정황)로 지속성을 확보한다. 두 백도어는 코드를 공유하지 않지만 같은 운영자가 만든 설계로 보인다.\n\n**활동 시기·귀속** — 가짜 CBS 도메인은 **7월 5일**부터, 가짜 애틀랜틱카운슬 포털은 **8월 13일**부터 사용됐다. 이란 연계 캠페인 인프라 도메인 등록은 **2월 17일**(미·이스라엘의 이란 공격 직전) 시작돼 7월 말까지 이어졌다. Iru는 \"인프라가 전쟁 일정과 함께 움직인다\"며 \"뉴스 데스크와 싱크탱크는 전쟁 중 이란 전문가를 찾기 때문에 가짜 게스트 폼·회의 링크가 진짜 요청 사이에 섞여 든다\"고 했다. VirusTotal은 7월 5일 첫 RandApp 빌드를 봤고, 12월 8일 빌드는 12월 10일 기준 59개 엔진 중 어느 곳도 탐지하지 못했다. **12월 14일 기준 확인된 피해자는 없다.** CBS 뉴스·애틀랜틱카운슬·RAND는 캠페인과 무관하며 침해 정황도 없다. Iru는 \"터미널·실행 창에 명령 붙여넣기를 요구하는 회의·게스트 예약 페이지는 악성으로 간주하라\"고 권고했다.",
+    "pocDetail": "확인된 것: Iru 보고(2026-12-17)·CyberScoop·The Hacker News(12/18 11:37 UTC)·GBHackers 보도 — 가짜 도메인 meet.atlanticcouncil[.]co / cbsnews[.]date, ClickFix 가짜 Cloudflare 화면, macOS DotNetAgent(.NET NativeAOT, LaunchAgent com.updatechecker.myrandapp, StartInterval 300초, 60~120초 지터, C2 폴링), Windows umpdc.dll(PowerShell 스테이저 XOR 0x51, C:\\ProgramData, COM 하이재킹 'Check System Updates' 예약 작업, DataExchangeHost.exe), 활동 시기 7/5·8/13, 도메인 등록 2/17, 표적층(싱크탱크 펠로·전직 공무원·외부 전문가), 중간 신뢰도 이란 정부 연계, 피해자 미확인(12/14), VT SHA256 afa276e9…(12월 빌드)·a10f2262…(7월 빌드)·49ae6615…(7/12), 0/59 탐지(12/10), Mac 흔적 LaunchAgent plist·Application Support/updatechecker·/tmp/updatechecker.out.\n확인되지 않은 것: 실제 감염·피해 기관, 이란 정부 연계 입증, 국내 표적·피해 여부.",
+    "action": "① 싱크탱크·정책기관·언론사 보안팀은 회의·게스트 예약을 가장해 터미널이나 실행 창에 명령 붙여넣기를 요구하는 페이지를 악성으로 간주하고, 붙여넣기 명령을 안내하는 'Cloudflare 확인' 화면을 경계한다. ② Mac에서 DotNetAgent 흔적(LaunchAgent `com.updatechecker.myrandapp`, Application Support 하위 updatechecker 폴더, `/tmp/updatechecker.out`)을 찾았다면 같은 기기의 Windows도 점검한다('Check System Updates' 예약 작업, COM 등록, `C:\\ProgramData`의 스테이징 파일). ③ 이란 정책 전문가 대상 사칭 초청·인터뷰 요청을 표적 위협으로 모니터링하고, 의심 파일은 내부 차단 목록에 IOC 해시를 추가한다.",
+    "links": [
+      {
+        "label": "The Hacker News — Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
+        "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html"
+      },
+      {
+        "label": "CyberScoop — Iranian espionage campaign targeting academics, former officials tracks alongside war",
+        "url": "https://cyberscoop.com/iranian-hackers-fake-cbs-news-atlantic-council-randapp-dotnetagent/"
+      },
+      {
+        "label": "GBHackers — Fake CBS News and Atlantic Council Pages Use ClickFix to Install Backdoors on Mac and Windows PCs",
+        "url": "https://gbhackers.com/fake-cbs-news/"
       }
     ],
     "date": "2026-12-18"
