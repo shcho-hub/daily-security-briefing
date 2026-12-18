@@ -1,0 +1,349 @@
+[
+  {
+    "id": "2026-12-19-dongsung-pharmaceutical-file-server-ransomware-customer-leak",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "동성제약 사내 파일서버 랜섬웨어 감염(12/14 확인) 조사 중 4/21 외부 무단 접속·고객정보 파일 다운로드 확인 · 이름·전화번호·안심번호·이메일·주소 5개 항목, 규모 미공개 · 12/18 피해자 공지, KISA 신고",
+    "pocStatus": "na",
+    "pocLabel": "보안뉴스 2026-12-19 00:46 보도(동성제약 12/18 피해자 공지) · 12/14 파일서버 랜섬웨어 감염 확인 후 로그 분석에서 4/21 무단 접속 확인 · 유출 규모·침입 경로 미공개 · KISA 신고, 개인정보위 후속 절차 진행",
+    "title": "동성제약, 랜섬웨어 감염 조사하다 8개월 전 고객정보 유출 확인…이름·전화·주소 등 5개 항목",
+    "summary": "**동성제약**이 **12월 18일** 고객에게 개인정보 유출 사실을 공지했다. 보안뉴스가 **12월 19일 00:46** 보도했다. 회사는 **12월 14일** 사내 **파일서버의 랜섬웨어 감염**을 확인한 뒤 로그를 분석하는 과정에서, 약 8개월 전인 **4월 21일경** 외부인이 권한 없이 파일서버에 접속해 고객 개인정보가 담긴 파일을 내려받은 사실을 파악했다.\n\n**유출 항목** — 이름, 전화번호, **안심번호**, 이메일 주소, 주소 등 **5개 항목**이다. 실제 유출 항목은 개인별로 다를 수 있다. **전체 유출 규모와 영향 고객 수는 공개되지 않았고**, 정확한 침입 경로와 추가 피해 여부도 조사 중이다.\n\n**조치** — 감염 확인 직후 감염 서버를 네트워크에서 격리하고 외부 접근을 차단했으며 사내 업무용 PC를 전수 점검했다. 한국인터넷진흥원(KISA)에 침해사고를 신고하고 개인정보보호위원회 신고 등 후속 조치를 진행 중이다. 주문·택배 사칭 문자, 보이스피싱, 명의도용 등 2차 피해에 주의하고 출처가 불분명한 전화·문자·이메일의 링크에 응하지 말라고 안내했다.\n\n**맥락** — 동성제약은 일반의약품 외에 염색약·건강기능식품·화장품을 오픈마켓·자사몰에서 팔고 약국 전문 온라인몰도 운영한다. 4월의 무단 접속이 12월 랜섬웨어 감염과 같은 공격자·같은 침입 경로에서 비롯됐는지는 아직 확인되지 않았다.",
+    "pocDetail": "확인된 것: 보안뉴스 2026-12-19 00:46 보도(동성제약 12/18 피해자 공지) — 12/14 사내 파일서버 랜섬웨어 감염 확인, 로그 분석에서 4/21경 외부인 무단 접속·고객정보 파일 다운로드 확인, 유출 항목 5개(이름·전화번호·안심번호·이메일·주소, 개인별 상이), 유출 규모·고객 수 미공개, 감염 서버 격리·외부 접근 차단·사내 PC 전수 점검, KISA 침해사고 신고, 개인정보위 신고 등 후속 진행, 침입 경로·추가 피해 조사 중.\n확인되지 않은 것: 침입 경로·악용 취약점, 랜섬웨어 계열·요구 여부, 유출 규모·인원, 4월 무단 접속과 12월 감염의 연관성, 개보위 신고 접수일·조사 착수 여부.",
+    "action": "① 동성제약 고객은 주문·택배·환불을 사칭하는 문자·전화의 링크를 누르지 말고, 상품 문의는 회사 공식 창구(자사몰 공지)로 확인한다. ② 이름·전화번호·주소를 아는 사칭 연락에 인증번호·계좌 비밀번호를 주지 않는다. ③ 랜섬웨어와 무관하게 8개월 전 로그에서야 유출을 확인한 사례이므로, 기업은 파일서버·계정 접근 로그의 장기 보존과 이상 다운로드 알림을 점검하고 외부 공개 서버의 최소 권한·격리 구간을 확인한다.",
+    "links": [
+      {
+        "label": "보안뉴스 — 동성제약, 개인정보 유출... 랜섬웨어 감염 조사하다 8개월 전 유출도 확인",
+        "url": "https://www.boannews.com/news/articleView.html?idxno=148110"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-onamae-conoha-progress-70-percent-followup",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[후속] お名前.com·ConoHa WING, 12/19 06:00 JST 보고 70%…02:00 55%·전날 22:00 50%에서 상승 · 완료 시점 미정, 다음 보고 12/19 10:00 JST · 재개 후 일부 사이트 표시 오류 순차 대응",
+    "pocStatus": "na",
+    "pocLabel": "GMO 인터넷 공식 공지(2026-12-19 06:00 JST 시점) · 진행률 70%(02:00 55%, 12/18 22:00 50%, 18:00 40%, 14:00 30%, 06:00 20%) · 다음 보고 12/19 10:00 JST · 12/16 공지 '일부 고객 서버 데이터 제3자 열람 가능성' 조사 중",
+    "title": "[후속] お名前.com·ConoHa WING, 06:00 JST 보고 70%…55%에서 15%p 상승, 다음 보고 10:00 JST",
+    "summary": "GMO 인터넷이 **12월 19일 06:00 JST** 시점의 **'お名前.com 렌탈서버'·'ConoHa WING'** 복구 현황을 공지했다. **웹 표시 재개 진행률은 70%**로, 같은 날 02:00 JST의 **55%**에서 15%포인트 올랐다. 전날 22:00 JST 50% → 18:00 40% → 19일 02:00 55% → 06:00 70%로 야간에도 진행됐다.\n\n전 서버 복구 완료 시점은 여전히 \"목표가 잡히면 알리겠다\"는 상태이고, **다음 정기 보고는 12월 19일 10:00 JST**다. GMO는 재개 후 일부 고객 사이트가 정상적으로 표시되지 않는 문제를 확인해 순차 대응 중이라고 밝혔다. 복구는 영향받은 서버 환경을 쓰지 않고 새로 구축한 환경에 **12월 12일 19:50 이전** 최신 백업을 되돌리는 방식이다.\n\n회원 정보(주소·이름 등)와 메일 서버 침해 흔적은 확인되지 않았으나, **12월 16일 공지에서 일부 고객 서버에 저장된 데이터가 제3자에게 열람됐을 가능성**을 밝혔고 원인·영향 범위는 조사 중이다. 재개 후에는 FTP·SSH·DB·WordPress 비밀번호 변경, SSH 계정 재생성, 컨트롤패널 2차 인증 설정이 권고된다.",
+    "pocDetail": "확인된 것: GMO 인터넷 정기보고(2026-12-19 06:00 JST 시점) 및 お名前.com 공지 — 12/19 02:00 55%, 12/18 22:00 50%, 18:00 40% → 06:00 70%, 12/17 08:00부터 순차 재개, 완료 시점 미정, 다음 보고 12/19 10:00 JST, 재개 후 일부 사이트 표시 오류 순차 대응, 12/12 19:50 이전 백업 복원, 회원 정보·메일 서버 침해 흔적 미확인, 일부 고객 서버 데이터 제3자 열람 가능성 조사 중, 재개 후 비밀번호 변경·SSH 계정 재생성·2차 인증 권고.\n확인되지 않은 것: 전체 완료 시점, 진입 경로·원인, 서버 내 데이터 접근 범위·피해 고객 수.",
+    "action": "① 재개 메일을 받은 이용자는 사이트 표시·데이터를 확인하고 12/12 19:50 이후 변경분은 다시 반영한다. ② FTP·SSH·DB·WordPress 비밀번호를 변경하고 SSH 계정을 재생성하며 컨트롤패널 2차 인증을 켠다. ③ GMO·お名前.com·ConoHa를 사칭한 '복구 확인·환불·비밀번호 재설정' 메일·문자 링크를 누르지 않는다.",
+    "links": [
+      {
+        "label": "GMO 인터넷 — 【重要・定期報告】「お名前.com レンタルサーバー」「ConoHa WING」不正アクセスとサービスの再開状況(12月19日 06:00 JST)",
+        "url": "https://internet.gmo/info/news/6/"
+      },
+      {
+        "label": "お名前.com — 不正アクセスとサービスの再開のお知らせ(2026年12月19日 6:00時点)",
+        "url": "https://www.onamae.com/news/article/11718/"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-tracking-vanda-psk-domestic-followups-darksword",
+    "category": "incident",
+    "severity": "low",
+    "severityLabel": "[추적] Vanda(Vortex) 마감 후 하루 지나도 게시 미확인 · PSK홀딩스(Qilin) 12/20 23:01 KST 예고 유지·회사 공시 없음 · 경희대·상상인·포스코이앤씨·행안부·자이닉스·저축은행중앙회 새 공지 없음 · DarkSword 국내 언론사 4곳 매체명 미공개",
+    "pocStatus": "unknown",
+    "pocLabel": "19일 06:50 KST 확인 — Vanda: cybercrime.works 'Deadline passed · Release unconfirmed', ransomware.live 최신 확인에도 게시 없음 · PSK홀딩스: DART 최근 공시 12/16 주주명부폐쇄기준일 설정(침해 공시 없음) · 국내 6개 사건: 19일 오전까지 추가 공지·수치·당국 발표 없음 · DarkSword: 보안뉴스 12/5 단독 이후 매체명 미공개",
+    "title": "[추적] Vanda 게시 미확인·PSK홀딩스 12/20 예고 유지·경희대 등 국내 후속 공지 없음·DarkSword 매체명 미공개",
+    "summary": "**12월 18일 밤~19일 오전 6시 50분까지 확인한 추적 항목**들이다. 큰 변화는 없다.\n\n**Vanda Pharmaceuticals(Vortex)** — 12월 16일 등재, 마감(12월 18일 01:23 UTC)이 지난 뒤 하루가 지났지만 리크사이트 게시는 여전히 **'게시 미확인(Release unconfirmed)'**이다. 회사 공식 입장이나 주요 매체의 확인 보도는 없다. Vortex 리크사이트는 계속 온라인이다.\n\n**피에스케이홀딩스(PSK Holdings, Qilin)** — 데일리시큐가 12월 18일 전한 Qilin의 다크웹 게재·**12월 20일 23:01 KST 데이터 공개 예고**가 그대로 유지되고 있다. 회사 공시(DART)와 회사 공지·당국 확인은 19일 오전까지 확인되지 않았다(최근 공시는 12월 16일 '주주명부폐쇄기간또는기준일설정').\n\n**국내 후속** — 경희대 포털·인포21(12/11 약 7시간 접근, 17개 항목), 상상인플러스저축은행(통장 비밀번호 4자리 포함), 포스코이앤씨 '더샵', 행정안전부 공공 깃랩, 자이닉스 CMS(장로회신학대), 저축은행중앙회 광고심의시스템 — 모두 19일 오전 6시 50분까지 추가 공지·피해 수치·당국 발표가 확인되지 않았다. 포스코이앤씨 더샵 고객센터는 19~20일 09:00~17:30 특별 운영한다.\n\n**DarkSword 국내 언론사 4곳** — 보안뉴스 12월 5일 단독 보도 이후 **매체명은 공개되지 않았다.**",
+    "pocDetail": "확인된 것: Vanda — cybercrime.works 2026-12-16 01:28 UTC 등재 관측, 마감 2026-12-18 01:23:01 UTC, 19일 확인도 Release unconfirmed, 회사·주요 매체 보도 없음. PSK홀딩스 — Qilin 리크사이트 게재(12/15 23:11 KST 탐지), 데이터 공개 예고 12/20 23:01 KST, 데이터 종류·규모 미공개, DART 공시 없음. 국내 6개 사건 — 각 사 전일 공지 이후 추가 발표 없음. DarkSword — 12/5 보안뉴스 단독, 매체명 미공개.\n확인되지 않은 것: Vanda 데이터 실제 게시 여부, PSK홀딩스 침해 사실·데이터 공개, 국내 사건의 피해 규모·조사 결과, DarkSword 피해 매체명.",
+    "action": "① Vanda·PSK홀딩스 거래 기업·협력사는 제공자 사칭 메일·결제 정보 변경 요청을 전화로 재확인한다. ② 경희대·상상인·포스코이앤씨·행안부·자이닉스·저축은행중앙회 관련자는 유출 조회·공식 공지를 확인하고 같은 비밀번호를 쓰는 다른 계정을 바꾼다. ③ PSK홀딩스는 12/20 23:01 KST 공개 예고 전에 회사 공지·당국 확인 여부를 이어서 본다.",
+    "links": [
+      {
+        "label": "CYBERCRIME.works — Vanda Pharmaceuticals (Vortex, release unconfirmed)",
+        "url": "https://cybercrime.works/leaks/c7e766b7-564c-4480-9f41-1197acd249df"
+      },
+      {
+        "label": "데일리시큐 — [단독] 랜섬웨어 조직 킬린, 국내 코스닥 상장 반도체 장비기업 해킹 주장…진위 확인 필요",
+        "url": "https://www.dailysecu.com/news/articleView.html?idxno=210353"
+      },
+      {
+        "label": "포스코이앤씨 더샵 — 개인정보 유출사고 안내",
+        "url": "https://www.thesharp.co.kr/community/event.aspx"
+      },
+      {
+        "label": "CyberTissue — 행정안전부 AI 정부 실험실 공공 GitLab 해킹",
+        "url": "https://cybertissue.ai/2026/12/18/mois-ai-lab-gitlab-breach/"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-cisa-kev-ten-additions-mitel-micollab-acronis-backup",
+    "category": "vuln",
+    "severity": "high",
+    "severityLabel": "CISA KEV 12/18 10건 추가 — Mitel MiCollab·MiVoice 8건(CVE-2026-146868 9.9·146888 9.0 등)·Acronis Backup cPanel 플러그인 2건(CVE-2026-152070·152079) · Mitel '8개 결함 실제 악용 확인' · 연방 조치 시한 Mitel 12/21, Acronis 2027-01-01",
+    "pocStatus": "exploited",
+    "pocLabel": "CISA 2026-12-18자 KEV 10건 추가(카탈로그 2026-12-18 19:46 UTC 릴리스, 12/19 04:46 KST 확인) · Mitel MISA-2026-0015 '실제 악용 확인' · Acronis '제한적 표적 공격에서 악용 탐지' · 모두 랜섬웨어 사용은 '미확인' 표기 · Mitel NuPoint CVE-2026-155120·155121(CVSS 10.0)은 악용 미확인",
+    "title": "CISA KEV 하루 만에 10건 추가…Mitel MiCollab·MiVoice 8건 실제 악용 확인, Acronis Backup 2건",
+    "summary": "**CISA**가 **12월 18일** KEV(실제 악용이 확인된 취약점) 목록에 **10건**을 추가했다. **Mitel MiCollab·MiVoice** 관련 **8건**과 **Acronis Backup** cPanel 플러그인 **2건**이다. 12월 18일 22시 회차(21:50)에는 KEV 변화가 없었으나, 카탈로그가 **12월 18일 19:46 UTC(12월 19일 04:46 KST)** 에 갱신되면서 뒤늦게 확인됐다.\n\n**Mitel 8건 — 실제 악용 확인** — Mitel은 12월 17일(현지) MiCollab과 MiVoice Business Solution Virtual Instance(MiVB SVI)의 취약점 **8건이 실제로 악용되고 있다**고 확인했다. 최고는 **CVE-2026-146868(CVSS 9.9)** 파일 업로드로 인증된 공격자가 웹서버 권한으로 명령 실행, **CVE-2026-146888(9.0)** AWV 구성요소 무인증 명령 주입 RCE다. 나머지는 146879(하드코딩 자격증명 6.5), 146859(7.2), 146857(7.2), 155111(8.1), 155112(8.8), 155117(7.8)이다. Mitel은 같은 업데이트에서 내부 점검·연구자 제보로 찾은 취약점도 패치했는데, NuPoint Unified Messaging의 명령 주입 **CVE-2026-155120·155121은 CVSS 10.0**이지만 악용은 확인되지 않았다. KEV 조치 시한은 **12월 21일**이다.\n\n**Acronis Backup cPanel 플러그인 2건** — **CVE-2026-152070**(부적절한 인가, 8.8)과 **CVE-2026-152079**(OS 명령 주입, 8.8)는 이미 낮은 권한의 리눅스 호스팅 계정을 가진 공격자가 권한 상승에 악용한다. Acronis는 '제한적·표적 공격'에서 악용이 탐지됐다고 밝혔고 수정 빌드는 1.9.3.1039다. 시한은 **2027년 1월 1일**이다.\n\n**의미** — 두 제품 모두 사내 IP-PBX·협업(음성회의·음성사서함)과 웹호스팅 백업에 널리 쓰여, 내부망·호스팅 사업자 환경의 패치 여부를 먼저 확인할 필요가 있다.",
+    "pocDetail": "확인된 것: CISA 'CISA Adds 10 Known Exploited Vulnerabilities to Catalog'(2026-12-18) 및 KEV JSON(카탈로그 2026.12.18, dateReleased 2026-12-18T19:46:51Z) — CVE-2026-146857·146859·146868·146879·146888·155111·155112·155117(Mitel MiCollab·MiVoice, 시한 2026-12-21), CVE-2026-152070·152079(Acronis Backup, 시한 2027-01-01) · The Hacker News 12/18 17:44 UTC(Mitel 침해 8건 확인, MISA-2026-0015, CVSS 9.9/9.0 등, NuPoint CVE-2026-155120·155121 CVSS 10.0은 미악용) · Acronis 1.9.3.1039 수정.\n확인되지 않은 것: 국내 Mitel·Acronis 고객 피해 여부, 공격자 귀속, 랜섬웨어 사용 여부(KEV 'Unknown'), Acronis 침해 규모.",
+    "action": "① Mitel MiCollab·MiVoice(MiVB SVI) 운영 기관은 Mitel MISA-2026-0015와 최신 하드닝 스크립트로 12월 21일 전에 패치하고, 인터넷 노출을 차단·접근 제한한다. ② cPanel/WHM에 Acronis Backup 플러그인을 쓴 호스팅 사업자는 1.9.3.1039(HF5) 이상으로 올리고, 낮은 권한 계정의 권한 상승·이상 프로세스 이력을 점검한다. ③ 두 제품 모두 패치 전 침해 흔적(신규 관리자 계정·파일·웹쉘·로그 변경)을 확인한다.",
+    "links": [
+      {
+        "label": "CISA — CISA Adds 10 Known Exploited Vulnerabilities to Catalog (2026-12-18)",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "CISA — Known Exploited Vulnerabilities Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "The Hacker News — Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
+      },
+      {
+        "label": "The Hacker News — Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-overnight-critical-cve-roundup-zitadel-agenta-llamacpp-linkpi-ibm",
+    "category": "vuln",
+    "severity": "high",
+    "severityLabel": "12/18 22:00~12/19 06:20 KST NVD 신규 크리티컬 7건 — ZITADEL 권한 상승(9.6)·GuruxDLMS.c OOB 쓰기(9.1)·IBM Netezza 포맷 스트링(9.8)·Agenta 기본 자격증명(9.8)·LinkPi ENC1 무인증 RCE 2건(9.8)·llama.cpp ggml-rpc 서버 OOB(9.8)",
+    "pocStatus": "none",
+    "pocLabel": "NVD 등재 시각(CVE-2026-155597 12/18 22:18 KST, CVE-2026-155680 23:18 KST, 나머지 5건 12/19 06:18 KST) · VulnCheck 공개 권고(ZITADEL·Gurux·Agenta·LinkPi·llama.cpp)·IBM PSIRT·Quarkslab 분석(LinkPi) · 공개 익스플로잇 표기 없음 · 실제 악용 정황 미확인",
+    "title": "[패치 묶음] ZITADEL 9.6·Agenta 9.8·llama.cpp 9.8·LinkPi ENC1 9.8·IBM Netezza 9.8…12/18 밤~12/19 새벽 신규 크리티컬",
+    "summary": "**NVD에 12월 18일 22:18~12월 19일 06:18 KST** 사이 새로 등재된 크리티컬(CVSS 9.0 이상) **7건**이다. AI·개발 인프라와 네트워크 장비 쪽이 눈에 띈다.\n\n**① ZITADEL — CVE-2026-155597 (CVSS 3.1 9.6, 4.15.2~4.20.8 미만)** — 조직 관리자가 **다른 조직 사용자의 userId** 를 지정해 서비스 사용자를 만들면 Management API·User API v2로 개인 액세스 토큰·키·IdP 링크를 발급해 피해자의 역할(**IAM_OWNER** 포함)을 가장할 수 있다. 4.20.8에서 수정, GHSA-68mv-8rxc-2rrr.\n\n**② GuruxDLMS.c — CVE-2026-155680 (9.1, 9.0.2608.1701 미만)** — 스마트미터 DLMS 통신 라이브러리의 `apdu_parsePDU()` 에서 과대한 calling-AP-title을 담은 암호화되지 않은 AARQ 요청으로 8바이트 `sourceSystemTitle` 버퍼를 넘겨 invokeID·주소·인증 수준·비밀번호 디스크립터를 덮어쓴다. 원격 무인증 서비스 거부·보안 상태 변조.\n\n**③ IBM Netezza Appliance — CVE-2026-128891 (9.8)** — CallHome 1.0.0.0~1.0.2.7, NPS·Cyclops 11.3.0.2-IF2~11.3.1.5, Platform 1.0.0.0~1.0.2.0 SP04에서 제한 없는 `%s` 포맷 스트링으로 원격 무인증 임의 코드 실행.\n\n**④ Agenta(AI 앱 플랫폼) — CVE-2026-155908 (9.8, 0.133.2 미만)** — `AGENTA_AUTH_KEY` 가 비어 있거나 `replace-me` 기본값이면 `Authorization: Access replace-me` 헤더로 `/api/admin/` 에 접근해 비밀번호 재설정, 계정·API 키 생성, 조직 소유권 이전, 임의 사용자의 Secret 토큰 위조가 가능하다. 0.133.2에서 수정.\n\n**⑤ LinkPi ENC1 인코더 — CVE-2026-155911·155912 (각 9.8)** — 20231130~20260930 빌드의 `/link/relay.php` 는 인증 누락으로 JSON `url` 파라미터에 임의 `Link\\Ctx` 메서드를 호출하고 `Root::delResFile` 의 `data` 가 `exec()` 에 이어져 root 명령을 실행한다. 20260731~20260930 빌드의 `/link/upgrade.php` 는 `name` 파라미터 명령 주입으로 root 권한을 얻는다(Quarkslab 분석).\n\n**⑥ llama.cpp — CVE-2026-155920 (9.8, b12658~b13467)** — `deserialize_tensor()` 에서 zero-stride 양자화 텐서로 경계 검사를 우회해 `ggml-rpc-server` 에 `GRAPH_COMPUTE` 요청을 보내면 서버 프로세스 메모리를 읽고 쓸 수 있다(b13467 이후 PR 34105·35110).",
+    "pocDetail": "확인된 것: NVD 등재 시각·CVSS·설명 — CVE-2026-155597(ZITADEL, 3.1 9.6 / 4.0 9.3, GHSA-68mv-8rxc-2rrr), CVE-2026-155680(GuruxDLMS.c, 9.1, guruxdlmsc-9026081701), CVE-2026-128891(IBM Netezza, 9.8, IBM 지원 문서 7301484), CVE-2026-155908(Agenta, 9.8, GHSA-8vcf-qp96-h3cw, 0.133.2), CVE-2026-155911·155912(LinkPi ENC1, 각 9.8, Quarkslab 블로그), CVE-2026-155920(llama.cpp, 9.8, PR 34105·35110).\n확인되지 않은 것: 실제 악용 사례, 공개 PoC, 국내 사용·노출 기관, 제조사(LinkPi) 패치 제공 여부.",
+    "action": "① ZITADEL 운영자는 4.20.8 이상으로 올리고 다른 조직 ID로 만든 서비스 사용자·액세스 토큰·IdP 링크를 점검한다. ② Agenta는 `AGENTA_AUTH_KEY` 를 추측 불가한 값으로 설정하고 0.133.2 이상으로 업그레이드한다. ③ llama.cpp의 ggml-rpc-server·LinkPi ENC1 웹 인터페이스를 인터넷에 노출하지 말고, DLMS 게이트웨이·Netezza는 제조사 업데이트를 확인한다.",
+    "links": [
+      {
+        "label": "NVD — CVE-2026-155597 (ZITADEL, CVSS 9.6)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155597"
+      },
+      {
+        "label": "NVD — CVE-2026-155908 (Agenta, CVSS 9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155908"
+      },
+      {
+        "label": "NVD — CVE-2026-155920 (llama.cpp ggml-rpc-server, CVSS 9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155920"
+      },
+      {
+        "label": "NVD — CVE-2026-155911 (LinkPi ENC1, CVSS 9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155911"
+      },
+      {
+        "label": "IBM — Netezza Appliance 보안권고 (CVE-2026-128891)",
+        "url": "https://www.ibm.com/support/pages/node/7301484"
+      },
+      {
+        "label": "Quarkslab — LinkPi ENC1: you're live as root",
+        "url": "https://blog.quarkslab.com/linkpi-enc1-youre-live-as-root.html"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-trellix-hx-zero-day-kisa-ats-39-cve-roundup",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "Trellix HX Console 제로데이 3건(CVE-2026-13403 SSRF·CVE-2026-107101 스푸핑 인증 우회·CVE-2026-107105 대체 경로 인증 우회) 소수 고객 악용 보고 · 인터넷 노출 HX 어플라이언스 무인증 장악 가능 · KISA 12/18 권고 · Apache Traffic Server 39건(CVE-2026-150577·150543 CVSS 10.0, 150536 9.3) 9.2.17·10.2.2 수정, 악용 없음",
+    "pocStatus": "exploited",
+    "pocLabel": "Trellix 보안권고(2026-12-14 초판·12-16 업데이트) '소수 HX 고객에 대한 악용 보고' · KISA 보호나라 보안공지 2026-12-18(Trellix) · NVD 3 CVE 등재(12/17) · ATS 권고 2026-12-16, NVD 12/17 등재, 악용·공개 PoC 없음(Corgea 12/17 확인)",
+    "title": "Trellix HX 어플라이언스 제로데이 3건 악용…KISA 12/18 권고, '인터넷 노출 HX-DMZ 즉시 격리' · Apache Traffic Server 39건(최대 10.0)",
+    "summary": "**12월 18일 KISA 보호나라가 권고한 Trellix HX**와 **Apache Traffic Server 39건**은 각각 악용 이력과 CVSS 10.0 결함을 포함해 먼저 볼 배치다.\n\n**① Trellix HX 어플라이언스 — 제로데이 3건, 소수 고객 악용** — Trellix는 12월 14일 보안권고에서 HX 어플라이언스의 제로데이 취약점 악용 보고를 받았다고 밝혔다(12월 16일 업데이트). 결함은 **CVE-2026-13403(SSRF)**, **CVE-2026-107101(스푸핑을 통한 인증 우회)**, **CVE-2026-107105(대체 경로·채널 인증 우회)** 3건이다. **인터넷에 노출된 HX 컨트롤러의 에이전트용 웹서비스**에 접근할 수 있으면 무인증으로 HX 어플라이언스 장악이 가능하다. Trellix는 보안 콘텐츠 999.108/999.208(HX-DMZ 999.110/999.210) 이상으로 자동 핫픽스를 배포했고, **HX-DMZ는 즉시 네트워크에서 분리해 HF1을 적용**하라고 안내한다. 침해된 어플라이언스에서는 자체 점검을 신뢰하기 어려워 Trellix가 제공하는 점검 방법·오프라인 디스크 이미지로 IOC(침해 지표)를 확인해야 하고, 클린 판정은 재부팅 후에야 확정된다. KISA는 **12월 18일** 별도 권고를 올렸다.\n\n**② Apache Traffic Server 39건 — 요청 밀반입·ACL 우회, 최대 CVSS 10.0** — 오픈소스 캐싱 프록시인 Apache Traffic Server가 **39개 결함**을 수정한 **9.2.17·10.2.2**를 내놨다(12월 16일). 가장 심각한 **CVE-2026-150577(CVSS 3.1 10.0)** 은 `Transfer-Encoding: chunked` 헤더가 두 줄인 요청을 본문 없는 요청으로 처리해 뒤 요청을 별도 요청으로 파싱하는 **요청 밀반입(request smuggling)** 이다(9.2.15~10.2.1). **CVE-2026-150536(9.3)** 은 헤더 이름의 FNV-1a 해시 충돌로 Transfer-Encoding을 위조하는 요청 밀반입으로 **9.0.0 이후 전 버전**이 영향받는다. **CVE-2026-150543(10.0)** 은 10.2.0·10.2.1에서 `proxy.config.acl.subjects` 가 PLUGIN이고 검증된 클라이언트 주소가 없을 때 IP 기반 remap ACL을 건너뛰는 결함이다. 아파치는 5건을 Important, 33건 Moderate, 1건 Low로 평가했고 **악용·공개 PoC는 보고되지 않았다.**\n\n**위험 지점** — HX는 사내 엔드포인트 포렌식·침해 대응 장비라 뚫리면 조사 기록·격리 기능이 노출되고, ATS는 CDN·웹서비스 앞단 캐시로 밀반입 결함이 뚫리면 앞단 WAF·검사 계층을 우회한다.",
+    "pocDetail": "확인된 것: KISA 보안공지 2026-12-18(Trellix HX, HX Primary 10.0.5·10.0.4·10.0.2·10.0.1·5.3.3·5.3.2·5.3.1·5.3.0, HX-DMZ 10.0.5·10.0.4, 보안 콘텐츠 999.108/999.208·999.110/999.210) · Trellix 권고 2026-12-14 초판·12-16 업데이트(제로데이, 소수 HX 고객 악용 보고, 인터넷 노출 HX 컨트롤러 무인증 장악, HX-DMZ 즉시 분리·HF1, IOC 확인·재부팅 후 클린 확정) · Apache ATS 권고 2026-12-16(39 CVE, 9.2.17·10.2.2, CVE-2026-150577 10.0/7.8, CVE-2026-150536 9.3/9.2, CVE-2026-150543 10.0/7.8, CVE-2026-150582 8.6) · The Hacker News 12/18 11:13 UTC · Corgea 12/17(악용·PoC·KEV 없음).\n확인되지 않은 것: Trellix HX 침해 고객 수·국가·국내 적용 여부, 침해 후 악성코드 잔존 여부, ATS 실제 악용.",
+    "action": "① 인터넷에 노출된 Trellix HX 어플라이언스(특히 HX-DMZ)는 즉시 네트워크에서 분리하고 보안 콘텐츠 999.108/999.208 이상(HX-DMZ HF1)을 적용하며, Trellix IOC로 과거 침해 흔적을 점검한다. ② Apache Traffic Server는 9.x는 9.2.17, 10.1.x·10.2.x는 10.2.2로 올린다(10.1.x 신규 빌드 없음). ③ 즉시 패치가 어려우면 앞단에서 Transfer-Encoding 헤더가 중복되거나 chunked가 반복된 요청을 거부하고 불필요한 플러그인을 제거한다.",
+    "links": [
+      {
+        "label": "KISA 보호나라 — Trellix 제품 보안 업데이트 권고 (2026-12-18)",
+        "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&menuNo=205020&nttId=73332"
+      },
+      {
+        "label": "Trellix — Security Update for Trellix HX Appliances (2026-12-14, updated 12-16)",
+        "url": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"
+      },
+      {
+        "label": "Apache Traffic Server — Security Advisory: December 2026 CVE Release",
+        "url": "https://trafficserver.apache.org/security-2026-12.html"
+      },
+      {
+        "label": "The Hacker News — Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+        "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-1password-extension-autofill-side-channel-1leak",
+    "category": "vuln",
+    "severity": "medium",
+    "severityLabel": "1Password 브라우저 확장프로그램(Chromium) 자동완성 메뉴 높이 기반 사이드채널 · 카드 앞뒤 4자리·이름·이메일 15~30초에 추정 가능 · 카드 8.12.48.25·이름 8.12.50.20 수정, 이메일·사용자명은 최신 버전도 기본 설정서 노출",
+    "pocStatus": "poc",
+    "pocLabel": "Terra 보안연구원 Oren Yomtov가 HackerOne로 2026년 10월 신고 · 1Leak 데모 페이지 공개(브라우저 로컬 실행, 외부 전송 없음) · 1Password 수정 8.12.48.25(카드)·8.12.50.20(이름, 이메일·사용자명 제안 끄기 옵션 추가) · BleepingComputer 테스트(Chrome·Edge, 로그인 10개 저장 볼트)에서는 유출 미재현",
+    "title": "1Password 확장프로그램 자동완성 메뉴 높이로 볼트 정보 추정…이메일은 최신 버전도 기본 노출",
+    "summary": "**1Password의 Chromium 브라우저 확장프로그램**이 기본 설정에서 **볼트에 저장된 이름·이메일 주소·신용카드 앞뒤 4자리**를 사용자가 방문하는 임의의 웹사이트에 노출할 수 있다는 분석이 **12월 18일** 공개됐다. BleepingComputer가 보도했다.\n\n**원리** — 확장프로그램의 자동완성 메뉴는 닫힌 섀도 DOM(closed shadow DOM)으로 보호돼 페이지가 내용을 직접 읽지는 못한다. 그러나 페이지는 입력값에 따라 제안이 걸러지며 **메뉴 높이가 달라지는 것**을 측정할 수 있다. 공격 스크립트는 문자를 하나씩 넣어 보며 \"이 글자 조합이 저장돼 있으면 메뉴가 남고, 아니면 사라진다\"는 방식으로 **한 글자씩 복원**한다. Terra의 공격 보안 연구원 **오렌 욤토프(Oren Yomtov)** 가 **10월** HackerOne 버그바운티로 신고했다.\n\n**영향** — 연구자는 이름·라벨, **신용카드 앞 4자리·뒤 4자리**, 이메일 주소를 **15~30초** 안에 추정할 수 있다고 설명한다. **카드 정보는 8.12.48.25**에서, **이름은 12월 15일 8.12.50.20**에서 수정됐다. 그러나 **이메일·사용자명은 최신 버전에서도 기본 설정상 제안에 남아 노출**된다. 1Password는 이메일·사용자명 제안을 끄는 옵션을 추가했다. BleepingComputer가 데모 페이지(1Leak)로 Chrome·Edge에서 테스트했을 때는 저장 로그인 10개 조건에서 유출이 재현되지 않았고, 도중에 1Password가 응답하지 않는 구간(25초 정지)이 관찰됐다.\n\n**완화** — 확장프로그램 설정의 **자동완성 및 저장 → 제안**에서 이메일·사용자명 표시를 끄면 이 공격면이 사라진다. 1Password는 이번 건에 대해 아직 답변하지 않았다.",
+    "pocDetail": "확인된 것: BleepingComputer 2026-12-18 19:54 UTC 보도 · Terra 1Leak 연구(Oren Yomtov, HackerOne 10월 신고, HackerOne 공개) · 수정 8.12.48.25(카드 앞뒤 4자리), 8.12.50.20(이름, 자동완성 제안 이메일·사용자명 끄기 옵션) · 최신 버전도 이메일 기본 노출 · 데모 페이지 1leak.orentest.workers.dev(로컬 실행, 외부 전송 없음) · BleepingComputer Chrome·Edge 테스트 미재현.\n확인되지 않은 것: 실제 악용 사례, 1Password의 추가 조치·공식 입장, 모바일 앱 영향.",
+    "action": "① 1Password 확장프로그램을 최신 버전으로 올리고, 설정의 자동완성 및 저장 → 제안에서 이메일·사용자명 표시를 끈다. ② 신용카드 앞뒤 4자리·이름 노출을 우려하면 볼트 잠금 상태로 낯선 사이트를 방문한다. ③ 기업 보안팀은 확장프로그램 정책에서 이메일·사용자명 제안을 기본 비활성화한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — Side-channel attack could leak 1Password vault data to any site",
+        "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/"
+      },
+      {
+        "label": "Terra — 1Leak: 1Password autofill leak",
+        "url": "https://www.terra.security/blog/1leak-1password-autofill-leak"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-poland-orlen-tauron-cyberattacks-energy",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "폴란드 최대 에너지 오를렌(Orlen) 랜섬웨어 공격 확인 · 주유소 카드결제·전력거래소 가스거래 중단·리투아니아 주유소 30곳·슬로바키아 전 지점 폐쇄 · 전력 유틸리티 타우론(TAURON) 판매 자회사 2곳 침해로 '상당한 고객' 개인정보 유출 가능성·몸값 요구 보도 · 당국은 두 사건 연관성 부정",
+    "pocStatus": "na",
+    "pocLabel": "오를렌 12/17 공지·타우론 12/17 성명, 폴란드 디지털부 장관 12/18 '오를렌 랜섬웨어 사용 확인' · 타우론 몸값 요구는 일간지 보도(비공식) · 내무부(ABW·CBZC) 조사 · 출처 귀속 미확정(오를렌 측 러시아 가능성 언급, Akira 의심 보도) · 정부 포털 Biznes.gov.pl 별도 공격(약 5,000명 정보 노출 가능성)",
+    "title": "폴란드 에너지 대형사 오를렌·타우론 잇단 사이버공격…주유소 카드결제·거래 중단, 타우론 고객정보 유출 가능성",
+    "summary": "**폴란드의 두 대형 에너지 기업 오를렌(Orlen)과 타우론(TAURON)** 이 **12월 17일** 잇달아 사이버공격을 공개했다. The Record·BleepingComputer가 **12월 18일** 보도했다. 폴란드 정부 대변인은 두 사건 모두 심각하다고 밝혔으나 **연관성은 확인되지 않았다**고 했다.\n\n**오를렌 — 랜섬웨어, 주유소·거래 차질** — 중동부 유럽 최대 정유·에너지 그룹으로 7개국 3,500개 주유소를 운영한다. 회사는 인프라가 '심각한 사이버공격'을 받았으며 정유·발전 설비는 계속 가동됐지만 **주유소 카드결제에 장애**가 났고 **폴란드 전력거래소의 가스거래를 중단**했다고 밝혔다. 리투아니아 자회사는 **주유소 30곳** 영업을 멈췄고 슬로바키아 자회사도 전 지점을 임시 폐쇄했으며, 체코 오를렌 유니페트롤은 도매 연료 주문·배송 처리에 차질을 겪었다. 바르샤바 쇼팽공항 급유 지연도 보도됐다. 회사는 약 8시간 뒤 정유소 배송을 재개했고 전자시스템 복구는 단계적으로 진행 중이다. 폴란드 디지털부 장관 크쉬슈토프 가프코프스키는 12월 18일 **오를렌에 랜섬웨어가 사용됐다**고 확인했다. 오를렌은 러시아를 가능성 있는 배후로 지목했으나 당국은 공식 귀속을 하지 않았고, 현지 라디오는 정보기관이 **아키라(Akira)** 를 의심한다고 보도했다.\n\n**타우론 — 고객정보 유출 가능성·몸값 요구 보도** — 전력 유틸리티 타우론은 판매 자회사 **타우론 스프제다주(TAURON Sprzedaż)** 와 **타우론 스프제다주 GZE** 의 IT 시스템에 무단 접근 흔적이 있었고 **'상당수 고객'의 개인정보가 유출됐을 수 있다**고 밝혔다. 피해 인원·항목은 공개하지 않았다. 고객에게 **PESEL(국민식별번호) 잠금 설정**과 타우론 사칭 연락 주의를 권고하고, 일부 고객서비스가 일시 중단됐다. 국가 CSIRT와 개인정보보호청(UODO)에 신고했다. 현지 언론은 **공격자가 몸값을 요구**했으며 정부는 지불하지 않을 방침이라고 보도했다(비공식).\n\n**배경** — 폴란드는 사흘 전인 12월 15일 **2025년 12월 29일 풍력·에너지 시설 파괴 공격**을 러시아 연방보안국(FSB) 16센터 소행으로 높은 신뢰도로 공식 지목했다. 같은 날 경제개발부는 정부 포털 **Biznes.gov.pl** 도 공격을 받아 약 5,000명 정보가 노출됐을 수 있다고 밝혔다.",
+    "pocDetail": "확인된 것: The Record 2026-12-18 15:26 UTC·BleepingComputer 12/18 20:12 UTC · 오를렌 공지(12/17)·타우론 성명(12/17)·타우론 언론 릴리스 · 가프코프스키 장관 12/18 발언(오를렌 랜섬웨어, Tauron 경영 위협 없음) · 리투아니아 주유소 30곳·슬로바키아 전 지점 폐쇄·체코 Unipetrol 도매 영향·바르샤바 공항 급유 지연 · 타우론 PESEL 잠금 권고·CSIRT/UODO 신고 · 몸값 요구 보도(rp.pl 등, 비공식) · 폴란드 12/15 FSB 16센터 귀속 · Biznes.gov.pl 약 5,000명 가능성(rp.pl).\n확인되지 않은 것: 타우론 피해 고객 수·유출 항목, 두 사건 연관성, 공식 배후 귀속, 몸값 금액·지불 여부, 복구 완료 시점.",
+    "action": "① 폴란드 에너지 사업자·거래 기업은 주유·정산·청구 경로의 수동 변경 요청을 전화로 재확인하고, 오를렌·타우론을 사칭한 메일·문자를 경계한다. ② 타우론 고객은 PESEL 잠금(mObywatel 등)과 금융거래 모니터링을 검토한다. ③ 국내 기업은 에너지·정유·유틸리티 OT/IT 경계에서 인터넷 노출 관리자·원격 접속을 점검하고, 랜섬웨어 대비 오프라인 백업에서의 복구 훈련을 확인한다.",
+    "links": [
+      {
+        "label": "The Record — Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
+        "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions"
+      },
+      {
+        "label": "BleepingComputer — Polish energy giants hit by cyberattacks disrupting gas station sales",
+        "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/"
+      },
+      {
+        "label": "TAURON — Informacja dotycząca incydentu bezpieczeństwa danych w TAURON Sprzedaż i TAURON Sprzedaż GZE",
+        "url": "https://media.tauron.pl/pr/881766/informacja-dotyczaca-incydentu-bezpieczenstwa-danych-w-tauron-sprzedaz-i-tauron-sprzedaz-gze"
+      },
+      {
+        "label": "Rzeczpospolita — Hakerzy, którzy zaatakowali polskie koncerny energetyczne, żądają okupu",
+        "url": "https://www.rp.pl/bezpieczenstwo/art45658451-hakerzy-ktorzy-zaatakowali-polskie-koncerny-energetyczne-zadaja-okupu"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-deloitte-payroll-breach-389450-affected",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[후속] 딜로이트 미국 법인 급여 기록 침해 피해 389,450명(텍사스 37,296명) · 12/15 텍사스 법무장관 제출 신고서 · 9/21 침해 발견, 12/10 직원 통지 · SSN·생년월일·보상·계좌·라우팅 번호·법인카드(유효기간·CVV 제외) · 고객 시스템 영향 없음",
+    "pocStatus": "na",
+    "pocLabel": "텍사스 법무장관 신고서(2026-12-15)·캘리포니아(12/11)·버몬트·매사추세츠 신고서 · BleepingComputer 2026-12-18 보도 · 딜로이트 '고객·고객 시스템 영향 없음' 확인 · 공격자 미귀속, 랜섬웨어 갈취 주장 없음",
+    "title": "[후속] 딜로이트 급여 유출 피해 38만9,450명…텍사스 신고서에 규모 확인",
+    "summary": "**딜로이트 미국 법인**의 급여 기록 침해 규모가 **38만9,450명**으로 확인됐다. **12월 15일** 텍사스주 법무장관에게 제출한 신고서에 나온 수치로, **12월 18일** BleepingComputer 등이 보도했다. 텍사스 주민 37,296명이 포함된다.\n\n**경위** — 딜로이트는 **9월 21일** 허가받지 않은 제3자가 미국 법인 인사 급여 기록 내부 데이터에 접근한 것을 발견해 차단했고 외부 전문가와 조사했다. **11월 12일** 개인정보 영향 가능성을 확인해 **12월 10일** 직원들에게 통지하고 캘리포니아에는 12월 11일, 텍사스에는 12월 15일 신고했다. 유출 가능 항목은 이름, **사회보장번호(SSN)**, 생년월일, 보상 정보, 금융계좌·은행 라우팅 번호 또는 법인 신용카드 번호(유효기간·보안코드 제외)다. 회사는 **고객이나 고객 시스템은 영향받지 않았다**고 밝혔으며, 공격자를 지목하지 않았고 랜섬웨어·갈취 조직의 주장도 없다.\n\n**의미** — 12월 16일 대시보드에 담은 1차 공지에서는 인원이 공개되지 않았는데, 규모가 확인되면서 회계·컨설팅 법인과 유사 급여 데이터 위탁 구조를 쓰는 조직의 점검 기준이 됐다. SSN과 계좌번호가 함께 유출돼 명의도용·인사팀 사칭 계좌 변경 사기의 재료가 된다.",
+    "pocDetail": "확인된 것: BleepingComputer 2026-12-18 10:20 UTC·The Next Web 14:26 UTC·SecurityWeek·Hindustan Times 보도 — 텍사스 AG 신고 389,450명(텍사스 37,296명), 캘리포니아 샘플 통지(12/11), 9/21 침해 발견·11/12 영향 확인·12/10 직원 통지, 유출 가능 항목(이름·SSN·생년월일·보상·금융계좌·라우팅·법인카드), 24개월 Experian IdentityWorks 제공, 고객 시스템 영향 없음, 공격자 미귀속.\n확인되지 않은 것: 침입 경로, 공격자, 추가 피해 여부, 국내 영향.",
+    "action": "① 딜로이트 통지를 받은 직원은 신용 조회·계좌 모니터링을 설정하고, 급여·인사팀을 사칭한 계좌 변경 요청을 내선으로 재확인한다. ② 기업은 급여·인사 데이터 위탁 시 SSN·계좌번호 마스킹, 접근 최소화, 대량 조회·다운로드 알림을 점검한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — Deloitte data breach exposed info of nearly 390,000 employees",
+        "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/"
+      },
+      {
+        "label": "The Next Web — Deloitte breach exposed payroll data of 389,450 people, filing shows",
+        "url": "https://thenextweb.com/news/deloitte-breach-payroll-data-389450-people"
+      },
+      {
+        "label": "BleepingComputer — Deloitte discloses data breach affecting employee payroll info (12/14)",
+        "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-suomirat-rust-backdoor-clickfix-kongtuke",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "신종 Rust 백도어 SUOMIRAT(Elastic 추적 REF1732) · KongTuke 트래픽 배포 시스템(TDS)과 감염 워드프레스 사이트 ClickFix 경유 · 정상 서명된 Embarcadero 바이너리로 DLL 사이드로딩 · 웜 모듈·지속성 관리·Node.js 프로세스 감시 추가",
+    "pocStatus": "na",
+    "pocLabel": "Elastic Security Labs 보고(2026-12-18 17:45 UTC The Hacker News 보도) · Unit 42가 2026-08 문서화한 mozglue.dll 계열의 진화형 · 감염 규모·피해 조직 미공개 · 워드프레스 침해 경로는 제3자 위젯 공급망 침해(KKAA Solutions 10월 분석)",
+    "title": "Rust 백도어 'SUOMIRAT', 감염 워드프레스 ClickFix로 유포…웜 기능·Node.js 감시 추가",
+    "summary": "**Elastic Security Labs** 가 **12월 18일** 신종 Rust 기반 백도어 **SUOMIRAT** 을 분석해 공개했다. The Hacker News가 보도했다. 공격은 감염된 **워드프레스** 사이트에서 **ClickFix** 사회공학 미끼를 제공하는 트래픽 배포 시스템 **KongTuke** 를 통해 이뤄진다. Elastic은 이 활동을 **REF1732** 로 추적한다.\n\n**수법** — SUOMIRAT은 악성 로더 DLL을 복호화·압축 해제해 내장된 Rust 에이전트를 메모리에 수동 매핑한다. 최근 표본은 **정상 서명된 Embarcadero 바이너리**를 호스트 실행 파일로 악용해 DLL을 사이드로딩한다. 이는 팔로알토 네트웍스 Unit 42가 2026년 8월 문서화한 ClickFix·Firefox `mozglue.dll` 계열 아티팩트의 진화형이다.\n\n**기능** — 브라우저 프로필 조작, C2 에이전트 통신, 자식 프로세스를 낳아 관리하며 부모 프로세스를 위장하는 워치독을 설치한다. `suomi_com_guard_`, `suomi_wd_guard_` 이름의 뮤텍스(컴퓨터 이름 접두)로 단일 인스턴스를 유지한다. 전임자보다 **웜 전파 모듈**, **지속성 관리 프레임워크**, **Node.js 감시 구성요소**가 추가됐고, NodeSnake·Interlock RAT(IBM X-Force가 추적하는 갈취 행위자 Hive0163 관련) 프로세스가 돌고 있는지 감시한다.\n\n**감염 경로** — KongTuke는 가짜 브라우저 업데이트에서 ClickFix 미끼로 전환한 TDS다. 감염된 워드프레스 사이트는 공급망 공격으로 위젯 제공업체의 자바스크립트를 바꿔 ClickFix 화면과 악성 플러그인(`wmedia-optimizer`)을 심고, 방문자가 워드프레스 관리자로 로그인돼 있으면 그 권한을 남용한다. ClickFix 명령은 `/ue/c/` 배치를 받아 `/ue/x/`의 정상 실행 파일과 `/ue/b/`의 SUOMIRAT 페이로드를 내려받아 실행하는 3단계다.",
+    "pocDetail": "확인된 것: Elastic Security Labs 보고(연구원 Daniel Stepanic·Jia Yu Chan), The Hacker News 2026-12-18 17:45 UTC — Rust 에이전트 수동 매핑 로더 DLL, 서명된 Embarcadero 호스트 바이너리 DLL 사이드로딩, 뮤텍스 suomi_com_guard_·suomi_wd_guard_, 웜 모듈·지속성 관리·Node.js 감시(NodeSnake·Interlock RAT), KongTuke TDS·감염 워드프레스·wmedia-optimizer 플러그인, /ue/c/·/ue/x/·/ue/b/ 경로, Unit 42 2026-08 mozglue.dll 연계.\n확인되지 않은 것: 감염 규모·국가·조직, 국내 피해, 활성 캠페인 지속 여부.",
+    "action": "① 워드프레스 운영자는 코어·플러그인·테마와 서드파티 위젯 스크립트 무결성을 점검하고, 관리자 계정 2차 인증·불필요 계정 제거를 한다. ② 임직원 PC에서 '브라우저 확인·업데이트'를 이유로 명령 붙여넣기(ClickFix)를 요구하는 화면을 교육·차단한다. ③ 보안팀은 Embarcadero 서명 파일의 의심 DLL 사이드로딩과 `/ue/c/` 요청, `suomi_*` 뮤텍스를 탐지 규칙에 넣는다.",
+    "links": [
+      {
+        "label": "The Hacker News — New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+        "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html"
+      },
+      {
+        "label": "Elastic Security Labs — SUOMIRAT Rust backdoor via ClickFix and KongTuke",
+        "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-teams-vishing-quick-assist-sharepoint-theft-2027-dataleaks",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "Cynet 조사 — 외부 Teams 계정으로 IT 지원 사칭, Quick Assist 원격제어 허용 후 기존 M365 권한으로 SharePoint 대량 다운로드 · Copilot 악용 아닌 인증 세션 재사용으로 결론 · 1개 조직에 '2027 Dataleaks' 팩스 갈취 요구 · 공격자 IP 45.227.253.44",
+    "pocStatus": "na",
+    "pocLabel": "Cynet 보고(2026-12-16 발간, 12-17 업데이트) · Hackread 2026-12-18 17:31 UTC 보도 · 피해 2개 조직 · M365 감사로그 M365ChatClient 표기로 초기엔 Copilot 의심 · Copilot 프롬프트 없음 확인 · 2027 Dataleaks는 12/6 첫 관측, 약 90개 피해 주장",
+    "title": "IT 지원 사칭 Teams 통화→Quick Assist 원격제어→SharePoint 파일 유출…세션 재사용, '2027 Dataleaks' 갈취",
+    "summary": "**IT 지원을 사칭하는 Microsoft Teams 통화**로 직원의 PC 원격제어를 얻은 뒤, 그 직원의 기존 Microsoft 365 권한으로 **SharePoint 파일**을 대량 내려받은 사례 2건을 **Cynet** 이 **12월 16일** 보고서로 공개하고 17일 업데이트했다. Hackread가 12월 18일 보도했다.\n\n**수법** — 공격자는 외부 Teams 계정으로 헬프데스크를 사칭해 통화를 걸어(Teams vishing) 직원이 **Quick Assist**(윈도우 원격지원 도구)를 열고 원격 제어를 허용하게 했다. 그 뒤 로컬 파일이 아니라 **기존에 로그인된 클라우드 세션과 권한**으로 SharePoint 문서를 다운로드했다. 일부 피해 기기에서는 파일 활동에 수상한 흔적이 없어 **Microsoft 365 감사 로그에서만** 대량 다운로드가 드러났다.\n\n**Copilot 오인 경위** — 감사 로그가 다운로드를 Copilot 관련 클라이언트 식별자 `M365ChatClient` 로 기록하고 피해자 2명이 통화 중 Copilot 창을 봤다고 진술해 처음에는 Copilot 악용이 의심됐다. 추가 조사에서 정상 로그인 세션의 **Entra 세션 ID** 가 공격자 IP **45.227.253.44** 에서 발생한 SharePoint 다운로드에도 나타났고, 두 조직 모두 Copilot 프롬프트는 없었다. 결론은 **세션 하이재킹/재사용**(토큰 탈취 가능성, 획득 경로는 미확인)이다.\n\n**갈취** — 피해 1개 조직은 **팩스로 갈취 요구**를 받았다. Cynet은 이를 **2027 Dataleaks**(12월 6일 처음 관측, 헬스케어·전문서비스·기술 분야 약 90개 피해 주장, 암호화 없이 데이터 탈취·갈취 중심)에 연결했다. 공격자 IOC는 Teams 표시 이름 'Help Desk', 이메일 `helpdesk1@zingleprompt[.]com`·`hd@acnsg[.]org`, IP 45.227.253.44다.",
+    "pocDetail": "확인된 것: Cynet 보고(12/16, 12/17 업데이트) · Hackread 12/18 17:31 UTC — 외부 Teams 계정 'Help Desk' 사칭, Quick Assist 원격제어, SharePoint 대량 다운로드 2개 조직, TeamsImpersonationDetected 이벤트, 공격자 IP 45.227.253.44, Entra 세션 ID 재사용, Copilot 프롬프트 없음, 2027 Dataleaks 팩스 갈취(1개 조직), 2027 Dataleaks 12/6 관측 약 90개 주장.\n확인되지 않은 것: 세션·토큰 획득 경로, 피해 조직명, 유출 파일 규모, 2027 Dataleaks와의 직접 연계.",
+    "action": "① 임직원은 예상치 못한 'IT 지원' Teams 통화·원격 지원 요청을 내부 공식 번호로 확인한 뒤에만 Quick Assist를 허용한다. ② 조직은 외부 Teams 연락 허용 범위를 제한하고, Quick Assist 사용 정책을 정한다. ③ 사고 조사 시 엔드포인트 점검만으로는 부족하므로 Microsoft 365 감사 로그에서 낯선 IP·세션의 SharePoint 다운로드를 확인하고 Conditional Access·토큰 보호를 검토한다.",
+    "links": [
+      {
+        "label": "Hackread — Hackers Pose as IT Support on Microsoft Teams to Steal SharePoint Files",
+        "url": "https://hackread.com/hackers-it-support-microsoft-teams-sharepoint-files/"
+      },
+      {
+        "label": "Cynet — From Teams Vishing to SharePoint Data Theft (Investigation Update)",
+        "url": "https://www.cynet.com/blog/from-teams-vishing-to-sharepoint-data-theft-investigating-potential-microsoft-365-copilot-abuse/"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-fbi-traderraitor-cita-lab-fake-company",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "FBI IC3 경고문 I-121726-PSA(2026-12-17) · 북한 TraderTraitor, 7월 말부터 가짜 블록체인 인프라 기업 'CITA Lab' 운영 · DevOps 직원에 가짜 채용 면접·'코드 리뷰 테스트' → 악성 저장소로 감염 → 자격증명 탈취·권한 상승·가상자산 탈취 · 인프라 10월 오프라인",
+    "pocStatus": "na",
+    "pocLabel": "FBI IC3 PSA 2026-12-17 공개 · The Record 2026-12-18 14:22 UTC 보도 · 도메인 citalab[.]com·git.citalab[.]com·citalab[.]net·git.citalab[.]net · 피해 기업·금액 미공개 · Binance 10월 해킹($6.3B)과 연관성은 FBI가 명시하지 않음",
+    "title": "FBI \"북한 TraderTraitor, 가짜 블록체인 기업 'CITA Lab'으로 암호화폐 개발자 표적\"",
+    "summary": "**FBI** 가 **12월 17일** IC3 경고문(I-121726-PSA)에서 북한 해킹 조직 **TraderTraitor** 가 가짜 블록체인 인프라 기업 **'CITA Lab'** 을 내세워 블록체인·암호화폐 기업의 **개발운영(DevOps) 직원**을 표적한 캠페인을 공개했다. The Record가 12월 18일 보도했다.\n\n**수법** — TraderTraitor는 늦어도 **2026년 7월 말**부터 CITA Lab을 운영하며 자체 웹사이트는 물론 LinkedIn, Job3.co, Medium, dejob.ai, bebee, jooble, X, 페이스북에 채용 공고를 올렸다. LinkedIn과 중국판 링크드인 마이마이로 암호화폐·블록체인 기업 DevOps 직원에게 직접 접근해 **'코드 리뷰 테스트'** 를 요구하고 `git.citalab[.]com`·`git.citalab[.]net` 에서 저장소를 복제하게 했다. 저장소에는 악성코드가 들어 있어 실행되면 **자격증명 탈취·권한 상승**을 거쳐 피해 회사의 가상자산을 빼냈다.\n\n**조치** — 관련 인프라는 **10월**에 오프라인이 됐고 FBI는 피해가 확인된 기업들에 통보했다. FBI는 도메인 4개(citalab[.]com, git.citalab[.]com, citalab[.]net, git.citalab[.]net)를 공개하며, 미확인 회사의 저장소를 복제·실행하지 말고 채용 제안은 독립 채널(사업자 등록·WHOIS·공식 사이트·업계 지인)로 검증하라고 권고했다. FBI는 CITA Lab과 10월 바이낸스 해킹(약 63억 달러)의 연관성은 명시하지 않았다.",
+    "pocDetail": "확인된 것: FBI IC3 PSA I-121726-PSA(2026-12-17) — 7월 말 이후 CITA Lab 운영, 채용 플랫폼 목록, git.citalab[.]com·net 저장소 복제 요구, 악성코드로 자격증명 탈취·권한 상승·가상자산 탈취, 10월 인프라 오프라인·피해 기업 통보, 도메인 4개, 예방 권고. The Record 12/18 14:22 UTC(바이낸스 10월 해킹·Bybit 2025 연계 설명, CITA Lab과 바이낸스 연계는 FBI 미명시).\n확인되지 않은 것: 피해 기업 수·금액, 국내 표적 여부, 세부 악성코드.",
+    "action": "① 블록체인·암호화폐·핀테크 기업은 DevOps·개발 직원에게 '코드 리뷰 테스트'를 이유로 외부 저장소 복제·실행을 요구하는 채용 제안을 차단·신고하도록 안내한다. ② 채용 제안은 사업자 등록·도메인 등록일·공식 사이트·업계 지인으로 독립 검증한다. ③ 채용·테스트용 코드 실행은 격리 환경에서만 하고, 최근 기기·토큰을 점검한다.",
+    "links": [
+      {
+        "label": "FBI IC3 — North Korean TraderTraitor Operated Fictitious Company \"CITA Lab\" (I-121726-PSA)",
+        "url": "https://www.ic3.gov/PSA/2026/PSA261217"
+      },
+      {
+        "label": "The Record — FBI warns of fake 'CITA Lab' company operating as North Korean front for blockchain attacks",
+        "url": "https://therecord.media/fbi-warns-of-fake-cita-lab-company-operating-as-north-korean-front"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-freshbooks-accounting-platform-offline-security-threat",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "클라우드 회계·인보이스 플랫폼 FreshBooks, 12/17 '보안 위협' 탐지 후 시스템 격리 · 회계·결제·급여·앱·웹사이트·고객지원 24시간 이상 중단 · 고객 계정 정보 영향 지표 없음 · 위협 유형·침해 여부 미공개",
+    "pocStatus": "na",
+    "pocLabel": "FreshBooks 상태 페이지(12/17 09:21 ET 긴급 점검 공지) · BleepingComputer 2026-12-18 16:11 ET(12/19 06:11 KST) 보도 · 회사 고객 보안 안내 '계정 정보 영향 지표 없음' · 랜섬웨어 여부·공격자 미공개",
+    "title": "회계·청구 플랫폼 FreshBooks, 보안 위협에 시스템 오프라인…24시간 넘게 서비스 중단",
+    "summary": "클라우드 회계·인보이스·급여 플랫폼 **FreshBooks** 가 **12월 17일** 보안 위협을 탐지하고 시스템을 오프라인으로 전환했다. BleepingComputer가 **12월 18일 16:11 ET**(한국시간 12월 19일 06:11) 보도할 때까지 **24시간 넘게** 고객이 계정·청구서·회계 기록에 접근하지 못했다.\n\n회사는 12월 17일 오전 9시 21분(ET) 상태 페이지에 '긴급 점검'으로 처음 알렸고, 12월 18일 오전에는 **보안 사고**임을 확인했다. \"12월 17일 시스템을 겨냥한 보안 위협을 확인해 예방 조치로 시스템을 격리했다\"며 전 직원이 복구에 나서고 있다고 밝혔다. 고객에게 보낸 보안 안내에서는 \"현재까지 **고객 계정 정보가 영향을 받았다는 지표는 없다**\"고 했다. 장애는 회계 플랫폼, 결제 처리, 자동 경비 반입, Android·iOS 앱, 급여, 무료 인보이스 도구, 웹사이트, 과금, 고객지원에 걸쳐 있다.\n\n회사는 위협의 성격, 시스템 침해 여부, 랜섬웨어 관련성 여부를 밝히지 않았고 BleepingComputer의 문의에도 답하지 않았다. 회계 데이터는 공급사 사칭·환불 사기와 세무 정보 탈취에 쓰일 수 있어 고객사는 서비스 복구 후 의심스러운 청구·비밀번호 재사용 여부를 점검할 필요가 있다.",
+    "pocDetail": "확인된 것: BleepingComputer 2026-12-18 16:11 ET 보도, FreshBooks 상태 페이지(12/17 09:21 ET 긴급 점검, 12/18 보안 사고 확인), 고객 보안 안내('계정 정보 영향 지표 없음'), 장애 범위(회계·결제·경비·앱·급여·인보이스·웹사이트·과금·고객지원), 24시간 이상 중단, 위협 유형·침해·랜섬웨어 여부 미공개.\n확인되지 않은 것: 공격자·침해 여부, 데이터 영향, 복구 시점, 국내 고객 영향.",
+    "action": "① FreshBooks 이용 기업은 서비스 복구 후 최근 청구·결제·비밀번호 변경 이력을 확인하고, 로그인 비밀번호를 바꾸며 2차 인증을 켠다. ② 회사가 보내지 않은 '결제 실패·환불·청구서' 링크 메일을 경계한다. ③ 복구 지연을 대비해 청구서·세무 자료의 로컬 백업 경로를 확인한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — FreshBooks takes accounting platform offline after security threat",
+        "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat"
+      },
+      {
+        "label": "FreshBooks Status — incident",
+        "url": "https://status.freshbooks.com/incidents/dt5v35rvyq3f"
+      }
+    ],
+    "date": "2026-12-19"
+  }
+]
