@@ -1124,5 +1124,51 @@
       }
     ],
     "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-onamae-conoha-progress-95-percent-2200jst-followup",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "GMO お名前.com レンタルサーバー·ConoHa WING 12/19 22:00 JST 보고 95% · 18:00 90%에서 5%p 상승 · 다음 보고 12/20 02:00 JST · 재개 후 일부 사이트 표시 오류 순차 대응 지속, 완료 시점 미정",
+    "pocStatus": "na",
+    "pocLabel": "GMO 인터넷 공식 정기보고 2026-12-19 22:00 JST · 12/17 08:00부터 Web 표시 순차 재개 · 개인정보·메일서버 침해 미확인",
+    "title": "[후속] お名前.com·ConoHa WING, 22:00 JST 보고 95%…90%에서 5%p 상승, 다음 보고 12/20 02:00 JST",
+    "summary": "GMO 인터넷이 **12월 19일 22:00 JST** 정기보고에서 **お名前.com レンタルサーバー**와 **ConoHa WING**의 Web 표시 재개 진행률이 **95%**라고 밝혔다. 18:00 JST 보고의 90%에서 **5%p** 올랐다.\n\n**현황** — 12월 17일 08:00부터 순차 재개 중이며, 재개 후 일부 고객에서 웹사이트가 정상 표시되지 않는 등의 문제가 확인돼 순차 조치 중이다. 전체 완료 예상 시점은 여전히 제시되지 않았다. **다음 보고는 12월 20일(일) 02:00 JST**다.\n\n**배경** — 12월 12일 19:50경 お名前.com 레ンタルサーバー 일부 Web 서버에서 부정 접근 가능성을 탐지해 12월 13일 13:20경 두 서비스를 정지했고, 새로 구축한 서버 환경에 12월 12일 19:50 이전 최신 백업을 복원해 재개 중이다. 메일서버 침해 흔적과 고객 개인정보(회원 정보) 유출은 확인되지 않았다. 재개 후 FTP·SSH·DB·WordPress 비밀번호 변경과 2단계 인증 설정을 권고하고 있다.",
+    "pocDetail": "확인된 것: GMO 인터넷 공식 정기보고(https://internet.gmo/info/news/6/) 2026-12-19 22:00 JST — 진행률 95%(18:00 90%, 14:00 90%, 10:00 85%, 06:00 70%), 12/17 08:00부터 Web 표시 순차 재개, 재개 후 일부 사이트 표시 오류 순차 대응, 다음 보고 12/20 02:00 JST, 완료 예상 시점 미정, 12/12 19:50경 부정 접근 탐지·12/13 13:20 서비스 정지, 12/12 19:50 이전 백업 복원, 개인정보·메일서버 침해 미확인.\n확인되지 않은 것: 전체 재개 완료 시점, 부정 접근 경로·원인, 고객 서버 데이터 접근 여부.",
+    "action": "① 재개 통지를 받은 뒤에도 12월 12일 19:50 이후 만든 사이트 변경분은 직접 확인·재반영한다. ② FTP·SSH·DB·WordPress 관리자 비밀번호를 바꾸고 SSH 계정은 재생성, 콘트롤패널 2단계 인증을 설정한다. ③ GMO를 사칭해 비밀번호·카드 정보를 요청하는 메일·SMS·전화에 주의한다.",
+    "links": [
+      {
+        "label": "GMO 인터넷 — 重要・定期報告「お名前.com レンタルサーバー」「ConoHa WING」不正アクセスとサービスの再開状況について(12/19 22:00 JST 시점)",
+        "url": "https://internet.gmo/info/news/6/"
+      },
+      {
+        "label": "お名前.com — 不正アクセスとサービスの再開のお知らせ(2026年12月19日 18:00時点)",
+        "url": "https://www.onamae.com/news/article/11718/"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-freshbooks-2200kst-update-still-offline-followup",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "FreshBooks 12/19 08:00 EST(22:00 KST) 업데이트 · 전 서비스 장애 지속, 주말 중 복구 목표·구체적 일정 미공개 · 계정 정보 영향 징후 없음 · 다음 업데이트 12/19 13:00 ET(12/20 03:00 KST)",
+    "pocStatus": "na",
+    "pocLabel": "FreshBooks 상태 페이지 2026-12-19 08:00 EST(22:00 KST) · 12/17 보안 위협 탐지 후 격리 · Major System Outage 지속 · 위협 성격 미공개",
+    "title": "[후속] FreshBooks, 22:00 KST 업데이트서도 장애 지속…주말 중 복구 목표, 다음 업데이트 12/20 03:00 KST",
+    "summary": "회계·청구 플랫폼 **FreshBooks**가 **12월 19일 08:00 EST(한국시간 22:00)** 상태 페이지 업데이트에서 서비스가 여전히 중단 상태라고 밝혔다.\n\n**업데이트 내용** — \"데이터 보호가 우선이며 지금까지 확인한 바로는 계정 정보가 영향을 받았다는 징후는 없다\"고 다시 밝히고, 팀이 연휴·연말 직전에 장애가 난 점을 사과하며 **주말 중 서비스를 복구하는 것을 목표로 한다**고 했다. 구체적인 복구 일정은 정해지는 대로 올리겠으며 **다음 업데이트는 12월 19일 13:00 ET(한국시간 12월 20일 03:00)**다.\n\n**경위** — FreshBooks는 **12월 17일** 시스템을 겨냥한 보안 위협을 탐지해 예방 조치로 시스템을 격리했고, 이후 전 서비스 'Major System Outage' 상태가 이어지고 있다. 위협의 성격과 계정 데이터 영향 여부는 공개되지 않았다.",
+    "pocDetail": "확인된 것: FreshBooks 상태 페이지(https://status.freshbooks.com/) 및 상태 API — 2026-12-19 08:00 EST 업데이트(전 서비스 Major System Outage 지속, 주말 중 복구 목표, 구체적 타임라인 추후 공개, 계정 정보 영향 징후 없음, 다음 업데이트 12/19 13:00 ET), 12/17 보안 위협 탐지 후 격리, 12/18 17:00 EST·11:05 EST 업데이트.\n확인되지 않은 것: 위협의 성격·공격자, 복구 완료 시점, 계정 데이터 접근 여부, 영향 고객 수.",
+    "action": "① 유료 구독 갱신·급여·청구 마감이 겹치는 기업은 대체 청구·회계 수단을 준비하고, 고객에게 일정 지연을 미리 알린다. ② FreshBooks를 사칭한 '계정 확인·복구' 이메일·문자 링크에 주의하고 공식 상태 페이지에서 직접 확인한다. ③ 복구 후 비밀번호를 바꾸고 2단계 인증을 켠다.",
+    "links": [
+      {
+        "label": "FreshBooks Status — Incident(2026-12-19 08:00 EST 업데이트)",
+        "url": "https://status.freshbooks.com/"
+      },
+      {
+        "label": "BleepingComputer — FreshBooks takes accounting platform offline after security threat(12/18)",
+        "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/"
+      }
+    ],
+    "date": "2026-12-19"
   }
 ]
