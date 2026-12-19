@@ -345,5 +345,187 @@
       }
     ],
     "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-quest-diagnostics-quanum-lsm-2-45-million-patients",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "미 임상검사 대기업 퀘스트 다이어그노스틱스, Quanum LSM 침해로 환자 약 245만 명 개인·의료정보 유출 · 10/12~10/21 무단 접근, 10/21 발견·10/23 복구 · 12/18 SEC 8-K·우편 통지 시작 · 이름·연락처·SSN·검사·진단코드·결과·보험 정보, 금융정보 불포함",
+    "pocStatus": "na",
+    "pocLabel": "퀘스트 다이어그노스틱스 2026-12-18 SEC 8-K(접수번호 0000947871-26-001111)·환자 통지(12/18 우편 발송 시작)·Quanum 공지 · 10/21 Quanum LSM 무단 접근 발견(접근 10/12~10/21) · BleepingComputer 12/18 17:41 ET(12/19 07:41 KST)·Reuters 12/18 · Kroll 신원 모니터링 · 악용·판매 정황 없음",
+    "title": "퀘스트 다이어그노스틱스, 환자 245만 명 건강정보 유출 확인…'Quanum LSM' 10일간 무단 접근",
+    "summary": "미국 최대 임상검사 기업 **퀘스트 다이어그노스틱스(Quest Diagnostics)** 가 **12월 18일** 의료검사 주문·결과 조회 플랫폼 **'Quanum Lab Services Manager(LSM)'** 침해로 약 **245만 명**의 개인·의료정보가 유출됐다고 SEC 8-K 공시와 환자 통지에서 확인했다. BleepingComputer가 **12월 18일 17:41 ET(12월 19일 07:41 KST)**, 로이터가 같은 날 보도했다.\n\n**경위** — 회사는 **10월 21일** Quanum LSM에 대한 무단 접근을 발견했다. 침해자는 **10월 12일부터 21일까지** 시스템에 접근할 수 있었고, 회사는 접근을 차단하고 **10월 23일**까지 시스템을 복구·재개방했다. 환자 비밀번호 초기화와 외부 포렌식 조사, 연방 수사기관 신고를 진행했다.\n\n**유출 항목** — 개인별로 다르며 이름·연락처·성별·생년월일, **사회보장번호(SSN)**, 주문한 검사·진단코드·검사 결과, 건강보험 플랜명·그룹·회원 번호가 포함될 수 있다. 신용카드·은행 정보와 운전면허번호는 포함되지 않았고, 회사는 정보가 악용·판매·게시됐다는 증거는 없다고 밝혔다.\n\n**조치** — 환자에게 **12월 18일**부터 우편 통지문을 보내며 **Kroll** 의 무료 신원 모니터링(신용 모니터링·사기 상담·신원 도용 복구)을 제공한다. 미 보건복지부(HHS) 민권국(OCR)과 주 법무장관에게도 신고했다. Epic·Cerner 등 EMR 직접 연동은 침해되지 않았지만, Quanum LSM에서 접근 가능한 환자 데이터 저장소의 정보가 노출될 수 있었다. 회사는 운영에 실질적 영향은 없다고 밝혔다.",
+    "pocDetail": "확인된 것: Quest Diagnostics 8-K(SEC 제출 2026-12-18 16:00 ET, 접수번호 0000947871-26-001111) — 약 245만 명 우편 통지, 10/21 무단 접근 발견(10/12~10/21 접근), 10/23 복구, 유출 항목(이름·연락처·성별·생년월일·SSN·검사·진단코드·결과·보험 정보), 금융정보·운전면허번호 불포함, Kroll 신원 모니터링, OCR·주 법무장관 신고, EMR 인터페이스 미침해, 악용 정황 없음. BleepingComputer 2026-12-18 17:41 ET, Reuters 12/18, Quanum 공지(12/18 16:00 ET 기준).\n확인되지 않은 것: 침입 경로·공격자 귀속, 데이터 유출(외부 반출) 여부, 국내 영향.",
+    "action": "① 퀘스트 우편 통지문을 받은 환자는 Kroll 신원 모니터링 등록과 신용 보고서 확인을 한다. ② SSN·검사 결과가 포함된 만큼 의료기관·검사기관·보험사를 사칭한 전화·문자·메일과 보험 청구 사기를 경계한다. ③ 의료기관은 검사주문·결과 포털 같은 협력사 접근 계정의 최소 권한과 대량 조회 알림을 점검한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — Quest Diagnostics breach exposes health data of 2.45 million patients",
+        "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-confirms-data-breach-exposed-patient-records/"
+      },
+      {
+        "label": "Quest Diagnostics — Notice of Quanum LSM Data Breach",
+        "url": "https://www.questdiagnostics.com/links/quanum-notice"
+      },
+      {
+        "label": "SEC — Quest Diagnostics Form 8-K (2026-12-18)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm"
+      },
+      {
+        "label": "Reuters — Quest Diagnostics says over 2 million people hit by October data breach",
+        "url": "https://finance.yahoo.com/healthcare/articles/quest-diagnostics-says-over-2-215600417.html"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-hmrc-ico-reprimand-8-5-million-weblogic-cve-2017-10271",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "英 정보위원회(ICO), HMRC에 12/18 견책 · 2023년 Oracle WebLogic CVE-2017-10271 미패치로 고객 연락 기록 850만 명 유출 · 2024년 1월 NCSC 통보로 인지 · 850만 명에 아직 미통지 · UK GDPR 5(1)(f)·32(1) 위반",
+    "pocStatus": "na",
+    "pocLabel": "ICO 견책 2026-12-18 · The Record 12/18 16:23 UTC · HMRC 2024년 2월 ICO 신고 · 2023년 3월 취약점 인지 후 '이전 예정' 이유로 미패치 · 2023년 9월 1일경~최소 10/25 침해 활동 · CVE-2020-2555 추가 시도 실패 · 유출: 이름·주소·문의 일시(콜센터 기록), 1명은 생년월일·NI번호 등",
+    "title": "英 HMRC, 6년 전 WebLogic 결함 방치하다 850만 명 기록 유출…ICO 견책, 당사자는 아직 미통지",
+    "summary": "영국 정보위원회(ICO)가 **12월 18일** 세무당국 **HM Revenue & Customs(HMRC)** 에 **견책(reprimand)** 을 발표했다. HMRC가 2017년 공개된 Oracle WebLogic 결함 **CVE-2017-10271** 을 방치한 사이 공격자가 2023년 침입해 약 **850만 명**의 고객 연락 기록을 빼갔고, HMRC는 아직 이들에게 유출 사실을 알리지 않았다. The Record가 12월 18일 보도했다.\n\n**경위** — HMRC는 **2023년 3월** 제3자 제보로 자사 시스템에 결함이 있음을 알았지만, 해당 데이터센터에서 곧 이전할 예정이라며 위험을 '수용 가능'으로 판단해 패치하지 않았다. 이전 일정이 밀리자 **2023년 9월 1일경** 공격자가 결함을 악용해 들어왔고 HMRC는 침입을 탐지하지 못했다. 공격자는 **10월 중 여러 차례** 데이터를 반출하며 최소 **10월 25일**까지 활동했고, **2024년 1월** 영국 국가사이버보안센터(NCSC)가 통보하고 나서야 HMRC가 인지했다. HMRC는 2월 ICO에 신고했고, 패치는 2024년 2월에 시작해 12월에야 마쳤다. 공격자는 두 번째 미패치 결함 **CVE-2020-2555** 악용도 시도했으나 실패했다.\n\n**유출 정보** — 콜센터 통화 기록에서 나온 **이름·주소·문의 일시**다(1명은 생년월일·성별·전화번호·NI번호 등 추가). ICO는 이 정보를 '저위험'으로 봤고, HMRC는 고객 계정 접근이나 재정 피해 증거는 없다고 밝혔다. HMRC는 사고 전 해당 시스템에 대한 취약점 스캔·모의침투도 하지 않았으며, ICO는 GDPR 제5조(1)(f)·제32조(1) 위반으로 '피할 수 있는 침해'였다고 결론냈다. ICO는 법적으로 통지 의무가 있었다고 보지는 않았지만, 통지가 없으면 피해를 인지하기 어려웠다고 지적했다. HMRC는 2022년 1월에도 견책을 받은 전력이 있다.\n\n**HMRC 입장** — 사무차관 존폴 마크스는 ICO 발견을 '전적으로' 수용하며 고객이 문의할 필요는 없다고 밝혔다. HMRC는 견책 공개 후에는 850만 명에게 추가로 연락하지 않을 방침이고, 남은 레거시 데이터센터를 2028년 말까지 폐쇄할 계획이다.",
+    "pocDetail": "확인된 것: ICO 견책(2026-12-18, Articles 5(1)(f)·32(1) UK GDPR 위반, 취약점 관리·모니터링 실패) · The Record 12/18 16:23 UTC · GOV.UK HMRC 입장(12/18) · CityAM 12/18 — 2023-09-01 침해, 다수 차례 반출·최소 10/25까지 활동, 850만 건 콜센터 연락 기록(이름·주소·문의 일시), 1명 추가 민감정보, 2023년 3월 취약점 인지·미패치 결정, 2024년 1~2월 NCSC 통보·ICO 신고, 2024년 2~12월 패치, CVE-2020-2555 시도 실패, 2022년 1월 이전 견책.\n확인되지 않은 것: 공격자 귀속, NCSC의 인지 경로, 잔여 레거시 데이터센터의 미패치 결함 여부.",
+    "action": "① HMRC를 사칭한 세금 환급·벌금 안내 전화·문자·이메일을 경계한다(실제 주소·문의 이력으로 피싱이 가능). ② 조직은 '곧 이전·폐기' 예정이라는 이유로 고위험 결함 패치를 미루지 말고, 이전 일정이 밀릴 때 위험을 재평가한다. ③ 레거시 데이터센터·단종 소프트웨어를 자산 목록과 취약점 스캔·모의침투 범위에 포함시킨다.",
+    "links": [
+      {
+        "label": "ICO — HM Revenue & Customs (reprimand, 2026-12-18)",
+        "url": "https://ico.org.uk/action-weve-taken/enforcement/2026/12/hm-revenue-customs/"
+      },
+      {
+        "label": "The Record — British tax agency was hacked and never told 8.5 million people their data was stolen",
+        "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
+      },
+      {
+        "label": "GOV.UK — HMRC's response to the Information Commission report on a 2023 data incident",
+        "url": "https://www.gov.uk/government/publications/hmrcs-response-to-the-information-commission-report/hmrcs-response-to-the-information-commission-report-on-a-2023-data-incident"
+      },
+      {
+        "label": "City AM — HMRC reprimanded by data watchdog over cyberattack affecting 8.5m people",
+        "url": "https://www.cityam.com/hmrc-reprimanded-by-data-watchdog-over-cyberattack-affecting-8-5m-people/"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-hpe-ilo-ipmi-auth-bypass-cve-2026-155706-ilo7-multiple-cves",
+    "category": "vuln",
+    "severity": "high",
+    "severityLabel": "HPE iLO 5·6·7 IPMI-over-LAN 무인증 인증 정보 접근(CVE-2026-155706, CVSS 3.1 9.0·4.0 9.2) → 인증 우회 · iLO 7 결함 13건 연쇄 시 원격 코드 실행(155716 9.1·155709 8.8 등) · 수정 iLO 7 v1.27(롤백 불가)·iLO 6 v1.80·iLO 5 v3.23 · 알려진 악용 없음 · 함께 FreeRTOS-Plus-TCP CVE-2026-144287(9.2) V4.4.3",
+    "pocStatus": "none",
+    "pocLabel": "HPE 보안권고 HPESBHF05205·HPESBHF05210(2026-12-18) · NVD 등재 12/19 06:18 KST, CVSS 부여 12/19 08:22 KST(아침 스캔 이후 추가 확인) · HPE '출판 시점 실제 악용 없음' · 제보 Dominique Bongard(Google Cloud) · FreeRTOS-Plus-TCP CVE-2026-144287 AWS 권고·GHSA-xqw2-gmf2-cjr5, CVSS 4.0 9.2/3.1 8.1",
+    "title": "[추가 크리티컬] HPE iLO 5·6·7 IPMI 인증 우회(CVSS 9.0/9.2)와 iLO 7 결함 13건…펌웨어 1.27·1.80·3.23 권고 · FreeRTOS-Plus-TCP 9.2",
+    "summary": "**12월 19일 08:22 KST** NVD가 **HPE iLO** 결함들에 CVSS를 부여하면서 아침 스캔(06:50) 이후 새로 드러난 크리티컬이다. HPE는 **12월 18일** 보안권고 **HPESBHF05205**와 **HPESBHF05210**을 냈다.\n\n**① HPE iLO 5·6·7 — IPMI-over-LAN 인증 우회(CVE-2026-155706, CVSS 3.1 9.0 / 4.0 9.2)** — HPE 서버의 원격 관리 컨트롤러인 Integrated Lights-Out의 IPMI-over-LAN이 특정 조건에서 **인증 없이 인증 관련 정보에 접근**하게 해 인증 우회로 이어진다. iLO 7 **1.19.00~1.25.02**, iLO 6 **1.10~1.79**, iLO 5 **1.35~3.22**가 영향받고, 수정본은 iLO 6 **v1.80**, iLO 5 **v3.23**, iLO 7 **v1.27**이다. IPMI는 iLO에서 기본 비활성이며, HPE는 IPMI를 쓰지 않으면 그대로 꺼 두라고 권한다.\n\n**② iLO 7 결함 13건(HPESBHF05210)** — CVE-2026-155706을 포함해 155707~155718이 공개됐다. CVSS 3.1 기준 **CVE-2026-155716 9.1**(관리자 권한으로 원격 임의 코드 실행), **155709 8.8**(권한 상승으로 root 코드 실행), **155707 8.8**(ASN.1 파싱 메모리 손상·DoS), **155714·155715 8.8**(코드 실행), **155708 8.2**(펌웨어 검증 서명 우회), **155712 7.2**(Redfish SNMP 설정 주입), **155710 6.8**(보호된 펌웨어 내용 무단 접근) 등이다. HPE는 일부 결함을 **연쇄 악용하면 iLO 7에서 임의 코드가 실행돼 관리 환경 전체가 장악될 수 있다**고 경고한다. iLO 7 **v1.27** 이상으로 올려야 하며, 이 버전은 보안 수정 때문에 **이전 펌웨어로의 롤백을 지원하지 않는다**. 제보자는 Google Cloud의 도미니크 봉가르다.\n\n**③ 함께 — Amazon FreeRTOS-Plus-TCP(CVE-2026-144287, CVSS 4.0 9.2 / 3.1 8.1)** — 같은 06:18 KST NVD 배치에서 아침 회차가 거르지 않은 크리티컬이다. TCP listen 핸들러의 **use-after-free** 로, 원격 무인증 공격자가 힙이 고갈된 기기의 TCP 연결 요청으로 기기를 멈추거나 힙 메모리를 손상시킬 수 있다(4.2.0~4.4.3 미만). **V4.4.3** 에서 수정됐고, 힙 버퍼 오버플로(CVE-2026-154233, CVSS 4.0 8.8) 등 3건이 함께 패치됐다. HPE는 두 권고 모두 **출판 시점에 실제 악용 사례는 인지하지 못했다**고 밝혔다.",
+    "pocDetail": "확인된 것: HPE HPESBHF05205(iLO 6 prior v1.80, iLO 5 prior v3.23, CVE-2026-155706 CVSS 3.1 9.0 AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H, CVSS 4.0 9.2, IPMI 기본 비활성·미사용 시 끄기 권고) · HPESBHF05210(iLO 7 prior v1.27, HPE 권고 기준 CVE-2026-155706~155718 13건 — NVD에는 155706~155712만 등재, 155716 9.1, 155707·155709·155714·155715 8.8, 155708 8.2, 155712 7.2, 155710 6.8, 155711 5.3, 155713 6.2, 155717 4.9, 155718 8.0, 연쇄 악용 경고, 롤백 불가) · NVD CVE-2026-155706(CNA HPE, 등재 2026-12-18 21:18 UTC, CVSS 갱신 23:22 UTC) · FreeRTOS-Plus-TCP CVE-2026-144287(CWE-416, V4.2.0~V4.4.3 미만, V4.4.3 수정, AWS 보안권고 2026-236, GHSA-xqw2-gmf2-cjr5, CVSS 4.0 9.2 / 3.1 8.1) · CVE-2026-154233(힙 오버플로, 4.0.0~4.4.2, CVSS 4.0 8.8) · HPE·AWS 모두 알려진 악용 없음.\n확인되지 않은 것: 실제 악용 사례·공개 PoC, 국내 HPE ProLiant·iLO 사용 기관 노출, IPMI-over-LAN을 켜 둔 국내 장비 규모.",
+    "action": "① HPE ProLiant 서버의 iLO 펌웨어를 확인해 iLO 7은 v1.27 이상, iLO 6은 v1.80 이상, iLO 5는 v3.23 이상으로 올린다(iLO 7은 롤백 불가). ② IPMI over LAN을 쓰지 않으면 비활성으로 두고, iLO는 인터넷에 노출하지 말고 별도 관리망에 둔다. ③ FreeRTOS-Plus-TCP 기반 임베디드·IoT 제품은 V4.4.3 이상으로 업데이트한다. ④ iLO가 뚫리면 전원·콘솔·펌웨어 제어가 넘어가므로 패치 전후로 신규 관리자 계정·펌웨어 변경 이력을 점검한다.",
+    "links": [
+      {
+        "label": "HPE — HPESBHF05205 (iLO 6·iLO 5 IPMI Authentication Bypass)",
+        "url": "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05205en_us&docLocale=en_US"
+      },
+      {
+        "label": "HPE — HPESBHF05210 (iLO 7 Multiple Vulnerabilities)",
+        "url": "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbhf05210en_us&docLocale=en_US"
+      },
+      {
+        "label": "NVD — CVE-2026-155706 (HPE iLO, CVSS 9.0/9.2)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155706"
+      },
+      {
+        "label": "GitHub Advisory — FreeRTOS-Plus-TCP GHSA-xqw2-gmf2-cjr5 (CVE-2026-144287)",
+        "url": "https://github.com/FreeRTOS/FreeRTOS-Plus-TCP/security/advisories/GHSA-xqw2-gmf2-cjr5"
+      },
+      {
+        "label": "AWS — Security Bulletin 2026-236 (FreeRTOS-Plus-TCP)",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-236-aws/"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-fsec-followup-ai-budget-253-percent-six-security-staff",
+    "category": "incident",
+    "severity": "low",
+    "severityLabel": "[후속] 금융보안원 AI 대응 예산 69.7억 원(전년 대비 +252.9%)…자체 정보보호 전담 6명, AI보안 부서는 34명 · 11/9 상시평가 지원시스템 해킹 이후 정보보호실 확대·10명 증원 계획 · 박대출 의원실 제출 자료",
+    "pocStatus": "na",
+    "pocLabel": "매일경제 2026-12-19 08:28 단독(박대출 국민의힘 의원실·금융보안원 제출 자료) · AI 대응 예산 2026년 69억7,446만 원(2025년 19억7,613만 원, +252.9%; 2024년 13억6,215만 원) · 내부 정보보호 전담 6명(정보보호실 확대·10명 계획) · 유출 규모는 금보원 11/10 발표(서식 약 200건·개인정보 300여건·이용자 정보 350여건)",
+    "title": "[후속] 금융보안원, AI 예산 253% 늘렸는데 자체 정보보호 전담은 6명…해킹 뒤 10명 증원 추진",
+    "summary": "**금융보안원** 이 올해 AI 대응 예산을 전년보다 **252.9%** 늘린 반면 자체 정보보호를 전담하는 인력은 **6명** 에 그친 것으로 **12월 19일 08:28** 매일경제 단독 보도에서 드러났다. 박대출 국민의힘 의원실에 제출한 자료다.\n\n**예산** — 금융보안원의 올해 AI 대응 예산은 **69억7,446만 원** 으로 지난해(19억7,613만 원)보다 252.9%, 2024년(13억6,215만 원)보다 5.1배 늘었다. 전체 예산 증가분(117억2,400만 원)의 42.6%가 AI 대응에 배정됐고, 전체 예산(1,001억5,600만 원)에서 차지하는 비중은 1.7%(2024년)→2.2%→7.0%로 뛰었다. AI 에이전트로 금융사 모의해킹을 자동화하는 사업 등이 핵심이다.\n\n**인력** — AI보안총괄부(19명)와 AI안전평가부(15명)에 34명이 배치돼 있지만, 원내부 정보보호를 전담하는 인력은 **6명** 이다. 금융보안원은 이번 사고 후 정보보호팀을 **정보보호실** 로 확대하고 전담 인력을 **10명** 으로 늘릴 계획이다.\n\n**배경** — 금융보안원은 **11월 9일** 상시평가 지원시스템이 외부 해킹을 받아 금융회사가 제출한 행정서식 약 200건, 그에 담긴 개인정보 300여건, 시스템 이용자 정보 350여건이 유출됐다고 밝혔다(11월 10일). 고객 민감정보·주민등록번호·보안 정보는 유출되지 않았다고 했다. 금융회사의 개인정보 보호 실태를 검증하려 모아 둔 자료가 유출 통로가 된 셈이다. 박 의원은 \"금융회사의 보안 취약점을 찾아내야 할 금융보안원이 정작 제 집 문단속에는 실패했다\"고 지적했다.",
+    "pocDetail": "확인된 것: 매일경제 2026-12-19 08:28 단독 — 금융보안원→박대출 의원실 제출 자료(2026년 AI 대응 예산 69억7,446만 원, 2025년 19억7,613만 원, 2024년 13억6,215만 원, 전체 예산 1,001억5,600만 원, AI 비중 7.0%), AI보안총괄부 19명·AI안전평가부 15명·정보보호 전담 6명, 정보보호실 확대·10명 증원 계획, 11/9 상시평가 지원시스템 해킹·유출 규모(서식 약 200건·개인정보 300여건·이용자 정보 350여건, 주민번호·개인신용정보 불포함), 박대출 의원 발언. 금융보안원 11/10 보도자료·11/17 안내.\n확인되지 않은 것: 증원 시점·확정 여부, 상시평가 시스템 조사 결과·재개 시점, 공격자 귀속.",
+    "action": "① 금융회사는 상시평가 등 규제기관 제출 자료에 포함된 임직원·고객 개인정보를 최소화·마스킹한다. ② 금융보안원·금융회사를 사칭한 전화·문자·메일 링크를 경계하고, 이메일·이름·생년월일·고객ID가 노출된 담당자는 명의도용방지서비스를 검토한다. ③ 조직은 보안 점검·자동화 예산과 별개로 자체 정보보호 조직의 인력·권한을 점검한다.",
+    "links": [
+      {
+        "label": "매일경제 — [단독] AI 대응 예산 3.5배로 늘렸는데…해킹에 뚫린 금융보안원",
+        "url": "https://www.mk.co.kr/news/economy/12238293"
+      },
+      {
+        "label": "금융보안원 — 상시평가 시스템 정보 유출 긴급 차단 및 정밀 조사 착수 (2026-11-10)",
+        "url": "https://www.fsec.or.kr/bbs/detail?bbsNo=12144&menuNo=69"
+      },
+      {
+        "label": "금융보안원 — 상시평가 지원시스템 개인정보 유출 사실 안내 (2026-11-17)",
+        "url": "https://www.fsec.or.kr/bbs/detail?bbsNo=12146&menuNo=66"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-cita-lab-binance-6-3b-hack-bloomberg-followup",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[후속] 블룸버그 12/18 — 바이낸스, 10/29 63억 달러 해킹에 이용된 가짜 채용 면접 업체가 CITA Lab이라고 확인 · FBI 12/17 경고문에는 거래소명 미명시 · 마이마이로 엔지니어 접촉→코딩 테스트 악성코드→내부 AI 코딩 도구·지갑팀 계정 탈취 · 싱가포르 법인 등록·사무실 없음",
+    "pocStatus": "na",
+    "pocLabel": "Bloomberg 2026-12-18(현지) — 바이낸스 확인·수사 당국 관계자 인용 · 연합뉴스 12/19 07:45 KST·YTN 12/19 08:25 KST · FBI PSA I-121726-PSA(12/17) · 바이낸스 10/29 해킹(약 63억 달러, FBI 10/31 TraderTraitor 귀속)·11/3 조사 발표 · SEAL 연구진 CITA Lab 인프라 연계",
+    "title": "[후속] 바이낸스 63억 달러 해킹의 시작은 'CITA Lab' 가짜 채용 면접…블룸버그, 바이낸스 확인 보도",
+    "summary": "**블룸버그** 가 **12월 18일(현지)** 바이낸스에서 **10월 29일** 벌어진 약 **63억 달러(약 8조5,000억 원)** 해킹의 시작이 가짜 블록체인 기업 **'CITA Lab'** 의 채용 면접이었다고 보도했다. 바이낸스가 블룸버그에 확인했고, 연합뉴스가 12월 19일 07:45 KST, YTN이 08:25 KST 전했다. 하루 전 FBI 경고문(I-121726-PSA)은 CITA Lab을 북한 **TraderTraitor** 의 위장 회사로 지목하면서 바이낸스와의 연관성은 밝히지 않았는데, 이번 보도로 연결고리가 드러났다.\n\n**수법** — CITA Lab은 7월 말부터 싱가포르 소재 블록체인 기업처럼 소개하며 LinkedIn·마이마이·Medium 등에 구인 광고와 보안 보고서를 올렸다. 조사 관계자에 따르면 CITA Lab은 실제 채용 담당자에게 **USDT** 를 주고 암호화폐 기업 직원에게 접근하게 했다. 한 바이낸스 소프트웨어 엔지니어가 **9월** 중국 구직 사이트 마이마이를 통해 접촉됐고, 텔레그램 면접 뒤 '코딩 과제'로 CITA Lab 저장소의 코드를 복사·실행하면서 악성코드에 감염됐다.\n\n**전개** — 공격자는 **10월 말** 엔지니어와 소통하면서 바이낸스 내부 **AI 코딩 보조 도구** 를 악용했고, 지갑팀 직원 2명에게 표적 업데이트를 보내(1명은 6월 악성코드 감염으로 역할이 노출된 상태) 계정 자격증명을 탈취한 뒤 **10월 29일** 가상자산을 빼냈다(뉴욕 기준 오후 늦은 시간, 1시간 이내). 바이낸스는 FBI가 사고 약 2주 전 7명의 이름을 경고했지만 해당 엔지니어는 그 명단에 없었다고 했다.\n\n**허점** — 싱가포르 기업 등록부에 'CITA Lab Pte. Ltd.'는 없고, 웹사이트 주소는 45년 된 공공주택 단지로 확인됐다. 비영리 보안기구 SEAL은 CITA Lab 서버를 TraderTraitor 인프라와 연결했다. FBI 경고문 발표 이후 CITA Lab 관련 인프라는 10월에 오프라인이 됐다.",
+    "pocDetail": "확인된 것: Bloomberg 2026-12-18 보도(바이낸스 확인, 수사 당국 관계자) · 연합뉴스 12/19 07:45 KST·YTN 12/19 08:25 KST·The Defiant·crypto.news 12/18 — 바이낸스 10/29 해킹(약 63억 달러, 63억4,000만 달러), 9월 마이마이 접촉, 텔레그램 면접, 코딩 과제 악성코드, 내부 AI 코딩 도구 악용, 지갑팀 직원 2명 표적 업데이트, FBI 10/31 TraderTraitor 귀속·11/3 바이낸스 조사, FBI 2주 전 7명 경고, 싱가포르 법인 등록 없음·주소 불일치, SEAL의 서버 연계, USDT로 채용 담당자 포섭, CITA Lab 10월 오프라인. FBI PSA I-121726-PSA(12/17).\n확인되지 않은 것: FBI 경고문이 바이낸스를 명시하지 않은 이유, 피해 복구·자금 흐름, 북한 입장(부인).",
+    "action": "① 블록체인·가상자산 기업은 구인 사이트·채용 담당자 경유 접촉과 '코딩 과제' 저장소 실행을 차단하고, 외부 이름으로 내부 AI 코딩 도구·지갑팀 계정에 접근하지 못하게 한다. ② 지원자·협력사는 기업 등록부·주소·도메인으로 실체를 확인한다. ③ FBI 경고문의 CITA Lab 도메인 4개(citalab[.]com·git.citalab[.]com·citalab[.]net·git.citalab[.]net)를 차단 목록에 넣는다.",
+    "links": [
+      {
+        "label": "Bloomberg — The Mystery Firm Behind a Record $6.3 Billion Heist at Binance",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-18/the-mystery-firm-behind-a-record-6-3-billion-heist-at-binance"
+      },
+      {
+        "label": "연합뉴스 — 바이낸스 8.5조원 해킹 뒤엔 北위장회사…가짜 블록체인 스타트업",
+        "url": "https://www.yna.co.kr/view/AKR20261219017200091"
+      },
+      {
+        "label": "YTN — \"바이낸스 8.5조 원 해킹 뒤엔 북한 위장회사\"",
+        "url": "https://www.ytn.co.kr/_ln/0104_202612190825023549"
+      },
+      {
+        "label": "FBI IC3 — North Korean TraderTraitor Operated Fictitious Company \"CITA Lab\" (I-121726-PSA)",
+        "url": "https://www.ic3.gov/PSA/2026/PSA261217"
+      }
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "2026-12-19-onamae-conoha-progress-80-percent-1000jst-followup",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[후속] お名前.com·ConoHa WING, 12/19 10:00 JST 보고 80%…06:00 70%에서 10%p 상승 · 다음 보고 12/19 14:00 JST · 재개 후 일부 사이트 표시 오류 순차 대응 지속 · 완료 시점 문구는 이번 보고에서 빠짐",
+    "pocStatus": "na",
+    "pocLabel": "GMO 인터넷 정기보고(2026-12-19 10:00 JST 시점)·お名前.com 공지 · 12/19 06:00 70% → 10:00 80% (02:00 55%, 12/18 22:00 50%, 18:00 40%) · 다음 보고 12/19 14:00 JST · 12/16 공지 '일부 고객 서버 데이터 제3자 열람 가능성' 조사 중",
+    "title": "[후속] お名前.com·ConoHa WING, 10:00 JST 보고 80%…70%에서 10%p 상승, 다음 보고 14:00 JST",
+    "summary": "GMO 인터넷이 **12월 19일 10:00 JST** 시점의 **'お名前.com 렌탈서버'·'ConoHa WING'** 복구 현황을 공지했다. **웹 표시 재개 진행률은 80%** 로, 같은 날 06:00 JST의 **70%** 에서 10%포인트 올랐다. 02:00 JST 55%, 전날 22:00 JST 50%에서 이어진 상승이다.\n\n**다음 정기 보고는 12월 19일 14:00 JST** 다. GMO는 재개 후 일부 고객 사이트가 정상적으로 표시되지 않는 문제를 계속 순차 대응 중이라고 밝혔다. 이번 10:00 JST 보고에는 앞선 보고들에 있던 '전 서버 재개 완료 예상 시점은 목표가 잡히면 알리겠다'는 문구가 보이지 않는다.\n\n복구는 영향받은 서버 환경을 쓰지 않고 새로 구축한 환경에 **12월 12일 19:50 이전** 최신 백업을 되돌리는 방식이다. 회원 정보(주소·이름 등)와 메일 서버 침해 흔적은 확인되지 않았으나, **12월 16일 공지에서 일부 고객 서버에 저장된 데이터가 제3자에게 열람됐을 가능성**을 밝혔고 원인·영향 범위는 조사 중이다. 재개 후에는 FTP·SSH·DB·WordPress 비밀번호 변경, SSH 계정 재생성, 컨트롤패널 2차 인증 설정이 권고된다.",
+    "pocDetail": "확인된 것: GMO 인터넷 정기보고(2026-12-19 10:00 JST 시점) 및 お名前.com 공지 — 12/19 10:00 80%, 06:00 70%, 02:00 55%, 12/18 22:00 50%, 18:00 40% → 10:00 80%, 다음 보고 12/19 14:00 JST, 재개 후 일부 사이트 표시 오류 순차 대응, 12/12 19:50 이전 백업 복원, 회원 정보·메일 서버 침해 흔적 미확인, 일부 고객 서버 데이터 제3자 열람 가능성 조사 중, 재개 후 비밀번호 변경·SSH 계정 재생성·2차 인증 권고. 10:00 JST 보고에는 '전 서버 재개 완료 예상 시점' 문구가 없음.\n확인되지 않은 것: 전체 완료 시점, 진입 경로·원인, 서버 내 데이터 접근 범위·피해 고객 수.",
+    "action": "① 재개 메일을 받은 이용자는 사이트 표시·데이터를 확인하고 12/12 19:50 이후 변경분은 다시 반영한다. ② FTP·SSH·DB·WordPress 비밀번호를 변경하고 SSH 계정을 재생성하며 컨트롤패널 2차 인증을 켠다. ③ GMO·お名前.com·ConoHa를 사칭한 '복구 확인·환불·비밀번호 재설정' 메일·문자 링크를 누르지 않는다.",
+    "links": [
+      {
+        "label": "GMO 인터넷 — 【重要・定期報告】「お名前.com レンタルサーバー」「ConoHa WING」不正アクセスとサービスの再開状況(12月19日 10:00 JST)",
+        "url": "https://internet.gmo/info/news/6/"
+      },
+      {
+        "label": "お名前.com — 不正アクセスとサービスの再開のお知らせ(2026年12月19日 10:00時点)",
+        "url": "https://www.onamae.com/news/article/11718/"
+      },
+      {
+        "label": "ConoHa WING — お知らせ",
+        "url": "https://www.conoha.jp/wing/news/?ap=2015055114"
+      }
+    ],
+    "date": "2026-12-19"
   }
 ]
