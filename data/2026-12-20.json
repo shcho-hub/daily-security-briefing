@@ -1,0 +1,330 @@
+[
+ {
+  "id": "2026-12-20-onamae-conoha-progress-95-percent-0600jst-followup",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "GMO お名前.com レンタルサーバー·ConoHa WING 12/20 02:00·06:00 JST 보고 모두 95% · 12/19 22:00 JST와 변동 없음 · 재개 후 일부 사이트 표시 오류 순차 대응 중 · 다음 보고 12/20 10:00 JST, 완료 시점 미정",
+  "pocStatus": "na",
+  "pocLabel": "GMO 인터넷·お名前.com 공식 정기보고 2026-12-20 02:00·06:00 JST 확인(06:50 KST 조회) · 12/17 08:00부터 Web 표시 순차 재개 · 개인정보·메일서버 침해 미확인",
+  "title": "[후속] お名前.com·ConoHa WING, 02:00·06:00 JST 보고도 95%…변동 없음, 다음 보고 12/20 10:00 JST",
+  "summary": "GMO 인터넷이 **12월 20일 02:00 JST**와 **06:00 JST** 정기보고에서도 **お名前.com レンタルサーバー**와 **ConoHa WING**의 Web 표시 재개 진행률이 **95%**라고 밝혔다. 12월 19일 22:00 JST 보고(95%)와 **변동이 없다**.\n\n**현황** — 12월 17일 08:00부터 순차 재개 중이며, 재개 후 일부 고객에서 웹사이트가 정상 표시되지 않는 등의 문제가 확인돼 순차 조치 중이다. 전체 완료 예상 시점은 여전히 제시되지 않았다. **다음 보고는 12월 20일(일) 10:00 JST**다.\n\n**배경** — 12월 12일 19:50경 お名前.com 레ンタルサーバー 일부 Web 서버에서 부정 접근 가능성을 탐지해 12월 13일 13:20경 두 서비스를 정지했고, 새로 구축한 서버 환경에 12월 12일 19:50 이전 최신 백업을 복원해 재개 중이다. 메일서버 침해 흔적과 고객 개인정보(회원 정보) 유출은 확인되지 않았다. 재개 후 FTP·SSH·DB·WordPress 비밀번호 변경과 2단계 인증 설정을 권고하고 있다.",
+  "pocDetail": "확인된 것: GMO 인터넷 공식 정기보고(https://internet.gmo/info/news/6/) 2026-12-20 06:00 JST 및 02:00 JST — 진행률 모두 95%(12/19 22:00 95%, 18:00 90%, 14:00 90%, 10:00 85%, 06:00 70%), 12/17 08:00부터 Web 표시 순차 재개, 재개 후 일부 사이트 표시 오류 순차 대응, 다음 보고 12/20 10:00 JST, 완료 예상 시점 미정, 12/12 19:50경 부정 접근 탐지·12/13 13:20 서비스 정지, 12/12 19:50 이전 백업 복원, 개인정보·메일서버 침해 미확인. お名前.com 공지(https://www.onamae.com/news/article/11718/)도 2026-12-20 06:00 시점 95% 동일.\n확인되지 않은 것: 전체 재개 완료 시점, 부정 접근 경로·원인, 고객 서버 데이터 접근 여부, 95% 이후 정체 원인.",
+  "action": "① 재개 통지를 받은 뒤에도 12월 12일 19:50 이후 만든 사이트 변경분은 직접 확인·재반영한다. ② FTP·SSH·DB·WordPress 관리자 비밀번호를 바꾸고 SSH 계정은 재생성, 콘트롤패널 2단계 인증을 설정한다. ③ GMO를 사칭해 비밀번호·카드 정보를 요청하는 메일·SMS·전화에 주의한다.",
+  "links": [
+   {
+    "label": "GMO 인터넷 — 重要・定期報告「お名前.com レンタルサーバー」「ConoHa WING」不正アクセスとサービスの再開状況について(12/20 06:00 JST 시점)",
+    "url": "https://internet.gmo/info/news/6/"
+   },
+   {
+    "label": "お名前.com — 不正アクセスとサービスの再開のお知らせ(2026年12月20日 06:00時点)",
+    "url": "https://www.onamae.com/news/article/11718/"
+   }
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "id": "2026-12-20-freshbooks-0300kst-update-still-offline-followup",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "FreshBooks 12/19 13:00 EST(12/20 03:00 KST) 업데이트 · 전 서비스 장애 지속·주말 복구 목표, 구체적 일정 미공개 · 계정 정보 영향 징후 없음 · 다음 업데이트 12/19 18:00 ET(12/20 08:00 KST)",
+  "pocStatus": "na",
+  "pocLabel": "FreshBooks 상태 페이지 2026-12-19 13:00 EST(12/20 03:00 KST) 확인(06:50 KST 조회) · 12/17 보안 위협 탐지 후 격리 · Major Outage 지속·Dec 19 incident Unresolved · 위협 성격 미공개",
+  "title": "[후속] FreshBooks, 03:00 KST 업데이트도 장애 지속…주말 복구 목표, 다음 업데이트 08:00 KST",
+  "summary": "회계·청구 플랫폼 **FreshBooks**가 **12월 19일 13:00 EST(한국시간 12월 20일 03:00)** 상태 페이지 업데이트에서도 서비스가 중단 상태라고 밝혔다.\n\n**업데이트 내용** — 팀이 연중 가장 바쁜 시기에 인보이스 발송·결제·현금흐름 파악이 멈춘 점을 사과하며, **주말 중 서비스를 안전하게 복구하는 것을 목표**로 쉬지 않고 작업 중이라고 했다. 구체적인 복구 일정은 정해지는 대로 페이지에 올리겠다고 밝혔다. **데이터 보호가 최우선**이며, 지금까지 확인한 바로는 **계정 정보가 영향을 받았다는 징후는 없고 조사는 계속 중**이라고 덧붙였다. **다음 업데이트는 12월 19일 18:00 ET(한국시간 12월 20일 08:00)**다.\n\n**경위** — FreshBooks는 **12월 17일** 시스템을 겨냥한 보안 위협을 탐지해 예방 조치로 시스템을 격리했고, 이후 FreshBooks 본체·결제·급여·앱·웹사이트 등 전 서비스 'Major Outage' 상태가 이어지고 있다. 12월 19일 장애는 아직 미해결(Unresolved)로 표기돼 있다.",
+  "pocDetail": "확인된 것: FreshBooks 상태 페이지(https://status.freshbooks.com/) — 최신 업데이트 2026-12-19 13:00 EST(주말 중 복구 목표, 구체적 일정 추후 공개, 계정 정보 영향 징후 없음, 조사 진행 중, 다음 업데이트 12/19 18:00 ET), 전 서비스 Major Outage 지속, Dec 19 Unresolved incident, 12/17 보안 위협 탐지 후 격리.\n확인되지 않은 것: 위협의 성격·공격자, 복구 완료 시점, 계정 데이터 접근 여부, 영향 고객 수.",
+  "action": "① 유료 구독 갱신·급여·청구 마감이 겹치는 기업은 대체 청구·회계 수단을 준비하고 고객에게 일정 지연을 미리 알린다. ② FreshBooks를 사칭한 '계정 확인·복구' 이메일·문자 링크에 주의하고 공식 상태 페이지에서 직접 확인한다. ③ 복구 후 비밀번호를 바꾸고 2단계 인증을 켠다.",
+  "links": [
+   {
+    "label": "FreshBooks Status — Incident(2026-12-19 13:00 EST 업데이트)",
+    "url": "https://status.freshbooks.com/"
+   },
+   {
+    "label": "FreshBooks Status — Incident 상세",
+    "url": "https://status.freshbooks.com/incidents/dt5v35rvyq3f"
+   }
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "id": "2026-12-20-github-fake-fixes-codex-claude-code-issues-powershell-malware",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "GitHub 이슈 댓글로 '맞춤형 가짜 해결책' 유포 · 연구자 확인 36개 계정·45개 저장소·악성 댓글 50개 · OpenAI Codex·Anthropic Claude Code·Bambu Studio·v2rayN 등 · PowerShell 한 줄로 syslog[.]sbs→runtime.exe(WinObj 위장) 로더 설치 · 최종 페이로드 미확인",
+  "pocStatus": "exploited",
+  "pocLabel": "BleepingComputer 2026-12-19 10:26 ET(12/20 00:26 KST) 보도 · openai/codex #69311, anthropics/claude-code #118635, Bambu Studio·v2rayN·Audacity 이슈에서 실제 댓글 확인 · Claude Code 이슈 작성자 1명이 실행 후 '해결됐다'고 답함 · ThreatFox 'Unknown Loader' · 도메인 syslog[.]sbs, 2차 서버 135.126.63[.]96",
+  "title": "GitHub 버그 리포트에 '가짜 해결책' 댓글…Codex·Claude Code 이용자 PowerShell 실행 유도 악성코드",
+  "summary": "공격자들이 **OpenAI Codex**, **Anthropic Claude Code** 등 인기 오픈소스 저장소의 버그 신고 이슈에 **맞춤형 '가짜 해결책' 댓글**을 달아 사용자가 PowerShell 명령을 실행하고 악성코드를 설치하도록 유도하고 있다. BleepingComputer가 **12월 19일(현지시간)** 보도했고, 국내 집계 사이트에는 **12월 20일 00:26 KST** 올라왔다.\n\n**규모** — 제보 연구자는 **계정 36개·저장소 45곳에 달린 악성 댓글 50개**를 확인했다. BleepingComputer가 직접 검토한 곳은 Codex, Claude Code, 3D 프린터 슬라이서 **Bambu Studio**, 중국어 프록시 클라이언트 **v2rayN**, 오디오 편집기 **Audacity**다. Audacity 쪽 댓글은 관리자가 삭제했지만 Codex·Claude Code·Bambu Studio·v2rayN 댓글은 남아 있었다.\n\n**수법** — 각 댓글은 해당 이슈에 맞춰 작성돼, 같은 버그가 났다며 원문 신고의 오류 문구·버전 번호를 재사용한 가짜 원인을 제시하고 '이대로 해결됐다'고 주장한다. 일부는 신고 후 **몇 분 만에** 달렸고, 중국어 신고에 영어로 세부 내용을 정확히 언급한 사례도 있어 **AI 생성 댓글**로 추정되나 확인되지는 않았다.\n\n**명령** — 댓글은 PowerShell을 열어 한 줄 명령을 붙여넣으라고 지시한다. 명령은 도메인 `syslog[.]sbs`를 조각내 조합해 평문으로 보이지 않게 하고 메모리에서 불러 실행한다. 해당 도메인은 PowerShell을 가장한 요청에만 응답해 base64·XOR 인코딩 로더를 내려주고, 다시 `135.126.63[.]96`에서 ZIP을 받아 Microsoft Sysinternals의 WinObj인 것처럼 위장한 `runtime.exe`를 실행한다. ThreatFox는 'Unknown Loader'로 분류하며 최종 페이로드는 아직 확인되지 않았다. VirusTotal에서 50개 넘는 보안업체가 정상으로 판정하고 7곳만 악성으로 표시한다.\n\n**피해자 반응** — Claude Code 이슈(#118635)의 신고자는 가짜 해결책을 실행한 뒤 'Claude를 재시작하니 작업 목록이 보인다. 왜 되는 거냐'고 답했다. 해당 댓글은 'abuse'로 숨겨졌고 스레드는 잠겼다.",
+  "pocDetail": "확인된 것: BleepingComputer 'Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware'(Ax Sharma, 2026-12-19 10:26) — 악성 댓글 50개·계정 36개·저장소 45개, openai/codex #69311·anthropics/claude-code #118635·Bambu Studio·v2rayN·Audacity 사례, 도메인 syslog[.]sbs(조각 조합), 2차 서버 135.126.63[.]96, runtime.exe(Sysinternals WinObj 위장), ThreatFox Unknown Loader, VirusTotal 7/50+ 탐지, Claude Code 이슈 작성자 실행 확인, 댓글 숨김·스레드 잠금.\n확인되지 않은 것: 최종 페이로드·배포 규모, 댓글이 AI로 생성됐는지 여부, 실제 감염 피해자 수.",
+  "action": "① GitHub 이슈 댓글에 있는 PowerShell·curl·스크립트 명령은 절대 그대로 실행하지 않는다. ② Codex·Claude Code 등의 패치는 공식 릴리스·패키지 관리자로만 적용하고, 의심 댓글은 신고·숨김 처리한다. ③ 이미 실행했다면 네트워크를 분리하고 자격증명 교체·재설치 후 PowerShell 실행 흔적을 점검한다.",
+  "links": [
+   {
+    "label": "BleepingComputer — Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+    "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+   },
+   {
+    "label": "GitHub — openai/codex issue #69311(가짜 해결 댓글 예시)",
+    "url": "https://github.com/openai/codex/issues/69311#issuecomment-7860687074"
+   },
+   {
+    "label": "GitHub — anthropics/claude-code issue #118635(작성자가 실행 응답)",
+    "url": "https://github.com/anthropics/claude-code/issues/118635#issuecomment-7858945630"
+   },
+   {
+    "label": "ThreatFox — IOC(syslog[.]sbs)",
+    "url": "https://threatfox.abuse.ch/ioc/2109387/"
+   }
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "id": "2026-12-20-korea-large-corporates-breach-reports-68-first-half-10x",
+  "category": "incident",
+  "severity": "medium",
+  "severityLabel": "KISA 자료·황정아 의원실(12/20 06:30 연합뉴스 보도) · 12월 1~15일 대기업 침해사고 신고 68건(2024년 2건·2025년 7건) · 92.6%(63건)가 시스템 해킹, 악성코드 5건 · 피해 기업 최소 31곳(전년 6곳) · LG에너지솔루션 생산시설 15곳 87시간 중단 · AI 화이트해커 제도화법 발의 예정",
+  "pocStatus": "na",
+  "pocLabel": "연합뉴스 2026-12-20 06:30 '(대기업도 속수무책…12월 첫 보름간 해킹사고 작년의 10배)' · 국회 과방위 황정아 의원이 KISA에서 제출받은 자료 · KISA는 피해 기업명 첫 글자만 제출",
+  "title": "12월 첫 보름 대기업 침해사고 신고 68건…작년 동기 10배, 93%가 시스템 해킹",
+  "summary": "이달 첫 보름(12월 1~15일) 국내 대기업의 사이버 침해사고 신고가 **68건**으로, 지난해 같은 기간의 **10배 가까이** 급증한 것으로 나타났다. 연합뉴스가 **12월 20일 06:30** 보도했다.\n\n**수치** — 국회 과학기술정보방송통신위원회 소속 더불어민주당 황정아 의원이 한국인터넷진흥원(KISA)에서 제출받은 자료에 따르면, 12월 1~15일 대기업 침해사고 신고는 **68건**이다. 2024년 2건, 2025년 7건과 비교해 각각 **34배, 9.7배**다.\n\n**유형 변화** — 2024년에는 신고 2건 모두 **분산서비스거부(DDoS)** 공격이었으나, 올해는 전체의 **92.6%(63건)가 시스템 해킹**, 나머지 5건이 악성코드 감염·유포였다. 시스템 해킹 신고만 보면 지난해 5건에서 **12.6배**다.\n\n**피해 기업** — KISA는 민감 정보의 추가 악용 가능성을 이유로 개별 신고서 대신 **피해 기업명 첫 글자만** 공개한 내역을 제출했다. 첫 글자 기준 중복을 제거해도 피해 기업은 지난해 최소 6곳에서 올해 **최소 31곳**으로 늘었다.\n\n**파장과 대응** — 이달 **LG에너지솔루션**이 사이버 공격으로 국내외 생산시설 15곳 가동을 중단했다가 **87시간 만에** 모두 재개한 사례가 대표적이다. 정부는 LG에너지솔루션·LG CNS·LG전자 침해가 관련된 것으로 보고 민관 합동 조사단을 구성했다. 정부는 12월 18일 '사이버 보안·개인정보보호 종합대책'에서 내년 중 **보안 취약점 상시 신고·조치·공개 제도** 도입을 밝혔다. 황 의원은 화이트해커의 취약점 점검에 정당한 접근 권한을 인정하는 정보통신망법 개정안(**'AI 화이트해커 제도화법'**)을 대표 발의할 예정이라고 했다.",
+  "pocDetail": "확인된 것: 연합뉴스 2026-12-20 06:30(권하영 기자, https://www.yna.co.kr/view/AKR20261218135200017) 및 파이낸셜뉴스 전재 — KISA 제출 자료(황정아 의원실), 대기업 신고 68건(2024년 2건·2025년 7건), 시스템 해킹 63건(92.6%)·악성코드 5건, 시스템 해킹 전년 5건 대비 12.6배, 피해 기업 최소 31곳(전년 6곳), KISA 기업명 첫 글자만 공개, LG에너지솔루션 15곳 87시간 중단, 12/18 종합대책, 화이트해커 698명·유효 취약점 202건 시범사업, AI 화이트해커 제도화법 예정.\n확인되지 않은 것: 개별 피해 기업 명단(첫 글자만 공개), 정확한 피해 규모·유출 정보, 신고 건과 중복 기업 정합.",
+  "action": "① 대기업도 예외가 아니므로 인터넷에 노출된 자산(협력사·부가서비스·관리자 페이지 포함)을 우선 점검하고, 신고·대응 절차가 실제로 작동하는지 확인한다. ② 해킹 전 취약점을 먼저 찾고 조치할 수 있도록 사내 취약점 점검·패치 우선순위를 재점검한다. ③ 생산·OT 연계 시스템은 IT와 분리된 비상 계획을 확인한다.",
+  "links": [
+   {
+    "label": "연합뉴스 — 대기업도 속수무책…12월 첫 보름간 해킹사고 작년의 10배",
+    "url": "https://www.yna.co.kr/view/AKR20261218135200017"
+   },
+   {
+    "label": "파이낸셜뉴스 — 대기업도 속수무책…12월 첫 보름간 해킹사고 작년의 10배(12/20 06:30)",
+    "url": "https://www.fnnews.com/news/202612200630510915"
+   }
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "id": "2026-12-20-new-zealand-nema-household-cyber-disruption-advisory",
+  "category": "global",
+  "severity": "low",
+  "severityLabel": "[권고] 뉴질랜드 NEMA, 사상 첫 사이버 혼란·기술 장애 대비 가정용 안내 발표(12/14 게시, 12/19 보도) · 식수 1인 9리터·3일분 식량·현금·오프라인 사본·보조배터리 준비 권고 · 임박한 공격 예고 아님",
+  "pocStatus": "na",
+  "pocLabel": "뉴질랜드 국가비상관리국(NEMA) 'Get Ready' 사이버 대비 안내(2026-12-14) · Cyber Security News 2026-12-19 보도 · 울워스 NZ·영국 M&S·Co-op 사례 인용",
+  "title": "뉴질랜드 NEMA, 사상 첫 '사이버 혼란' 대비 가정 안내…식수 3일분·현금·오프라인 사본",
+  "summary": "뉴질랜드 국가비상관리국(NEMA)이 **사이버 공격과 대규모 기술 장애**에 대비한 **첫 가정용 안내**를 'Get Ready' 페이지에 게시했다(12월 14일 게시, Cyber Security News가 12월 19일 보도). 임박한 공격이나 3일간의 정전을 예고하는 것은 아니고, 지진 등 기존 재난 대비와 같은 접근을 사이버 위험에 적용한 것이다.\n\n**준비 항목** — 최소 **3일분** 식량과 1인당 **9리터 이상** 식수(비상시 조리 없이 먹을 수 있는 음식), 화장지 등 생필품, 아이·반려동물·복용약이 있는 가구는 별도 준비. 카드 단말·ATM·온라인뱅킹이 멈출 때를 대비해 **안전한 곳에 소액권 현금**을 두고, 뉴질랜드중앙은행은 주 거래은행 장애에 대비해 **다른 은행 계좌**도 고려하라고 권한다. 휴대전화가 꺼질 경우를 위해 **중요 번호 종이 목록**, 약속한 대피 장소, **보조배터리**, 배터리 라디오, 처방전·의무기록·보험·여행서류의 **인쇄 또는 오프라인 사본**, 차량 연료·충전 상태 확인도 포함됐다.\n\n**배경** — 최근 실제 사례로 호주 울워스의 공격이 뉴질랜드 온라인 쇼핑 중단으로 번졌고, 영국 M&S 해킹은 비접촉 결제와 주문 수령을 방해했으며, Co-op도 IT 시스템 일부를 닫았다.",
+  "pocDetail": "확인된 것: NEMA Get Ready 안내(https://getready.govt.nz/emergency/cyber, 2026-12-14 게시), Civil Defence 뉴스, Cyber Security News(2026-12-19) — 3일분 식량·1인 9리터 식수·소액 현금·다른 은행 계좌 고려·오프라인 문서 사본·보조배터리·라디오·차량 연료, RBNZ 권고, 울워스 NZ·M&S·Co-op 사례.\n확인되지 않은 것: 특정 공격 위협 정보, 국내 적용 여부.",
+  "action": "① 이번 주말 집에서도 재난 대비 관점에서 보조배터리·논푸드 비상식량·현금·중요 연락처·의료 문서 오프라인 사본을 점검해 둔다. ② 공공·금융 시스템 장애 시 공식 채널 외 문자·전화로 오는 '보상·확인' 요구를 경계한다.",
+  "links": [
+   {
+    "label": "Cyber Security News — New Zealand Issues First-Ever Cyberattack Warning, Urging Households to Stockpile Three Days of Essentials",
+    "url": "https://cybersecuritynews.com/new-zealand-issues-first-ever-cyberattack-warning/"
+   },
+   {
+    "label": "Get Ready(NEMA) — Cyber incident or technology outage",
+    "url": "https://getready.govt.nz/emergency/cyber"
+   },
+   {
+    "label": "Civil Defence — Be prepared for a cyber incident or technology outage",
+    "url": "https://www.civildefence.govt.nz/about/news-and-events/news-and-events/be-prepared-for-a-cyber-incident-or-technology-outage"
+   }
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "id": "2026-12-20-tracking-psk-qilin-kev-nvd-public-notices",
+  "category": "incident",
+  "severity": "low",
+  "severityLabel": "[추적] PSK홀딩스(Qilin) 오늘 23:01 KST 공개 예고·06:55 기준 DART 공시·회사 공지 변동 없음 · CISA KEV 밤사이 신규 등재 없음(카탈로그 2026.12.18, Mitel 8건 시한 12/21·PingAM·Drupal·Barracuda 12/20) · NVD·GitHub Advisory 신규 크리티컬 없음 · KISA·개보위 12/19~20 신규 공지 없음",
+  "pocStatus": "unknown",
+  "pocLabel": "20일 06:55 KST 확인 — CISA KEV JSON 카탈로그 2026.12.18(1861건, dateReleased 2026-12-18 19:46 UTC) 그대로 · NVD 12/19(UTC) 공개 8건 중 9점대는 Budibase 9.4·HPE iLO 7 9.1로 전일 수록분 · GitHub Advisory 최신 공개 12/18 23:21 UTC(Vaadin XSS) · KISA 보호나라 최신 12/18(Node.js·SonicWall·Fortinet·PHP·지란지교시큐리티·Trellix) · 개인정보위 최신 12/18(스마트 글래스 안내서) · 국정원 NCSC는 동적 페이지로 목록 단건 확인 제한",
+  "title": "[추적] PSK홀딩스(Qilin) 23:01 예고 변동 없음·CISA KEV 신규 없음(Mitel 시한 12/21)·공공기관 신규 공지 없음",
+  "summary": "**12월 20일 06:55 KST까지 확인한 추적 항목**이다. 밤사이 큰 변화는 없었다.\n\n**피에스케이홀딩스(PSK Holdings, Qilin)** — 데일리시큐가 12월 18일 전한 Qilin의 다크웹 게재와 **12월 20일 23:01 KST 데이터 공개 예고**가 그대로 유지되고 있다. 20일 06:55 기준 회사 공식 공지·DART 공시·당국 확인·주요 매체 확인 보도는 새로 확인되지 않았다.\n\n**CISA KEV** — 밤사이 **신규 등재 없음**. 카탈로그는 2026.12.18판(1,861건, 12월 18일 19:46 UTC 릴리스) 그대로다. 최근 등재는 12월 18일 10건(Acronis Backup 2건, Mitel MiCollab·MiVoice 8건)이며 **Mitel 8건 패치 시한이 12월 21일(월)**, 12월 17일 등재분(PingAM CVE-2026-133146, Drupal Core CVE-2026-154269, Barracuda ESG CVE-2026-151754)은 **오늘 12월 20일**이 시한이다.\n\n**NVD·GitHub Advisory** — NVD에 12월 19일(UTC) 공개된 CVE 8건 중 CVSS 9점대는 **Budibase CVE-2026-152009(9.4)**와 **HPE iLO 7 CVE-2026-155716(9.1)**로 모두 전일까지 대시보드에 수록된 항목이다. 19일 22:00 KST 이후 새로 공개된 9.0+ 크리티컬은 확인되지 않았다. GitHub Security Advisory도 최신 공개가 12월 18일 23:21 UTC(12월 19일 08:21 KST, Vaadin XSS)로 **밤사이 신규 없음**이다.\n\n**공공·유관기관** — KISA 보호나라 보안공지 최신은 12월 18일자(Node.js, SonicWall, Fortinet, PHP, 지란지교시큐리티, Trellix)이고, 개인정보보호위원회 보도자료 최신은 12월 18일자(「스마트 글래스 개인정보 보호 안내서」 공개)다. 12월 19일~20일 06:55 사이 **신규 게시물은 없었다**. 국정원 국가사이버안보센터(NCSC)는 목록이 동적 페이지로 렌더링돼 단건 조회로는 신규 공지 확인이 제한됐다.",
+  "pocDetail": "확인된 것: CISA KEV JSON(catalogVersion 2026.12.18, count 1861, dateReleased 2026-12-18T19:46:51Z; 12/18 Acronis 2·Mitel 8, due 2026-12-21; 12/17 PingAM·Drupal·Barracuda due 2026-12-20) · NVD API 12/19 UTC 공개 8건(최신 12/19 06:41 UTC: HPE iLO 7 등, 22:00 KST 이후 신규 없음) · GitHub Advisories API 최신 published 2026-12-18T23:21:04Z(GHSA-4j9p-q6f9-vmwg, Vaadin XSS low) · KISA 보호나라 알림마당 목록 최신 2026-12-18 · 개인정보위 보도자료 목록 최신 2026-12-18 · PSK홀딩스 검색상 새 공시·보도 없음.\n확인되지 않은 것: 국정원 NCSC 신규 공지(동적 페이지), PSK홀딩스 침해 사실·데이터 공개 여부, KISA·개보위의 12/19 이후 비공개 조사.",
+  "action": "① 오늘이 시한인 PingAM·Drupal·Barracuda ESG 3건과 12/21 시한 Mitel MiCollab·MiVoice 8건의 패치 여부를 확인한다. ② PSK홀딩스 관련 협력사·투자자는 23:01 KST 전후 회사 공지와 당국 확인을 다시 본다. ③ 공공기관 공지는 보호나라·개보위 게시판에서 직접 확인한다.",
+  "links": [
+   {
+    "label": "CISA — Known Exploited Vulnerabilities Catalog(JSON, 2026.12.18판)",
+    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+   },
+   {
+    "label": "KISA 보호나라 — 보안공지 목록",
+    "url": "https://www.boho.or.kr/kr/bbs/list.do?bbsId=B0000133&menuNo=205020"
+   },
+   {
+    "label": "개인정보보호위원회 — 보도자료 목록",
+    "url": "https://www.pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000"
+   },
+   {
+    "label": "데일리시큐 — [단독] 랜섬웨어 조직 킬린, 국내 코스닥 상장 반도체 장비기업 해킹 주장",
+    "url": "https://www.dailysecu.com/news/articleView.html?idxno=210353"
+   }
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "id": "2026-12-20-alberta-350000-affected-cyberattack-followup",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "캐나다 앨버타주 정부 12/19(현지) 발표 · 사이버 공격 영향 최대 약 35만 명 추정 · 12/16 저녁 주민 500만여 명에 개인정보 노출 경고 · 사고 이틀 부인 후 인정 · 전일 수록분 후속",
+  "pocStatus": "na",
+  "pocLabel": "DataBreaches.net 2026-12-19 'About 350,000 Albertans may be affected by cyberattack, province says' · 보안뉴스 '사고 부인 이틀 만에... 앨버타주 정부, 주민 개인정보 노출 인정' · 주정부 12/19 보도자료",
+  "title": "[후속] 캐나다 앨버타주, 사이버 공격 영향 '최대 35만 명' 추정…주민 500만 명에 경고",
+  "summary": "캐나다 **앨버타주 정부**가 최근 주정부 시스템에 대한 사이버 공격으로 **약 35만 명**이 영향을 받았을 수 있다고 추정했다. DataBreaches.net이 **12월 19일(현지시간)** 보도했고, 국내 보안뉴스도 '사고 부인 이틀 만에 주민 개인정보 노출 인정'으로 전했다.\n\n**경위** — 주정부는 사고를 부인하다가 **12월 16일(현지)** 저녁 주민 **500만여 명**에게 개인정보 노출 사고를 알리는 경고를 보냈다. 이어 **12월 19일 토요일** 보도자료에서 영향 규모를 **약 35만 명**으로 추정했다. 정확한 유출 항목과 침해 경로는 조사 중이다.",
+  "pocDetail": "확인된 것: DataBreaches.net 2026-12-19(주정부 12/19 보도자료 인용, 약 350,000명 영향 가능성, 500만 주민 경고), 보안뉴스 12/19 보도(앨버타주 정부, 이틀 부인 후 개인정보 노출 인정).\n확인되지 않은 것: 유출된 구체적 정보 항목, 침해 경로·공격자, 35만 명 추정의 근거·확정 여부.",
+  "action": "① 앨버타주 관련 계정·서비스 이용자는 비밀번호를 바꾸고 사칭 메일·문자에 주의한다. ② 정부·공공기관 사칭 '보상·확인' 연락은 공식 사이트에서 직접 확인한다.",
+  "links": [
+   {
+    "label": "DataBreaches.net — About 350,000 Albertans may be affected by cyberattack, province says",
+    "url": "https://databreaches.net/2026/12/19/about-350000-albertans-may-be-affected-by-cyberattack-province-says/"
+   },
+   {
+    "label": "보안뉴스 — 사고 부인 이틀 만에... 캐나다 앨버타주 정부, 주민 개인정보 노출 인정",
+    "url": "https://www.boannews.com/news/articleView.html?idxno=148080"
+   }
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "id": "2026-12-20-europe-breach-roundup-renfe-leclerc-gls-joe-floa-oxnard",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[해외 침해 묶음] 스페인 렌페(Renfe) 12/18 확인·이메일·전화·비밀번호 해시·Más Renfe 번호 유출 · 프랑스 E.르클레르 로열티 DB(성명·생년월일·주소·연락처·카드번호) · GLS 스페인 수령인·공급사 연락처 · 오스트리아 jö Bonus Club 타 회원 정보 노출 · Floa 은행계좌번호 · Toys R Us 남아공 공급사 사고 · 美 옥스나드 학군 유출 확인",
+  "pocStatus": "na",
+  "pocLabel": "12/19 저녁~12/20 새벽(한국시간) 각 사 고지·현지 보도 집계 — EFE·RTVE(렌페 12/18), Cyberattaque.org·FrenchBreaches(E.르클레르 12/19), Fuites Infos(Floa), hard.fyi 2026-12-20 업데이트 · 침해 규모·유출 항목 일부 미공개",
+  "title": "[해외 침해 묶음] 스페인 렌페·프랑스 E.르클레르·GLS·jö Bonus Club·Floa·Toys R Us 남아공·옥스나드 학군",
+  "summary": "**12월 19일 저녁~20일 새벽(한국시간) 확인된 유럽·미국 침해 소식**을 묶었다.\n\n**스페인 국철 렌페(Renfe Viajeros)** — **12월 18일** 고객 공지로 침해를 확인했다. 공격자는 **12월 11일**부터 시스템에 접근해 **12월 13일** 등록 이용자 정보를 복사했다. 유출 항목은 **이메일 주소, 전화번호, Más Renfe 로열티 카드 번호, 비밀번호 해시**다. 렌페는 **취약한 비밀번호는 해시에서 복원될 수 있다**고 경고했으며, 신용카드 정보와 신분증 정보는 영향이 없고 부정 이용 흔적도 확인되지 않았다고 밝혔다. 영향 고객 수는 아직 공개되지 않았다. 당국에 신고하고 조사를 진행 중이다.\n\n**프랑스 대형마트 E.르클레르** — **12월 18일** 로열티 카드 데이터베이스 무단 접근을 탐지해 즉시 차단했고, **12월 19일** 고객에게 알렸다. 노출 정보는 **이름·생년월일·주소·전화번호·이메일·로열티 카드 번호**다. 계정 비밀번호, 로열티 카드 PIN, 은행 정보는 영향을 받지 않았다고 밝혔다. 피해 회원 수와 실제 복사 여부는 미공개다.\n\n**GLS 스페인** — 택배 일부 수령인·공급업체의 **연락처 정보**가 유출됐다. 가짜 배송 요청·인증코드 요구에 주의가 필요하다.\n\n**오스트리아 jö Bonus Club** — 로열티 앱에서 일부 회원이 **다른 고객의 개인정보와 구매 내역**을 볼 수 있었던 사고가 확인됐다.\n\n**프랑스 Floa(결제·후불결제)** — 내부 침해로 **이름·이메일·일부 은행 계좌번호**가 노출됐다고 확인했다. 추가 접근 차단과 모니터링 강화 후 서비스는 정상 운영 중이라고 밝혔다.\n\n**토이저러스 남아공** — **공급업체 사고**로 일부 고객 개인정보가 노출됐을 수 있다고 경고했다.\n\n**미국 옥스나드 유니온 학군(캘리포니아)** — **12월 4일** 공격과 관련해 일부 학생·교직원 정보 유출을 확인했다고 밝혔다. 사건을 주장하는 측이 당사자들에게 직접 연락했다.",
+  "pocDetail": "확인된 것: 렌페 고객 통지(renfe.com, 12/18~19)·EFE/RTVE(12/18) — 12/11 침입 시작, 12/13 복사, 이메일·전화·비밀번호 해시·Más Renfe 번호, 카드·신분증 영향 없음, 부정 이용 없음, 규모 미공개. E.르클레르 — Cyberattaque.org·FrenchBreaches(12/19), 12/18 DB 접근 탐지·차단, 이름·생년월일·주소·전화·이메일·로열티 번호, 비밀번호·PIN·은행정보 영향 없음, 규모 미공개. GLS 스페인·jö Bonus Club·Floa·Toys R Us 남아공·옥스나드 학군 — 각 사 고지 및 hard.fyi 2026-12-20 집계.\n확인되지 않은 것: 렌페·E.르클레르 피해 규모, GLS·jö·Floa·Toys R Us·옥스나드의 유출 항목·규모·침해 경로.",
+  "action": "① 렌페·E.르클레르 계정은 비밀번호를 바꾸고 다른 사이트에 같은 비밀번호를 쓴 곳도 함께 바꾼다. 로열티 PIN이 생년월일 기반이면 변경한다. ② 택배(GLS)·로열티 포인트 관련 '재인증·보상' 문자·전화·링크는 공식 앱·사이트에서 직접 확인한다. ③ 계좌번호가 노출된 Floa 이용자는 계좌 명세를 점검한다.",
+  "links": [
+   {
+    "label": "Renfe — Notificación personas afectadas",
+    "url": "https://www.renfe.com/es/es/ayuda/notificacion-personas-afectadas"
+   },
+   {
+    "label": "EFE — Renfe sufre un ciberataque y confirma el robo de datos de usuarios(12/18)",
+    "url": "https://efe.com/economia/2026-12-18/renfe-ciberataque-viernes-robo-datos-usuarios/"
+   },
+   {
+    "label": "Cyberattaque.org — E.Leclerc : les cartes de fidélité au cœur d'une nouvelle fuite de données(12/19)",
+    "url": "https://www.cyberattaque.org/e-leclerc-les-cartes-de-fidelite-au-coeur-dune-nouvelle-fuite-de-donnees/"
+   },
+   {
+    "label": "hard.fyi — GLS Spain parcel data breach",
+    "url": "https://hard.fyi/live/gls-spain-delivery-data-breach-dec-2026/"
+   },
+   {
+    "label": "hard.fyi — jö Bonus Club app data breach",
+    "url": "https://hard.fyi/live/joe-bonus-club-data-breach-dec-2026/"
+   },
+   {
+    "label": "hard.fyi — Floa customer bank details breach",
+    "url": "https://hard.fyi/live/floa-customer-bank-details-breach-dec-2026/"
+   },
+   {
+    "label": "hard.fyi — Oxnard Union school data breach",
+    "url": "https://hard.fyi/live/oxnard-union-school-data-breach-dec-2026/"
+   }
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "id": "2026-12-20-dutch-ggd-sti-testing-restored-after-incident",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "네덜란드 GGD 17개 지역 보건소 성병(STI) 검사 예약·결과 조회 시스템 침해 의심 · 12/11부터 시스템 오프라인→12/17~18 순차 재개 · 조사 결과 개인정보 유출·열람 증거 없음 · 일부 지역 신규 예약 제한 지속",
+  "pocStatus": "na",
+  "pocLabel": "NL Times 2026-12-16 보도 · GGD Fryslân·Groningen·Noord- en Oost-Gelderland·Hollands Midden·Gelderland-Zuid 공지 12/17~18 · hard.fyi 2026-12-20 'Closed' 업데이트",
+  "title": "네덜란드 GGD 17개 보건소 성병 검사 시스템 침해 의심…중단 열흘 만에 재개, 유출 증거 없음",
+  "summary": "네덜란드 **지역 보건소(GGD) 17곳**이 성병(STI) 검사 예약과 결과 조회에 쓰는 공용 시스템에서 침해 의심이 제기돼 **12월 11일부터 시스템을 내렸다**가 **12월 17~18일부터 순차 재개**했다.\n\n**경위** — 통신사 **KPN**이 무단 접근 가능성을 경고하자 보건소들이 시스템을 오프라인으로 전환했다. GGD Noord- en Oost-Gelderland는 이를 **사이버공격**이라고 설명했다. GGD Fryslân·Groningen은 조사 결과 **개인정보 유출이나 탈취 증거가 없었다**고 밝혔고, GGD Hollands Midden도 의료기록을 열람한 증거가 없다고 했다.\n\n**현재** — 여러 지역이 12월 17~18일 예약을 재개했고, GGD Gelderland-Zuid는 나이메헌 예약을 재개한 데 이어 **12월 21일(월)** 정규 예약 재개를 예고했다. 밀린 예약을 처리하느라 신규 예약을 일부 제한하는 곳도 있다.",
+  "pocDetail": "확인된 것: NL Times 2026-12-16(지역 보건소 STI 검사 취소·침해 가능성), GGD 각 지역 공지 12/17~18(재개·유출 증거 없음), hard.fyi 2026-12-20 'Closed' 업데이트(GGD 17개 지역, 12/11 오프라인, 12/21 정규 예약 재개 예정).\n확인되지 않은 것: 침해 원인·공격자, 시스템 제공 업체, 17개 지역 전체의 조사 결과 확정 여부.",
+  "action": "① 네덜란드 GGD 검사 예약자는 각 지역 보건소 사이트에서 예약·결과 조회 재개 여부를 확인하고 취소된 예약을 다시 잡는다. ② GGD를 사칭한 '검사 결과 확인' 링크·문자에 주의한다.",
+  "links": [
+   {
+    "label": "NL Times — Regional health services canceling STI tests over possible data breach(12/16)",
+    "url": "https://nltimes.nl/2026/12/16/regional-health-services-canceling-sti-test-possible-data-breach"
+   },
+   {
+    "label": "GGD Hollands Midden — 공지",
+    "url": "https://ggdhm.nl/info-over-afsrpaak/"
+   },
+   {
+    "label": "hard.fyi — Dutch GGD STI testing outage",
+    "url": "https://hard.fyi/live/dutch-ggd-sti-testing-outage-dec-2026/"
+   }
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "id": "2026-12-20-defi-incidents-panoptic-hylo-lavarage",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[DeFi 묶음] 판옵틱(Panoptic) V2 옵션·대출 시장 정지, SlowMist 약 40만4,500달러 추정·수수료 집계 오류 · 하이로(Hylo) Earn Pool 986만 hyUSD 유출·Loopscale 2개 vault 정지 · 라바라지(Lavarage) SOL·USDC 대출 풀 탈취·전액 상환 약속",
+  "pocStatus": "na",
+  "pocLabel": "Panoptic 공지 2026-12-19 · SlowMist·The Defiant·crypto.news · Stalkchain Research(Hylo)·Lavarage 보고서 · hard.fyi 2026-12-20 업데이트 · 온체인상 공격 연관 지갑이 231.1 ETH를 Tornado Cash에 예치",
+  "title": "[DeFi 묶음] 판옵틱 V2 약 40만 달러 탈취 후 시장 정지…하이로 986만 hyUSD·라바라지 SOL/USDC 유출",
+  "summary": "**12월 19일~20일(한국시간) 확인된 탈중앙금융(DeFi) 연쇄 사고**다.\n\n**판옵틱(Panoptic)** — 이더리움 기반 V2 옵션·대출 시장을 **정지**하고 트레이딩 앱을 임시 비활성화했다. 보안업체 **SlowMist는 손실 규모를 약 40만4,500달러**로 추정하며, **수수료 집계 오류**로 한 계정이 실제보다 많은 담보를 가진 것처럼 보인 점을 원인으로 지목했다. 판옵틱은 원인과 잔여 자금 회수 가능성을 조사 중이다. 온체인 기록상 사건과 연관된 지갑이 **231.1 ETH**를 토네이도캐시(Tornado Cash)에 예치했고, 거래자·대출자·볼트 예치자 간 손실 배분과 시장 정지 중 출금 가능 여부는 아직 확인되지 않았다.\n\n**하이로(Hylo)** — **Earn Pool에서 986만 hyUSD**가 유출됐다. Loopscale은 관련 **vault 2개를 일시 정지**했고, 하이로는 해당 지갑의 hyloSOL 스테이킹을 해제하기 시작했다. xSOL 재개 시점은 제시되지 않았다.\n\n**라바라지(Lavarage)** — 공격자가 **SOL·USDC 대출 풀**을 비웠다. 라바라지는 **전액 상환**을 약속하는 보고서를 냈으나, 세부 내용과 상환 계획 변경 여부는 검증되지 않았다.",
+  "pocDetail": "확인된 것: Panoptic 공지(12/19) — V2 옵션·대출 시장 정지, 앱 비활성화, SlowMist 약 US$404,500 추정, 수수료 회계 오류 가설, 공격 연관 지갑 231.1 ETH Tornado Cash 예치(The Defiant·crypto.news). Hylo — Earn Pool 9.86M hyUSD 유출, Loopscale vault 2개 정지, hyloSOL 스테이킹 해제 시작(Stalkchain Research). Lavarage — SOL·USDC 대출 풀 탈취, 전액 상환 약속(검증 미확인). hard.fyi 2026-12-20 업데이트.\n확인되지 않은 것: 판옵틱 손실 확정치·손실 배분·출금 가능 시점, 하이로·라바라지 정확한 피해 규모와 복구 확약 이행 여부.",
+  "action": "① 판옵틱 V2·하이로·라바라지에 예치·대출 중이면 공식 채널 공지만 확인하고, 출금 재개를 빌미로 접근하는 DM·링크·지갑 서명 요청을 무시한다. ② 손실 복구를 내건 긴급 공지·시드 문구 입력 요구는 피싱이다. ③ 시장 정지 중에는 포지션·담보 변동을 임의로 건드리지 말고 공식 안내를 기다린다.",
+  "links": [
+   {
+    "label": "The Defiant — Panoptic Halts V2 Options Markets After Funds Drained",
+    "url": "https://thedefiant.io/news/hacks/panoptic-halts-v2-options-markets-after-funds-drained"
+   },
+   {
+    "label": "crypto.news — Panoptic V2 suspends markets after suspected attack involving Tornado Cash",
+    "url": "https://crypto.news/panoptic-v2-halts-trading-security-exploit/"
+   },
+   {
+    "label": "Stalkchain Research — Hylo flash loan exploit / hyUSD depeg",
+    "url": "https://stalkchain.com/news/hylo-flash-loan-exploit-hyusd-depeg"
+   },
+   {
+    "label": "hard.fyi — Lavarage SOL and USDC lending pools drained",
+    "url": "https://hard.fyi/live/lavarage-sol-usdc-theft-dec-2026/"
+   }
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "id": "2026-12-20-pennie-vimo-illinois-nevada-63126-followup",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[후속] Vimo 침해로 일리노이 6만3,126명·네바다 약 4만1,000명 정보 노출 확인 · 펜실베이니아는 노출 증거 없으나 확인 중 · 펜실베이니아 보험마켓(Pennie) 가입기간 12/22로 연장 · 12/13 수록 Vimo 사건 후속",
+  "pocStatus": "na",
+  "pocLabel": "Associated Press 2026-12-19(현지) 보도 · Vimo 확인 · Pennie 가입기간 12/22 연장 · hard.fyi 2026-12-20 업데이트",
+  "title": "[후속] Vimo 침해로 일리노이 6만3,126명·네바다 약 4만1,000명 노출…펜실베이니아 가입기간 12/22 연장",
+  "summary": "미국 9개 주 건강보험 마켓플레이스 장애를 일으킨 **Vimo** 플랫폼 침해의 피해 규모가 일부 드러났다. **12월 19일(현지시간)** AP 보도에 따르면 Vimo는 이번 사이버공격으로 **일리노이 고객 6만3,126명**과 **네바다 고객 약 4만1,000명**의 정보가 노출됐다고 확인했다.\n\nVimo는 보안 문제를 고쳤고 **펜실베이니아와 다른 6개 주에서는 노출 증거를 찾지 못했지만** 아직 확인 중이라고 밝혔다. 12월 13일 대시보드에서 다룬 9개 주 먹통 사태의 후속이며, 펜실베이니아는 보험 가입 마감을 **12월 22일**까지 연장했다.",
+  "pocDetail": "확인된 것: AP(2026-12-19) — Vimo 확인, 일리노이 63,126명·네바다 약 41,000명 피해, 펜실베이니아 등 7개 주 노출 증거 없음(확인 중), Pennie 가입기간 12/22 연장. hard.fyi 2026-12-20 업데이트.\n확인되지 않은 것: 나머지 주의 피해 규모, 유출된 구체적 정보 항목, 공격자.",
+  "action": "① Vimo를 통한 보험 마켓 이용자는 가입·보험사 공지를 확인하고 비밀번호를 바꾼다. ② 보험 가입·환급을 빌미로 한 전화·문자에 개인정보를 넘기지 않는다.",
+  "links": [
+   {
+    "label": "Associated Press — Pennsylvania extends health insurance enrollment after security incident",
+    "url": "https://apnews.com/article/f433c78b582c13abe3d9099df4444e68"
+   },
+   {
+    "label": "hard.fyi — Pennie health insurance outage",
+    "url": "https://hard.fyi/live/pennie-health-insurance-outage-dec-2026/"
+   }
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "id": "2026-12-20-apple-removes-fake-meta-ads-manager-apps-followup",
+  "category": "global",
+  "severity": "low",
+  "severityLabel": "[후속] 연구자 추적 결과 2025년 7월 이후 '메타 사칭' 앱 38개 중 36개 삭제(19개 이번 주 삭제) · 남은 2개는 Apple Pay 결제만 유도·페이스북 세션 탈취 없음 · 12/19 '가짜 Meta Muse 앱 5개' 사건과 별개의 사칭 앱 추적",
+  "pocStatus": "na",
+  "pocLabel": "보안 연구자 Hussein Saleh 공개 추적기 · hard.fyi 2026-12-20 06:30(Sydney) 업데이트 · Apple은 개별 삭제 사실 공지 없음",
+  "title": "[후속] 애플, '메타 사칭' 앱 19개 추가 삭제…추적 38개 중 36개 제거, 남은 2개는 결제만 유도",
+  "summary": "애플이 메타를 사칭한 앱들을 추가로 삭제했다. 보안 연구자 **Hussein Saleh**의 공개 추적기에 따르면 **2025년 7월 이후 확인된 사칭 앱 38개 가운데 36개가 제거**됐고, 이 가운데 **19개가 이번에** 삭제됐다.\n\n남은 2개(**'Muse: AI Personal Assistant'**, **'Muse Ai Prompt Helper: AI Chat'**)는 Apple Pay를 통한 유료 결제를 유도했지만 **페이스북 로그인 세션을 탈취하지는 않았다**. 12월 19일 대시보드에서 다룬 '가짜 Meta Muse 앱 5개' 사건과는 별개의 사칭 앱 추적이며, 앱 이름에 'Muse'가 들어간 가짜 앱이 계속 등장하고 있음을 보여준다.",
+  "pocDetail": "확인된 것: Hussein Saleh 추적기(fake-meta-apps-tracker) 및 hard.fyi 2026-12-20 업데이트 — 2025년 7월 이후 38개 사칭 앱 중 36개 제거, 이번에 19개 삭제, 잔여 2개는 Apple Pay 결제 유도(세션 탈취 없음).\n확인되지 않은 것: 애플의 공식 삭제 발표, 잔여 2개의 정확한 수익 규모·다운로드 수.",
+  "action": "① 'Muse' 등 메타 AI를 사칭하는 앱은 공식 메타 채널에서 확인하고, 출처 불명 앱의 Apple Pay 결제·페이스북 로그인 요구를 거절한다. ② 이미 결제했다면 애플 구독 취소·환불을 요청한다.",
+  "links": [
+   {
+    "label": "hard.fyi — Apple removes 19 fake Meta Ads Manager apps",
+    "url": "https://hard.fyi/live/fake-meta-ads-manager-apps-nov-2026/"
+   },
+   {
+    "label": "Hussein Saleh — Fake Meta Apps Tracker",
+    "url": "https://husseinsaleh.com/fake-meta-apps-tracker/"
+   }
+  ],
+  "date": "2026-12-20"
+ }
+]
