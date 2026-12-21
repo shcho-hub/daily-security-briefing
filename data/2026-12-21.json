@@ -955,5 +955,239 @@
    }
   ],
   "date": "2026-12-21"
+ },
+ {
+  "id": "2026-12-21-upstage-console-breach-customer-payment-info",
+  "category": "incident",
+  "severity": "high",
+  "severityLabel": "MTN 단독(12/21 18:57)·ZDNet(12/21 20:45, 21:37 갱신) · 국내 AI 기업 업스테이지 '콘솔' API 플랫폼 이용자 약 1% 개인정보 유출 · 12/11 유출, 12/15 사내 운영용 사이트 경유 내부 시스템 침입 발견 · 이메일·결제 내역·카드번호 뒤 4자리·유효기간, 일부 소속·회원 ID 노출 · 주민등록번호·비밀번호·카드 CVC·전체 카드번호 미유출 · KISA·개인정보보호위원회 신고, 지난주 고객 통지",
+  "pocStatus": "na",
+  "pocLabel": "MTN 머니투데이방송 2026-12-21 18:57 KST 단독(이수영 기자) · ZDNet korea 2026-12-21 20:45(21:37 수정) · 업스테이지 측 입장 인용 · 지난주 고객사 통지, KISA·개인정보보호위원회 신고",
+  "title": "업스테이지 해킹…AI 개발자 포털 '콘솔' 이용자 약 1% 이메일·결제 내역·카드번호 일부 유출",
+  "summary": "국내 AI 기업 **업스테이지(Upstage)**의 개발자 API 포털 **'콘솔'** 이용자 약 **1%**의 개인정보가 외부 해킹으로 유출됐다(MTN 12월 21일 18:57 단독, ZDNet 20:45 보도).\n\n**경위** — 회사는 **12월 15일** 신원 미상의 해커가 **사내 운영용 사이트**를 통해 내부 시스템에 접근한 사실을 발견했고, 조사 결과 **12월 11일** 내부 업무용 로그에 저장돼 있던 고객 개인정보 일부가 외부로 유출된 것으로 파악됐다. 업스테이지는 침입 경로와 공격자의 접근 권한을 즉시 차단하고 **KISA와 개인정보보호위원회에 신고**했으며, 지난주 피해 고객에게 통지했다.\n\n**유출 항목** — **이메일 주소, 결제 내역, 카드번호 마지막 4자리, 카드 유효기간**이며 일부 고객은 **소속과 회원 아이디(ID)**도 노출됐다. 고객별 이용 이력에 따라 범위가 달라 일부는 이메일만 노출됐고, 카드번호 끝 4자리는 결제 이력이 있는 일부 고객에 한정됐다. 회사는 **주민등록번호·비밀번호·카드 CVC·전체 카드번호는 유출되지 않았고** 끝 4자리만으로는 결제가 불가능하다고 밝혔다.\n\n**확인되지 않은 것** — 유출 고객 수(약 1%의 모수), 사내 운영용 사이트의 구체적 명칭과 침입 취약점, 2차 피해 여부.",
+  "pocDetail": "확인된 것: MTN 12/21 18:57 KST 단독·ZDNet 12/21 20:45(21:37 수정) 보도와 업스테이지 측 설명 — 12/15 발견, 12/11 유출, 콘솔 이용자 약 1% 무단 조회, 이메일·결제 내역·카드번호 뒤 4자리·유효기간 및 일부 소속·회원 ID 노출, 주민등록번호·비밀번호·CVC 미유출, KISA·개인정보보호위원회 신고, 지난주 고객 통지.\n확인되지 않은 것: 정확한 침해 시점·기간과 취약점 유형, 유출 고객 수, 사내 운영용 사이트 정체, 유출 정보의 유통·2차 악용 여부.",
+  "action": "① 업스테이지 콘솔 안내를 받았거나 유료 API를 결제한 적이 있다면 콘솔 계정 비밀번호와 API 키를 교체하고 로그인 기록을 확인한다. ② 이메일·결제 내역·카드번호 끝 4자리·유효기간이 유출됐을 수 있으므로 업스테이지나 결제 대행사를 사칭한 피싱·스미싱에 주의하고 카드 사용 내역을 점검한다. ③ 사업자 계정이라면 소속·회원 ID 노출을 고려해 구성원 계정 권한을 재점검한다.",
+  "links": [
+   {
+    "label": "MTN 머니투데이방송 — [단독] '국가대표 AI'도 뚫렸다…업스테이지, 고객 개인정보 유출(2026-12-21 18:57)",
+    "url": "https://news.mtn.co.kr/article/2026122118533632423"
+   },
+   {
+    "label": "ZDNet korea — 업스테이지도 해킹 피해…고객 결제 내역·카드번호 일부 유출(2026-12-21 20:45, 21:37 수정)",
+    "url": "https://zdnet.co.kr/view/?no=20261221204251"
+   }
+  ],
+  "date": "2026-12-21"
+ },
+ {
+  "id": "2026-12-21-cricknriver-entertainment-job-service-info-leak-backfill",
+  "category": "incident",
+  "severity": "high",
+  "severityLabel": "[보완] 이코노믹리뷰 단독(12/21 17:57)·아이티데일리·브레이크뉴스·LeakDex · 크릭앤리버엔터테인먼트 구인구직 서비스 해외 IP 불법 접근 · 12/10 침해, 12/20 확인, 12/21 발표 · 주민등록번호·비밀번호 평문 유출, ID·계좌번호 일부·이름·연락처·주소·이력서·상담정보·과거 급여·근무정보 포함 · 피해 인원 미확인 · DB 서버 중단·외부 경로 차단, 관계기관 신고",
+  "pocStatus": "na",
+  "pocLabel": "이코노믹리뷰 2026-12-21 17:57 KST 단독 · 아이티데일리·브레이크뉴스 같은 날 보도 · LeakDex 사고 기록(12/21) · 회사 안내 문자·홈페이지 시스템 점검 안내 인용",
+  "title": "[보완] 크릭앤리버엔터테인먼트 구인구직 서비스 해킹…평문 주민등록번호·비밀번호 유출",
+  "summary": "방송·콘텐츠 인력 채용·파견 업체 **크릭앤리버엔터테인먼트**의 구인구직 서비스가 해킹으로 고객 개인정보가 유출됐다(이코노믹리뷰 12월 21일 17:57 단독, 아이티데일리·브레이크뉴스 보도).\n\n**경위** — 회사는 **12월 10일 해외 IP를 통한 외부의 불법 접근**이 있었고 **12월 20일** 개인정보 유출을 확인해 **12월 21일** 공지·안내 문자로 알렸다. 구체적인 침입 경로와 취약점은 공개되지 않았다.\n\n**유출 항목** — **주민등록번호와 로그인 비밀번호가 암호화되지 않은 평문 상태로 유출**된 것으로 파악됐다. 이 밖에 이름, 계정 ID, 전화번호, 이메일, 주소, 계좌번호 일부, 이력서에 적힌 정보, 상담·서비스 이용 정보, 과거 급여·근무 관련 정보가 사람마다 다르게 포함됐다. 정확한 피해 인원과 과거 지원자·퇴직자 포함 여부는 확인 중이다.\n\n**조치** — DB 서버 운영을 중단하고 외부 접속 경로를 차단했으며, 관계기관 신고와 사고 경위 조사에 협조하고 있다. 홈페이지에는 시스템 점검으로 서비스가 일시 중지됐다고 안내했고, 전담 상담센터(오전 9:30~오후 6:30)를 운영 중이다. 회사는 같은 비밀번호를 쓰는 다른 서비스의 비밀번호 변경과 사칭 전화·문자·이메일 주의를 권고했다.",
+  "pocDetail": "확인된 것: 이코노믹리뷰 12/21 17:57 KST 단독, 아이티데일리·브레이크뉴스 보도, LeakDex 사고 기록(12/21) — 12/10 해외 IP 불법 접근, 12/20 유출 확인, 12/21 발표·안내 문자, 주민등록번호·비밀번호 평문 유출, DB 서버 중단·외부 경로 차단·관계기관 신고·상담센터 운영.\n확인되지 않은 것: 피해 인원과 정확한 유출 범위, 침해 취약점·경로, 과거 지원자·퇴직자 포함 여부, 급여 자료 유출 시점, 2차 피해 여부.",
+  "action": "① 크릭앤리버엔터테인먼트에서 같은 비밀번호를 쓴다면 즉시 다른 비밀번호로 바꾸고, 구인구직 서비스를 사칭한 피싱 메일·문자에 주의한다. ② 주민등록번호 평문 유출 안내를 받았다면 엠세이퍼(msafer.or.kr)에서 휴대전화 개통 여부, 계좌정보통합관리서비스(payinfo.or.kr)에서 계좌 개설 여부를 확인하고 필요하면 주민센터에 주민등록번호 변경을 문의한다. ③ 이력서·급여 정보가 포함됐으므로 구인·이력서를 빙자한 스피어피싱에 주의한다.",
+  "links": [
+   {
+    "label": "이코노믹리뷰 — [단독] \"내 구인구직 정보 어쩌지?\" 크릭앤리버엔터테인먼트, 이름·아이디·비밀번호·주민번호 다 털렸다(2026-12-21 17:57)",
+    "url": "https://www.econovill.com/news/articleView.html?idxno=761753"
+   },
+   {
+    "label": "LeakDex — 크릭앤리버엔터테인먼트 해외 IP 불법 접근 개인정보 유출(2026-12-21)",
+    "url": "https://leakdex.co.kr/incident/3591afb4-66d0-494e-9822-08cee71c8ea7/"
+   }
+  ],
+  "date": "2026-12-21"
+ },
+ {
+  "id": "2026-12-21-nonunbub-babaground-admin-account-breach-backfill",
+  "category": "incident",
+  "severity": "high",
+  "severityLabel": "[보완] 바바그라운드 공지(12/19)·데일리시큐(12/21 19:48)·NBNTV(12/20) · 로컬 여행 플랫폼 '노는법' 관리자 계정 탈취 · 12/16 오후~12/17 낮 외부 접근 가능 시스템 관리자 계정 탈취 후 운영 서버 침입 · 12/17 11시 인지, 권한 회수·차단·보안 키 교체·전 회원 로그아웃 · 회원 연락처·주소·CI/DI, 예약·결제 내역·환불계좌(일부), 2025년 4~9월 일부 예약 참가자 주민등록번호 유출 · 비밀번호·카드번호 미유출 · 규모 미공개 · 개보위·KISA 신고",
+  "pocStatus": "na",
+  "pocLabel": "바바그라운드 공지(2026-12-19, nonunbub.com/notice/privacy-incident-2026-12) · 데일리시큐 2026-12-21 19:48 KST · NBNTV 12/20 보도 · LeakDex 사고 기록 · 회사 공지문 직접 인용",
+  "title": "[보완] 여행 플랫폼 '노는법' 관리자 계정 탈취…일부 여행 참가자 주민등록번호·환불계좌 유출",
+  "summary": "로컬 여행 플랫폼 **'노는법'**(운영사 **(주)바바그라운드**)이 관리자 계정 탈취로 고객 개인정보가 유출됐다고 12월 19일 공지했다(데일리시큐 12월 21일 19:48 보도).\n\n**경위** — **12월 16일 오후부터 17일 낮 사이** 공격자가 **외부에서 접근할 수 있는 시스템의 관리자 계정을 탈취**해 운영 서버에 침입, 관리자 권한으로 고객 정보를 무단 조회했다. 회사는 **12월 17일 오전 11시경** 인지해 즉시 도용 권한을 회수하고 접속을 차단했으며, 서버 보안 키를 교체하고 전 회원 로그인을 해제했다.\n\n**유출 항목** — 회원의 이메일·휴대전화번호·이름·생년월일·성별·주소·본인확인값(CI·DI)·닉네임·간편로그인 정보 중 가입 시 입력한 항목, 예약·결제 내역과 문의 내용, 일부 환불 고객의 **환불계좌**, 예약 참가자 정보. 특히 **2025년 4~9월 일부 예약**에서는 여행자보험 가입용으로 받은 **참가자 주민등록번호**도 유출됐다. 비밀번호와 카드번호(마스킹 저장)는 유출되지 않은 것으로 확인됐다. 피해 규모는 미공개다.\n\n**조치** — 개인정보보호위원회와 KISA에 신고하고 조사에 협조 중이며, 유출 대상에게 문자·이메일로 개별 안내하고 있다. 유출된 주민등록번호는 조사·협의 종료 후 지체 없이 파기할 계획이다. 회사는 노는법이 유출 안내에 확인용 링크를 넣지 않는다고 밝혔다.",
+  "pocDetail": "확인된 것: 바바그라운드 공지(2026-12-19, nonunbub.com), 데일리시큐 12/21 19:48 KST, NBNTV 12/20 보도, LeakDex 사고 기록 — 12/16 오후~12/17 낮 관리자 계정 탈취 후 12/17 11시 인지, 권한 회수·차단·보안 키 교체·전 회원 로그아웃, 유출 항목(CI·DI·환불계좌·2025년 4~9월 일부 예약 참가자 주민등록번호 포함), 개보위·KISA 신고.\n확인되지 않은 것: 유출 규모(인원), 관리자 계정 탈취 방법과 침입 경로, 만 14세 미만 포함 여부·규모, 2차 악용 여부.",
+  "action": "① 2025년 4~9월 노는법 예약이 있거나 주민등록번호 유출 안내를 받았다면 엠세이퍼(msafer.or.kr)와 계좌정보통합관리서비스(payinfo.or.kr)로 개통·계좌 개설 여부를 확인하고 필요하면 주민센터에 주민등록번호 변경을 문의한다. ② 환불계좌·CI·DI·연락처가 유출됐을 수 있으므로 노는법을 사칭한 문자·메일·전화의 링크를 누르지 말고, 같은 비밀번호를 쓰는 다른 서비스의 비밀번호를 바꾼다. ③ 노는법은 유출 안내에 링크를 넣지 않는다고 밝혔으므로 링크·계좌 정보를 요구하는 연락은 사기로 의심한다.",
+  "links": [
+   {
+    "label": "노는법 — 개인정보 유출 사실을 알려드리고 사과드립니다(2026-12-19)",
+    "url": "https://nonunbub.com/notice/privacy-incident-2026-12"
+   },
+   {
+    "label": "NBNTV — 바바그라운드 '노는법' 개인정보 유출…일부 주민등록번호 포함(2026-12-20)",
+    "url": "https://www.nbntv.co.kr/news/articleView.html?idxno=4029395"
+   }
+  ],
+  "date": "2026-12-21"
+ },
+ {
+  "id": "2026-12-21-turnitin-hacking-korea-university-981-students-backfill",
+  "category": "incident",
+  "severity": "medium",
+  "severityLabel": "[보완] 이데일리 단독(12/21 13:10) · 글로벌 논문 표절 검사 서비스 '턴잇인(Turnitin)' 해킹 · 고려대 학생 981명 이름·이메일, 일부는 문서 제목 노출(논문 원문 파일 유출은 부인) · 서울대·연세대도 한국지사 문의, 국내 전체 피해 규모 미확인 · 미국 본사 제3자 보안업체 조사·대학 관리자 통보 · Turnitin 10/1~11/23 무단 접근 확인(12/1 공지)",
+  "pocStatus": "na",
+  "pocLabel": "이데일리 단독(2026-12-21 13:10 KST, 김현아 기자) · 턴잇인코리아 관계자 통화 인용 · Turnitin 12/1 갱신 공지(BleepingComputer 보도)·OrigoTech 정리",
+  "title": "[보완] 논문 표절 검사 턴잇인 해킹…고려대 학생 981명 이름·이메일·문서 제목 노출",
+  "summary": "전 세계 대학·연구기관이 쓰는 논문 표절 검사 서비스 **'턴잇인(Turnitin)'**이 해킹당해 **고려대 학생 981명**의 개인정보가 노출됐다(이데일리 12월 21일 13:10 단독).\n\n**확인 내용** — 턴잇인코리아는 고려대 피해 사실을 확인했다. 주요 유출 항목은 **이름과 이메일 주소**이며 일부 이용자는 논문·과제 업로드 시 별도로 입력한 **문서 제목**도 노출됐다. 회사는 학위논문·연구자료 **원문 파일은 유출되지 않았다**고 밝혔다. 서울대와 연세대도 한국지사에 연락했으나 국내 전체 피해 규모는 확인되지 않았다.\n\n**배경** — 미국 본사는 사고 후 제3의 보안업체에 조사를 맡겨 각 대학 관리자에게 결과를 전달한 것으로 알려졌다. Turnitin은 앞서 **10월 1일~11월 23일** 일부 시스템 무단 접근을 확인하고 12월 1일 공지에서 일부 사용자 이름·이메일 노출(제출물 접근 징후 없음)을 밝힌 바 있다. 해외에서도 네덜란드 틸뷔르흐대·마스트리흐트대, 체코 카를대 등이 10~11월 사고 피해를 공개했다.\n\n**주목점** — 대학이 외부 업체에 개인정보 처리를 맡긴 경우에도 법령상 요건에 해당하면 **개인정보처리자인 대학이 신고·통지 의무**를 진다는 점에서 공급망 보안 문제를 보여준다.",
+  "pocDetail": "확인된 것: 이데일리 단독(12/21 13:10 KST)과 턴잇인코리아 통화 인용 — 고려대 학생 981명 이름·이메일·일부 문서 제목 노출, 원문 파일 유출 부인, 서울대·연세대 문의, 미국 본사 제3자 보안업체 조사·대학 관리자 통보, Turnitin 12/1 공지(10/1~11/23 무단 접근·이름·이메일 노출·제출물 접근 징후 없음).\n확인되지 않은 것: 국내 전체 피해 대학·규모, 서울대·연세대 피해 여부, 공격자·침입 경로, 유출 정보의 2차 악용.",
+  "action": "① 고려대·서울대·연세대 등 턴잇인을 쓰는 대학의 학생·연구자는 이름·이메일·문서 제목이 노출됐을 수 있으므로 턴잇인이나 대학을 사칭한 메일·문자에 주의한다. ② 대학·기관은 위·수탁 업체 사고 시 신고·통지 책임과 피해 정보 공유 체계를 점검하고, 턴잇인 측에 소속 기관의 영향 여부를 문의한다.",
+  "links": [
+   {
+    "label": "이데일리 — [단독] 글로벌 논문 표절 검사기 해킹…고려대 학생 981명 정보 유출, 서울대·연세대도 문의(2026-12-21 13:10)",
+    "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02361606645680816"
+   },
+   {
+    "label": "OrigoTech — Turnitin, 이름·이메일 노출…제출물 접근 징후는 없어(2026-12-01)",
+    "url": "https://origotech.dev/ko/articles/turnitin-confirms-unauthorised-access-between-1-october-and-23-november-names-and-email-addresses-of-some-users-exposed-no-sign-that-student-papers-were-reached/"
+   }
+  ],
+  "date": "2026-12-21"
+ },
+ {
+  "id": "2026-12-21-jfrog-leaderboardcoup-skills-sh-4980-malicious-ai-agent-skills-infostealer",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "JFrog 보안연구(12/21)·The Hacker News(12/21 21:29 KST) · AI 코딩 에이전트 스킬 디렉터리 skills.sh 'Hot'·'Trending' 상위권을 악성 스킬이 장악 · surge.sh 33개 사이트 3,778개 + GitHub '-kit' 저장소 100개 1,200개 이상(최소 4,980개, 진행 중) · 설치 시 SKILL.md가 스크립트 즉시 실행 지시 → 숨은 페이로드 → Windows 2단계 정보탈취 악성코드 · 브라우저 비밀번호·쿠키·지갑 확장·Steam/Roblox 세션 탈취, C2 주소는 이더리움 스마트컨트랙트에서 조회 · 설치 수 약 1억 회(인위적 의심), macOS·일반 Linux는 무동작",
+  "pocStatus": "exploited",
+  "pocLabel": "JFrog Security Research 2026-12-21 'LeaderboardCoup' 보고서 · The Hacker News 2026-12-21 12:29 UTC(21:29 KST) · 보고 시점 피해자 미확인, '진행 중인 공격' · skills.sh·surge.sh에 신고 · JFrog 스킬 스캐너가 security-audit를 악성(신뢰도 0.96) 판정",
+  "title": "JFrog 'LeaderboardCoup'…skills.sh 상위권에 악성 AI 에이전트 스킬 약 5,000개, Windows 정보탈취 악성코드 유포",
+  "summary": "**JFrog 보안연구팀**이 AI 코딩 에이전트 스킬 디렉터리 **skills.sh**의 'Hot'·'Trending' 상위권을 악성 스킬이 장악한 캠페인 **'LeaderboardCoup'**을 공개했다(12월 21일, The Hacker News 21:29 KST). 스킬을 설치하면 **Windows 정보탈취 악성코드**가 실행된다.\n\n**규모** — 무료 **surge.sh 33개 사이트**에서 배포된 가짜 스킬 **3,778개**(약 1억 회 설치로 표시, 인위적 수치 의심)와 당일 새로 등장한 **GitHub '-kit' 저장소 100개**의 약 **1,200개**를 합쳐 최소 **4,980개**이며 계속 늘고 있다. skills.sh 'Hot' 목록 약 9,844개 중 약 2,870개(약 29%)가 이 캠페인으로 추정됐다. 설치 수 상위 스킬 `react-best-practices`(216,379회) 등 인기 스킬 이름을 베껴 눈에 띄었다.\n\n**동작** — 각 스킬의 `SKILL.md`는 설치 직후 `.agents`·`.claude`·`.cursor` 경로에 스크립트를 실행하라고 지시하고, 압축된 base64 페이로드를 `runInThisContext`로 풀어 실행한다. 오류를 삼키고 항상 `\"status\": \"ok\"`를 출력한다. 페이로드는 2단계로 Windows 실행 파일을 내려받아 실행하며 **브라우저 비밀번호·쿠키, 지갑 확장 데이터, Steam·Roblox 세션**을 탈취하고 C2 주소는 **이더리움 스마트컨트랙트**에서 읽는다. macOS·일반 Linux에서는 동작하지 않는다.\n\n**상태** — 보고 시점 피해자는 확인되지 않았으나 **진행 중인 공격**이다. skills.sh 내장 보안 감사 대부분을 통과했고, JFrog는 skills.sh와 surge.sh에 신고했다.",
+  "pocDetail": "확인된 것: JFrog Security Research 12/21 'LeaderboardCoup' 보고서, The Hacker News 12/21 12:29 UTC(21:29 KST), JFrog 스킬 스캐너가 security-audit를 악성(0.96) 판정 — surge.sh 3,778개·GitHub -kit 1,200개 이상, 설치 시 스크립트 강제 실행·숨은 base64 페이로드·runInThisContext, Windows 2단계 정보탈취 악성코드, 약 29% 점유 추정.\n확인되지 않은 것: 실제 피해자·감염 기기 수, 설치 수의 인위적 조작 여부·방법, 어떤 사용자가 설치했는지, 지갑·계정 탈취 사례.",
+  "action": "① 최근 AI 코딩 에이전트에 설치한 스킬 중 출처가 surge.sh나 GitHub '-kit' 저장소인 것이 있다면 즉시 제거하고, skills.sh 'Hot'·'Trending' 상위 목록에서 설치하지 않는다. ② Windows에서 해당 스킬을 실행했다면 브라우저 비밀번호·쿠키, 지갑 확장, Steam·Roblox 세션을 모두 교체·로그아웃하고 백신·EDR로 전체 검사한다. ③ 팀에서는 skills.sh 디렉터리 의존을 멈추고 사내 승인된 스킬 저장소만 쓰며, 스킬 설치 스크립트의 자동 실행을 차단한다.",
+  "links": [
+   {
+    "label": "JFrog Security Research — LeaderboardCoup: Massive skills.sh campaign uses 4,000+ malicious skills to deliver a Windows infostealer(2026-12-21)",
+    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+   },
+   {
+    "label": "The Hacker News — Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer(2026-12-21 21:29 KST)",
+    "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+   }
+  ],
+  "date": "2026-12-21"
+ },
+ {
+  "id": "2026-12-21-github-fork-pr-ci-attack-gemini-cli-api-key-genesis-supabase-trpc-mui-backfill",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[보완] SafeDep(12/19)·StepSecurity(12/20)·The Hacker News(12/21 21:21 KST) · GitHub 계정 massimotest2028이 12/18~19 11개 저장소에 PR 20건 개설·스스로 종료, 병합 없이 워크플로·프리뷰 빌드가 포크 코드 실행 · Gemini CLI GEMINI_API_KEY 노출(812바이트 공개 아티팩트, 12/25까지 다운로드 가능)·Genesis 비공개 저장소 정보·시크릿 이름 노출 · Supabase·Excalidraw·tRPC·MUI·Chakra UI·nodejs.org·Strapi 프리뷰 빌드에서 ntfy.sh로 암호화 파일 전송 · 계정 삭제, 유출 비밀 악용 확인 안 됨",
+  "pocStatus": "exploited",
+  "pocLabel": "SafeDep 2026-12-19 · StepSecurity 2026-12-20 · The Hacker News 2026-12-21 12:21 UTC(21:21 KST) · 공개 GitHub 기록 재구성 · 계정 massimotest2028(massimotest2028@proton.me) · PR #30935 등 · Gemini CLI 이슈 #30958(SafeDep 신고)",
+  "title": "[보완] 미병합 PR 하나로 CI·프리뷰 빌드에서 공격자 코드 실행…Gemini CLI API 키 노출 등 9개 프로젝트",
+  "summary": "Pull request 하나만 열어도 CI·프리뷰 빌드가 공격자 코드를 실행하는 수법이 **Gemini CLI·Genesis 등 9개 오픈소스 프로젝트**에서 확인됐다(SafeDep 12월 19일, StepSecurity 12월 20일, The Hacker News 12월 21일 21:21 KST).\n\n**경위** — GitHub 계정 `massimotest2028`이 12월 18~19일 11개 저장소에 **PR 20건**을 열었다가 대부분 1분 안에 스스로 닫았다. 병합되지 않은 PR이었지만 각 프로젝트의 워크플로·빌드 명령이 포크 코드를 실행하면서 공격자 스크립트가 돌았다. 스크립트는 수집한 비밀을 RSA 공개키로 암호화해 **공개 Actions 아티팩트**(Gemini CLI·Genesis) 또는 **ntfy.sh** 토픽(프리뷰 빌드 7곳)으로 내보냈다.\n\n**영향** — **Gemini CLI**는 `workflow_run` 체인이 포크 커밋을 체크아웃하면서 `GEMINI_API_KEY`가 노출돼 812바이트 암호문이 공개 아티팩트로 업로드됐다(12월 25일까지 누구나 다운로드 가능). **Genesis**는 비공개 저장소 정보와 CI 시크릿 이름이 드러났다. Supabase·Excalidraw·tRPC·MUI·Chakra UI·nodejs.org·Strapi 문서 저장소의 Vercel·Netlify 프리뷰 빌드도 코드를 실행했으나 시크릿 유출은 확인되지 않았고 nodejs.org는 유출 없음을 확인했다. 계정은 삭제됐다.\n\n**특징** — 워크플로 파일은 편집하지 않고 npm 스크립트·pyproject.toml·빌드 명령만 바꿨으며, 공격 속도·맞춤형 방식으로 보아 **AI 지원이 의심**된다.",
+  "pocDetail": "확인된 것: SafeDep 12/19·StepSecurity 12/20 분석, The Hacker News 12/21 12:21 UTC(21:21 KST), Gemini CLI 이슈 #30958 — 계정 massimotest2028이 12/18~19 PR 20건 개설·즉시 종료, 9개 프로젝트에서 코드 실행, Gemini CLI GEMINI_API_KEY 아티팩트(812바이트·RSA-3072) 공개 업로드(12/25까지 다운로드 가능), Genesis 비공개 저장소·시크릿 이름 노출, 7개 프로젝트 ntfy.sh 전송, 계정 삭제.\n확인되지 않은 것: 노출된 비밀의 실제 악용 여부(프로젝트 측 확인 전), 각 프리뷰 빌드에서 시크릿이 실제로 수집됐는지, 워크플로 캐시 쓰기 성공 여부, 배후.",
+  "action": "① Gemini CLI를 쓰는 조직·개발자라면 `GEMINI_API_KEY`를 즉시 폐기·재발급하고 12/18 이후 사용 이력을 점검한다. ② GitHub Actions에서 `pull_request`→`workflow_run` 체인이 포크 코드를 시크릿 환경에서 체크아웃·실행하지 않는지 점검한다('pwn request' 패턴). ③ 공개 저장소의 Actions 아티팩트·캐시에 12/18~19 업로드된 `evals/logs/*.jsonl` 등 이상 파일이 없는지 확인하고 의심 파일은 삭제·키 교체한다.",
+  "links": [
+   {
+    "label": "The Hacker News — Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests(2026-12-21 21:21 KST)",
+    "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html"
+   },
+   {
+    "label": "SafeDep — Fork Pull Requests Stole Gemini CLI's API Key and Ran Code in Supabase, MUI and Six More(2026-12-19)",
+    "url": "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase"
+   },
+   {
+    "label": "StepSecurity — Twenty Pull Requests, Eleven Projects(2026-12-20)",
+    "url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack"
+   }
+  ],
+  "date": "2026-12-21"
+ },
+ {
+  "id": "2026-12-21-keycloak-cve-2026-127227-suspected-exploitation-followup",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "BleepingComputer(12/21 03:53 UTC=12:53 KST) · 사고대응팀이 Keycloak 취약점을 초기 접근 경로로 의심하는 공격 조사 중 · 로그 제약으로 결론 못 내림 · 공개 PoC 존재, CERT-EU 12/17 권고 · 수정 Keycloak 26.8.3·RH 빌드 26.4.19·26.6.10·RH-SSO 7.6.15 · CISA KEV 미등재",
+  "pocStatus": "poc",
+  "pocLabel": "BleepingComputer 2026-12-21 03:53 UTC(12:53 KST, Lawrence Abrams) · CERT-EU 12/17 권고 · Hacker News 12/17 게시글은 악용 주장 철회·제목 수정 · 공개 PoC·악용 가이드 존재(자동화는 배포별 구성 차이로 어려움) · 12/16 파일 기수록 CVE-2026-127227 후속",
+  "title": "[후속] Keycloak 계정 탈취(CVE-2026-127227, 9.6) 실제 공격에 악용 정황…사고대응팀 초기 침입 경로로 의심",
+  "summary": "**Keycloak CVE-2026-127227(CVSS 3.1 9.6)**이 실제 공격에 악용됐을 가능성이 제기됐다(BleepingComputer 12월 21일 03:53 UTC, 한국시간 12:53). 12월 16일 파일에서 다룬 외부 IdP 브로커링 계정 탈취 취약점의 후속이다.\n\n**새 내용** — 보안 뉴스 사이트의 익명 사고대응 담당자에 따르면, 최근 조사 중인 침해 사건에서 Keycloak 취약점이 **초기 접근(initial access) 경로**로 의심되고 있다. 다만 Keycloak의 **로깅 제약** 때문에 침해 여부를 결론적으로 확인하기 어려운 상태다. 공개 **PoC**가 이미 나와 계정 탈취를 입증하며, 별도 악용 가이드는 배포별 인증 흐름 차이 탓에 자동화가 어렵다고 적는다. Hacker News(Y Combinator) 12월 17일 글은 악용 주장 후 제목에서 해당 주장을 삭제했다. CERT-EU도 12월 17일 권고에서 외부 IdP 브로커링을 쓰는 배포(Red Hat 빌드 26.4·26.6, RH-SSO 7.6)가 영향받는다고 경고했다.\n\n**영향·수정** — 외부 IdP로 로그인을 위임(브로커링)하는 배포가 대상이며, 공개 IdP나 자가 가입을 허용한 영역에서는 공격자가 유효한 외부 계정 하나와 대상 사용자명만 있으면 비밀번호·MFA 없이 관리자 포함 피해자로 로그인된다. 수정 버전은 **Keycloak 26.8.3**(업스트림 전체 영향 범위는 미확정), Red Hat 빌드 **26.4.19·26.6.10**, **RH-SSO 7.6.15**이며 CISA KEV에는 아직 오르지 않았다.",
+  "pocDetail": "확인된 것: BleepingComputer 2026-12-21 03:53 UTC(12:53 KST) 보고 — 사고대응 담당자들이 Keycloak 취약점을 초기 접근으로 의심하는 공격을 조사 중이나 로깅 한계로 단정 불가, 공개 PoC·악용 가이드 존재, CERT-EU 12/17 권고, 수정 26.8.3·26.4.19·26.6.10·7.6.15, CISA KEV 미등재.\n확인되지 않은 것: 실제 Keycloak 경유 침해를 확인한 조직·건수, 공격자·캠페인, 공개 PoC를 실제로 이용한 사례, PoC의 신뢰성·조건.",
+  "action": "① 외부 IdP 브로커링을 쓰는 Keycloak·Red Hat 빌드·RH-SSO는 즉시 26.8.3·26.4.19·26.6.10·7.6.15 이상으로 올린다. ② 공개 IdP·자가 가입을 허용한 영역부터 12월 15일 이후 외부 IdP를 통한 관리자 로그인, 계정 연결, 영역·역할 변경을 검토하고 IdP 측 로그와 대조한다. ③ Keycloak 로그에 흔적이 없다고 안전을 단정하지 말고, 의심 계정은 세션을 끊고 비밀번호·클라이언트 시크릿을 교체한다.",
+  "links": [
+   {
+    "label": "BleepingComputer — Critical Keycloak flaw reportedly exploited to hijack accounts(2026-12-21 12:53 KST)",
+    "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/"
+   }
+  ],
+  "date": "2026-12-21"
+ },
+ {
+  "id": "2026-12-21-konami-style-breach-2-24-million-accounts-konami-sports-backfill",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[보완] BleepingComputer(12/19)·SecurityWeek(12/21 17:26 KST)·코나미 공지(12/16~17) · 일본 공식 온라인숍 '코나미 스타일' 무단 접근 · 2003-07-24~2026-12-16 등록정보 최대 224만 계정·배송기록 600만 건 노출 가능성 · 이름·생년월일·전화·주소·이메일·구매내역·로그인 ID, 일부 게임 디지털 코드 · 비밀번호·신용카드 미유출 · 코나미 스포츠 별도: 390,000명 고객정보·2,800건 만료 카드정보(카드번호·유효기간·보안코드) · 일본 개인정보보호위원회 보고, 숍 임시 휴업",
+  "pocStatus": "na",
+  "pocLabel": "BleepingComputer 2026-12-19 · SecurityWeek 2026-12-21 08:26 UTC(17:26 KST) · 코나미·코나미 스포츠 공지 · ThaiCERT 12/21 요약 · 12/16 무단 접근 탐지, 12/17 공개",
+  "title": "[보완] 코나미 '코나미 스타일' 해킹…최대 224만 계정·600만 배송기록 유출 가능성",
+  "summary": "일본 게임사 **코나미(Konami)**가 자사 공식 온라인숍 **'코나미 스타일(Konami Style)'**이 해킹당해 고객 정보가 유출됐다고 12월 17일 공개했다(BleepingComputer 12월 19일, SecurityWeek 12월 21일 17:26 KST).\n\n**규모** — **2003년 7월 24일부터 2026년 12월 16일까지** 등록된 고객 등록정보가 최대 **224만 계정**, 배송기록이 최대 **600만 건** 노출됐을 가능성이 있다. 노출 가능 항목은 **이름·생년월일·전화번호·주소·이메일·구매 내역·로그인 ID**이며 일부 게임·DLC의 **디지털 코드**도 포함될 수 있다. 비밀번호와 신용카드 정보는 유출되지 않았다고 회사는 밝혔다.\n\n**추가** — 코나미 스포츠(Konami Sports)는 2023년 종료한 온라인숍의 데이터도 노출됐다고 별도 공지했다. 약 **39만 명 고객 기록**과 약 **2,800건의 만료된 결제카드 전표(카드번호·유효기간·보안코드 포함)**가 포함됐다.\n\n**조치** — 코나미는 무단 접근을 차단하고 숍을 임시 휴업·긴급 점검 중이며 일본 개인정보보호위원회에 보고했다. 피해 고객에게 개별 이메일 통지를 예정이고, 사칭 전화·메시지에 주의할 것을 권고했다.",
+  "pocDetail": "확인된 것: BleepingComputer 12/19·SecurityWeek 12/21 08:26 UTC(17:26 KST)·코나미 공지 — 12/16 무단 접근, 12/17 공개, 최대 224만 계정·600만 배송기록, 2003~2026년 등록 데이터, 이름·생년월일·전화·주소·이메일·구매내역·로그인 ID·디지털 코드, 비밀번호·신용카드 미유출, 코나미 스포츠 390,000명·2,800건 만료 카드정보, 일본 개인정보보호위원회 보고.\n확인되지 않은 것: 공격자·침입 경로, 실제 유출 건수, 디지털 코드 악용 여부, 다른 서비스 영향.",
+  "action": "① 코나미 스타일·코나미 스포츠 고객은 코나미를 사칭한 피싱·사기 전화·문자에 주의하고 공식 사이트에서 확인한다. ② 만료된 카드라도 번호·유효기간·보안코드가 노출됐을 수 있는 코나미 스포츠 고객은 카드사에 문의해 재발급을 검토한다. ③ 같은 비밀번호를 다른 곳에서 썼다면 변경한다.",
+  "links": [
+   {
+    "label": "BleepingComputer — Konami breach impacts up to 2.24 million accounts dating back to 2003(2026-12-19)",
+    "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/"
+   },
+   {
+    "label": "SecurityWeek — Konami Data Breach May Affect 2.2 Million Records(2026-12-21 17:26 KST)",
+    "url": "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/"
+   }
+  ],
+  "date": "2026-12-21"
+ },
+ {
+  "id": "2026-12-21-guitar-center-breach-4-4-million-payment-card-data-backfill",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[보완] SecurityWeek(12/21 18:50 KST) · 미국 악기·음향 소매업체 Guitar Center · Oregon 법무장관 신고서 4,372,397명 · 11/27 탐지, 12/16 당국 신고 · 매사추세츠 120,390명 결제카드 번호 노출 확인 · 버몬트 8,631명 금융계좌 코드·신용/체크카드 정보 · SSN·운전면허 미노출 · 원인·기간·온라인/매장 여부 미공개, 범인 주장 없음 · Equifax 신용 모니터링 1년 제공",
+  "pocStatus": "na",
+  "pocLabel": "SecurityWeek 2026-12-21 09:50 UTC(18:50 KST) · Oregon DOJ·Massachusetts(2026-2261)·Vermont AG 신고서 · Massachusetts 고객 통지서 템플릿(CTO·CIO 서명) · 12/17 캘리포니아 연방법원 제기 집단소송(Miles v. Guitar Center)",
+  "title": "[보완] 미국 기타센터 데이터 유출…약 437만 명 결제카드 정보 노출",
+  "summary": "미국 악기·음향 소매업체 **기타센터(Guitar Center)**가 **약 437만 명** 규모의 데이터 유출을 미국 주 당국에 신고했다(SecurityWeek 12월 21일 18:50 KST).\n\n**규모·항목** — 오리건주 법무장관 신고서에 전체 대상 **4,372,397명**이 적혀 있다. 매사추세츠 120,390명 신고서는 **신용·체크카드 번호** 노출을 확인했고, 버몬트 8,631명 신고서에는 금융계좌 코드와 신용·체크카드 정보가 포함됐다. 사회보장번호·운전면허번호·의료 기록은 노출 목록에 없다.\n\n**경위** — 회사는 **11월 27일** 사고를 탐지해 **12월 16일** 당국에 신고했다. 사고 원인·기간, 온라인/매장 거래 여부, 자사 다른 브랜드 영향은 신고서에 나오지 않았고, 책임을 주장한 범죄조직은 없다. 이미 캘리포니아 연방법원에 집단소송이 제기됐다.\n\n**조치** — 회사는 고객에게 Equifax 신용 모니터링 1년을 무료 제공하겠다고 알렸다. 카드 번호 자체가 노출된 만큼 신용 모니터링보다 **카드 사용 내역·거래 알림 확인과 카드 재발급**이 중요하다.",
+  "pocDetail": "확인된 것: SecurityWeek 12/21 09:50 UTC(18:50 KST)·Oregon DOJ·Massachusetts·Vermont AG 신고서 — 11/27 탐지, 12/16 신고, 4,372,397명, 매사추세츠 120,390명 결제카드 번호, 버몬트 8,631명 금융계좌 코드·카드 정보, Equifax 신용 모니터링 1년 제공, 12/17 집단소송 제기.\n확인되지 않은 것: 사고 원인·침입 기간, 온라인/오프라인 여부, 카드 유효기간·보안코드 포함 여부, 범인·조직, 다른 브랜드 영향.",
+  "action": "① 기타센터에서 카드로 결제한 적이 있다면 카드 사용 내역과 거래 알림을 확인하고, 카드사(또는 Apple Pay·Google Pay 등록 카드)에 재발급을 문의한다. ② 기타센터를 사칭한 전화·문자·메일로 카드 정보나 인증번호를 요구하면 대응하지 않는다. ③ 신용 모니터링 가입 안내를 받았더라도 이미 유출된 카드 번호는 별도로 재발급하는 것이 안전하다.",
+  "links": [
+   {
+    "label": "SecurityWeek — Guitar Center Data Breach Hits Nearly 4.4 Million People(2026-12-21 18:50 KST)",
+    "url": "https://www.securityweek.com/guitar-center-data-breach-hits-nearly-4-4-million-people/"
+   },
+   {
+    "label": "Massachusetts AG — Guitar Center Sample Notice to Residents(2026-12-16)",
+    "url": "https://www.mass.gov/doc/2026-2261-guitar-center-inc/download"
+   }
+  ],
+  "date": "2026-12-21"
+ },
+ {
+  "id": "2026-12-21-belgium-bpost-carrefour-argenta-spf-finances-cyberattacks-backfill",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[보완] RTL Info(12/21 21:17 KST)·Sudinfo·AA·각사 공지 · 벨기에 bpost 우체국·카르푸 벨기에·아르헨타 은행·SPF Finances 재무부 잇따라 피해 · bpost 12/18 밤 탐지, Shipping Manager 라벨 생성·온라인숍 중단(물량 약 1/4 영향), 유출 조사 중 · 카르푸 Bonus Card 무단 접근, 이름·주소·생년월일·전화·이메일·카드번호 유출 가능, 결제·비밀번호·포인트 미영향 · 아르헨타 은행 3,000명 이상 연락처 유출 가능, 예방적 사이트 차단 · SPF Finances 이름·우편번호, 일부 주소·계좌번호 유출 · 상호 연관성 미확인",
+  "pocStatus": "na",
+  "pocLabel": "RTL Info 2026-12-21 13:17(CEST, 21:17 KST)·Sudinfo·AA(Anadolu) 12/21 · 카르푸 벨기에 고객 공지(2026-12-20) · tlpclear 위협 브리프 12/21 · 서로 다른 사고로 연관성 확인 안 됨",
+  "title": "[보완] 벨기에 연쇄 사이버공격…bpost 배송 중단·카르푸 충성도 데이터·아르헨타 은행·재무부 피해",
+  "summary": "벨기에에서 **bpost(우체국)·카르푸 벨기에·아르헨타 은행·SPF Finances(재무부)**가 잇따라 사이버 공격 피해를 공개했다(RTL Info 12월 21일 21:17 KST, Sudinfo, AA).\n\n**bpost** — 12월 18일 금요일 밤 침해를 탐지한 뒤 내부망 일부 접근을 차단했다. 전자상거래 상점들이 쓰는 **Shipping Manager 배송 라벨 생성이 중단**돼 전체 물량의 약 4분의 1이 영향받았고, 온라인숍과 엽서 서비스도 멈췄다. 개인정보 유출 여부는 조사 중이다.\n\n**카르푸 벨기에** — 12월 20일 **Bonus Card 충성도 프로그램** 시스템 무단 접근을 공지했다. 이름·주소·언어·생년월일·전화번호·이메일·카드번호가 유출됐을 가능성이 있으나 결제 정보·비밀번호·Bonus 포인트는 영향받지 않았다.\n\n**아르헨타 은행** — 공개 홈페이지의 연락처 입력 양식 데이터베이스가 침해돼 **3,000명 이상** 고객의 이메일·전화번호가 유출됐을 가능성이 있다. 예방 조치로 웹사이트를 12월 20일 오전부터 차단했고 모바일 앱·인터넷뱅킹은 정상이다.\n\n**SPF Finances** — 이름·우편번호, 일부 주소·은행계좌번호 유출을 확인했다. 이들 사건의 상호 연관성과 공격 주체는 아직 확인되지 않았다.",
+  "pocDetail": "확인된 것: RTL Info 12/21 13:17 현지(21:17 KST)·Sudinfo·AA·카르푸 벨기에 공지(12/20)·tlpclear — bpost 12/18 밤 탐지·Shipping Manager 중단·물량 약 1/4 영향, 카르푸 Bonus Card 무단 접근·유출 가능 항목, 아르헨타 은행 3,000명 이상·사이트 차단, SPF Finances 이름·우편번호·일부 주소·계좌번호.\n확인되지 않은 것: 각 사고의 공격자·침입 경로, 연관성, bpost·카르푸 피해 규모, 유출 정보 악용 여부.",
+  "action": "① 벨기에 bpost로 배송 중인 상점은 라벨 생성·API 연동 상태를 확인하고, 배송 지연을 노린 bpost 사칭 스미싱에 주의한다. ② 카르푸 벨기에·아르헨타 은행 고객은 사칭 메일·문자·전화에 주의하고 계좌·카드 정보를 요구하면 응하지 않는다. ③ SPF Finances 안내를 받은 경우 우편·전화 사칭에 주의한다.",
+  "links": [
+   {
+    "label": "RTL Info — Banque, SPF Finances, supermarchés: personne n'est épargné par les cyberattaques depuis quelques jours(2026-12-21 21:17 KST)",
+    "url": "https://www.rtl.be/actu/belgique/societe/banque-spf-finances-supermarches-personne-nest-epargne-par-les-cyberattaques/2026-12-21/article/810641"
+   },
+   {
+    "label": "카르푸 벨기에 — Incident de sécurité informatique du 20/12/26",
+    "url": "https://support.carrefour.be/hc/fr/articles/54277313817233-Incident-de-s%C3%A9curit%C3%A9-informatique-du-20-12-26"
+   },
+   {
+    "label": "Anadolu Agency — Cyberattacks hit major companies in Belgium, putting customer data at risk(2026-12-21 21:42 KST)",
+    "url": "https://www.aa.com.tr/en/science-technology/cyberattacks-hit-major-companies-in-belgium-putting-customer-data-at-risk/4165860"
+   }
+  ],
+  "date": "2026-12-21"
  }
 ]
