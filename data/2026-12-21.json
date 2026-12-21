@@ -860,37 +860,6 @@
   "date": "2026-12-21"
  },
  {
-  "id": "2026-12-21-totolink-a720r-n600r-cve-2026-156196-156197-10-0",
-  "category": "vuln",
-  "severity": "high",
-  "severityLabel": "NVD 12/21 18:50 KST 등재(CNA VulDB) · TOTOLINK A720R 4.1.5cu.532_B20210610 /cgi-bin/cstecgi.cgi UploadCustomModule·File 파라미터 인증 누락(CVE-2026-156196, CWE-287, CVSS 3.1 10.0·4.0 9.3, 원격 무인증) · N600R 4.3.0cu.7866_B20220506 setDiagnosisCfg·ipDoamin OS 명령 주입(CVE-2026-156197, CWE-77, CVSS 3.1 9.9·4.0 8.6, PR:L) · 공개 익스플로잇 공개('disclosed publicly and may be used') · 제조사 응답·수정 펌웨어 확인 안 됨",
-  "pocStatus": "poc",
-  "pocLabel": "NVD 2026-12-21 09:50 UTC(18:50 KST) 등재(CNA VulDB) · GitHub vuln-1/vuln report-1.md·report-2.md 공개 보고서 · NVD 설명에 '공개 익스플로잇 공개·사용 가능' 명시 · VulDB 461787·461788 · 실제 악용·CISA KEV 등재 확인 안 됨",
-  "title": "[NVD] TOTOLINK A720R·N600R 취약점(CVSS 10.0·9.9)…공개 PoC 존재, A720R은 무인증 모듈 업로드",
-  "summary": "12월 21일 18:50(한국시간) NVD에 **TOTOLINK 공유기 2종**의 취약점이 등재됐다. 둘 다 **공개 익스플로잇이 이미 공개돼 사용될 수 있다**고 NVD가 적고 있으며, 12월 18일 보안 묶음에서 다룬 TOTOLINK X6000R(10.0) 2건과는 다른 제품·취약점이다.\n\n**① CVE-2026-156196 (CVSS 3.1 10.0 / 4.0 9.3, CWE-287) — A720R 무인증 커스텀 모듈 업로드** — 펌웨어 4.1.5cu.532_B20210610의 `/cgi-bin/cstecgi.cgi`에서 `UploadCustomModule` 함수가 `File` 인자를 처리할 때 **인증을 확인하지 않는다**. 원격에서 인증 없이 도달할 수 있으며(AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H) 제조사 관리자 권한의 모듈 업로드·설정 변경으로 이어질 수 있다.\n\n**② CVE-2026-156197 (CVSS 3.1 9.9 / 4.0 8.6, CWE-77) — N600R OS 명령 주입** — 펌웨어 4.3.0cu.7866_B20220506의 `Validity_check` 컴포넌트 `setDiagnosisCfg`가 `ipDoamin` 인자를 명령줄에 그대로 붙여 **OS 명령 주입**이 가능하다. 원격에서 낮은 권한(PR:L)으로 악용할 수 있다.\n\n**대응** — NVD·VulDB는 수정 펌웨어 버전을 제시하지 않았고 제조사(TOTOLINK)의 공지도 확인되지 않았다. 원격 관리·WAN 접근과 포트 포워딩을 끄고 기본 계정 비밀번호를 변경하며, 지원이 끝난 제품은 교체를 검토해야 한다.",
-  "pocDetail": "확인된 것: NVD 등재(2026-12-21 09:50:28 UTC / 18:50 KST, CNA VulDB) — CVE-2026-156196 TOTOLINK A720R 4.1.5cu.532_B20210610(UploadCustomModule, File→인증 누락, CWE-287, CVSS 3.1 10.0 / 4.0 9.3), CVE-2026-156197 TOTOLINK N600R 4.3.0cu.7866_B20220506(setDiagnosisCfg, ipDoamin→OS 명령 주입, CWE-77, CVSS 3.1 9.9 / 4.0 8.6, PR:L), 두 건 모두 'exploit has been disclosed publicly' 문구, 공개 보고서 GitHub vuln-1/vuln report-1.md·report-2.md, VulDB 461787·461788.\n확인되지 않은 것: 수정 펌웨어 버전·제조사 공지, 실제 악용 사례·국내 노출 대수, CISA KEV 등재 여부.",
-  "action": "① 자산 목록에서 TOTOLINK A720R·N600R(및 지원 종료된 TOTOLINK 공유기)를 확인하고 제조사 펌웨어·보안 공지를 점검한다. ② WAN 측 원격 관리 기능과 포트 포워딩·UPnP를 끄고 기본 관리자 비밀번호를 새로 설정하며, 수정 펌웨어가 없으면 교체를 검토한다. ③ 공개 PoC가 있으므로 비정상 설정 변경·모듈 추가·LAN 내부 스캔 흔적과 관리자 로그인 기록을 점검한다.",
-  "links": [
-   {
-    "label": "NVD — CVE-2026-156196 (TOTOLINK A720R UploadCustomModule 인증 누락, CVSS 10.0)",
-    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156196"
-   },
-   {
-    "label": "NVD — CVE-2026-156197 (TOTOLINK N600R setDiagnosisCfg OS 명령 주입, CVSS 9.9)",
-    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156197"
-   },
-   {
-    "label": "GitHub — vuln-1/vuln A720R report-1.md (공개 PoC 보고서)",
-    "url": "https://github.com/vuln-1/vuln/blob/main/TOTOLINK/A720R_V4.1.5cu.532_B20210610/report-1.md"
-   },
-   {
-    "label": "GitHub — vuln-1/vuln N600R report-2.md (공개 PoC 보고서)",
-    "url": "https://github.com/vuln-1/vuln/blob/main/TOTOLINK/N600R_V4.3.0cu.7866_B20220506/report-2.md"
-   }
-  ],
-  "date": "2026-12-21"
- },
- {
   "id": "2026-12-21-eclipse-ditto-8-cve-3-9-12-3-8-17-policy-bypass-xss",
   "category": "vuln",
   "severity": "high",
@@ -948,6 +917,41 @@
    {
     "label": "Cyber Security News — Samba Discloses 15 Vulnerabilities Enabling Domain Takeover, RCE and Credential Theft(2026-12-21)",
     "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/"
+   }
+  ],
+  "date": "2026-12-21"
+ },
+ {
+  "id": "2026-12-21-evening-vuldb-vulncheck-critical-17-totolink-linksys-netis-trendnet-dlink-floci-headlessx",
+  "category": "vuln",
+  "severity": "high",
+  "severityLabel": "NVD 12/21 18:50 KST VulDB·VulnCheck 배치 CVSS 9.0+ 18건 중 기수록 D-Link DIR-1260(CVE-2026-156215) 제외 17건 · TOTOLINK 5건(A720R·X5000R·A7100RU 10.0 / N600R 9.9 / A3700R 9.8) · Linksys 6건(WRT320N 9.9·9.1 / Velop LN1100 9.6·9.1×3) · Netis NC63 10.0 · TRENDnet TEW-921DAP 10.0 · D-Link DAP-2310 9.9 · HeadlessX 9.8 · Floci 9.8×2 · 전부 '공개 익스플로잇 공개·사용 가능' 명시 · 제조사 무응답·수정 펌웨어 미제시 다수 · 실제 악용·KEV 확인 안 됨",
+  "pocStatus": "poc",
+  "pocLabel": "NVD 2026-12-21 09:50 UTC(18:50 KST) VulDB(CNA)·VulnCheck(CNA) 배치 · GitHub·Gist 공개 PoC 보고서 다수(Rxlls/IOT_TOTOLINK, w0rkd4tt/Totolink, jackkkk0112/vuls, Zhaoyang-haha/NC63-cves, minifish120·wyxstarry gist 등) · NVD 설명에 'exploit has been disclosed publicly' 문구 · 수정 버전: TOTOLINK·Netis·D-Link·TRENDnet 미제시, HeadlessX 2.2.0·Floci 2.7.0 · 실제 악용·CISA KEV 등재 확인 안 됨",
+  "title": "[NVD] 18:50 크리티컬 17건…TOTOLINK 5·Linksys 6·Netis·TRENDnet·D-Link 공개 PoC, HeadlessX·Floci 9.8",
+  "summary": "12월 21일 18:50(한국시간) NVD에 **VulDB·VulnCheck**를 CNA로 하는 **CVSS 9.0 이상 18건**이 한꺼번에 등재됐다. 이 가운데 13시 회차에 수록한 D-Link DIR-1260(CVE-2026-156215)을 뺀 **17건**을 정리한다. NVD 설명은 대부분 **공개 익스플로잇이 이미 공개돼 사용될 수 있다**고 적고 있고, 제조사에 조기 연락했지만 응답하지 않았다는 문구도 여러 건에 있다.\n\n**① TOTOLINK 5건** — **CVE-2026-156196**(10.0, A720R 4.1.5cu.532_B20210610, `/cgi-bin/cstecgi.cgi` `UploadCustomModule`·`File` 인증 누락, CWE-287), **CVE-2026-156211**(10.0, X5000R 9.1.0cu.2350/2415, `cstecgi.cgi` `p` 인자 부적절 인증, GitHub Rxlls/IOT_TOTOLINK), **CVE-2026-156212**(10.0, A7100RU 7.4cu.2313 이하, `setDiagnosisCfg` `ip` 스택 기반 버퍼 오버플로, CWE-119), **CVE-2026-156197**(9.9, N600R 4.3.0cu.7866, `setDiagnosisCfg` `ipDoamin` OS 명령 주입, CWE-77, PR:L), **CVE-2026-156232**(9.8, A3700R 6322, `/www/cgi-bin/cstecgi.cgi` `UploadCustomModule`·`File` 무제한 업로드, CWE-284). 모두 원격에서 무인증 또는 낮은 권한으로 악용 가능하며 **공개 PoC 보고서**가 있다.\n\n**② Linksys 6건** — **WRT320N 1.0.05.002**: **CVE-2026-156218**(9.9, httpd `get_merge_ipaddr` 스택 버퍼 오버플로, PR:L), **CVE-2026-156219**(9.1, `apply.cgi` `validate_forward_single` `enable` 버퍼 오버플로, PR:H). **Velop LN1100 1.0.9.216616**: **CVE-2026-156238**(9.6, `libolympus_api.so` `Ol_SetSmartConnectServer` `uuid` OS 명령 주입, UI:R), **CVE-2026-156239·156240·156241**(각 9.1, `/etc/init.d/run_central.sh` JNAP SmartConnect 처리의 `pin`·`setupAP` OS 명령 주입, PR:H). Velop는 제조사가 조기 연락에 응답하지 않았다.\n\n**③ Netis NC63 3.0.0.3327 — CVE-2026-156226 (10.0, CVSS 4.0 9.3)** — `netis.cgi`의 `FUN_00402f84`에서 원격 무인증 스택 기반 버퍼 오버플로(CWE-119). GitHub에 공개 분석 저장소(Zhaoyang-haha/NC63-cves)가 있다.\n\n**④ TRENDnet TEW-921DAP 2.13B02/2.18B03 — CVE-2026-156245 (10.0)** — `/www/cgi/ssi`의 Action Dispatcher에서 **인증 누락**(CWE-287), 원격 무인증·공개 익스플로잇 존재, 제조사 무응답. 12월 21일 06:16 회차에서 다룬 같은 제품 4건(CVE-2026-155980~155984)과는 **다른 CVE**다.\n\n**⑤ D-Link DAP-2310 1.00_o772 — CVE-2026-156216 (9.9)** — `/sbin/atp` `ExeShell`이 `exeshell` 인자를 검증 없이 실행해 **OS 명령 주입**(CWE-77, PR:L), 공개 익스플로잇 존재.\n\n**⑥ VulnCheck 계열 3건** — **HeadlessX 2.2.0 미만 CVE-2026-156301 (9.8)** — 기본 Docker Compose가 PostgreSQL(`postgres:postgres`)과 무암호 Redis를 모든 인터페이스에 노출해 원격 무인증으로 API 키·작업 결과를 읽거나 바꿀 수 있다(CWE-1392). **Floci 2.7.0 미만 CVE-2026-156316 (9.8)** — CodeBuild 에뮬레이션에서 `privilegedMode`로 특권 빌드 컨테이너를 띄워 **Docker 호스트 장악**. **CVE-2026-156317 (9.8)** — Lambda hot-reload가 `Code.S3Key`의 절대 호스트 경로를 `/var/task`에 마운트해 **호스트 파일 읽기·쓰기**(2.2.0 미만은 쓰기 가능).\n\n실제 악용·CISA KEV 등재는 확인되지 않았다.",
+  "pocDetail": "확인된 것: NVD 등재(2026-12-21 09:50:28~09:50:55 UTC / 18:50 KST), VulDB·VulnCheck CNA, CVSS 3.1·4.0 — TOTOLINK CVE-2026-156196(10.0/9.3)·156211(10.0/9.3)·156212(10.0/9.3)·156197(9.9/8.6)·156232(9.8/8.9), Linksys CVE-2026-156218(9.9/8.6)·156219(9.1/8.5)·156238(9.6/8.6)·156239·156240·156241(각 9.1/8.5), Netis CVE-2026-156226(10.0/9.3), TRENDnet CVE-2026-156245(10.0/9.3), D-Link CVE-2026-156216(9.9/8.6), HeadlessX CVE-2026-156301(9.8/9.3), Floci CVE-2026-156316·156317(각 9.8/9.3), 각 NVD 설명의 '공개 익스플로잇 공개·사용 가능' 문구와 GitHub·Gist 공개 보고서 참조, 일부 제조사 무응답 문구, HeadlessX 수정 2.2.0·Floci 수정 2.7.0.\n확인되지 않은 것: 실제 악용 사례, CISA KEV 등재 여부, TOTOLINK·Linksys·Netis·TRENDnet·D-Link 수정 펌웨어, 국내 노출 대수.",
+  "action": "① 자산 목록에서 TOTOLINK(A720R·X5000R·A7100RU·N600R·A3700R), Linksys(WRT320N·Velop LN1100), Netis NC63, TRENDnet TEW-921DAP, D-Link DAP-2310을 확인하고 제조사 펌웨어·보안 공지를 점검한다. ② 수정 펌웨어가 없거나 지원 종료된 장비는 WAN 원격 관리·포트 포워딩·UPnP를 끄고 기본 비밀번호를 변경하며 교체를 검토한다. ③ HeadlessX는 2.2.0 이상, Floci는 2.7.0 이상으로 올리고 PostgreSQL·Redis를 외부에 노출하지 않는다. ④ 공개 PoC가 있으므로 비정상 설정 변경·모듈 추가·관리자 로그인과 내부 스캔 흔적을 점검한다.",
+  "links": [
+   {
+    "label": "NVD — CVE-2026-156196 (TOTOLINK A720R UploadCustomModule 인증 누락, CVSS 10.0)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156196"
+   },
+   {
+    "label": "NVD — CVE-2026-156211 (TOTOLINK X5000R cstecgi.cgi 인증 누락, CVSS 10.0)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156211"
+   },
+   {
+    "label": "NVD — CVE-2026-156238 (Linksys Velop LN1100 SmartConnect OS 명령 주입, CVSS 9.6)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156238"
+   },
+   {
+    "label": "NVD — CVE-2026-156245 (TRENDnet TEW-921DAP /www/cgi/ssi 인증 누락, CVSS 10.0)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156245"
+   },
+   {
+    "label": "NVD — CVE-2026-156316 (Floci CodeBuild 에뮬레이션 권한 상승, CVSS 9.8)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156316"
    }
   ],
   "date": "2026-12-21"
