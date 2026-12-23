@@ -474,5 +474,336 @@
       }
     ],
     "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-nvd-critical-7-cyberpanel-kodbox-proxmox-rconfig-outstatic-ovos-tts-fprime",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[NVD] 12/23 08:18·09:19 KST 등록 크리티컬 7건 · CyberPanel OS 명령 주입(CVE-2026-157164, 9.1, 공개 익스플로잇·벤더 무응답) · Kodbox 무인증 인증 우회(CVE-2026-158243, 9.8) · Proxmox VE SDN root 명령 주입(CVE-2026-158251, 9.1) · rConfig XSS(CVE-2026-158271, 9.3) · Outstatic XSS(CVE-2026-158278, 9.3) · ovos-tts-plugin-cotovia OS 명령 주입(CVE-2026-158298, 9.8) · NASA F Prime 경로 순회(CVE-2026-158339, 9.1)",
+    "pocStatus": "poc",
+    "pocLabel": "NVD 2026-12-22 23:18·12-23 00:19 UTC(12/23 08:18·09:19 KST) 등록 · CyberPanel CVE-2026-157164 공개 익스플로잇 확인(벤더 무응답), 나머지 6건은 VulnCheck 권고 기반·공개 PoC 미확인 · 수정 버전: Kodbox 1.71.04·Proxmox libpve-network-api-perl 1.6.16·rConfig Core 8.3.10/Pro 8.5.1·Outstatic 2.2.6·ovos-tts-plugin-cotovia 0.5.1a1 · F Prime 수정 버전 미표기",
+    "title": "[NVD] 크리티컬 7건…CyberPanel OS 명령 주입(공개 익스플로잇)·Kodbox 무인증 인증 우회(9.8)·Proxmox SDN root 명령 주입·ovos-tts 명령 주입(9.8)·rConfig·Outstatic XSS·NASA F Prime",
+    "summary": "NVD가 12월 22일 23시 18분·12월 23일 00시 19분(UTC, 한국시간 12월 23일 08시 18분·09시 19분)에 등록한 CVSS 9.0 이상 크리티컬 7건이다. 6건은 수정 버전이 공개됐고, 1건(CyberPanel)은 벤더가 응답하지 않는 가운데 공개 익스플로잇이 확인됐다.\n\n**CyberPanel ≤1.9.1 (CVE-2026-157164, CVSS 3.1 9.1 / 4.0 8.5, CWE-77·78)** — `highAvailability/haManager.py`의 `leaveSwarm`이 Cloud API `commands` 인자를 그대로 명령에 사용해 OS 명령 주입이 가능하다. 원격(PR:H)에서 높은 권한으로 악용할 수 있으며 NVD 설명상 공개 익스플로잇이 있고 벤더는 연락에 응답하지 않았다.\n\n**Kodbox <1.71.04 (CVE-2026-158243, 9.8 / 4.0 9.3, CWE-290)** — `KodSSO::checkToken()`이 Host 헤더를 검증 없이 신뢰한다. 공격자가 Host·X-Forwarded-Host·X-Forwarded-Server를 조작한 가짜 관리자 JSON 서버로 응답하면 무인증으로 관리자 신원을 위조해 번들 Adminer DB 관리자에 도달할 수 있다. 1.71.04에서 수정.\n\n**Proxmox VE libpve-network-api-perl <1.6.16 (CVE-2026-158251, 9.1 / 4.0 9.4, CWE-78)** — SDN 관리자(PVESDNAdmin) 권한자가 서브넷 식별자 파싱 불일치를 악용해 셸 메타문자가 든 서브넷을 만들면 ifupdown2 route·SNAT 라인에 삽입돼 클러스터 모든 노드에서 root 명령이 실행된다. 1.6.16에서 수정.\n\n**rConfig Core 8.0.0~8.3.9 / Pro 8.0.0~8.5.0 (CVE-2026-158271, 9.3, CWE-1336)** — 로그인 배너의 Vue 템플릿 인젝션 XSS. 인증 사용자가 `PATCH /api/settings/banner/1`로 저장한 표현식이 로그인 페이지에서 실행되고, 무인증 공격자는 `/password/reset/{token}` 링크로 자격증명을 탈취할 수 있다. Core 8.3.10·Pro 8.5.1에서 수정(`GHSA-57fp-gf7r-fv4m`).\n\n**Outstatic 1.5.0-canary.0~2.2.5 (CVE-2026-158278, 9.3, CWE-79)** — `/api/outstatic/media/*` 라우트가 GitHub에서 가져온 파일을 Content-Type·CSP 없이 제공한다. 공격자 호스팅 HTML·SVG 링크를 연 편집자의 세션과 저장소 범위 GitHub 토큰을 탈취하는 XSS다. 2.2.6에서 수정(`GHSA-m5mx-r6vf-843p`).\n\n**ovos-tts-plugin-cotovia <0.5.1a1 (CVE-2026-158298, 9.8 / 4.0 9.3, CWE-78)** — `CotoviaTTSPlugin.get_tts()`가 합성할 텍스트를 `subprocess.call(shell=True)` 명령 문자열에 그대로 삽입한다. 무인증 ovos-tts-server 클라이언트가 음성 텍스트에 `$()`·백틱을 넣어 TTS 프로세스 권한으로 명령을 실행할 수 있다. 0.5.1a1에서 수정.\n\n**NASA F Prime 4.3.0~4.4.2 (CVE-2026-158339, 9.1 / 4.0 8.8, CWE-22)** — `Svc::Ccsds::CfdpManager` 수신 경로 경로 순회. 업링크로 CFDP PDU를 보낼 수 있는 공격자가 Metadata PDU 목적지 파일명에 `../`나 절대경로를 넣어 비행 소프트웨어 권한으로 임의 파일을 생성·덮어쓸 수 있다.",
+    "pocDetail": "확인된 것: NVD 신규 등록 7건(2026-12-22 23:18·12-23 00:19 UTC), CVE·CVSS·CWE, 수정 버전(Kodbox 1.71.04, Proxmox libpve-network-api-perl 1.6.16, rConfig Core 8.3.10/Pro 8.5.1, Outstatic 2.2.6, ovos-tts-plugin-cotovia 0.5.1a1), CyberPanel 공개 익스플로잇·벤더 무응답, GitHub 권고 2건(GHSA-57fp-gf7r-fv4m·GHSA-m5mx-r6vf-843p).\n확인되지 않은 것: Kodbox·Proxmox·rConfig·Outstatic·ovos-tts·F Prime의 공개 PoC 및 실제 악용, NASA F Prime 수정 버전, 국내 영향 사례, CyberPanel GHSA 권고 페이지(404).",
+    "action": "① Kodbox는 1.71.04 이상으로 즉시 업그레이드하고 관리자 페이지 노출을 점검한다. ② Proxmox VE는 libpve-network-api-perl 1.6.16 이상으로 올리고 SDN 관리자 계정·서브넷 설정을 재검토한다. ③ rConfig·Outstatic은 최신 버전으로 패치하고 로그인 배너·외부 노출 관리 화면을 점검한다. ④ ovos-tts-plugin-cotovia를 0.5.1a1 이상으로 올리고 TTS 서버의 외부 노출을 제한한다. ⑤ CyberPanel 관리자·API 접근을 제한하고 패치가 나올 때까지 외부 노출을 차단한다. ⑥ F Prime 기반 시스템은 CFDP 업링크 파일명 검증이 포함된 수정을 적용하고 신뢰되지 않는 PDU 소스를 차단한다.",
+    "links": [
+      {
+        "label": "NVD — CVE-2026-157164 (CyberPanel leaveSwarm OS 명령 주입, 9.1)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157164"
+      },
+      {
+        "label": "NVD — CVE-2026-158243 (Kodbox KodSSO Host 헤더 인증 우회, 9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158243"
+      },
+      {
+        "label": "NVD — CVE-2026-158251 (Proxmox VE libpve-network-api-perl SDN root 명령 주입, 9.1)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158251"
+      },
+      {
+        "label": "NVD — CVE-2026-158271 (rConfig Vue 템플릿 인젝션 XSS, 9.3)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158271"
+      },
+      {
+        "label": "NVD — CVE-2026-158278 (Outstatic media 라우트 XSS, 9.3)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158278"
+      },
+      {
+        "label": "NVD — CVE-2026-158298 (ovos-tts-plugin-cotovia OS 명령 주입, 9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158298"
+      },
+      {
+        "label": "NVD — CVE-2026-158339 (NASA F Prime CFDP 경로 순회, 9.1)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158339"
+      },
+      {
+        "label": "GitHub — GHSA-57fp-gf7r-fv4m (rConfig XSS)",
+        "url": "https://github.com/rconfig/rconfig/security/advisories/GHSA-57fp-gf7r-fv4m"
+      },
+      {
+        "label": "GitHub — GHSA-m5mx-r6vf-843p (Outstatic XSS)",
+        "url": "https://github.com/avitorio/outstatic/security/advisories/GHSA-m5mx-r6vf-843p"
+      },
+      {
+        "label": "GitHub — Kodbox 1.71.04 릴리스",
+        "url": "https://github.com/kalcaddle/kodbox/releases/tag/1.71.04"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-ghsa-vm2-sandbox-escape-cve-2026-93606-93603-cvss-10-0-public-poc",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[GHSA] vm2 샌드박스 탈출 2건(CVSS 3.1 10.0) GitHub 심사 권고 등재 · CVE-2026-93606 호스트 Promise 종 처리·CVE-2026-93603 비엄격 호스트 함수 nullish this-receiver · 두 권고 모두 공개 PoC 코드 포함 · vm2 ≤3.12.0 영향, 3.12.1 패치(최신 3.12.2) · CISA KEV 미등재",
+    "pocStatus": "poc",
+    "pocLabel": "GitHub Advisory Database 2026-12-22(현지, 12/23 06:54 KST) 등재 · GHSA-6454-5x88-m6jw·GHSA-j89j-5m6r-cr2q · vm2 저장소 공지 2026-09-03 · 두 권고 모두 PoC 코드 포함 · 수정 3.12.1(npm 9/3), 최신 3.12.2(9/8)가 추가 3건 수정 · KEV 미등재",
+    "title": "[GHSA] vm2 샌드박스 탈출 2건(CVSS 10.0)…호스트 Promise·비엄격 호스트 함수로 호스트 코드 실행, 공개 PoC 포함",
+    "summary": "GitHub Advisory Database가 12월 22일(현지시간) Node.js 샌드박스 라이브러리 **vm2**의 크리티컬 권고 2건을 심사 등재했다(ForeThreat 12월 23일 06시 54분 KST). 두 건 모두 CVSS 3.1 **10.0**이고 공개 PoC 코드가 포함돼 있다. 권고 자체는 9월 3일 vm2 저장소에 게시됐지만 GitHub 권고 데이터베이스에는 이번에 반영돼, 고정 버전을 쓰던 프로젝트가 놓쳤을 수 있다.\n\n**① CVE-2026-93606 `GHSA-6454-5x88-m6jw` — 호스트 Promise 종 처리** — vm2는 샌드박스 자체 Promise의 처리만 무력화한다. 호스트 영역 Promise(예: 노출된 비동기 호스트 API의 반환값)가 샌드박스로 넘어오면 샌드박스 코드가 원시 호스트 거부(rejection) 값에 접근해 샌드박스를 탈출하고 호스트 코드를 실행할 수 있다.\n\n**② CVE-2026-93603 `GHSA-j89j-5m6r-cr2q` — 비엄격 호스트 함수의 nullish this 수신자** — 임베더가 비엄격(non-strict) 호스트 함수를 샌드박스에 노출한 경우, 샌드박스 코드가 수신자 없이 호출하면 함수가 호스트 전역 객체를 받게 돼 호스트에 도달한다.\n\n두 권고 모두 vm2 3.12.0 이하가 영향, 3.12.1이 패치 버전이다(9월 3일 npm 게시). 9월 8일 게시된 3.12.2는 추가 샌드박스 문제 3건을 더 수정했으므로 3.12.2로 올리는 것이 안전하다. CISA KEV에는 등재되지 않았다.",
+    "pocDetail": "확인된 것: GitHub 권고 2건(GHSA-6454-5x88-m6jw·GHSA-j89j-5m6r-cr2q, 2026-12-22 현지 등재), CVE-2026-93606·CVE-2026-93603, CVSS 3.1 10.0, PoC 코드 포함, 영향 vm2 ≤3.12.0, 수정 3.12.1·최신 3.12.2, KEV 미등재(12/22 기준).\n확인되지 않은 것: 실제 악용 사례, 국내 서비스 영향.",
+    "action": "① package-lock·manifest에서 vm2 버전을 확인하고 3.12.2 이상으로 업그레이드한다. ② 샌드박스에 노출하는 호스트 함수·비동기 API를 재검토하고 비엄격 함수 노출을 제거한다. ③ vm2 기반 서비스에서 신뢰할 수 없는 코드 실행 경로를 점검한다.",
+    "links": [
+      {
+        "label": "GitHub Advisory — GHSA-6454-5x88-m6jw (vm2 host Promise species handling sandbox escape, CVE-2026-93606)",
+        "url": "https://github.com/advisories/GHSA-6454-5x88-m6jw"
+      },
+      {
+        "label": "GitHub Advisory — GHSA-j89j-5m6r-cr2q (vm2 nullish this-receiver sandbox escape, CVE-2026-93603)",
+        "url": "https://github.com/advisories/GHSA-j89j-5m6r-cr2q"
+      },
+      {
+        "label": "ForeThreat — Two critical vm2 sandbox escape flaws (2026-12-22)",
+        "url": "https://forethreat.com/news/vm2-sandbox-escapes-dec-2026/"
+      },
+      {
+        "label": "GitHub — vm2 v3.12.2 릴리스",
+        "url": "https://github.com/patriksimek/vm2/releases/tag/v3.12.2"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-mirth-connect-cve-2026-128050-unit42-default-credentials-exploited",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[실제 악용] Unit 42, Mirth Connect 기본 자격증명 결함 CVE-2026-128050(CVSS 9.8) 악용 관측 — 공개 13시간 만인 12/2, 클라우드·AI API 키 수집 시도 · Mirth Connect <4.7.0·BridgeLink <26.3.1·Open Integration Engine ≤4.6.0 · API 포트 노출+기본 관리자 비밀번호 미변경 시 · 수정 4.7.0/26.3.1/4.6.1",
+    "pocStatus": "exploited",
+    "pocLabel": "Palo Alto Networks Unit 42 2026-12-22 보고 · 악용 관측 2026-12-02 08:54 UTC(공개 12/1 후 13시간 미만) · CISA ICSMA-26-335-01(12/1, 12/10 개정) · CVSS 3.1 9.8 / 4.0 9.3 · CWE-1392 · GHSA-j772-rfrg-8g2j · 관측 당시 공개 PoC·KEV 미등재 · IOC 177.4.12[.]11:8943·auto.c3pool[.]org·hxxp://177.4.12[.]11:8931/deploy.sh",
+    "title": "[실제 악용] Mirth Connect 기본 자격증명 결함(CVE-2026-128050, 9.8)…Unit 42, 공개 13시간 후 악용 관측·AWS·SSH·AI API 키 수집 시도",
+    "summary": "팔로알토네트웍스 **Unit 42**가 12월 22일 의료·통합엔진 플랫폼 **Mirth Connect** 계열의 기본 자격증명 결함 **CVE-2026-128050(CVSS 3.1 9.8 / 4.0 9.3, CWE-1392)** 의 실제 악용을 보고했다. 악용은 12월 1일 공개 후 **13시간이 안 된 12월 2일 08:54 UTC**에 관측돼, 공개 PoC나 KEV 등재 없이도 빠르게 무기화될 수 있음을 보여준다.\n\n**결함·조건** — 새로 설치한 Mirth Connect(<4.7.0)·Innovar BridgeLink(<26.3.1)·Open Integration Engine(≤4.6.0)에서 **기본 관리자 비밀번호를 바꾸지 않고 API 포트를 네트워크에 노출**한 경우, 공격자가 기본 자격증명으로 로그인해 채널을 만들고 서버에서 임의 스크립트를 실행할 수 있다. Mirth Connect는 RBAC 확장이 없거나 API 권한을 제한하지 않게 설정된 경우에 해당한다(CISA ICSMA-26-335-01, 12월 1일·10일 개정).\n\n**관측된 활동(12/2~12/4)** — Mirth 서비스 프로세스 `mcservice.exe`가 cmd.exe를 띄워 `echo CVE-2026-128050-OK; whoami; hostname`으로 악용을 확인한 뒤, 시스템·네트워크 정보를 열거하고 `mirth.properties`를 읽었다. `.ssh`·`.aws`·PowerShell 이력·AWS 키(`AKIA`)·AI 서비스 API 키를 검색했고, 모네로 채굴풀 `auto.c3pool[.]org`와 기회주의적 악용 서버 `177.4.12[.]11:8943`에 아웃바운드 연결을 시도했다(페이로드 `hxxp://177.4.12[.]11:8931/deploy.sh`, SHA-256 `97d75088…c7389dc`).\n\n**패치** — Mirth Connect 4.7.0(채널 스크립트 기본 비활성화), BridgeLink 26.3.1, Open Integration Engine 4.6.1 이상으로 업그레이드. 12월 22일 기준 KEV 미등재.",
+    "pocDetail": "확인된 것: Unit 42 2026-12-22 보고(악용 관측 12/2 08:54 UTC, 12/1 공개 후 13시간 미만), CVE-2026-128050 CVSS 3.1 9.8/4.0 9.3·CWE-1392, 영향 제품·버전(Mirth Connect <4.7.0·BridgeLink <26.3.1·Open Integration Engine ≤4.6.0), 악용 조건(기본 비밀번호·API 포트 노출·RBAC 미설정), mcservice.exe 자식 프로세스·mirth.properties 열람·자격증명 탐색·채굴풀/177.4.12[.]11 연결 시도, IOC, CISA ICSMA-26-335-01.\n확인되지 않은 것: 피해 기관 수·지역, 국내 의료기관 영향, 공격자·캠페인 귀속, KEV 등재(12/22 기준 미등재).",
+    "action": "① Mirth Connect 4.7.0·BridgeLink 26.3.1·Open Integration Engine 4.6.1 이상으로 즉시 업그레이드하고 기본 관리자 비밀번호를 변경한다. ② 관리 API 포트를 신뢰 네트워크로 제한하고, mcservice.exe·Java 런타임이 띄운 cmd·powershell·sh 자식 프로세스와 `CVE-2026-128050-OK`·mirth.properties 조회·AKIA/.ssh/.aws 검색 이력을 점검한다. ③ `177.4.12[.]11`·채굴풀 아웃바운드 연결과 노출 서버에 저장된 클라우드·SSH·AI API 키 노출을 확인하고 키를 회전한다.",
+    "links": [
+      {
+        "label": "Unit 42 (GitHub) — First Observed In-the-Wild Exploitation of CVE-2026-128050 for Cloud and AI API Key Harvesting (2026-12-22)",
+        "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt"
+      },
+      {
+        "label": "CISA — ICSMA-26-335-01 Nextgen Healthcare Mirth Connect (Update A)",
+        "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01"
+      },
+      {
+        "label": "ForeThreat — Unit 42 reports exploitation of Mirth Connect default credentials flaw CVE-2026-128050 (2026-12-22)",
+        "url": "https://forethreat.com/news/mirth-connect-cve-2026-128050-default-credentials-exploited-dec-2026/"
+      },
+      {
+        "label": "Field Effect — Critical Mirth Connect vulnerability exploited (2026-12-22)",
+        "url": "https://fieldeffect.com/blog/critical-mirth-connect-vulnerability-exploited"
+      },
+      {
+        "label": "CVE.org — CVE-2026-128050",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-128050"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-kepco-breach-classified-military-documents-400-leaked-backfill",
+    "category": "incident",
+    "severity": "high",
+    "severityLabel": "[보완] 한전 해킹 여파, 전자조달시스템(SRM)의 '비공개 군사자료' 400여 건 탈취 확인(KBS 단독) · 진주 공군교육사령부·사천 제3훈련비행단 주변전실 도면, 강릉 18전투비행단·충주 19전투비행단 제어센터 실측도 · 한전 '파라미터 변조' 수법 추정 · KBS 취재 후 군·국정원·개보위 신고",
+    "pocStatus": "na",
+    "pocLabel": "KBS 단독 2026-12-22 19:08 최초 보도(21:23 수정), 21:15·23:20 뉴스 보도 · 한전 11월 20일 한전ON·SRM 침해 확인(152만여 명) 후속 · 해커 접촉해 탈취 문서 목록 확인 · 대시보드 미수록 보완",
+    "title": "[보완] 한전 해킹으로 '비공개 군사자료' 400여 건 유출…공군 부대 주변전실·제어센터 도면 포함",
+    "summary": "지난달 한국전력공사 해킹으로 개인정보뿐 아니라 **전자조달시스템(SRM)** 에 올라 있던 **비공개 군사자료 400여 건**이 함께 탈취된 사실이 KBS 단독 보도로 확인됐다(12월 22일 19시 08분 최초 보도·21시 23분 수정, 21시 15분·23시 20분 방송 보도). 전일(12-22) 대시보드에 수록되지 않아 보완한다.\n\n**범위** — KBS가 해커에 접촉해 확인한 문서는 한전이 군사시설 전기공사·전력망 구축 사업 과정에서 전달받은 부대 보안 자료로, 공사 등 특정 목적 외 외부 제공이 허용되지 않는 자료다. 진주 **공군교육사령부** 전기공사 설계 도면(영내 건물 위치·명칭, 주변전실 위치), 사천 **공군 제3훈련비행단** 주변전실 내부 도면(서버실·CCTV실·중앙감시실, 출입구·방화문 동선), 강릉 **18전투비행단**, 충주 **19전투비행단** 제어센터 실측도 등 취재진이 확인한 것만 400여 건이다. 한전은 해당 문서가 외부 공개 대상이 아니라고 밝혔다.\n\n**경위·수법** — 한전은 11월 20일 한전ON(고객 65만 487명)과 SRM(이용자 86만 9,761명) 침해를 확인해 모두 152만여 명의 개인정보 유출을 발표했다. 한전은 이번 공격이 서버에 보내는 요청 값을 바꿔 권한 없이 자료를 내려받는 **파라미터 변조** 수법으로 이뤄진 것으로 추정하고, KBS 취재 후 군·국가정보원·개인정보보호위원회 등에 신고했다. 전문가들은 군 주요 시설의 전력 설비·내부 동선이 사이버 공격이나 물리적 침투의 사전 정보로 악용될 수 있다고 지적했다.\n\n**맥락** — 한수원(12-20 대시보드)도 같은 주에 인터넷망 유자격공급자관리시스템 인증 취약점으로 임직원 1만 6,993명 정보가 조회됐다. 두 사고에 대해 같은 해커·같은 수법 여부는 수사기관이 확인 중이다.",
+    "pocDetail": "확인된 것: KBS 단독 보도(2026-12-22 19:08, 21:23 수정, 방송 21:15·23:20), 한전 전자조달시스템(SRM)의 비공개 군사자료 400여 건 탈취, 공군교육사령부·제3훈련비행단·18·19전투비행단 관련 도면·실측도, 한전의 '파라미터 변조' 추정, 군·국정원·개보위 신고, 한전 11/20 침해(한전ON 65만 487명·SRM 86만 9,761명).\n확인되지 않은 것: 유출 문서의 전체 목록·등급, 공격자 신원·배후, 수사 결과, 추가 유출 범위.",
+    "action": "① 한전·공공기관은 전자조달·협력업체 포털의 요청 파라미터 변조(객체 참조·권한 우회)를 점검하고 민감 첨부문서의 접근 권한·암호화를 재확인한다. ② 군·국가기반시설 관련 도면·설계 자료를 인터넷 조달 시스템에 게시하지 않도록 분리 보관한다. ③ 관련 기관은 유출 문서의 2차 악용(피싱·사칭) 징후를 모니터링한다.",
+    "links": [
+      {
+        "label": "KBS — [단독] 한전 해킹에 '비공개 군사 자료' 400여 건 탈취…부대 도면 포함 (2026-12-22 19:08)",
+        "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8745474"
+      },
+      {
+        "label": "KBS — [단독] 한전 해킹에 '비공개 군사자료' 무더기 유출…\"안보 위협 가능성\" (2026-12-22 21:15)",
+        "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8745682"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-omaha-douglas-county-ransomware-nemesiis-cve-2026-142748-data-stolen-ransom",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[랜섬웨어] 美 오마하시·더글러스카운티, 데이터 유출·몸값 요구 확인 — 12/13 시작 · NemesIIS(CVE-2026-142748) 취약점 악용 AI 공격의 일부 · 80개 이상 연방·주·지방 정부 겨냥 공격에 합류 · FBI 수사·단계적 복구",
+    "pocStatus": "exploited",
+    "pocLabel": "Nebraska Examiner 2026-12-22 18:07(현지, 12/23 09:07 KST) · DOTComm CIO 데릭 크루스의 NemesIIS(CVE-2026-142748) 악용 진술 · 12/13 공격 시작 · 랜섬웨어·데이터 유출·몸값 요구 공식 확인 · 피해 규모·요구액 미공개",
+    "title": "美 오마하시·더글러스카운티, 랜섬웨어 공격으로 데이터 유출·몸값 요구 확인…NemesIIS(CVE-2026-142748) 악용",
+    "summary": "미국 네브래스카주 **오마하시와 더글러스카운티**가 12월 22일(현지시간) 늦게 공동 IT 네트워크에 대한 사이버 공격이 **데이터를 훔치고 몸값을 요구한 랜섬웨어 공격**으로 확인됐다고 발표했다(Nebraska Examiner 12월 23일 09시 07분 KST).\n\n**경위** — 공격은 12월 13일 시작됐고 시·카운티 서비스는 아직 제한된 상태로 단계적으로 복구 중이다. 더글러스·오마하 기술위원회(DOTComm)의 데릭 크루스 CIO는 공격자들이 마이크로소프트 프레임워크의 크리티컬 취약점 **'NemesIIS'** 를 이용해 시·카운티 공용 네트워크에 침입했다고 밝혔다. 이 공격은 AI를 활용해 지방·연방 정부 기관을 노린 더 큰 규모 공격의 일부이며, 오마하는 **80개 이상의 연방·주·지방 정부**를 겨냥한 유사 공격 대열에 합류했다.\n\n**현재 상태** — 오마하 시장과 더글러스 카운티 위원장은 공동 성명에서 데이터가 유출됐으며 포렌식 분석을 진행 중이라고 밝히고, 법정 통지 절차를 따르겠다고 했다. FBI 등 수사기관과 협력 중이다. 피해 규모·유출 항목·요구 금액·공격자 신원은 공개하지 않았다.",
+    "pocDetail": "확인된 것: Nebraska Examiner 2026-12-22 18:07(현지), 랜섬웨어·데이터 유출·몸값 요구 공식 확인, 12/13 공격 시작, DOTComm CIO의 NemesIIS(CVE-2026-142748) 악용 진술, 80개 이상 연방·주·지방 정부 겨냥 공격의 일부, FBI 협력·단계적 복구.\n확인되지 않은 것: 피해 인원·유출 항목·요구 금액, 랜섬웨어 조직·공격자 귀속, 국내 연관성.",
+    "action": "① NemesIIS(CVE-2026-142748) 미패치 IIS 서버를 즉시 점검·패치하고 인터넷 노출을 최소화한다. ② 공공기관은 AI 자동화 공격을 가정해 IIS 로그·웹셸·비정상 계정 생성을 점검하고 백업의 오프라인 격리를 확인한다. ③ 오마하·더글러스 카운티 관련 서비스 이용자는 공식 채널의 통지만 신뢰하고 피싱·사칭에 주의한다.",
+    "links": [
+      {
+        "label": "Nebraska Examiner — Omaha and Douglas County confirm data stolen and ransom demanded in criminal cyberattack (2026-12-22)",
+        "url": "https://nebraskaexaminer.com/2026/12/22/omaha-and-douglas-county-confirm-data-stolen-and-ransom-demanded-in-criminal-cyberattack/"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-alberta-government-systems-offline-unplanned-maintenance-350000-followup",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[후속] 캐나다 앨버타주 정부, 사이버 공격 후 보안 업그레이드로 디지털 시스템 대거 오프라인 — 법원·토지등기·교통범칙금 납부·조달 포털 중단, '수일간 일부 서비스 오프라인' · 약 35만 명 정보 유출 사건(12-20 수록) 후속",
+    "pocStatus": "na",
+    "pocLabel": "The Globe and Mail 2026-12-23 09:15 KST(12/22 현지) · 앨버타 기술부 장관 Nate Glubish 소셜미디어 발언 · King's Bench 법원·Service Alberta 발표 · 12-20 대시보드 앨버타 35만 명 항목 후속",
+    "title": "[후속] 캐나다 앨버타주, 사이버 공격 후속 보안 작업으로 정부 디지털 서비스 잇달아 중단…'수일간 오프라인'",
+    "summary": "캐나다 **앨버타주 정부**가 사이버 공격 여파에 따른 보안 업그레이드로 12월 22일(현지시간) 여러 디지털 시스템을 '계획에 없던 유지보수' 명목으로 오프라인에 내렸다고 Globe and Mail이 12월 23일 09시 15분 KST 보도했다.\n\n**중단 범위** — 앨버타 King's Bench 법원의 디지털 시스템(판결문·유언검인·사건관리·법원명령), 행정처분(SafeRoads Alberta)·교통범칙금 온라인 납부, 공공 조달 포털, King's Printer 등이 월요일~화요일 접속되지 않았고, 부동산 토지등기 접수도 시스템 복구까지 중단됐다. 법원은 긴급하지 않은 민감 자료 제출을 연기해 달라고 요청했다.\n\n**정부 입장** — 앨버타 기술부 장관 네이트 글루비시는 소셜미디어에서 \"일부 정부 서비스와 웹사이트가 앞으로 수일간 잠시 오프라인될 것\"이라며 \"앨버타 주민의 정보를 안전하게 지키기 위한 예방적 작업\"이라고 밝혔다. 중단 규모와 복구 일정은 공개되지 않았다.\n\n**배경** — 앞서 범죄 조직이 주정부 시스템에서 약 **35만 명**의 개인정보(사회보험번호·건강보험번호·주소·전화번호·생년월일)를 탈취해 온라인에 공개했다. 주 정부 관계자는 해커가 실제·가짜 정보가 섞인 개발·테스트 시스템에 접근했다고 밝혔으며, AI 활용 여부는 확인되지 않았다.",
+    "pocDetail": "확인된 것: Globe and Mail 2026-12-23 09:15 KST, 시스템 오프라인 날짜(12/21~22), King's Bench 법원·SafeRoads Alberta·조달 포털·범칙금 납부·King's Printer·토지등기 중단, 기술부 장관의 '수일간 예방적 오프라인' 발언, 약 35만 명 정보 유출·개발/테스트 시스템 접근.\n확인되지 않은 것: 중단된 시스템 전체 목록, 복구 일정, 공격자·AI 활용 여부.",
+    "action": "① 앨버타 주정부 서비스(법원·토지등기·범칙금 납부) 이용자는 공식 공지를 확인하고 긴급 제출·등기는 대체 절차를 이용한다. ② 정부·공공기관은 사고 후 보안 정비 기간의 서비스 중단 계획과 대체 채널을 사전에 공지한다.",
+    "links": [
+      {
+        "label": "The Globe and Mail — Alberta government portals, digital systems go offline in wake of cyberattack (2026-12-23)",
+        "url": "https://www.theglobeandmail.com/canada/alberta/article-alberta-cyberattack-government-portals-digital-systems/"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-chicago-public-schools-hazel-health-115000-students-data-breach",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[유출] 美 시카고 공립학교(CPS) 115,000명 현·재학생 정보 유출 — 전 가상치료 업체 Hazel Health 9/4~9/9 침해 · 이름·생년월일·지역/주 ID·인구통계·보호자 연락처 · 일부는 보호 건강정보 가능성 · 버지니아·콜로라도 학군에서도 유사 사고",
+    "pocStatus": "na",
+    "pocLabel": "Chalkbeat 2026-12-23 09:20 KST · CPS 12/22(현지) 학부모 서한 · 침해 2026-09-04~09 · 계약 6월 종료 · 사회보장번호·금융정보 미제공 · 신원 도용·사기 징후 미확인",
+    "title": "美 시카고 공립학교 115,000명 학생 정보 유출…전 가상치료 업체 Hazel Health 침해",
+    "summary": "미국 **시카고 공립학교(CPS)** 가 12월 22일(현지시간) 학부모에게 보낸 서한에서, 과거 가상 정신치료 서비스를 제공했던 **Hazel Health**의 9월 보안 침해로 현·재학생 **115,000명**의 개인정보가 유출됐다고 밝혔다(Chalkbeat 12월 23일 09시 20분 KST).\n\n**경위** — 침해는 9월 4~9일 발생했으나 Hazel Health가 CPS에 피해 범위를 알린 것은 이번 달이었다. Hazel Health는 200개 이상 학군에 원격의료를 제공하며, 최근 버지니아·콜로라도 학군에서도 유출을 보고했다. CPS와의 계약은 학생·학부모 데이터 보호 강화를 요구한 시 교육위원회 결정으로 6월 종료됐다.\n\n**유출 가능 정보** — 학생 이름, 생년월일, 학군·주 식별번호, 인구통계 정보, 부모·보호자 연락처. 추가 서비스 의뢰를 받은 약 1% 학생은 보호 건강정보(PHI)에 접근됐을 가능성이 있다. 사회보장번호·금융정보는 Hazel Health에 제공되지 않았다. CPS는 신원 도용·사기 징후가 확인되지 않았다고 밝혔고, Hazel Health가 대상 가정에 개별 안내할 예정이다.",
+    "pocDetail": "확인된 것: Chalkbeat 2026-12-23, CPS 12/22 서한, 115,000명 현·재학생, 침해 기간 9/4~9/9, 유출 가능 항목, 약 1% PHI 가능성, 버지니아·콜로라도 학군 유사 사고, 6월 계약 종료, 사회보장번호·금융정보 미제공, 신원 도용·사기 징후 미확인.\n확인되지 않은 것: Hazel Health 침해 경로·공격자, 추가 피해 규모, 국내 유사 사례.",
+    "action": "① CPS 학부모는 Hazel Health·CPS를 사칭한 개별 안내·링크의 진위를 공식 채널에서 확인한다. ② 교육기관·기업은 외부 원격의료·상담 위탁업체에 제공하는 학생 정보를 최소화하고 계약 종료 후 파기·권한 회수를 확인한다.",
+    "links": [
+      {
+        "label": "Chalkbeat — 115,000 current and former CPS students impacted in data breach of former telehealth provider (2026-12-23)",
+        "url": "https://www.chalkbeat.org/chicago/2026/12/23/hazel-health-data-breach-reveals-student-information/"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-queensland-health-maple-licensing-platform-28965-individuals-6841-businesses-breach",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[유출] 호주 퀸즐랜드 보건부 MAPLE 면허 플랫폼 침해 — 12/7~10, 개인 28,965명·사업체 6,841곳 이름·생년월일·주소·면허 정보 · 제3자 제공 업체 플랫폼 · 환자·임상기록 미유출",
+    "pocStatus": "na",
+    "pocLabel": "Brisbane Wire 2026-12-23 · Brisbane Times·nine 12/22 보도 · 퀸즐랜드 보건부 12/22 통지 시작 · 초기 '낮은 수준 위협' 평가 후 상향 · 제3자 업체명·침입 경로 미공개",
+    "title": "호주 퀸즐랜드 보건부 면허 플랫폼 'MAPLE' 침해…개인 28,965명·사업체 6,841곳 정보 노출",
+    "summary": "호주 **퀸즐랜드주 보건부**가 12월 22일 제3자 업체가 운영하는 공중보건 면허·규제 준수 플랫폼 **MAPLE**에 무단 사용자가 12월 7~10일 접근해 개인 **28,965명**과 사업체 **6,841곳**의 정보가 노출됐다고 확인하고 통지를 시작했다(Brisbane Wire·Brisbane Times·nine 12월 23일).\n\n**내용** — 노출 정보는 이름, 생년월일, 주소, 전화번호, 이메일, 면허 정보다. MAPLE는 방사선 안전, 담배·흡연제품, 의약품·독극물, 식품 관련 면허·규제 업무를 처리한다. 보건부는 처음에 '낮은 수준 위협'으로 평가했으나 이후 상향 조정했다. 보건부 네트워크 침해나 환자·임상기록 접근 증거는 없다고 밝혔고 제3자 업체와 조사를 이어가고 있다. 제3자 업체명과 침입 경로는 공개되지 않았다.\n\n**맥락** — 이번 공개는 호주 전역에서 기업·정부 기관을 겨냥한 유례없는 사이버 사고가 잇따르는 가운데 나왔다. 호주신호정보국(ASD) 수장은 사고들이 국가 배후가 아닌 범죄 조직과 연관된 것으로 보인다고 밝혔고, 앨버니지 총리는 비밀번호 변경·기기 업데이트를 당부했다.",
+    "pocDetail": "확인된 것: Brisbane Wire 2026-12-23·Brisbane Times·nine, 퀸즐랜드 보건부 확인, 피해 28,965명·6,841개 사업체, 12/7~10 침해, 유출 항목(이름·생년월일·주소·전화·이메일·면허), 제3자 업체 운영 플랫폼, 환자·임상기록 미유출, 12/22 통지 시작, ASD의 범죄 조직 연관 평가.\n확인되지 않은 것: 제3자 업체명, 침입 경로·공격자, 최종 피해 규모.",
+    "action": "① 퀸즐랜드 면허·허가 관련 통지를 받은 개인·사업체는 공식 채널로 안내를 확인하고 이메일·전화 피싱에 주의한다. ② 기관은 외부 위탁 면허·민원 플랫폼의 접근 통제와 계약상 보안 요건을 점검한다.",
+    "links": [
+      {
+        "label": "Brisbane Wire — Qld Health Licence System Breached (2026-12-23)",
+        "url": "https://brisbanewire.com/news/qld-health-maple-licensing-data-breach/"
+      },
+      {
+        "label": "Brisbane Times — Queensland Health confirms data hack, personal information breached (2026-12-22)",
+        "url": "https://www.brisbanetimes.com.au/national/queensland/queensland-health-confirms-data-hack-personal-information-breached-20261222-p61obv.html"
+      },
+      {
+        "label": "nine.com.au — Queensland Health data breach (2026-12-22)",
+        "url": "https://www.nine.com.au/australia-news/qld/queensland-health-data-breach-20261222-p61oc2.html"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-fmg-new-zealand-rural-insurer-13242-files-cyberattack",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[유출] 뉴질랜드 농업보험 FMG 사이버 공격 — 파일 13,242개 접근, 일부 고객 정보 포함 · 핵심 보험·은행·카드 시스템 미접근 · 온라인 플랫폼 FMG Connect 일시 중단",
+    "pocStatus": "na",
+    "pocLabel": "1News 2026-12-23 08:55 KST · FMG CEO 애덤 히스 고객 서한 · 피해 고객 범위 파악 중 · 외부 보안업체 조사 · FMG Connect 일시 비활성화",
+    "title": "뉴질랜드 보험사 FMG, 사이버 공격으로 파일 13,242개 접근…고객 정보 일부 포함",
+    "summary": "뉴질랜드 농업·농촌 보험사 **FMG**가 사이버 공격으로 **13,242개 파일**이 접근됐고 일부 고객 정보가 포함됐다고 밝혔다(1News 12월 23일 08시 55분 KST).\n\n**내용** — CEO 애덤 히스는 고객 서한에서 피해 고객 범위를 파악 중이라며, 모든 고객이 영향받은 것은 아니고 해당 고객에게는 조치 방법을 안내하겠다고 했다. 핵심 보험·은행·신용카드 시스템은 접근되지 않았다고 밝혔다. 예방 조치로 온라인 플랫폼 **FMG Connect**를 일시 비활성화했으며, 청구·계약 변경은 전화·이메일로 가능하다. FMG는 사고를 인지 즉시 격리하고 외부 보안 전문가를 투입해 조사 중이다. 히스 CEO는 공격자가 확보한 정보로 FMG를 사칭한 피싱·전화·문자에 주의하라고 당부했다.",
+    "pocDetail": "확인된 것: 1News 2026-12-23, 파일 13,242개 접근, CEO 고객 서한, 일부 고객 정보 포함, 핵심 보험·은행·카드 시스템 미접근, FMG Connect 일시 비활성화, 외부 전문가 조사.\n확인되지 않은 것: 피해 고객 수·유출 항목, 침해 경로·공격자, 사고 시점.",
+    "action": "① FMG 고객은 공식 채널로 통지 여부를 확인하고 FMG를 사칭한 전화·문자·이메일에 개인정보를 제공하지 않는다. ② 보험·금융사는 외부 노출 파일 공유·온라인 서비스의 접근 권한과 로그를 점검한다.",
+    "links": [
+      {
+        "label": "1News — Rural insurer FMG hit by cyberattack, more than 13,000 files accessed (2026-12-23)",
+        "url": "https://www.1news.co.nz/2026/12/23/rural-insurer-fmg-hit-by-cyberattack-more-than-13000-files-accessed/"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-woolworths-nz-distribution-system-restored-online-shopping-new-year-followup",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[후속] 뉴질랜드 울워스 물류·유통 시스템 복구 — 오클랜드·파머스턴노스 DC 정상 가동, 일부 수작업·감소 가동 · 온라인 쇼핑은 내년 이후('주 단위, 몇 달 아님') · DoorDash로 대체 · 12-20 대시보드 후속",
+    "pocStatus": "na",
+    "pocLabel": "TransportTalk·Supermarket News 2026-12-23, RNZ 12/22 브리핑 · 고객 담당 이사 올리버 린치·MD 샐리 코플랜드 발언 · 온라인 쇼핑 복구 일정 미확정 · 12-20 대시보드 울워스 항목 후속",
+    "title": "[후속] 뉴질랜드 울워스 유통 시스템 복구…온라인 쇼핑은 내년 이후 재개",
+    "summary": "뉴질랜드 **울워스(Woolworths NZ)** 가 12월 22일 브리핑에서 사이버 공격으로 수작업에 의존했던 **물류·유통 시스템이 복구**돼 오클랜드·파머스턴노스 물류센터가 정상 가동 중이라고 밝혔다. 다만 일부 센터는 축소된 수작업을 이어가고 점포별 재고 편차는 남아 있다(TransportTalk·Supermarket News 12월 23일, RNZ).\n\n**온라인 쇼핑** — 뉴질랜드 온라인 쇼핑은 **내년(2027년) 이전에는 복구되지 않는다**. 고객 담당 이사 올리버 린치는 \"수 주 단위로 보고 있으며 몇 달은 아닐 것\"이라고 말했고 복구 일정은 확정되지 않았다. 울워스는 일부 매장에서 DoorDash를 통한 대체 주문을 제공 중이다.\n\n**맥락** — 12월 초 공격으로 호주·뉴질랜드 양국 시스템이 중단됐고, 호주 Everyday Rewards 고객 1,400만 명 정보 영향이 확인된 데 이어 12월 18일에는 뉴질랜드 Everyday Rewards 회원 이름·이메일·전화번호·주소·생년월일도 접근됐을 수 있다고 밝혔다.",
+    "pocDetail": "확인된 것: TransportTalk·Supermarket News 2026-12-23, RNZ 12/22 브리핑, 오클랜드·파머스턴노스 DC 정상 가동, 일부 센터 수작업·감소 가동, 온라인 쇼핑 내년 이후·'주 단위' 전망, DoorDash 대체, 호주 1,400만 명·뉴질랜드 Everyday Rewards 영향 가능성.\n확인되지 않은 것: 온라인 쇼핑 복구 확정일, 최종 피해 규모, 공격자.",
+    "action": "① 뉴질랜드 울워스 온라인 주문이 필요한 경우 DoorDash 등 대체 채널과 매장 재고를 확인한다. ② 울워스·Everyday Rewards를 사칭한 비밀번호 변경·환불 요청 메시지에 주의한다.",
+    "links": [
+      {
+        "label": "TransportTalk — Woolworths distribution system back running after cyber attack (2026-12-23)",
+        "url": "https://transporttalk.co.nz/news/woolworths-distribution-system-back-running-after-cyber-attack"
+      },
+      {
+        "label": "Supermarket News — Woolworths Restores Warehouse Systems (2026-12-23)",
+        "url": "https://supermarketnews.co.nz/news/woolworths-restores-warehouse-systems/"
+      },
+      {
+        "label": "nine.com.au — Woolworths shoppers warned of key changes to Christmas and New Year trading (2026-12-22)",
+        "url": "https://www.nine.com.au/lifestyle/money/woolworths-christmas-new-year-2026-trading-hours-changes-20261223-p61ody.html"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-sault-ste-marie-virtual-city-hall-ransomware-microsoft-web-server",
+    "category": "global",
+    "severity": "low",
+    "severityLabel": "[랜섬웨어] 캐나다 손트수마리시 '버추얼 시티홀' 재산세 서비스에 랜섬웨어 — 12/21 발견, MS 웹서버 취약점 악용 · 2019·2021·2022·2024년 로그 정보 유출 가능 · 온타리오 개인정보위·캐나다 사이버센터 신고",
+    "pocStatus": "na",
+    "pocLabel": "CTV News Northern Ontario 2026-12-22 19:39 EST(12/23 09:39 KST) · 시 발표 · 12/21 인지 · 공격자가 로그 정보 암호화·공개 협박 · IPC Ontario·캐나다 사이버보안센터 신고",
+    "title": "캐나다 손트수마리시, 온라인 재산세 서비스 랜섬웨어로 중단…MS 웹서버 취약점 악용",
+    "summary": "캐나다 온타리오주 **손트수마리시(Sault Ste. Marie)** 가 12월 21일 침해를 인지해 '버추얼 시티홀(Virtual City Hall)' 온라인 재산세 서비스를 중단했다고 12월 22일 저녁 발표했다(CTV News 12월 23일 09시 39분 KST).\n\n**경위** — 시는 Virtual City Hall을 호스팅하는 **마이크로소프트 웹 서버의 취약점**을 제3자가 악용했다고 밝혔다. 노출 가능 정보는 2019·2021·2022·2024년 테스트·업그레이드 과정에서 생성된 특정 역사적 웹서버 로그 파일에 담긴 일부 이용자 개인정보로, 공격자는 로그 정보를 암호화하고 서버에 랜섬웨어 메시지를 남기며 공개를 협박했다.\n\n**조치** — 시는 해당 서버를 오프라인·격리하고 Virtual City Hall을 중단했으며 계정 비밀번호를 재설정할 예정이다. 시의 다른 네트워크는 정상이며 영향 서버는 핵심 네트워크 밖에 있었다. 온타리오 개인정보위원회(IPC)와 캐나다 사이버보안센터에 신고했고, 재산평가번호가 포함됐을 수 있어 지방재산평가법인(MPAC)에도 통지한다.",
+    "pocDetail": "확인된 것: CTV News 2026-12-22 19:39 EST, 12/21 인지, Virtual City Hall 중단, MS 웹서버 취약점 악용, 2019·2021·2022·2024년 로그 파일, 랜섬웨어 메시지·공개 협박, IPC Ontario·캐나다 사이버보안센터 신고, 핵심 네트워크 외부 서버.\n확인되지 않은 것: 피해 인원·유출 항목, 공격자·랜섬웨어 조직, 요구 금액.",
+    "action": "① 지방정부·공공기관은 인터넷 노출 웹서버의 보안 업데이트를 즉시 적용하고 과거 테스트 로그에 개인정보·식별번호가 남지 않도록 정리한다. ② 손트수마리시 서비스 이용자는 공식 채널의 비밀번호 재설정 안내를 확인한다.",
+    "links": [
+      {
+        "label": "CTV News Northern Ontario — Ransomware attack forces City of Sault Ste. Marie to take online property tax service offline (2026-12-22)",
+        "url": "https://www.ctvnews.ca/northern-ontario/article/ransomware-attack-forces-city-of-sault-ste-marie-to-take-online-property-tax-service-offline/"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-nib-gu-health-thirdparty-legacy-ticketing-system-incident-followup",
+    "category": "global",
+    "severity": "low",
+    "severityLabel": "[후속] 호주 보험사 nib, 두 번째 사고 추가 확인 — 자회사 GU Health 제3자 레거시 지원 티켓팅 시스템 침해, 2017~2022년 가입자 50명 미만 · 일부 청구·은행 정보 가능성 · 내부 문서저장소 6만 명 건과 별개 · 12-22 대시보드 후속",
+    "pocStatus": "na",
+    "pocLabel": "iTnews 2026-12-22 16:48 AEST · nib ASX 공시(12/22) · GU Health 가입자 50명 미만(2017~2022) · 제3자 업체명·사고 시점 미공개 · 두 사고 모두 격리됐다고 밝힘",
+    "title": "[후속] 호주 nib, GU Health 제3자 레거시 티켓팅 시스템 침해 추가 확인…50명 미만 청구·은행 정보 가능성",
+    "summary": "호주 건강보험사 **nib**이 12월 22일 ASX 공시에서 앞서 알려진 내부 문서저장소 침해(약 6만 명)와 별개로, 자회사 **GU Health**가 쓰는 제3자 기술업체의 **레거시 지원 티켓팅 시스템**에서 침해가 발생했다고 밝혔다(iTnews 12월 22일·ASX 공시).\n\n**범위** — 영향 기록은 2017~2022년 GU Health 가입자 **50명 미만**으로, 이름·생년월일·연락처가 포함될 수 있고 이 중 소수는 **청구 또는 은행 정보**도 포함될 수 있다. nib은 해당 가입자와 관계자에게 우선 통지 중이며, 영향을 받은 기술업체 이름과 사고 시점은 밝히지 않았다.\n\n**상태** — nib은 두 사고가 상호 무관한 개별 사건이며 모두 격리됐고, 핵심 민간건강보험·NDIS 운영 시스템에는 영향이 없다고 밝혔다.",
+    "pocDetail": "확인된 것: nib ASX 공시(2026-12-22), iTnews 보도, GU Health 제3자 레거시 지원 티켓팅 시스템, 2017~2022년 가입자 50명 미만, 이름·생년월일·연락처 및 일부 청구·은행 정보 가능성, 내부 문서저장소 6만 명 사건과 별개.\n확인되지 않은 것: 제3자 업체명, 사고 시점·경로, 공격자.",
+    "action": "① GU Health 가입자는 nib의 공식 통지를 확인하고 보험사를 사칭한 청구·환급 요청에 응하지 않는다. ② 보험사는 외부 위탁 레거시 티켓팅 시스템의 보관 데이터와 접근 권한을 점검·회수한다.",
+    "links": [
+      {
+        "label": "iTnews — nib breach hits \"internal document storage system\" (2026-12-22)",
+        "url": "https://www.itnews.com.au/news/nib-breach-hits-internal-document-storage-system-631240"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-port-of-rotterdam-cyber-incident-investigation-completed-employee-data",
+    "category": "global",
+    "severity": "low",
+    "severityLabel": "[유출] 네덜란드 로테르담항만청, 11월 말 사이버 사고 조사 완료 — 직원 개인·업무 정보 유출, 고객·공급사 데이터는 미영향 · 서비스 제공업체 관리 플랫폼의 미적용 보안 업데이트가 원인",
+    "pocStatus": "na",
+    "pocLabel": "World Ports Organization 2026-12-23 · 로테르담항만청 조사 결과 · 11월 말 사고 · 직원 관련 정보로 제한 · 고객·공급사·거래처 데이터 미영향 · 악용 증거 없음",
+    "title": "로테르담항만청, 11월 사이버 사고 조사 완료…'직원 정보 유출, 고객·공급사는 미영향'",
+    "summary": "네덜란드 **로테르담항만청(Port of Rotterdam Authority)** 이 11월 말 발생한 사이버 사고에 대한 조사를 완료했다고 밝혔다(World Ports Organization 12월 23일).\n\n**결과** — 유출은 직원 관련 개인정보와 업무 정보로 제한되며 고객·공급사·거래처 데이터 침해 징후는 없고, 정보가 악용된 증거도 확인되지 않았다. 원인은 항만청에 서비스를 제공하는 업체가 관리하는 디지털 플랫폼의 취약점으로, **필요한 보안 업데이트가 제때 적용되지 않아** 무단 접근이 가능해진 것이다. 공격 주체는 아직 확인되지 않았다.\n\n**조치** — 항만청은 인지 즉시 접근 권한·권한 부여를 강화했고, 이후 의심 활동은 탐지되지 않았다. 관계 당국과 영향받은 개인에게 통지했다.",
+    "pocDetail": "확인된 것: World Ports Organization 2026-12-23, 11월 말 사고, 직원 관련 개인·업무 정보 유출, 고객·공급사 데이터 미영향, 서비스 제공업체 관리 플랫폼의 미적용 보안 업데이트가 원인, 악용 증거 없음, 조치·통지.\n확인되지 않은 것: 피해 직원 수·항목, 공격자, 서비스 제공업체명.",
+    "action": "① 외부 위탁 플랫폼을 쓰는 기관은 제공업체의 패치 적용 현황을 계약상 점검 항목으로 확인한다. ② 항만·물류 기관은 임직원 정보 접근 권한을 최소화하고 침해 후 권한 회전을 확인한다.",
+    "links": [
+      {
+        "label": "World Ports Organization — Port of Rotterdam completes investigation into cyber incident (2026-12-23)",
+        "url": "https://www.worldports.org/port-of-rotterdam-completes-investigation-into-cyber-incident/"
+      }
+    ],
+    "date": "2026-12-23"
   }
 ]
