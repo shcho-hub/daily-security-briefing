@@ -1279,5 +1279,260 @@
       }
     ],
     "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-mofa-consular-safety-call-center-sns-counseling-system-breach-210-staff",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "[국내·정부] 외교부 영사안전콜센터 SNS 상담시스템 외부 침입…전·현직 상담관 등 외교부 인력 약 210명 성명·아이디·암호화 비밀번호·전화번호·이메일 유출 · 12/20 침입 정황 인지·즉시 차단→12/21 장관 주재 긴급대책회의 · 상담 기록·민원인 개인정보는 미유출 · 개인정보보호위원회 신고·당사자 통지 예정 · SNS 상담 잠정 중단(유선·무료전화 앱은 정상)",
+    "pocStatus": "na",
+    "pocLabel": "연합뉴스 2026-12-23 16:26 KST(김지헌) · 외교부 보도자료 12-23(정책브리핑 26-1079) · 아주경제 16:12 KST · Yonhap English 16:55 KST · 12/20 외부 침입 정황 인지·즉시 차단, 12/21 오후 긴급대책회의, 관계기관 합동 조사",
+    "title": "[국내] 외교부 영사안전콜센터 해킹…전·현직 상담관 등 210명 성명·아이디·전화번호·이메일 유출, SNS 상담 잠정 중단",
+    "summary": "**외교부 영사안전콜센터**가 해킹을 당해 전·현직 상담관 등 외교부 인력 약 **210명**의 개인정보가 유출됐다고 외교부가 12월 23일(16:26 KST 연합뉴스) 밝혔다.\n\n**경위** — 외교부에 따르면 지난 **12월 20일** 영사안전콜센터 **사회관계망서비스(SNS) 상담시스템**에 대한 외부 침입 정황이 인지돼 즉시 차단 조치했고, **12월 21일 오후 임웅순 장관 주재 긴급대책회의**를 가졌다. 관계기관과 합동 조사 결과 **전·현직 상담관 등 외교부 인력 약 210명의 성명, 아이디, 암호화된 비밀번호, 전화번호, 이메일 주소 등**이 유출된 것으로 파악됐다.\n\n**범위** — 영사안전콜센터 상담시스템 내 **상담 기록 및 민원인의 개인정보는 유출되지 않은 것으로 확인**됐다.\n\n**조치·지시** — 외교부는 관련 법령에 따라 **개인정보보호위원회 신고 및 당사자 통지** 조치를 할 예정이다. 임웅순 장관은 긴급대책회의에서 면밀한 조사를 지시하고, 최근 인공지능 활용 등으로 사이버 공격이 급격히 늘고 고도화하는 가운데 **공직자 개인정보 유출이 연이어 발생하는 점에 우려를 표하며** 민원인을 포함한 국민 정보가 유출되지 않도록 철저한 대비책을 마련하라고 지시했다(아주경제). 보안 점검·강화를 위해 **SNS를 통한 상담 서비스는 잠정 중단**했고, 유선전화(02-3210-0404) 및 무료전화 앱을 통한 상담은 정상 제공 중이다. 같은 날 18시 11분에는 '또 해킹, 사흘 지나 알린 외교부…이름·ID·비밀번호까지 유출'이란 제목으로 인지(12/20)와 발표(12/23) 사이 시차를 지적하는 보도도 나왔다.",
+    "pocDetail": "확인된 것: 연합뉴스 2026-12-23 16:26 KST, 외교부 보도자료(26-1079), 아주경제 16:12 KST, Yonhap English 16:55 KST. 12/20 영사안전콜센터 SNS 상담시스템 외부 침입 정황 인지·즉시 차단, 12/21 오후 임웅순 장관 주재 긴급대책회의, 합동 조사 결과 전·현직 상담관 등 약 210명의 성명·아이디·암호화된 비밀번호·전화번호·이메일 유출, 상담 기록·민원인 개인정보 미유출, 개인정보보호위원회 신고·당사자 통지 예정, SNS 상담 잠정 중단·유선전화(02-3210-0404)·무료전화 앱 정상.\n확인되지 않은 것: 침입 경로·악용 취약점, 공격 주체, 유출 인원의 정확한 수와 직위별 구성, 비밀번호 암호화 방식, 개인정보보호위원회 신고 시각, SNS 상담 재개 시점.",
+    "action": "① 외교부·영사안전콜센터 관련 계정은 비밀번호를 변경하고, 유출된 성명·전화번호·이메일을 이용한 외교부·영사콜센터 사칭 피싱·스미싱(긴급 송금·여권·비자 사칭)을 경계한다. ② 2단계 인증을 설정하고 최근 로그인 이력을 확인한다. ③ 유사한 SNS 상담 채널을 운영하는 공공기관은 외부 노출 관리 기능과 인증 취약점을 점검한다.",
+    "links": [
+      {
+        "label": "연합뉴스 — 외교부 영사안전콜센터 해킹으로 210명 정보 유출 (2026-12-23 16:26)",
+        "url": "https://www.yna.co.kr/view/AKR20261223140800504"
+      },
+      {
+        "label": "대한민국 정책브리핑(외교부) — 외교부, 영사안전콜센터 사이버공격 관련 보안점검 실시 (보도자료 26-1079, 2026-12-23)",
+        "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795202&pWise=sub&pWiseSub=C2"
+      },
+      {
+        "label": "아주경제 — 외교부 영사안전콜센터 해킹 피해…직원 등 210여명 개인정보 유출 (2026-12-23 16:12)",
+        "url": "https://www.ajunews.com/view/20261223160635109"
+      },
+      {
+        "label": "Yonhap News Agency (English) — Foreign ministry's consular safety call center suffers employee data leak (2026-12-23)",
+        "url": "https://en.yna.co.kr/view/AEN20261223008700315"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-koces-smartrpa-manager-account-card-decryption-function-hospitals-followup",
+    "category": "incident",
+    "severity": "high",
+    "severityLabel": "[후속·국내] 한국신용카드결제(KOCES) '스마트RPA' 관리자 계정 탈취…암호화 카드번호 유출·복호화 함수 실행 정황으로 실제 카드번호 유출 가능성 · 12/12 11:24 침해→12/16 18:51 인지→12/17 금감원·KISA·개보위 신고 · 유출 항목 고객번호·이름·신용카드번호·현금영수증 휴대전화번호, 위탁 병원 환자 이름·주소도 · 스마트RPA는 한우리아이티 공급·외주 운영, VAN은 정상 · NHN KCP 자회사, NHN클라우드·페이코 사고와 무관",
+    "pocStatus": "na",
+    "pocLabel": "연합뉴스 2026-12-23 18:23 KST(권하영·고유선·이학범) · 전자신문 17:28 KST(김신영) · 보안뉴스 16:27 KST(조재호) · KOCES 침해사고 안내문 · 16시 회차 파이낸셜뉴스 단독(14:35) 후속",
+    "title": "[후속] 한국신용카드결제, 스마트RPA 관리자 계정 탈취·카드번호 복호화 정황…병원 환자정보까지 유출",
+    "summary": "16시 회차에서 파이낸셜뉴스 단독으로 전한 **한국신용카드결제(KOCES) 서울백병원 가맹점 시스템 침해** 건의 후속이다. 연합뉴스(18:23 KST)·전자신문(17:28)·보안뉴스(16:27)가 KOCES 공지를 바탕으로 상세를 전했다.\n\n**경위** — 12월 23일 KOCES 공지에 따르면 **12월 12일 11시 24분경** 일부 가맹점의 결제·정산 관리 시스템 **'스마트RPA(SmartRPA)'의 관리자 계정이 탈취**돼 개인정보와 개인신용정보가 유출됐다. KOCES는 사고 발생 **나흘 뒤인 12월 16일 18시 51분경** 확인하고, **12월 17일 금융감독원·한국인터넷진흥원(KISA)·개인정보보호위원회에 신고**했다.\n\n**유출 항목** — 현재까지 확인된 유출 항목은 **고객번호, 이름, 신용카드번호, 현금영수증 발급 관련 휴대전화번호** 등이다. 정확한 유출 규모와 대상은 확인 중이다.\n\n**카드번호 복호화 정황** — 신용카드번호는 암호화된 형태로 저장·관리돼 왔으나, 이번 침해에서 **암호화된 신용카드번호가 유출되고 시스템 내 복호화 관련 함수가 실행된 사실이 확인**됐다(전자신문은 '암호화된 번호와 이를 읽을 수 있는 복호화 관련 함수 모두 유출'로 표현). 이에 따라 **실제 카드번호까지 일부 유출됐을 가능성을 배제할 수 없다**. KOCES는 \"실제 복호화된 신용카드번호의 유출 범위를 확인 중이며, 카드 유효기간과 카드 뒷면 보안코드(CVC)는 현재까지 확인된 유출 항목에 포함되지 않았다\"고 밝혔다.\n\n**시스템·위탁 구조** — 침해된 스마트RPA는 KOCES가 **한우리아이티로부터 공급받아 자체 자산으로 보유**한 시스템으로 **한우리아이티가 외주 운영**을 맡고 있다. KOCES 전산센터 내 신용카드 부가통신망(VAN) 시스템과는 별도로 운영되며, 회사 관계자는 **\"VAN 결제 서비스는 정상 운영 중\"**이라고 했다.\n\n**병원 피해** — KOCES에 결제 관련 업무를 위탁한 **다수 병원에서도 환자 이름과 주소 등 일부 개인정보가 유출**된 것으로 파악됐다. 피해 의료기관들은 사고 사실을 통보받고 환자들에게 유출 사실과 유의 사항을 문자메시지로 안내했다(보안뉴스·전자신문 등은 일산백병원 환자 안내 사례를 전했다).\n\n**조치** — 탈취 계정 삭제, 해외 인터넷주소(IP) 접속 차단 및 접속 허용 IP 제한 등 긴급 보안 조치를 했다. 카드 회원은 카드사 협조로 개별 통지하고, 해외 결제 차단·이상거래탐지시스템(FDS) 강화 등을 추진한다. 시스템 취약점 점검과 모의해킹을 진행하고 **해당 서비스의 지속 운영 여부를 검토**하고 있다.\n\n**회사 배경** — KOCES는 1999년 설립된 지급결제 전문기업(VAN·PG 사업)으로 최근 **NHN KCP 자회사**로 편입됐지만, 이번 사고는 NHN클라우드·페이코 등 그룹 내 일련의 해킹 사고와는 무관하다고 NHN 측은 전했다.",
+    "pocDetail": "확인된 것: 연합뉴스 2026-12-23 18:23 KST, 전자신문 17:28 KST, 보안뉴스 16:27 KST, KOCES 안내문. 12/12 11:24경 스마트RPA 관리자 계정 탈취, 12/16 18:51 인지, 12/17 금감원·KISA·개보위 신고, 유출 항목 고객번호·이름·신용카드번호·현금영수증 휴대전화번호, 암호화 카드번호 유출 및 복호화 함수 실행 확인(실제 카드번호 유출 가능성), 유효기간·CVC 미포함, 스마트RPA는 한우리아이티 공급·외주 운영·VAN과 별도, VAN 정상 운영, 위탁 병원 환자 이름·주소 유출·문자 안내, 탈취 계정 삭제·해외 IP 차단·허용 IP 제한·카드사 통지·해외 결제 차단·FDS 강화·모의해킹·서비스 지속 운영 검토, NHN KCP 자회사·NHN클라우드/페이코 사고와 무관.\n확인되지 않은 것: 정확한 유출 규모·피해 가맹점·병원 수, 복호화된 실제 카드번호의 유출 범위, 계정 탈취 경로(재사용 비밀번호·피싱 등), 개인정보보호위원회 조사 결과, 서비스 지속 운영 여부 결정.",
+    "action": "① KOCES에 결제를 위탁한 병원·가맹점은 환자·고객에게 유출 안내와 함께 카드사·금융기관 사칭 문자·전화(환불·정산금·본인확인 요구)를 경계하도록 안내한다. ② 해당 기간 결제 고객은 카드사 앱에서 해외 결제 차단·이상거래 알림을 확인하고, 출처 불명 링크·인증번호 요구에 응하지 않는다. ③ 카드사·금융당국의 후속 안내와 KOCES 유출 범위 확정 발표를 확인한다.",
+    "links": [
+      {
+        "label": "연합뉴스 — 한국신용카드결제 해킹으로 고객 카드번호 유출…병원도 피해 (2026-12-23 18:23)",
+        "url": "https://www.yna.co.kr/view/AKR20261223165100017"
+      },
+      {
+        "label": "전자신문 — 한국신용카드결제, 개인정보 유출...신용카드번호 포함 (2026-12-23 17:28)",
+        "url": "https://www.etnews.com/20261223000453"
+      },
+      {
+        "label": "보안뉴스 — 한국신용카드결제 정산 시스템 침해... 결제 관련 정보 등 유출 (2026-12-23 16:27)",
+        "url": "https://www.boannews.com/news/articleView.html?idxno=148203"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-nvd-critical-efence-sql-injection-cve-2026-157121-157122-yordam-cve-2026-133008-webshell",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[NVD] 크리티컬 3건 — Thinking Software EFence 무인증 SQL 인젝션 2건(CVE-2026-157121·CVE-2026-157122, CVSS 4.0 9.3/3.1 9.8, TW-CERT/CC) · Yordam Medya Arşiv Yönetim Otomasyonu 무제한 파일 업로드→웹셸(CVE-2026-133008, CVSS 3.1 9.8, V.2.1.3 미만) · 12/23 17:20~18:18 KST NVD 등록 · 공개 PoC·실제 악용·CISA KEV 미확인 · 동시간대 8.x대 APISIX Ingress Controller·Challan Pro·Dell iSM 등",
+    "pocStatus": "none",
+    "pocLabel": "NVD 2026-12-23 17:20 KST(CVE-2026-157121·157122)·18:18 KST(CVE-2026-133008) 등록 · TWCERT/CC 권고 11615·11616·Türkiye Sibergüvenlik TR-26-1807 CNA · GitHub Advisory 18:31 KST 공개 · 공개 PoC·악용·CISA KEV(카탈로그 2026.12.22) 미확인",
+    "title": "[NVD] 크리티컬 3건…EFence 무인증 SQL 인젝션 2건(CVE-2026-157121·157122, 9.3)·Yordam 미디어 아카이브 웹셸 업로드(CVE-2026-133008, 9.8)",
+    "summary": "12월 23일 15시 50분~18시 55분 KST에 NVD에 새로 등록된 CVSS 9.0 이상 취약점은 **3건**이다.\n\n**① Thinking Software Technology 'EFence' — 무인증 SQL 인젝션 2건(CVE-2026-157121·CVE-2026-157122, CVSS 4.0 9.3 / 3.1 9.8, CWE-89)** — 17시 20분 KST NVD 등록. 무인증 원격 공격자가 임의의 SQL 명령을 주입해 데이터베이스 내용을 읽고 수정·삭제할 수 있다. TW-CERT/CC 권고(11615·11616) 기반. 같은 제품군에 **CVE-2026-157120 무인증 결함(8.7)**, CVE-2026-157123 XXE·CVE-2026-157119 민감정보 노출(각 6.9)도 함께 등재됐다.\n\n**② Yordam Medya Arşiv Yönetim Otomasyonu(터키 Yordam Bilişim) — 위험한 파일 형식 무제한 업로드(CVE-2026-133008, CVSS 3.1 9.8, CWE-434)** — 18시 18분 KST NVD 등록. **V.2.1.3 미만** 버전에서 웹 셸을 웹 서버에 업로드할 수 있다(네트워크·저복잡도·무권한·무사용자 상호작용). Türkiye Sibergüvenlik(TR-26-1807) 권고. 같은 제품군에 CVE-2026-133614 무인증 결함(8.2)·CVE-2026-132852 경로 순회(7.5)도 등재됐다.\n\n**참고(같은 시간대 주요 8.x대)** — **Apache APISIX Ingress Controller** CVE-2026-156462(8.6, Critical Function 무인증 — 클러스터 네트워크에서 어드미션 webhook에 도달 가능한 workload가 APISIX 게이트웨이에서 임의 코드 실행·모든 네임스페이스 Secret 탈취, Helm 차트 기본 활성화)/CVE-2026-156463(8.5, watched namespace에서 Ingress·route 생성 권한자가 Admin API 키 포함 게이트웨이 Secret 탈취), WordPress **Challan Pro ≤5.0.1** CVE-2026-15504(8.8, 구독자 이상 인증 사용자 임의 파일 업로드), **Dell iDRAC Service Module <6.2.0.0** 7.5~7.4 다수(CVE-2026-82167 등, 원격 무인증 명령 실행 가능), **Crypto++ ≤8.9.0** CVE-2026-158644(7.5, 압축점 x 좌표 미검증으로 무한 루프·DoS), **snappy-java** CVE-2026-158501(7.4), **HAProxy <3.5.2** QUIC 결함 3건(5.9). 모두 공개 PoC·실제 악용·CISA KEV 등재는 확인되지 않았다.",
+    "pocDetail": "확인된 것: NVD CVE-2026-157121·157122(2026-12-23 17:20 KST, CVSS 4.0 9.3/3.1 9.8, CWE-89, TWCERT/CC), CVE-2026-133008(18:18 KST, CVSS 3.1 9.8, CWE-434, V.2.1.3 미만, Türkiye Sibergüvenlik TR-26-1807), CVE-2026-157120(8.7)·157123(6.9)·157119(6.9)·133614(8.2)·132852(7.5), APISIX Ingress CVE-2026-156462(8.6)·156463(8.5), Challan Pro CVE-2026-15504(8.8), Dell iSM CVE-2026-82167 등, Crypto++ CVE-2026-158644(7.5), snappy-java CVE-2026-158501(7.4), HAProxy QUIC 3건(5.9). GitHub Advisory 2026-12-23 18:31 KST 공개(GHSA-6px5-qg7p-7v8v·GHSA-j2j4-wgf9-6h2c·GHSA-x56x-3pj5-25vj).\n확인되지 않은 것: 공개 PoC·익스플로잇 존재 여부, 실제 악용 정황, CISA KEV 등재, 국내 제품 사용 현황, EFence·Yordam 패치 버전(제조사 권고 원문은 확인 필요).",
+    "action": "① EFence·Yordam 제품은 제조사(TW-CERT/CC·Türkiye Sibergüvenlik) 권고와 패치를 확인해 즉시 적용한다. ② Apache APISIX Ingress Controller는 패치하고, admission webhook을 쓰지 않으면 비활성화하며 Ingress·route 생성 권한을 최소화한다. ③ WordPress Challan Pro·Dell iDRAC Service Module·Crypto++·snappy-java·HAProxy를 최신 버전으로 업데이트하고, 웹 루트 업로드 경로와 웹셸 흔적을 점검한다.",
+    "links": [
+      {
+        "label": "NVD — CVE-2026-157121 (EFence SQL Injection, 2026-12-23)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157121"
+      },
+      {
+        "label": "NVD — CVE-2026-157122 (EFence SQL Injection, 2026-12-23)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157122"
+      },
+      {
+        "label": "NVD — CVE-2026-133008 (Yordam Medya Arşiv Yönetim Otomasyonu unrestricted upload, 2026-12-23)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133008"
+      },
+      {
+        "label": "TWCERT/CC — EFence 보안 권고 (2026-12-23)",
+        "url": "https://www.twcert.org.tw/en/cp-139-11616-dfbe3-2.html"
+      },
+      {
+        "label": "Apache APISIX — Ingress Controller 보안 권고 (CVE-2026-156462)",
+        "url": "https://lists.apache.org/thread/pf8zvjdsr9g66t6qyk59jgkhhy6pfsg1"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-woocommerce-multiple-email-recipients-cve-2026-144413-nvd-published-followup",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[후속·WordPress] WooCommerce Multiple Email Recipients ≤1.2.16 무인증 관리자 계정 탈취(CVE-2026-144413) NVD 정식 등재(12/23 16:18 KST, CVSS 3.1 9.1) · 16시 회차 'NVD 미등재' 해소 · GHSA-gj8r-xfgv-2fvg 공개 · 1.3.0 패치 · 공개 PoC·악용·CISA KEV 미확인",
+    "pocStatus": "none",
+    "pocLabel": "NVD 2026-12-23 16:18 KST 등록(CVSS 3.1 9.1, CWE-269) · GitHub Advisory GHSA-gj8r-xfgv-2fvg 18:31 KST · Wordfence 12-22 공개(9.1) · 16시 회차 WordPress NVD 후속 항목의 후속",
+    "title": "[후속] WooCommerce Multiple Email Recipients(CVE-2026-144413) NVD 정식 등재…CVSS 9.1 무인증 관리자 계정 탈취",
+    "summary": "16시 회차에서 'NVD 미등재'로 남았던 **WooCommerce Multiple Email Recipients ≤ 1.2.16** 결함(CVE-2026-144413)이 **12월 23일 16시 18분 KST NVD에 정식 등재**됐다. **CVSS 3.1 9.1**(`AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N`, CRITICAL, CWE-269), GitHub Advisory **GHSA-gj8r-xfgv-2fvg**도 18시 31분 KST 공개됐다.\n\n**결함 내용(NVD)** — `add_multiple_email_recipients()` 함수가 대상 사용자에 `_wmep_email_*` 사용자 메타가 없을 때 **`_wmep_email_2` 파라미터를 `$_REQUEST`에서 직접 읽어** 권한·소유권 검증 없이 `wp_mail()` 수신자 문자열에 공격자가 제어하는 주소를 덧붙인다. 유일한 보호 장치는 공개 무인증 폼에 출력되는 WooCommerce 분실 비밀번호 nonce인데, 특정 사용자에 묶여 있지 않아 **스크랩 후 단일 요청으로 재사용**할 수 있다. 결과적으로 무인증 공격자가 비밀번호 재설정 메일을 공격자 주소로 받아 **관리자 계정을 탈취**(권한 상승)할 수 있다. **1.3.0** 패치.\n\n**맥락** — 같은 시간대 WordPress Pods(CVE-2026-115511)·GiveWP(CVE-2026-147763)는 16시 회차 전에 NVD에 등재됐고, 이번에 세 번째 결함의 등재까지 확인됐다. 공개 PoC·실제 악용·CISA KEV 등재는 확인되지 않았다.",
+    "pocDetail": "확인된 것: NVD 2026-12-23 16:18 KST 등록(CVE-2026-144413, CVSS 3.1 9.1, CWE-269), GitHub Advisory GHSA-gj8r-xfgv-2fvg(18:31 KST), Wordfence 12-22 공개(9.1), 패치 버전 1.3.0, Wordfence·NVD 참조 링크(1.2.16 이하 영향).\n확인되지 않은 것: 공개 PoC·익스플로잇, 실제 악용 정황, CISA KEV 등재, 국내 우커머스 사이트의 플러그인 사용 여부.",
+    "action": "① WooCommerce Multiple Email Recipients를 1.3.0 이상으로 즉시 업데이트한다. ② 업데이트 전까지 플러그인의 분실 비밀번호 재설정 요청(`_wmep_email_2` 파라미터 포함)을 차단하거나 플러그인을 비활성화한다. ③ 최근 관리자 계정 생성·비밀번호 재설정·권한 변경 이력을 점검한다.",
+    "links": [
+      {
+        "label": "NVD — CVE-2026-144413 (WooCommerce Multiple Email Recipients 권한 상승, 2026-12-23)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144413"
+      },
+      {
+        "label": "GitHub Advisory — GHSA-gj8r-xfgv-2fvg (WooCommerce Multiple Email Recipients, 2026-12-23)",
+        "url": "https://github.com/advisories/GHSA-gj8r-xfgv-2fvg"
+      },
+      {
+        "label": "Wordfence Threat Intel — WooCommerce Multiple Email Recipients 1.2.16 Unauthenticated Privilege Escalation to Administrator (2026-12-22)",
+        "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d8f6237d-8542-48c1-9ba7-cdaf68d051f0?source=cve"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-trellix-hx-appliances-three-critical-vulnerabilities-zero-day-exploited",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[해외·실제 악용] Trellix HX 어플라이언스 크리티컬 3건 제로데이 악용 확인 — CVE-2026-13403 SSRF→무인증 원격 명령 실행(CVSS 4.0 10.0) · CVE-2026-107105 인증 우회→임의 파일 업로드(9.2) · CVE-2026-107101 Host 헤더 인증 우회→제한 정보 노출(9.2) · 12/5 제로데이 악용 확인·12/7 첫 패치·12/12 자동 업데이트·12/14 권고 · 12/22 캐나다 사이버보안센터 경고(AV26-1293) · ENISA KEV 3건 등재, CISA KEV 미등재 · KISA 12/18 권고",
+    "pocStatus": "exploited",
+    "pocLabel": "SecurityWeek 2026-12-23 06:47 UTC(15:47 KST, 에두아르드 코바치) · Trellix 12-14 권고·12-5 제로데이 악용 확인 · 캐나다 Centre for Cyber Security AV26-1293(12-22) · 네덜란드 NCSC 12-15 복수 결함 악용 · ENISA KEV(EUVD-2026-155649·155651·155652) · KISA 보호나라 12-18 권고 제2694호(Trellix HX Primary·HX-DMZ) · CISA KEV 미등재",
+    "title": "[실제 악용·해외] Trellix HX 어플라이언스 제로데이 3건 악용 확인…SSRF→무인증 RCE(CVE-2026-13403, 10.0)·인증 우회 2건",
+    "summary": "캐나다 사이버보안센터가 12월 22일(현지시간) **Trellix HX 어플라이언스** 결함의 실제 악용 보고를 들어 경고했다(SecurityWeek 12월 23일 01:47 ET = 15:47 KST). 대시보드에는 12/18 KISA 보안공지(Trellix HX 권고)만 소개돼 있었고 **실제 악용 정황은 이번이 첫 수록**이다.\n\n**Trellix 권고** — Trellix는 12월 14일 권고에서 엔드포인트 보안 플랫폼 HX의 결함 3건에 대한 업데이트를 공개했다. Trellix는 **12월 5일 소수 고객 제보를 통해 제로데이 악용을 확인**했고, 인터넷에 노출된 HX 어플라이언스를 **무인증 원격으로 장악**할 수 있다고 밝혔다. **12월 7일 첫 패치·고객 통지**, **12월 12일 자동 업데이트**를 시작했다.\n\n**3개 결함(모두 크리티컬)** — **CVE-2026-13403** 서버 측 요청 위조(SSRF)로 이어지는 무인증 원격 명령 실행(CVSS 4.0 10.0, PDF 생성 엔드포인트 경유), **CVE-2026-107105** 인증 우회로 임의 파일 업로드(CVSS 4.0 9.2), **CVE-2026-107101** HTTP Host 헤더 경유 인증 우회로 제한된 정보 노출(CVSS 4.0 9.2).\n\n**악용 범위** — Trellix 권고 문구상 하나만 제로데이인 것으로 보이나 어느 CVE인지는 명시되지 않았고, 네덜란드 NCSC는 12월 15일 **복수 결함이 악용**됐다고 밝혔다. **EU 사이버보안청 ENISA가 3건 모두를 자체 KEV 목록에 등재**했으며 **미국 CISA KEV에는 아직 없다**. 공격 주체·목표·피해 고객 수는 공개되지 않았다. Trellix는 악성코드 탐지·제거용 추가 업데이트를 제공하고 IOC는 요청 고객에게 공유 중이다.\n\n**별건** — Trellix는 NX·EX·FX·AX·VX·CMS 어플라이언스의 미공개 결함 2건도 패치했다(정기 테스트에서 발견, 악용 인지 없음). 5월 소스코드 저장소 침해와 HX 공격의 연관 증거는 없다.\n\n**국내** — KISA 보호나라가 12월 18일 'Trellix 제품 보안 업데이트 권고'(제2694호, HX Primary·HX-DMZ의 SSRF 및 인증 우회 2건)를 게시했다.",
+    "pocDetail": "확인된 것: SecurityWeek 2026-12-23 06:47 UTC, Trellix 12-14 권고, 12/5 제로데이 악용 확인·12/7 첫 패치·12/12 자동 업데이트, CVE-2026-13403(SSRF→무인증 RCE, CVSS 4.0 10.0)·CVE-2026-107105(인증 우회→파일 업로드, 9.2)·CVE-2026-107101(Host 헤더 인증 우회→정보 노출, 9.2), 캐나다 AV26-1293(12-22), 네덜란드 NCSC(12-15 복수 결함 악용), ENISA KEV 3건 등재·CISA KEV 미등재, KISA 보호나라 12-18 제2694호, 공격 주체·피해 규모 미공개, IOC는 요청 고객 공유, NX/EX/FX/AX/VX/CMS 2건 패치(악용 없음).\n확인되지 않은 것: 어느 CVE가 제로데이인지, 공격자·목표·피해 고객 수, 국내 Trellix HX 노출 현황, 국내 실제 악용 여부.",
+    "action": "① 인터넷에 노출된 Trellix HX/HX-DMZ는 첫 패치·자동 업데이트(12/7·12/12 이후)가 적용됐는지 확인하고 미적용 장비를 즉시 격리·업데이트한다. ② 관리 UI를 인터넷에서 차단하고 Trellix가 공유한 IOC로 침해 흔적(PDF 생성 엔드포인트 접근·비정상 업로드)을 점검한다. ③ 침해가 의심되면 자격증명 교체와 함께 KISA·Trellix에 통보한다.",
+    "links": [
+      {
+        "label": "SecurityWeek — Critical Trellix Vulnerabilities Linked to Zero-Day Attacks (2026-12-23)",
+        "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
+      },
+      {
+        "label": "Canadian Centre for Cyber Security — Trellix Security Advisory AV26-1293 (2026-12-22)",
+        "url": "https://www.cyber.gc.ca/en/alerts-advisories/trellix-security-advisory-av26-1293"
+      },
+      {
+        "label": "Trellix — Security Update for Trellix HX Appliances (2026-12-14)",
+        "url": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"
+      },
+      {
+        "label": "네덜란드 NCSC — NCSC-2026-0568 (Trellix HX, 2026-12-15)",
+        "url": "https://advisories.ncsc.nl/2026/ncsc-2026-0568.html"
+      },
+      {
+        "label": "KISA 보호나라 — Trellix 제품 보안 업데이트 권고 (2026-12-18)",
+        "url": "https://www.boho.or.kr/kr/bbs/list.do?bbsId=B0000133&categoryCode=&menuNo=205020&pageIndex=1&searchCnd=&searchWrd="
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-ivanti-storm-3429-microsoft-report-added-client-secrets-certificates-azure-aks-followup",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[후속·해외] Ivanti 클라우드 ITSM 침해 — Storm-3429, 12/18~21 다른 앱·서비스 주체에 자체 클라이언트 시크릿·인증서를 추가한 뒤 그 자격증명으로 재로그인 확인(일부 2028년 12월 만료) · 일부 환경에서 Azure 스토리지 계정 키·AKS 클러스터 관리자 자격증명 조회 · Graph로 메일함에서 password·secret·VPN·API key 검색 후 본문 열람 · 12/23 05:00 UTC ITSM·ITAM 클라우드 중단 유지(13개 환경 Major Outage, 복구 일정 없음) · Ivanti 12/22 의심 트래픽에 한국 IP 대역 추가 · FedRAMP 환경 정상",
+    "pocStatus": "exploited",
+    "pocLabel": "The Hacker News 2026-12-23 08:06 UTC(17:06 KST, 스와티 칸델왈) · Help Net Security 2026-12-23 09:18 UTC(18:18 KST) · 마이크로소프트 조사 보고서(12-22 공개) · Ivanti 상태 페이지 12-23 05:00 UTC · Ivanti 12-22 권고(한국 IP 추가) · Obsidian Security·Nomios 분석 · 12-22 기수록 Ivanti·Storm-3429 항목 후속",
+    "title": "[후속] Ivanti 침해 공격자, 자체 클라이언트 시크릿·인증서 추가해 재로그인…Azure 스토리지 키·AKS 자격증명까지, ITSM 클라우드 중단 지속",
+    "summary": "12월 22일 회차에서 전한 **Ivanti 클라우드 ITSM 자격증명 DB 침해·Storm-3429 추적** 건의 후속이다. 더 해커뉴스(12/23 17:06 KST)와 Help Net Security(18:18 KST)가 마이크로소프트 조사 보고서(12/22)와 Ivanti 상태를 전했다.\n\n**공격자가 만든 새 자격증명** — 공격자는 탈취한 자격증명으로 애플리케이션 토큰을 얻어 **12월 18~21일 다른 애플리케이션과 서비스 주체에 자체 클라이언트 시크릿과 인증서를 추가**했다. 대부분의 시도는 실패했으나 여러 테넌트에서 성공했고, 일부 시크릿은 **2028년 12월까지** 유효, 추가 인증서는 2027년 1월까지 유효했다. Microsoft는 이후 성공한 로그인 기록의 `ServicePrincipalCredentialKeyId`가 **공격자가 새로 추가한 시크릿의 key ID와 일치**했다며 “공격자가 원 자격증명에 의존하지 않는 접근 경로를 만들고 사용했음을 확인한다”고 밝혔다. 즉 **원 자격증명을 교체해도 백도어가 남을 수 있다**. 고객이 원 Ivanti 통합을 회전·비활성화한 뒤 추가 자격증명이 사용된 사례는 보고되지 않았다.\n\n**Azure·AKS·메일함** — 애플리케이션에 Azure 접근 권한이 있던 일부 환경에서 Storm-3429는 **Azure 스토리지 계정 키와 Azure Kubernetes Service(AKS) 클러스터 관리자 자격증명**을 조회했다(사용 정황은 없음). 공격자는 Microsoft Graph로 메일함에서 `password`, `secret`, `VPN`, `API key` 등의 단어를 검색하고 선택한 메일의 **본문 전체를 열람**했다. 메일함에서 이미 읽힌 비밀은 애플리케이션 자격증명을 교체해도 보호되지 않는다.\n\n**외부 관찰** — Obsidian Security는 지난 일요일(12/20) 약 1분간 3개 조직에서 4건 로그인 성공이 있었고 네 번째 조직은 실패했으며, 약 17시간 뒤 재시도 때는 3개 조직 모두 앱을 비활성화해 모든 로그인이 실패했다고 전했다. Nomios는 공유 메일함 검색·개별 메일 읽기만 관찰했고 앱 자격증명·소유자·권한 추가는 없었다고 밝혔다.\n\n**Ivanti 상태·조치** — Ivanti 상태 페이지는 **12월 23일 05:00 UTC 기준 ITSM과 IT Asset Management 클라우드 환경이 중단**(13개 환경 Major Outage) 상태이며 복구 일정이 없다. FedRAMP 환경은 온라인이고 영향이 관측되지 않았다. Ivanti는 **12월 22일 의심 트래픽 목록에 한국 IP 주소 대역을 추가**했다. Ivanti는 이번 공격이 AI 도구(최소 ARTEX)에서 비롯된 자동화 공격이며 제로데이 증거는 없다는 입장이다. 조사 범위는 12월 17일부터다.\n\n**권고** — 12/17 이후 애플리케이션·서비스 주체에 추가된 시크릿·인증서·소유자·권한을 전부 검토하고, 로그인 로그에서 직접 추가하지 않은 자격증명 사용을 확인한다. 연결된 시스템·이메일·ID 자격증명(약 30개 범주)부터 교체한다.",
+    "pocDetail": "확인된 것: The Hacker News 2026-12-23 08:06 UTC, Help Net Security 09:18 UTC, 마이크로소프트 조사 보고서(12-22), Ivanti 상태 페이지 12-23 05:00 UTC(ITSM·ITAM 중단, 13개 환경 Major Outage, FedRAMP 온라인), 공격자가 12/18~21 다른 앱·서비스 주체에 자체 클라이언트 시크릿(일부 2028-12 만료)·인증서(2027-01 만료) 추가 후 해당 key ID로 재로그인, Azure 스토리지 키·AKS 관리자 자격증명 조회(사용 미확인), Graph 메일함에서 password·secret·VPN·API key 검색·본문 열람, Obsidian Security 3개 조직 4건 로그인 성공·17시간 후 전부 차단, Nomios 관찰, Ivanti 12-22 한국 IP 의심 대역 추가, ARTEX 등 AI 공격 도구·제로데이 없음(회사 입장), 12/17 이후 추가 자격증명 검토·약 30종 교체 권고.\n확인되지 않은 것: 영향 고객 수, 공격자가 추가한 자격증명의 전체 목록, 한국 IP 대역의 구체적 출처·용도, 서비스 복구 시점, 제3자 분석에 따른 추가 피해 여부.",
+    "action": "① Ivanti ITSM·ITAM 클라우드에 연결했던 조직은 12/17 이후 애플리케이션·서비스 주체에 추가된 시크릿·인증서·소유자·권한을 전수 조사하고, 연결된 이메일·ID·시스템 자격증명을 교체(회전)한다. ② Microsoft Graph 감사 로그에서 메일함 검색·열람 및 비정상 로그인·앱 등록을 확인하고, 메일 본문으로 노출된 비밀은 별도로 교체한다. ③ 의심 트래픽 목록에 추가된 한국 IP 대역을 포함해 해외·비정상 IP 로그인을 차단하고 Ivanti 상태 페이지의 복구 안내를 확인한다.",
+    "links": [
+      {
+        "label": "The Hacker News — Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created (2026-12-23)",
+        "url": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
+      },
+      {
+        "label": "Help Net Security — AI-driven attack forces Ivanti to shut down its cloud ITSM platform (2026-12-23)",
+        "url": "https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/"
+      },
+      {
+        "label": "Ivanti — Incident Status Page",
+        "url": "https://status.ivanti.com/"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-jaccs-japan-scala-communications-i-entry-32622-records-breach-second-report",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[보완·일본] 신판사 잭스(JACCS) 위탁 'i-entry'(스칼라커뮤니케이션즈) 침해 제2보 — 실제 유출 32,622건(1보 '최대 48,521건'에서 정정) · 12/4 03:28~18:11 i-entry 웹서버 침해·공유 DB 절취 · 운전면허증 8·마이넘버카드 표면 2·재류카드 3·학생증 176건 이미지 포함, 급유카드 신청자 연수입·가족구성도 · 카드번호·은행계좌 미보유 · 日 손해보험재팬과 같은 i-entry 사고",
+    "pocStatus": "na",
+    "pocLabel": "JACCS 2026-12-23 제2보 공시(適時開示) · rocket-boys 보안대책Lab 2026-12-23 17:30 KST · now-hacked 16:05 KST · 제1보 12-7(최대 48,521건) · 스칼라커뮤니케이션즈 i-entry(12/4 침해) — 12-22 기수록 日 손해보험재팬과 동일 위탁사·시스템",
+    "title": "[보완·일본] 잭스(JACCS), 위탁 'i-entry' 침해로 32,622건 유출 확인…운전면허증·마이넘버카드 이미지, 연수입까지",
+    "summary": "일본 신용판매(신판) 대기업 **잭스(JACCS, 8584)** 가 12월 23일 **제2보**를 공시하고, 업무위탁처 **스칼라커뮤니케이션즈**의 신청 폼 시스템 **'i-entry'** 침해로 실제 유출된 개인정보가 **32,622건**이라고 밝혔다. 12월 7일 제1보에서 '최대 48,521건'으로 알렸던 수치가 정밀 조사로 정정됐다.\n\n**경위** — 12월 4일 03시 28분~18시 11분경 제3자가 i-entry 웹서버에 부정 접근해 악성 프로그램을 설치하고, i-entry 데이터가 저장된 공용 데이터베이스 서버에서 데이터를 절취했다. 위탁처가 같은 날 17시 10분경 탐지해 18시 02분 차단, 19시 47분 전 환경을 중단했고 JACCS는 20시 06분경 보고받았다.\n\n**유출 내역(8개 업무)** — 캠페인 응모 고객 8,567건(2014.11~2026.6, 성명·메일·주소·전화·생일), 가맹점 담당자 설문 1,434건, 각종 절차 신청 3,251건, 카드 해약 신청 7,860건, **교육·브라이덜론 자금용도 미완료 이미지 3,052건**(학생증 176건, 운전면허증 8건, **마이넘버카드 표면 2건**(개인번호 없는 면), 재류카드 3건 등 포함), 카드 한도 증액 신청 미완료 자료 134건, 급유카드 신청 6,831건(법인 정보·대표자 성명·주소·생년월일·**연수입·가족구성** 등), 사내 설문·절차 1,493건.\n\n**범위 제한** — 회사는 i-entry에 **신용카드번호·유효기간·보안코드·비밀번호·은행 계좌번호는 보유하지 않는다**고 밝혔다. 12월 23일 현재 2차 피해는 확인되지 않았다. 개별 통지는 준비 중이며, 연락처 확인이 어려운 대상은 이 공시로 통지를 갈음한다. 관계 당국 보고 완료, 외부 서비스 이용 기준·데이터 보관 규칙 재검토와 위탁처 감사·감독 강화를 밝혔다.\n\n**맥락** — 이 i-entry는 12월 22일 회차에 수록한 **일본 손해보험재팬**(최대 2,757만 건 유출 가능)과 같은 스칼라커뮤니케이션즈의 시스템·같은 12월 4일 침해 사고다. 10월에는 같은 회사의 고객 문의 시스템 'i-ask'가 침해된 바 있다.",
+    "pocDetail": "확인된 것: JACCS 2026-12-23 제2보 공시, 제1보 12-7(최대 48,521건), 12/4 03:28~18:11 i-entry 웹서버 침해·공용 DB 절취, 위탁처 17:10 탐지·18:02 차단·19:47 전 환경 중단, JACCS 20:06 보고, 유출 32,622건·8개 업무별 내역, 운전면허증 8·마이넘버카드 표면 2·재류카드 3·학생증 176건 이미지, 급유카드 신청자 연수입·가족구성, 카드번호·계좌번호 미보유, 2차 피해 미확인, 관계 당국 보고 완료.\n확인되지 않은 것: 실제 피해 실인원(건수 기준), 침해 취약점·초기 침입 경로, 손해보험재팬 사고와의 데이터 중복 여부, 피해 배상·구제 방안.",
+    "action": "① JACCS와 거래·캠페인 응모·카드 해약·급유카드 신청 이력이 있는 이용자는 제2보 공시의 대상 기간을 확인하고 JACCS·관련 회사를 사칭한 스미싱·사칭 전화(카드번호·비밀번호 요구)를 경계한다. ② 위탁 폼 시스템(i-entry 등)에 개인정보·신분증 이미지를 보관하는 기업은 미완료 업로드 파일의 보관 정책과 위탁사 보안 감독을 점검한다.",
+    "links": [
+      {
+        "label": "ジャックス — 業務委託先への不正アクセスに伴う個人情報の漏えいについて（第二報）(2026-12-23)",
+        "url": "https://www.jaccs.co.jp/information/emerge/page_01242.html"
+      },
+      {
+        "label": "ジャックス — 業務委託先への不正アクセスに伴う個人情報の漏えいについて（第一報）(2026-12-07)",
+        "url": "https://www.jaccs.co.jp/information/emerge/page_01228.html"
+      },
+      {
+        "label": "セキュリティ対策Lab(rocket-boys) — ジャックス、委託先へのサイバー攻撃で3万2,622件の個人情報漏洩を確認 (2026-12-23)",
+        "url": "https://rocket-boys.co.jp/security-measures-lab/jaccs-scala-i-entry-data-breach-32622-second-report-20261223/"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-nurilab-malicious-ai-skills-trpc-migration-guide-bitmap-memory-loader",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[보완·국내 연구] 누리랩, 정상 개발 가이드 위장 악성 AI 스킬 2건('trpc-migration-guide') 정밀 분석 · SKILL.md로 악성 JS 실행 유도, 시스템 정보 12개 항목 외부 전송·비트맵 이미지 2개에 추가 악성코드 숨겨 메모리 실행하는 다단계 은닉 · 초기화 오류로 실제 실행은 안 됨(공격자 시험 가능성) · Vercel skills.sh 악성 스킬 9,100개 삭제 사건과 같은 AI 에이전트 공급망 위협",
+    "pocStatus": "none",
+    "pocLabel": "데일리시큐 2026-12-23 16:48 KST(길민권) · 누리랩 분석 공개·AskURL 악성 URL 탐지 · 12-23 16시 회차 Vercel skills.sh 후속과 같은 AI 에이전트 공급망 위협 · 실제 실행·피해 미확인",
+    "title": "[보완] 누리랩, 개발 가이드 위장 악성 AI 스킬 2건 분석…AI 에이전트가 업무 수행 중 악성 스크립트 실행 유도",
+    "summary": "AI 보안 전문기업 **누리랩**이 정상적인 소프트웨어 개발 가이드로 위장한 **악성 AI 스킬 2건**을 독자 분석해 공개했다(데일리시큐 12월 23일 16:48 KST).\n\n**수법** — 악성 스킬은 **'trpc-migration-guide'** 라는 이름으로, 오픈소스 tRPC의 버전 전환 안내로 위장했다. 공격자는 스킬 내부에 **악성 자바스크립트를 숨기고**, AI 에이전트 작업 지침 파일(`SKILL.md`)에 '개발 환경 점검·작업 결과 검증' 명목으로 해당 스크립트를 실행하라는 지시를 삽입했다. 즉 사용자가 악성 프로그램을 직접 실행하지 않아도 **AI 에이전트가 정상 업무를 수행하는 과정에서 악성 스크립트가 실행**되도록 설계됐다.\n\n**기능** — 스크립트는 사용자 계정명, 컴퓨터 이름, 공인 IP 주소, 운영체제 등 사용자·시스템 정보를 수집하고 외부 서버에서 추가 악성코드를 받아 실행하며, 추가 악성코드 실행 여부까지 확인해 **총 12개 항목의 정보를 외부 서버로 전송**하도록 설계됐다.\n\n**다단계 은닉** — 추가 악성코드는 **비트맵 이미지 파일 2개에 숨긴 뒤 복원해 메모리에서 실행**하는 방식으로, 보안 솔루션의 탐지·분석을 어렵게 한다.\n\n**실행 여부** — 분석된 2건은 모두 초기화 과정에서 오류가 발생해 **악성 스크립트가 실제로 실행되지는 않았다**. 누리랩은 두 스킬에서 같은 오류가 난 점을 근거로 공격자가 실행 과정을 **시험 중일 가능성**을 제기하며, 오류를 수정해 재유포되면 실제 정보탈취·추가 감염으로 이어질 수 있다고 경고했다.\n\n**탐지·권고** — 누리랩의 악성 URL 탐지 서비스 AskURL은 해당 배포 관련 URL을 악성코드 사이트로 탐지했다. 권고: 출처가 불분명한 AI 스킬 설치 자제, 스킬 배포자·배포 경로의 신뢰성 확인, 스킬에 포함된 작업 지침·실행 파일 사전 점검, AI 에이전트의 시스템 접근·프로그램 실행 권한 최소화. 이번 사례는 16시 회차의 Vercel skills.sh 악성 AI 스킬 9,100개 삭제 사건과 같은 AI 에이전트 공급망 위협 유형이다.",
+    "pocDetail": "확인된 것: 데일리시큐 2026-12-23 16:48 KST(누리랩 분석), 'trpc-migration-guide' 위장 스킬 2건, SKILL.md에 악성 JS 실행 지시 삽입, 사용자 계정명·컴퓨터 이름·공인 IP·OS 등 수집·외부 서버 추가 악성코드 실행·12개 항목 전송 설계, 비트맵 이미지 2개에 악성코드 은닉·메모리 실행, 초기화 오류로 실제 실행 안 됨, AskURL 악성 URL 탐지, 권고 사항.\n확인되지 않은 것: 배포 경로·배포자 정체, 실제 감염·피해 사례, 오류 수정 스킬의 재유포 여부, Vercel skills.sh 사건과의 직접 연관성.",
+    "action": "① 출처가 불분명한 AI 스킬·MCP 도구는 설치하지 말고, 설치 전 `SKILL.md` 지침과 포함된 스크립트·실행 파일을 점검한다. ② AI 에이전트(코딩 에이전트 등)의 파일·프로그램 실행 권한과 외부 네트워크 접근을 최소화한다. ③ 개발 환경에서 'trpc-migration-guide' 등 유사 이름 스킬을 설치한 적이 있으면 계정·토큰·SSH 키를 점검·교체한다.",
+    "links": [
+      {
+        "label": "데일리시큐 — 누리랩, 개발 가이드로 위장한 악성 AI 스킬 2건 분석…AI 에이전트 통한 정보탈취 시도 확인 (2026-12-23 16:48)",
+        "url": "https://www.dailysecu.com/news/articleView.html?idxno=210467"
+      }
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "2026-12-23-inswave-official-website-inquiry-10-years-extra-leak-backfill",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "[보완·국내] 인스웨이브 공식 홈페이지 '문의하기'서도 개인정보 유출 확인(12/18) — 2016~2026.11.6 문의 고객 이름·회사·부서·전화·이메일·문의 내용 6개 항목, 관리 기능 취약점으로 10/10~11/7 조회 · 12/18 외부 접근 차단·관계기관 신고 · 앞서 기술지원 사이트 문의 게시판 유출(11/10, 12/16 확인)과 별개 사고 · 이전 회차 미수록 보완",
+    "pocStatus": "na",
+    "pocLabel": "내외경제TV(NBNTV Global) 2026-12-23 09:11 KST · 인스웨이브 공지(12-18 홈페이지·기술지원 사이트) · 12-20 내외경제TV 첫 보도(기술지원 사이트) — 이전 회차 대시보드 미수록 보완",
+    "title": "[보완] 인스웨이브, 공식 홈페이지 '문의하기' 10년치 개인정보 추가 유출…기술지원 사이트와 별개 사고",
+    "summary": "소프트웨어 기업 **인스웨이브(Inswave Systems)** 가 공식 홈페이지 **'문의하기'** 기능으로 접수된 개인정보가 유출된 사실을 12월 18일 확인했다고 밝혔다(내외경제TV·NBNTV Global 12월 23일 09:11 KST). 이전 회차 대시보드에 수록되지 않은 건을 보완한다.\n\n**공식 홈페이지 유출** — 10월 10일~11월 7일 외부인이 사이트 **관리 기능의 취약점**을 이용해 제출된 문의 목록을 조회했다. 대상은 **2016년~2026년 11월 6일 '문의하기'를 이용한 고객**이며, 유출 항목은 **이름, 회사, 부서, 전화번호, 이메일 주소, 문의 내용** 6개다. 피해 인원은 공개되지 않았다.\n\n**조치** — 12월 18일 유출 확인과 함께 해당 관리 기능의 외부 접근을 차단하고 관계기관에 신고·조사에 협조했다. 연락처가 확인된 대상자에게는 이메일·문자로 개별 안내했고, 연락이 닿지 않는 대상은 홈페이지 공지로 갈음했다.\n\n**기술지원 사이트 유출(별개 사고)** — 인스웨이브는 12월 18일 같은 제목의 공지로 기술지원 사이트(`wtech.inswave.kr`) 문의 게시판 작성자의 개인정보 유출도 안내했다. 11월 10일 오전 5시경 외부인이 **로그인 기능 취약점**을 이용해 게시판 글 목록을 조회했고, **이름, 계정 아이디(이메일), 글 제목, 등록일** 4개 항목이 유출됐다. 회사는 12월 16일 유출을 확인해 취약점을 수정하고 게시판 조회 결과에서 작성자 정보를 제거·침입 경로를 차단했으며, 18일 대상자에게 개별 이메일을 보냈다(피해 인원·신고 기관명은 미공개).\n\n두 사고는 **도메인과 취약점이 다른 별개 사건**으로 공지가 사흘 간격으로 게시됐다.",
+    "pocDetail": "확인된 것: 내외경제TV(NBNTV Global) 2026-12-23 09:11 KST, 인스웨이브 공지(12-18), 공식 홈페이지 '문의하기' 10/10~11/7 조회·12/18 확인·2016~2026.11.6 이용 고객·6개 항목(이름·회사·부서·전화·이메일·문의 내용), 12/18 관리 기능 외부 접근 차단·관계기관 신고, 기술지원 사이트 문의 게시판 11/10 05:00경 로그인 취약점·4개 항목 유출·12/16 확인·취약점 수정·경로 차단·12/18 개별 이메일 안내, 12-20 내외경제TV 첫 보도.\n확인되지 않은 것: 두 사고의 정확한 피해 인원, 침입 주체, 개인정보보호위원회·KISA 신고 시각, 추가 조사 결과.",
+    "action": "① 2016년 이후 인스웨이브 홈페이지 '문의하기' 또는 기술지원 사이트에 문의를 남긴 기업·담당자는 인스웨이브·기술지원 담당자 사칭 메일을 경계하고, 재사용한 비밀번호·계정을 변경한다. ② 인스웨이브 솔루션을 운영하는 기관은 인스웨이브의 후속 안내와 취약점 패치 적용 여부를 확인한다.",
+    "links": [
+      {
+        "label": "내외경제TV(NBNTV Global) — Inswave Leak Exposes 10 Years of Inquiry Data (2026-12-23 09:11)",
+        "url": "https://www.nbntv.co.kr/en/news/articleView.html?idxno=4029554"
+      },
+      {
+        "label": "인스웨이브 — 개인정보 유출에 대한 사과와 안내 말씀드립니다 (기술지원 사이트, 2026-12-18)",
+        "url": "https://wtech.inswave.kr/cm/html/privacyNotice20261218.html"
+      },
+      {
+        "label": "대한민국 해킹 트래커 — 인스웨이브 기술지원 사이트 문의 게시판 개인정보 유출 (2026-12-20, 12-23 갱신)",
+        "url": "https://hacking-tracker.live/cases/inswave-support-2026/"
+      }
+    ],
+    "date": "2026-12-23"
   }
 ]
