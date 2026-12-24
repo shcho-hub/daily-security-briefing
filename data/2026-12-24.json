@@ -2027,5 +2027,66 @@
       }
     ],
     "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-kelag-austria-energy-website-customer-data-240000-records-121-iban-backfill",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[보완·해외] 오스트리아 전력 Kelag, 홈페이지 표준SW 인터페이스 악용으로 고객 최대 24만 건 접근·121명 IBAN 유출 · 12/20 공격·12/22 NIS 신고·12/23 개인정보감독기관 신고 · 성명·주소·생년월일·이메일·사업자번호·전화 · 공급·발전 영향 없음·몸값 요구 없음",
+    "pocStatus": "na",
+    "pocLabel": "Kelag 공식 고객 안내(2026-12-23) · ORF Kärnten 12-23 17:41 · Anadolu 12-23 22:21 KST · NIS법 신고 12-22·데이터보호기관 신고 12-23",
+    "title": "[보완·해외] 오스트리아 Kelag, 고객 최대 24만 건 접근·121명 IBAN 유출…12/20 홈페이지 공격",
+    "summary": "오스트리아 전력·에너지 기업 **Kelag**(독일 RWE 일부 지분)가 **12월 20일** 홈페이지에 대한 사이버 공격으로 고객 개인정보에 무단 접근을 당했으며 최대 **24만 건** 고객 데이터가 영향을 받을 수 있다고 12월 23일 공식 안내했다(ORF Kärnten 12월 23일 17시 41분, Anadolu 22시 21분 KST).\n\n**경위·수법** — 공격자는 Kelag 웹사이트에 설치된 **표준 소프트웨어의 인터페이스**를 통해 부정 접근했다. Kelag는 즉시 IT 비상대응팀을 꾸리고 고객 포털을 일시 오프라인으로 전환했으며 현재는 복구됐다. 공격 경로는 차단됐고 몸값 요구는 없었다.\n\n**유출 정보** — 성명, 주소, 생년월일, 이메일 주소, 사업자 파트너 번호, 전화번호다. **121명** 고객은 **IBAN(은행 계좌번호)**까지 유출돼 개별 연락을 받았다. Kelag는 고객 포털 비밀번호와 다른 은행 정보는 영향받지 않았다고 밝혔다. 운영 부문과 자회사, 전력 공급은 정상이다.\n\n**신고** — Kelag는 12월 22일 오스트리아 **NIS법**에 따른 사고 신고를, 12월 23일에는 개인정보 감독기관(데이터보호기관)에 신고했다. 영향 고객에는 이메일로 안내했으며, Kelag를 사칭한 청구서·환급·계량기·요금 변경 메시지에 주의하라고 당부했다.",
+    "pocDetail": "확인된 것: Kelag 공식 안내, 12/20 공격, 표준 소프트웨어 인터페이스 악용, 최대 24만 고객 데이터, 항목(성명·주소·생년월일·이메일·사업자번호·전화), 121명 IBAN 유출·개별 연락, 고객 포털 비밀번호 미영향, NIS법 12/22 신고·데이터보호기관 12/23 신고, 몸값 요구 없음, 공급 정상.\n확인되지 않은 것: 공격자, 정확한 유출 건수, 피해 고객별 항목.",
+    "action": "① Kelag 고객은 Kelag를 사칭한 청구서·환급·요금 변경 이메일·문자의 링크를 열지 말고 공식 앱·고객센터에서 확인한다. ② 에너지·공공 웹사이트 운영자는 표준 소프트웨어 인터페이스의 불필요한 노출과 접근 권한을 점검한다. ③ IBAN이 유출된 고객은 계좌 모니터링과 출금 사기에 주의한다.",
+    "links": [
+      {
+        "label": "Kelag — Cyberangriff (공식 고객 안내, 2026-12-23)",
+        "url": "https://www.kelag.at/privatkunden/cyberangriff.htm"
+      },
+      {
+        "label": "ORF Kärnten — Cyberangriff auf die KELAG (2026-12-23)",
+        "url": "https://kaernten.orf.at/stories/3384955/"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-petbarn-australia-customer-database-breach-paypal-ip-card-last4-backfill",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[보완·해외] 호주 반려동물용품 Petbarn, 고객 DB 무단 접근(12/18~19)·12/23 고객 통지 · 이름·연락처·주소·주문 내역·생년월일·성별·IP·카드 끝 4자리·유효기간·PayPal 이메일/결제자 ID 노출 가능 · 전체 카드번호·CVC·PayPal 비밀번호 미저장",
+    "pocStatus": "na",
+    "pocLabel": "7NEWS 2026-12-23 · Petbarn 고객 통지(CEO Lucas Barry 명의, 12-23) · 12/19 탐지·12/18~19 활동",
+    "title": "[보완·해외] 호주 Petbarn, 고객 DB 침해로 12/23 고객 통지…카드 끝 4자리·PayPal ID 포함",
+    "summary": "호주 반려동물용품 체인 **Petbarn**이 **12월 19일** 고객 데이터베이스에 대한 무단 접근을 탐지(활동은 12월 18~19일)하고 **12월 23일** 영향 고객에게 통지했다고 7NEWS가 12월 23일 보도했다.\n\n**노출 가능 정보** — 이름과 연락처, 이메일 주소, 휴대전화번호, 청구·배송 주소. 구매 품목·날짜·금액 등 주문 상세, 생년월일, 성별(제공한 경우), **IP 주소**도 접근됐을 수 있다. 결제 정보는 **카드 끝 4자리, 카드 종류, 유효기간** 등 불완전한 정보가 노출됐을 수 있으며, **PayPal**로 결제한 고객은 연결된 이메일 주소나 **결제자 ID(payer ID)**가 접근됐을 수 있다. 전체 카드번호, 카드 보안코드(CVC), PayPal 비밀번호는 해당 DB에 저장되지 않아 접근될 수 없다고 밝혔다.\n\n**대응** — CEO 루카스 배리는 \"불편을 끼쳐 사과한다\"며 피싱 이메일·문자·사기 전화에 주의하고 Petbarn은 이메일·문자로 비밀번호를 묻지 않는다고 강조했다. Petbarn은 접근 경로를 차단하고 DB를 보호했으며 포렌식 조사를 진행 중이다. 온라인·매장 서비스는 정상 운영 중이다.",
+    "pocDetail": "확인된 것: 7NEWS 12/23, Petbarn 고객 통지(CEO Lucas Barry), 12/18~19 무단 접근·12/19 탐지, 노출 가능 항목(이름·연락처·이메일·휴대전화·주소·주문 상세·생년월일·성별·IP·카드 끝 4자리·종류·유효기간·PayPal 이메일/결제자 ID), 전체 카드번호·CVC·PayPal 비밀번호 미저장, 접근 경로 차단·포렌식 조사.\n확인되지 않은 것: 피해 고객 수, 공격 주체·경로, 유출 데이터 악용 여부.",
+    "action": "① Petbarn 고객은 Petbarn·배송·결제를 사칭한 이메일·문자·전화의 링크를 열지 말고 공식 앱·사이트에서 확인한다. ② 카드 끝 4자리·유효기간이 노출된 만큼 카드 명세를 확인하고 이상 거래 시 은행에 연락한다. ③ 소매업체는 고객 DB의 카드·결제 식별정보 보관 범위를 최소화하고 접근 통제·로그를 점검한다.",
+    "links": [
+      {
+        "label": "7NEWS — Australian Petbarn customers sent warning after data breach involving PayPal and IP addresses (2026-12-23)",
+        "url": "https://7news.com.au/news/cyber-attack/australian-petbarn-customers-sent-warning-after-data-breach-involving-paypal-and-ip-addresses-c-23335441"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-stanley-black-decker-redwire-zendesk-4-6-million-emails-hibp-backfill",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[보완·해외] 공구 제조사 Stanley Black & Decker(DeWalt·Craftsman·Black+Decker), Redwire 협박그룹 주장 데이터 HIBP 등재(12/23)…고유 이메일 457만 개·지원 티켓 720만 건·고객 레코드 900만 건 주장 · 회사 공식 확인 없음",
+    "pocStatus": "na",
+    "pocLabel": "Have I Been Pwned 2026-12-23 등재(4,571,203개 이메일) · Redwire 12-18 주장·12-17 공격 주장 · 회사 공식 확인 없음",
+    "title": "[보완·해외] Stanley Black & Decker 데이터, HIBP 등재…Redwire 주장 720만 건 지원 티켓·457만 이메일",
+    "summary": "공구·공산품 제조사 **Stanley Black & Decker**(DeWalt·Craftsman·Black+Decker 모회사)와 관련된 데이터가 **12월 23일** 유출 확인 서비스 **Have I Been Pwned(HIBP)** 에 등재됐다. HIBP는 **4,571,203개** 고유 이메일 주소를 집계했다.\n\n**Redwire 주장** — 협박 그룹 **Redwire**가 12월 18일 Stanley Black & Decker를 공격 대상으로 주장하며, 글로벌 **Zendesk 지원 플랫폼**에서 확보했다고 주장한 **지원 티켓 720만 건**과 **고객 레코드 900만 건**을 공개했다. 데이터에는 이메일 주소와 이름, 전화번호, 실제 주소, 제품·구매·보증 정보가 포함됐다고 한다. 일부 피해자는 Redwire를 사칭한 'SBD Data Breach Notice' 이메일과 유출 데이터 링크를 받았다고 전해졌다.\n\n**확인 상태** — HIBP는 데이터를 검증해 등재했지만 **Stanley Black & Decker는 침해를 공식 확인하지 않았다**. 공격 발생 시점은 12월 17일로 추정된다.",
+    "pocDetail": "확인된 것: HIBP 12/23 등재(4,571,203개 이메일), Redwire 12/18 주장, 지원 티켓 720만 건·고객 레코드 900만 건 주장, 포함 항목(이메일·이름·전화·주소·제품·구매·보증 정보), 회사 미확인.\n확인되지 않은 것: 회사의 공식 침해 확인, 실제 유출 규모·항목, 공격 경로.",
+    "action": "① DeWalt·Craftsman·Black+Decker 제품을 Zendesk 지원으로 등록한 적이 있으면 이메일 주소 노출을 가정하고, 'SBD Data Breach Notice' 등 링크가 포함된 메일을 열지 않는다. ② 같은 이메일·비밀번호를 쓰는 계정의 비밀번호를 변경한다. ③ 기업은 Zendesk 등 외부 지원 플랫폼의 보존 데이터·접근 권한을 최소화한다.",
+    "links": [
+      {
+        "label": "Have I Been Pwned — Stanley Black & Decker Data Breach (2026-12-23 등재)",
+        "url": "https://haveibeenpwned.com/breach/StanleyBlackAndDecker"
+      }
+    ],
+    "date": "2026-12-24"
   }
 ]
