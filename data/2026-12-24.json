@@ -1687,5 +1687,345 @@
       }
     ],
     "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-nhg-health-singapore-synapxe-crm-breach-1-1-million-nric-chronic-disease-codes-ai-suspected",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[해외·긴급] 싱가포르 NHG Health CRM 시스템 무단 접근…약 110만 명 이름·연락처·NRIC·연령·만성질환 관리코드 접근 · 8~9월 3차례 세션키 오용·12/22 탐지 · 인터넷 노출 피드백 설문 앱 경유, NTT·Avanade·마이크로소프트·Sitecore·Vercel 관여 · 유출·다운로드 증거 없음·몸값 요구 없음, AI 도구 활용 추정",
+    "pocStatus": "na",
+    "pocLabel": "NHG Health·Synapxe 공동 성명 2026-12-24 · CNA 12-24 15:59 KST · The Straits Times 15:41 KST(16:58 갱신) · Reuters/SCMP 17:29 KST · 보건장관 Ong Ye Kung 페이스북 · CSA·PDPC 신고·경찰 신고",
+    "title": "[해외·긴급] 싱가포르 NHG Health, CRM 침해로 약 110만 명 개인정보 접근…NRIC·만성질환 코드 포함",
+    "summary": "싱가포르 공공의료 클러스터 **NHG Health**(내셔널 헬스케어 그룹)와 보건부 산하 IT 기관 **Synapxe**는 12월 24일 공동 성명을 내고 NHG Health의 **고객관계관리(CRM) 시스템**에 대한 무단 접근으로 **약 110만 명**의 개인정보가 접근됐다고 밝혔다(CNA 12월 24일 15시 59분 KST, The Straits Times 같은 날 15시 41분 KST, Reuters/SCMP 17시 29분 KST).\n\n**경위·수법** — 이번 침해는 12월 22일 사이버 위협 점검 과정에서 비정상적인 시스템 접근 패턴을 발견해 탐지됐고, 이후 과거 시스템 로그를 분석한 결과 **2026년 8월과 9월 사이 세 차례** 무단 접근이 있었던 것으로 드러났다. 보건장관 **Ong Ye Kung**은 인터넷에 노출된 **피드백 설문 앱**을 통해 CRM으로 침입이 이뤄졌으며, 고객 경험 설문을 지원하는 위탁 서비스의 애플리케이션 취약점이 관련됐다고 설명했다. NHG Health와 Synapxe는 무단 접근에 **세션 키 오용**이 관련돼 정상 접근과 구분하기 어려웠다고 밝혔다. Ong 장관은 관련 업체로 **NTT, Avanade, 마이크로소프트, Sitecore, Vercel** 등을 지목했다. 해당 앱은 6월 도입됐고 10월 정기 보안 업데이트 이후에는 침해가 탐지되지 않았다.\n\n**접근된 정보** — 약 110만 명의 **이름, 연락처, 주민등록번호(NRIC), 연령, 만성질환 관리코드**다. 진료기록·신용카드·은행 정보는 별도 시스템에 있어 접근되지 않았고, 문제의 CRM은 외부 클라우드 환경에 호스팅돼 핵심 의료 시스템·진료기록과 물리적으로 분리돼 있다고 밝혔다. **피해 시스템은 즉시 비활성화**되고 고객 경험 설문이 중단됐다. 싱가포르 사이버보안청(CSA)·개인정보보호위원회(PDPC)에 신고하고 경찰에도 신고했다.\n\n**유출 여부·공격 주체** — Ong 장관은 지금까지 데이터가 변조·손상·다운로드·유출됐다는 증거가 없고 몸값 요구도 받지 않았다며 \"취약점을 악용한 **AI 도구 기반 기회주의적 공격**이었을 수 있다\"고 말했다. SingHealth·NUHS의 CRM에서 유사 침해는 발견되지 않았다. 정확한 원인과 침해 경로는 조사 중이다.",
+    "pocDetail": "확인된 것: NHG Health·Synapxe 12/24 공동 성명, 12/22 탐지, 8~9월 3회 무단 접근, 약 110만 명 이름·연락처·NRIC·연령·만성질환 관리코드 접근, 인터넷 노출 피드백 설문 앱 경유·세션 키 오용, 관련 업체(NTT·Avanade·마이크로소프트·Sitecore·Vercel), 진료기록·카드·은행정보 미접근, 감염 계정 비활성화·설문 중단, CSA·PDPC·경찰 신고, 유출·다운로드·몸값 요구 증거 없음(보건장관).\n확인되지 않은 것: 정확한 침해 원인·공격자·AI 도구 사용 여부(추정), 실제 데이터 유출 여부, 피해자 통지 일정.",
+    "action": "① 싱가포르 NHG Health 의료기관 이용자는 NRIC·연락처·만성질환 정보를 언급하는 전화·문자·메일을 NHG Health 공식 채널로 확인한다. ② 의료기관은 인터넷 노출 설문·예약 앱 등 외부 대면 서비스의 세션 키·권한 범위를 점검하고, CRM 등 행정 시스템과 진료기록의 분리를 유지한다. ③ 위탁업체 서비스의 취약점 관리와 계정 비활성화 절차를 계약에 명시한다.",
+    "links": [
+      {
+        "label": "NHG Health — Cybersecurity Incident Involving Customer Relationship Management System (2026-12-24)",
+        "url": "https://www.nhghealth.com.sg/news/Cybersecurity-Incident-Involving-Customer-Relationship-Management-System"
+      },
+      {
+        "label": "CNA — Personal data of about 1.1 million people accessed in NHG Health cyber breach (2026-12-24 15:59 KST)",
+        "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
+      },
+      {
+        "label": "The Straits Times — Personal info of 1.1m people accessed in cyberbreach of NHG Health's customer management system (2026-12-24 15:41 KST)",
+        "url": "https://www.straitstimes.com/singapore/personal-info-of-1-1m-people-accessed-in-cyberbreach-of-nhg-healths-customer-management-system"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-newsystock-unauthorized-access-member-lookup-service-suspended-kisa-report",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "[국내] 투자정보 플랫폼 뉴지스탁, 외부 비인가 접근…회원정보 조회 요청 확인·전 서비스 일시 중단 · 회원번호·ID·이름·닉네임·비밀번호·휴대전화·이메일·로그인 인증정보·접속기록·관심종목 유출 가능 · 12/20~21 조회 요청, 12/22 확인·로그인 토큰 전부 무효화·KISA 신고 · 실제 유출 미확인",
+    "pocStatus": "na",
+    "pocLabel": "파이낸셜뉴스 단독 2026-12-24 16:44 KST(17:12 수정) · 뉴지스탁 회원 안내 · KISA 침해사고 신고 · 실제 유출 미확인",
+    "title": "[국내] 투자정보 플랫폼 뉴지스탁, 비인가 접근에 전 서비스 중단…회원정보 유출 가능성",
+    "summary": "투자정보 플랫폼 **뉴지스탁**이 외부의 **비인가 접근**을 확인하고 전체 서비스를 일시 중단했다고 파이낸셜뉴스가 12월 24일 16시 44분(17시 12분 수정) 단독 보도했다.\n\n**경위** — 회사는 **12월 20~21일** 외부의 비인가 접근을 통한 **회원정보 조회 요청**이 있었던 사실을 **12월 22일** 확인했다. 비인가 접근에 이용된 경로는 차단하고 기존 회원의 **로그인 토큰을 전부 무효화**했으며, 사고 원인 조사와 보안 점검을 위해 전체 서비스를 일시 중단하고 **KISA에 침해사고를 신고**했다.\n\n**유출 가능 정보** — 회원번호, 아이디, 이름, 닉네임, 비밀번호, 휴대전화번호, 이메일 주소, 로그인 인증정보, 접속기록, 관심종목 등이다. 회사는 비밀번호는 일방향 암호화, 휴대전화번호는 암호화된 상태로 저장돼 있다고 밝혔다.\n\n**확인 상태** — 회사는 \"현재까지 개인정보가 실제로 유출된 사실은 확인되지 않았으나 가능성을 배제할 수 없어 개인정보 보호법 제34조 제2항에 따라 미리 안내한다\"며, 확인되는 즉시 다시 안내하겠다고 했다. 다른 사이트에서 동일·유사 비밀번호를 쓰는 경우 즉시 변경하라고 당부했다.",
+    "pocDetail": "확인된 것: 파이낸셜뉴스 12/24 16:44 KST 단독, 12/20~21 비인가 접근에 의한 회원정보 조회 요청, 12/22 확인, 접근 경로 차단·전체 로그인 토큰 무효화·전체 서비스 중단·KISA 신고, 유출 가능 항목 10종(비밀번호 일방향 암호화·휴대전화번호 암호화 저장), 실제 유출 미확인.\n확인되지 않은 것: 실제 조회·유출 여부, 피해 회원 수, 공격자·침입 경로, 서비스 재개 시점.",
+    "action": "① 뉴지스탁과 같은 비밀번호를 다른 사이트에서도 쓰는 이용자는 즉시 변경하고, 투자·증권 관련 사칭 연락에 주의한다. ② 투자정보 플랫폼은 로그인 인증정보·접속기록에 대한 비정상 조회를 실시간 탐지하고 토큰 무효화 절차를 점검한다. ③ 서비스 재개 공지와 추가 유출 안내는 공식 채널에서 확인한다.",
+    "links": [
+      {
+        "label": "파이낸셜뉴스 — [단독] 뉴지스탁, 개인정보 유출 가능성…전 서비스 중단 (2026-12-24 16:44 KST)",
+        "url": "https://www.fnnews.com/news/202612241638441086"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-boniaif-bonjuk-ransomware-dec12-no-personal-data-leak-confirmed-followup",
+    "category": "incident",
+    "severity": "low",
+    "severityLabel": "[보완·국내] 본죽·본도시락 운영 본아이에프, 12/12 랜섬웨어 공격 정밀 조사 결과 '개인정보 유출 없음' 확인 · 12/15 유출 가능성 공지 뒤 9일 만 · KISA·개보위 신고 이력 · 이성진 대표 사과·보안 체계 강화",
+    "pocStatus": "na",
+    "pocLabel": "본아이에프 홈페이지 공지 2026-12-24 · 연합뉴스 12-24 14:54 KST · 마이데일리 17:04 KST · 파이낸셜뉴스/뉴스1 17:24 KST",
+    "title": "[보완·국내] 본죽 본아이에프, 랜섬웨어 조사 결과 '개인정보 유출 없음'…12/15 유출 가능성 공지 뒤 9일 만",
+    "summary": "본죽·본도시락 등을 운영하는 **본그룹(본아이에프)**이 **12월 12일** 발생한 랜섬웨어 공격과 관련해 외부 전문기관의 정밀 조사 결과 고객과 임직원의 **개인정보가 외부로 유출되지 않은 것**으로 확인됐다고 12월 24일 공지했다(연합뉴스 14시 54분 KST, 마이데일리 17시 04분 KST).\n\n**경위** — 본아이에프는 12월 12일 오후 11시께 외부로부터 랜섬웨어 공격을 받아 관련 서버를 차단했고, 이 과정에서 자체 주문 서비스 **본오더**와 일부 가맹점 키오스크·POS 단말기 이용에 차질이 빚어졌다. 13일 KISA에 침해 사실을, 15일 개인정보보호위원회에 유출 가능성을 신고하며 고객 이름·연락처 등 **개인정보 7개 항목**이 유출됐을 가능성이 있다고 공지한 바 있다.\n\n**확인 결과** — 이성진 대표이사는 홈페이지 공지에서 \"외부 전문기관에 의뢰해 정밀 조사를 진행한 결과 개인정보가 외부로 유출되지 않았음을 확인했다\"며 후속 보안 체계 강화 조치를 진행했다고 밝혔다. 다만 공격 주체·침입 경로·랜섬웨어 종류는 공개되지 않았다.",
+    "pocDetail": "확인된 것: 본아이에프 공지 12/24, 12/12 23시 랜섬웨어, 본오더·키오스크·POS 차질, 12/13 KISA·12/15 개보위 신고, '개인정보 7개 항목 유출 가능성' 사전 공지, 외부 전문기관 조사 결과 유출 없음 확인, 이성진 대표 사과.\n확인되지 않은 것: 공격 주체·침입 경로·랜섬웨어 종류·몸값 지급 여부, 서버 복구 완료 시점.",
+    "action": "① 본죽·본도시락을 사칭해 개인정보나 환급을 요구하는 연락은 공식 채널에서 확인한다. ② 프랜차이즈·외식 기업은 주문·결제 시스템과 백업을 분리하고 랜섬웨어 침해 시 신고·공지·조사 절차를 사전에 정해 둔다.",
+    "links": [
+      {
+        "label": "연합뉴스 — 본그룹 \"랜섬웨어 공격 관련 개인정보 유출 없음 확인\" (2026-12-24 14:54 KST)",
+        "url": "https://www.yna.co.kr/view/AKR20261224109900030"
+      },
+      {
+        "label": "마이데일리 — 본아이에프, 랜섬웨어 조사 종료…\"고객·임직원 정보 유출 없어\" (2026-12-24 17:04 KST)",
+        "url": "https://www.mydaily.co.kr/page/view/2026122417043966761"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-kisa-holiday-season-cyberattack-precaution-notice-2705",
+    "category": "vuln",
+    "severity": "medium",
+    "severityLabel": "[KISA] 보호나라 보안공지 제2705호 '연말연시·설 연휴 기간 사이버공격 대비 주의사항' · 기업: 인증키·API 보안, MFA, 랜섬웨어 예방, 공급망·협력사 접속 최소화, 최신 패치, 침해 징후 모니터링·신고 · 국민: 텔레그램 계정탈취 피싱·이커머스·택배·연말정산 스미싱 주의",
+    "pocStatus": "na",
+    "pocLabel": "KISA 보호나라 보안공지 2026-12-24(nttId 73345) · 작성 위협대응단 상황관제팀 · CISA KEV 확인 안내 포함",
+    "title": "[KISA] 보호나라, '연말연시·설 연휴 사이버공격 대비 주의사항' 공지…인증키·API·랜섬웨어·스미싱 강조",
+    "summary": "KISA 보호나라&KrCERT/CC가 12월 24일 보안공지 **제2705호**로 '연말연시·설 연휴 기간 사이버공격 대비 주의사항'을 게시했다. 연휴 기간 보안 관리가 소홀해지기 쉬운 점을 노려 **계정·인증키 탈취, 랜섬웨어 등 침해사고 증가**가 우려된다며 기업 보안 강화 방안과 국민 보안수칙을 안내했다.\n\n**기업편** — ① 인증키는 안전하게 보관·주기적으로 교체하고 소스코드 하드코딩 금지, API 배포 전 인증·권한 검증, 협력업체 접속 권한 최소화·VPN 상시 개방 금지, 백업은 운영망과 분리 보관 ② 관리자·원격접속 계정 MFA·로그인 실패 횟수 제한, 기본 비밀번호 변경·퇴직자 계정 회수, 노출된 키 즉시 폐기·교체·사용 이력 확인, actuator·swagger 등 진단·개발용 경로 외부 차단 ③ 외부 노출 시스템 파악, 가상화·백업 관리 콘솔 외부 노출 차단, 접속 IP·단말 제한, 분리 저장소 백업·복구 검증 ④ 협력사 계정 최소화·계약 종료 시 즉시 회수, 유지보수 원격접속 필요 시에만 허용, 발신자·확장자 확인 ⑤ OS·SW 최신 보안패치 ⑥ 비정상 로그인·인증키 사용, 비정상 대량 조회, 비인가 원격 접속, 비정상 콘솔·백업 삭제·변조 등 침해 징후 모니터링과 연휴 비상 연락체계 점검, 의심 시 KISA 신고(02-405-4911~5, certgen@krcert.or.kr).\n\n**국민편** — ① '채팅방이 이전됩니다' 메시지와 가짜 Mini App 링크, 5자리 로그인 코드 입력을 유도하는 **텔레그램 계정 탈취 피싱** 주의, 로그인 코드는 어디에도 입력·전달 금지, 의심 세션 종료·비밀번호 변경·2단계 인증 설정 ② 이커머스 피해보상·환불, 택배 배송, 연말정산을 사칭한 **스미싱** 주의, 문자 내 링크 대신 공식 앱·홈페이지에서 확인 ③ 출처 불분명 메일·SNS 링크 클릭 자제, 탈취 시 즉시 비밀번호 변경·2차 인증.",
+    "pocDetail": "확인된 것: KISA 보호나라 보안공지 제2705호, 게시일 2026-12-24, 작성 위협대응단 상황관제팀, 기업 6개 분야·국민 3개 분야 권고 사항, 신고 연락처.\n확인되지 않은 것: 특정 취약점(CVE) 대상 아님, 국내 피해 사례 언급 없음.",
+    "action": "① 기업 보안 담당자는 연휴 전 인증키 노출 점검·교체, 관리자·원격 계정 MFA, 협력사 VPN·계정 회수, 백업 분리 보관을 점검하고 연휴 중 비상 연락체계를 확인한다. ② 임직원·가족에게 텔레그램 Mini App 피싱과 택배·환불·연말정산 스미싱 주의를 공지한다. ③ 침해 징후 발견 시 KISA(118 또는 종합상황실)로 즉시 신고한다.",
+    "links": [
+      {
+        "label": "KISA 보호나라 — 연말연시·설 연휴 기간 사이버공격 대비 주의사항 (제2705호, 2026-12-24)",
+        "url": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73345"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-coop-norway-megaflis-yotpo-supply-chain-breach-1-million-customers-nsm-threat-level",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[해외] 노르웨이 Coop, 협력사 Yotpo 침해로 고객 약 100만 명 정보 유출 가능 · Obs·Obs Bygg 이름·이메일·주문번호·구매일·제품 정보 · 비밀번호·카드·계좌 미영향 · Megaflis도 같은 Yotpo 경유 피해 · 노르웨이 NSM 국가 사이버 위협 수준 '보통→높음' 상향",
+    "pocStatus": "na",
+    "pocLabel": "Coop 공지 2026-12-23 · NRK 12-23 21:39·12-24 09:14 KST · Aftenposten/NTB 12-24 16:20 KST · Anadolu 18:01 KST · 노르웨이 데이터보호청(Datatilsynet) 신고 · 콘텐츠·리뷰 플랫폼 Yotpo 경유",
+    "title": "[해외] 노르웨이 Coop, Yotpo 침해로 고객 약 100만 명 정보 유출 가능…NSM 위협 수준 '높음' 상향",
+    "summary": "노르웨이 소매업체 **Coop**은 12월 23일(현지) 고객 약 **100만 명**에게 협력사 **Yotpo**의 데이터 침해로 이름·이메일 주소·주문번호·구매일·구매 제품 정보가 유출됐을 수 있다고 통지했다고 NRK가 12월 24일 보도했다(Aftenposten/NTB 16시 20분 KST, Anadolu 18시 01분 KST).\n\n**Coop·Megaflis** — Coop은 온라인 매장 **Obs·Obs Bygg**의 상품 리뷰 수집에 Yotpo를 이용해 왔고, 12월 21일 고객 정보가 영향을 받은 사실을 확인했다. 비밀번호·결제카드·은행 정보는 영향받지 않았다. Coop은 데이터 침해를 노르웨이 데이터보호청(Datatilsynet)에 신고하고 \"지난 구매·주문을 언급하는 이메일·문자 사기\"에 주의하라고 당부했다. 건설자재 업체 **Megaflis**도 같은 Yotpo를 통해 올 12월 10일 유출 가능성을 통지받았고 대규모 고객이 영향을 받았다고 밝혔다. 데이터보호청은 이번 사건이 **더 큰 공급망 공격의 일부**로 보인다고 했다. Yotpo는 최근 IKEA 고객 정보 유출 사건에도 연관됐다.\n\n**노르웨이 위협 수준 상향** — NRK는 이와 함께 노르웨이 국가안보청(NSM)이 국가 사이버보안 위협 수준을 '보통(moderat)'에서 **'높음(høgt)'으로 상향**했고, 국가통신청(Nkom)도 데이터 공격 증가에 대비 태세를 높였다고 전했다. 같은 주 **Lea Bank**는 약 2,000명 고객에게 신분증·계좌번호 유출을, 오슬로 **Deichman 공공도서관**은 예약 시스템 침해로 5만 명 이상 이용자에게 통지했다.",
+    "pocDetail": "확인된 것: Coop 고객 통지(약 100만 명), Yotpo 경유, 노출 가능 항목(이름·이메일·주문번호·구매일·제품 정보), 비밀번호·카드·은행정보 미영향, Datatilsynet 신고, Megaflis·Yotpo 12/10 통지, 데이터보호청의 공급망 공격 평가, NSM 위협 수준 상향, Nkom 대비 태세 강화, Lea Bank 약 2,000명·Deichman 5만 명 이상 통지.\n확인되지 않은 것: Yotpo 침해와 IKEA 건의 동일 사건 여부, 실제 유출 데이터의 악용 여부, 침입 경로.",
+    "action": "① Coop·Obs·Obs Bygg·Megaflis 고객은 이전 주문을 언급하는 이메일·문자의 링크를 열지 말고 공식 앱·사이트에서 확인한다. ② 공급망 침해가 잇따르는 만큼 리뷰·분석 등 외부 마케팅 도구에 전달되는 개인정보를 최소화하고, 위탁사 침해 시 고객 통지·신고 절차를 점검한다. ③ 노르웨이 기업·지사는 NSM·Nkom 경보 수준 상향을 반영해 연휴 기간 모니터링·비상 연락체계를 강화한다.",
+    "links": [
+      {
+        "label": "Coop — Informasjon til våre kunder (2026-12-23)",
+        "url": "https://www.coop.no/informasjon-til-vaare-kunder"
+      },
+      {
+        "label": "NRK — Coop og Megaflis ramma av datainnbrot (2026-12-24 09:14 KST)",
+        "url": "https://www.nrk.no/artikkel/coop-og-megaflis-ramma-av-datainnbrot-1536879"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-canberra-health-services-everlight-radiology-imaging-patients-breach",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외] 호주 캔버라·노스캔버라 병원 영상의학 환자 정보 접근…위탁 판독업체 Everlight Radiology 직원 계정 1개 12/7 무단 접근 · 2019~2025년 촬영 환자 일부 개인·임상정보 · 침해 차단·조사 중, 영향 인원 미공개",
+    "pocStatus": "na",
+    "pocLabel": "Canberra Health Services 2026-12-24 성명 · Canberra Times 12-24 16:28 KST(호주 동부시간 16:28, 17:19 갱신) · Everlight Radiology·Digital Canberra 공동 검토",
+    "title": "[해외] 호주 캔버라 병원 영상의학 환자 정보 유출…위탁업체 Everlight Radiology 계정 침해",
+    "summary": "호주 **Canberra Health Services(CHS)**는 캔버라 병원과 노스캔버라 병원에 영상 판독 서비스를 제공하는 위탁업체 **Everlight Radiology**에 대한 사이버 공격으로 환자 정보가 접근됐다고 12월 24일 밝혔다(Canberra Times 16시 28분 KST 게재, 17시 19분 갱신).\n\n**내용** — CHS는 \"2019년부터 2025년 사이 캔버라 병원·노스캔버라 병원에서 **의료영상 촬영을 받은 환자**의 일부 개인·임상 정보가 접근된 것이 확인됐다\"고 했다. 공격은 **12월 7일 Everlight 직원 계정 1개**에 대한 무단 접근에서 비롯됐으며, Everlight는 즉시 계정을 보호하고 침해를 차단했으며 지속적인 무단 접근 증거는 없다고 밝혔다. 외부 보안 전문업체가 조사 중이다.\n\n**대응** — CHS는 크리스마스 이브(12월 24일) 조사 결과를 보고받고 Everlight, Digital Canberra와 함께 정보 검토·프라이버시 위험 평가를 진행 중이다. 영향을 받은 것으로 확인되는 환자에게는 향후 몇 주에 걸쳐 직접 연락해 안내·지원을 제공한다. 영향 인원은 공개되지 않았다.",
+    "pocDetail": "확인된 것: CHS 성명, 캔버라·노스캔버라 병원 의료영상 환자 2019~2025년 개인·임상정보 접근, 12/7 Everlight 직원 계정 1개 무단 접근, 침해 차단·외부 조사, 12/24 CHS 보고, 영향 환자 개별 통지 예정.\n확인되지 않은 것: 영향 인원, 유출된 구체 항목, 공격 주체·경로.",
+    "action": "① 캔버라 병원에서 2019~2025년 영상 검사를 받은 환자는 CHS 공식 안내(02-5124-1800)와 개별 통지를 확인한다. ② 의료기관은 영상 판독·외주 판독업체의 계정 접근 권한과 이상 로그를 점검하고, 위탁사 침해 시 환자 통지 절차를 사전에 정한다. ③ 병원·의료검사를 사칭한 연락에 주의한다.",
+    "links": [
+      {
+        "label": "The Canberra Times — Confidential patient information accessed in hospital cyber security breach (2026-12-24)",
+        "url": "https://www.canberratimes.com.au/story/9414013/canberra-patients-to-be-contacted-after-medical-imaging-breach/"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-matchworks-25000-clients-contacted-centrelink-disability-data-abc-followup",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[후속·해외] 호주 MatchWorks, 정보 접근 피해 고객 25,000명에게 통지 완료…Centrelink 고객참조번호(CRN)·수당 종류, 장애 유형·의료정보 포함 고객별 상이 · 회사 '전원이 건강·센트링크 정보 노출된 것은 아냐'",
+    "pocStatus": "na",
+    "pocLabel": "ABC News 2026-12-24 17:27 KST(호주 동부시간 19:27, 20:08 갱신) · MatchWorks 고객 이메일 · 12-24 대시보드 Matchworks 항목 후속",
+    "title": "[후속] 호주 MatchWorks, 피해 고객 25,000명에 통지…Centrelink 번호·장애 유형 포함",
+    "summary": "호주 연방정부 고용서비스(Workforce Australia·Inclusive Employment) 위탁 수행업체 **MatchWorks**가 정보가 접근된 고객 **25,000명**에게 통지했다고 ABC News가 12월 24일 17시 27분 KST(호주 동부시간 19시 27분) 보도했다.\n\n**내용** — MatchWorks는 노출 유형이 고객마다 다르다고 밝혔다. ABC가 입수한 고객 이메일에는 **Centrelink 고객참조번호(CRN)와 수당 정보**, **장애 유형과 의료·건강 정보**, 이메일 주소·이름·전화번호·생년월일이 접근됐다고 적혀 있었다. 회사 대변인은 25,000명 전원이 건강·Centrelink 정보까지 노출된 것은 아니며, 일부는 **'플래그' 정보**에 그친다고 설명했다. 예를 들어 Centrelink 수당 종류만이고 금액은 아니거나, 장애가 있다는 사실만이고 유형은 아닌 경우다.\n\n**배경** — 앞서 12월 24일 13시 10분 KST 보도에서 MatchWorks는 데이터 침해를 신고하고 다크웹 랜섬웨어 게시글이 7,085개 파일을 확보했다고 주장했다고 전해졌다. 이번 ABC 보도로 실제 통지 대상 규모(25,000명)와 항목이 확인됐다.",
+    "pocDetail": "확인된 것: ABC News 12/24 17:27 KST, MatchWorks가 25,000명 고객에게 통지, 고객 이메일에 CRN·수당 정보·장애 유형·의료/건강정보·이메일·이름·전화·생년월일 기재, 회사 대변인 '고객별 상이·일부는 플래그 정보' 설명.\n확인되지 않은 것: 유출된 파일 전체 규모, 모든 피해자의 정확한 항목·수, 공격 주체·유출 경로는 12-24 기수록 항목 참조.",
+    "action": "① MatchWorks 고객이면 Centrelink·복지기관을 사칭한 전화·문자에 응하지 말고 공식 채널로 확인한다. ② 고용·복지 서비스 업체는 Centrelink CRN·장애·의료 정보 등 민감정보의 보관 범위를 최소화하고 접근 통제를 강화한다. ③ 호주 거주자는 ASD·Scamwatch를 통해 사기 신고 경로를 확인한다.",
+    "links": [
+      {
+        "label": "ABC News — Employment services provider MatchWorks targeted in cyber attack (2026-12-24 17:27 KST)",
+        "url": "https://www.abc.net.au/news/2026-12-24/matchworks-data-cyber-attack-centrelink-medical-information/107535870"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-korea-securities-firms-website-shutdown-overnight-overseas-ip-block-hyundai-motor-securities-pc-suspended",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "[국내·후속] 증권가 '웹 셧다운' 확산…현대차증권 PC 홈페이지 12/20부터 중단 지속 · 삼성증권 야간(18시~07:30)·휴일 홈페이지 중단 · 미래에셋증권 해외 IP 평일 07:30~18시만 허용·주말 전면 차단 · 금융위 '중대 취약점 시 즉시 서비스 중단' 주문 영향",
+    "pocStatus": "na",
+    "pocLabel": "파이낸셜뉴스 2026-12-24 18:12 KST(15:51 1보) · 금융투자업계 · 금융보안원 9월 세미나·금감원 10월 안내·금융위 580곳 전수점검",
+    "title": "[국내·후속] 증권가 '웹 셧다운' 확산…현대차증권 PC 홈페이지 중단 지속, 미래에셋 주말 해외 접속 전면 차단",
+    "summary": "증권사들이 연말 들어 홈페이지 운영시간을 줄이고 해외 IP 접속을 차단하는 **'웹 셧다운'**에 나서고 있다고 파이낸셜뉴스가 12월 24일 18시 12분 보도했다(15시 51분 1보). 개인정보 유출 사고가 잇따르고 AI 활용 공격에 대한 경계가 커진 데다, 금융당국이 중대한 보안 취약점이 발견되면 서비스를 즉시 중단하도록 주문한 영향이다.\n\n**증권사별 조치** — **미래에셋증권**은 홈페이지 해외 접속을 평일 오전 7시 30분~오후 6시까지만 허용하고 주말·휴일에는 해외 IP 접속을 전면 차단한다. **현대차증권**은 12월 18일 모바일 홈페이지 비로그인 서비스 침해 사고(고객 1만 9,225명 정보 유출) 이후 **12월 20일 오후부터 PC 홈페이지 운영을 중단**한 상태다. **삼성증권**도 12월 21일부터 휴일과 매일 오후 6시~다음 날 오전 7시 30분까지 홈페이지 운영을 중단하고 일부 업무 메뉴를 제한했다.\n\n**배경** — 최근 공격이 외부에 노출된 웹 서비스의 비로그인 조회·연계 서버·모바일 웹을 집중 겨냥하고 있어 MTS·HTS보다 홈페이지 중심으로 접속을 제한한다는 설명이다. 금융보안원은 9월 세미나에서 AI 에이전트로 금융권 웹 자산을 탐색하고 웹셸 설치를 시도한 사례를 공개했고, 금감원은 10월 AI 에이전트 의심 공격에 주의를 당부했다. 금융위원회는 지난달 금융회사 약 580곳 전수점검을 지시하며 중대 취약점 확인 시 즉시 서비스 중단·외부 접근 차단을 주문했다. 업계 관계자는 \"해외 IP 차단은 예방 조치일 뿐 VPN이나 국내 IP 우회에는 취약하다\"며 지속적인 신원·접근권한 검증과 비정상 행태 탐지로 전환해야 한다고 말했다.",
+    "pocDetail": "확인된 것: 파이낸셜뉴스 12/24 18:12 KST, 미래에셋증권 해외 접속 평일 07:30~18:00·주말 전면 차단, 현대차증권 PC 홈페이지 12/20 오후부터 중단 지속, 삼성증권 12/21부터 야간·휴일 홈페이지 중단·일부 메뉴 제한, 금융보안원 9월 세미나·금감원 10월 안내·금융위 580곳 전수점검.\n확인되지 않은 것: 현대차증권 PC 홈페이지 재개 시점, 각 사 조치의 공식 발표 문구.",
+    "action": "① 증권사 홈페이지 이용자는 야간·휴일·해외 접속 제한 안내를 확인하고, 급한 업무는 MTS·HTS 또는 고객센터를 이용한다. ② 해외에서 국내 증권사 홈페이지를 써야 하면 평일 07:30~18:00(KST) 내 이용 가능 여부를 미리 확인한다. ③ 증권사·금융기관을 사칭한 '유출 조회' 링크·전화에 주의하고 공식 앱 공지에서 확인한다.",
+    "links": [
+      {
+        "label": "파이낸셜뉴스 — 밤 6시 이후 웹 셧다운…AI 해킹 후폭풍 덮친 증권가 (2026-12-24 18:12 KST)",
+        "url": "https://www.fnnews.com/news/202612241813039298"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-mixpanel-breach-taling-airpremia-liky-101-60-members-exposed-kpi",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "[국내·보완] 美 이용분석 업체 Mixpanel 해킹 여파…탈잉 고객 101명 이름·이메일·휴대전화·생년월일·성별·회사명 유출, 라이키 60명 회원식별번호·닉네임·성별·국가·성인 여부, 에어프레미아 고객번호·등급·이름·생년월일·이메일·전화·국적 유출 가능 · 탈잉 이름·전화 등 6개 항목 전송 중단",
+    "pocStatus": "na",
+    "pocLabel": "KPI뉴스 2026-12-24 17:14 KST · 각 사 유출 공지(탈잉·에어프레미아·라이키) · Mixpanel 공식 문서 · 탈잉 12/9 유출 통보",
+    "title": "[국내·보완] Mixpanel 해킹 여파…탈잉 101명·라이키 60명·에어프레미아 고객정보 유출",
+    "summary": "온라인 교육 플랫폼 **탈잉**, 항공사 **에어프레미아**, 콘텐츠 플랫폼 **라이키**가 서비스 이용 분석을 맡긴 미국 업체 **Mixpanel**이 해킹당하면서 고객 개인정보가 유출됐다. KPI뉴스가 12월 24일 17시 14분 세 회사의 유출 공지를 비교해 보도했다.\n\n**업체별 유출 범위** — **탈잉**은 고객 **101명**의 정보가 유출됐다. 고객에 따라 이름, 이메일, 휴대전화번호, 생년월일, 성별, 회사명 등이 포함됐고 비밀번호·결제 정보·주소는 유출되지 않았다. 탈잉은 유출 통보를 받은 **12월 9일** 이름과 휴대전화번호 등 **6개 항목의 전송을 중단**하고 관련 코드를 삭제했다. **에어프레미아**는 고객번호, 회원 등급, 이름, 생년월일, 이메일, 전화번호, 국적 등이 유출됐을 수 있다고 안내했으며 정확한 항목과 인원은 확인 중이다. **라이키**는 이용자 **60명**의 회원 식별번호, 닉네임, 성별, 국가, 성인 여부 등이 유출됐고 이름·이메일·전화번호·결제 정보는 유출되지 않았다.\n\n**분석 도구에 과도한 정보** — KPI뉴스는 같은 업체에 맡겼는데도 유출 정보가 달라진 것은 각 사가 분석업체에 어떤 정보를 보냈는지에 따른 것이라고 짚었다. Mixpanel은 공식 문서에서 이메일·전화번호 없이 이용자 식별번호만으로 분석할 수 있다며 정당한 목적에 필요할 때만 수집하라고 권고한다. 탈잉은 이름·전화번호 등을 이용 통계·분석·서비스 개선에 썼다고 밝혔다.",
+    "pocDetail": "확인된 것: KPI뉴스 12/24 17:14 KST, Mixpanel 해킹, 탈잉 101명·라이키 60명 유출·에어프레미아 유출 가능, 각 사 유출 항목, 탈잉 12/9 6개 항목 전송 중단·코드 삭제, Mixpanel 권고 문서.\n확인되지 않은 것: 에어프레미아 정확한 유출 인원·항목, Mixpanel 침해 경로·공격 주체, 과거 이용 기록에 남은 정보 삭제 완료 여부.",
+    "action": "① 탈잉·에어프레미아·라이키 이용자는 다른 사이트와 같은 비밀번호를 쓰지 않는지 확인하고, 이름·항공편·결제를 언급하는 사칭 메일·문자에 주의한다. ② 기업은 이용분석(애널리틱스) 도구에 이름·전화번호·생년월일 등 직접 식별자를 보내지 말고 익명 식별자로 최소 수집한다. ③ 위탁 분석업체 침해 시 전송 중단·삭제 요청과 이용자 통지 절차를 점검한다.",
+    "links": [
+      {
+        "label": "KPI뉴스 — 같은 업체에 맡겼는데 유출 정보는 제각각…이름·전화번호까지 필요했나 (2026-12-24 17:14 KST)",
+        "url": "https://www.kpinews.kr/newsView/1065594178679405"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-samwhan-corporation-kc-ransomware-dec16-personal-data-breach-notices",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "[국내·보완] SM그룹 삼환기업·반도체 장비업체 KC, 12/16 랜섬웨어…삼환기업 전·현직 임직원·수분양자·협력사 성명·연락처·주소·이메일·주민번호 유출 의심(성명·주소 외 암호화) · KC 이름·생년월일·사번·로그인 ID·비밀번호 5개 항목 유출 확인·12/23 17시 인지 · 두 곳 모두 KISA 신고",
+    "pocStatus": "na",
+    "pocLabel": "삼환기업 홈페이지 공지(12/23) · KC 홈페이지 공지(12/24) · NBNTV 2026-12-24 14:11·14:12 KST · 개인정보보호위원회·KISA 신고 · BreachHistory 12-24 17:58 KST",
+    "title": "[국내·보완] 삼환기업·KC, 12/16 랜섬웨어로 개인정보 유출 가능성…공지·KISA 신고",
+    "summary": "12월 16일 랜섬웨어 공격을 받은 국내 기업 두 곳이 12월 23~24일 개인정보 유출 관련 공지를 냈다(NBNTV 12월 24일 14시 11~12분 KST).\n\n**삼환기업(㈜)** — SM그룹 건설 부문 계열사로, 12월 16일 외부로부터의 랜섬웨어 공격으로 사내 서버에 침해사고가 발생한 사실을 인지했다고 밝혔다. 서버 복구·정밀 점검 과정에서 일부 개인정보가 **훼손·유출됐을 가능성**을 확인했다. 대상은 전·현직 임직원, 고객(수분양자 등), 협력사 담당자 일부이며 유출 의심 항목은 성명, 연락처, 주소, 이메일, 주민등록번호 등 업무·계약·인사 관련 정보다. **성명·주소를 제외한 나머지는 시스템 내 암호화**돼 있었다. 피해 규모·공격 주체·몸값 요구 여부는 밝히지 않았다. 삼환기업은 침입 경로 차단·서버 복구를 완료하고 개인정보보호위원회·KISA에 신고했으며 전산파트(02-740-2242)로 문의를 받는다.\n\n**KC** — 반도체·디스플레이 제조용 가스·화학물질 공급 장비 업체 **KC**는 12월 16일 오후 1시께 랜섬웨어로 업무 시스템이 침해됐고, **12월 23일 오후 5시** 유출을 확인했다고 24일 공지했다. 유출 정보는 **이름, 생년월일, 사번, 로그인 ID, 비밀번호** 5개 항목이며 정확한 규모는 밝히지 않았다. 회사는 개별 통지에 나섰고, 연락이 닿지 않는 전·현직 직원·가족 등은 홈페이지 공지로 대신한다. 피해 시스템을 격리하고 외부 접속을 차단했으며, 재개 시 모든 계정에 새 비밀번호 설정을 요구할 계획이다. KISA에 신고해 조사 중이다.",
+    "pocDetail": "확인된 것: 삼환기업 공지(12/23·12/16 사고·서버 복구·개보위/KISA 신고·유출 의심 항목·암호화 범위), KC 공지(12/24·12/16 13시 침해·12/23 17시 유출 확인·5개 항목·시스템 격리·외부 접속 차단·KISA 신고·전 계정 비밀번호 재설정 예정), NBNTV 12/24 14:11~14:12 KST 보도.\n확인되지 않은 것: 두 사의 피해 인원, 공격 주체·침입 경로·몸값 지급 여부, KC 비밀번호 저장 방식(해시·평문 여부), 실제 유출 데이터의 게재·판매 여부.",
+    "action": "① 삼환기업·KC 전·현직 임직원과 거래처는 같은 비밀번호를 쓰는 다른 사이트의 비밀번호를 즉시 변경하고, 회사·공공기관을 사칭한 문자·전화·링크에 주의한다. ② KC 공지 대상자는 외부 접속 재개 전까지 해당 사이트에 로그인하지 말고 새 비밀번호 설정 안내를 확인한다. ③ 기업은 랜섬웨어 대비 백업 분리 보관·복구 훈련과 침해 시 개인정보위·KISA 신고·통지 절차를 점검한다.",
+    "links": [
+      {
+        "label": "삼환기업 — 개인정보 유출 피해 안내 (홈페이지 공지, 2026-12-23)",
+        "url": "https://www.samwhan.co.kr/sm/main/main"
+      },
+      {
+        "label": "NBNTV — Samwhan warns of possible data leak (2026-12-24 14:12 KST)",
+        "url": "https://www.nbntv.co.kr/en/news/articleView.html?idxno=4029684"
+      },
+      {
+        "label": "NBNTV — KC reports data leak after ransomware attack (2026-12-24 14:11 KST)",
+        "url": "https://www.nbntv.co.kr/en/news/articleView.html?idxno=4029681"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-his-international-tours-france-hotel-booking-system-vendor-breach-560000-records",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외] H.I.S. 프랑스 법인 호텔 예약관리 시스템 위탁사 서버 침해…최대 약 56만 건 개인정보 유출 가능 · 알파벳 성명·성별·연령·예약 특기사항 · 이메일·주소·전화·카드·여권 미저장 · 일부 데이터 암호화, 12/12 탐지·12/14 전 서버 차단, 12/23 공표",
+    "pocStatus": "na",
+    "pocLabel": "H.I.S. 공식 발표 2026-12-23 · frenchbreaches 12-24 14:59 KST · Cyber Incident Japan 12-24 10:00 KST · H.I.S. 10월 태국 법인 건과 별개",
+    "title": "[해외] H.I.S. 프랑스 법인, 호텔 예약관리 위탁사 침해…최대 약 56만 건 유출 가능",
+    "summary": "일본 여행사 **H.I.S.**는 12월 23일 프랑스 현지법인 **H.I.S. International Tours France**가 이용하는 **호텔 예약관리 시스템**에 대한 부정 접근을 공표했다(frenchbreaches 12월 24일 14시 59분 KST, Cyber Incident Japan 같은 날 정리).\n\n**경위** — 시스템 개발·운영을 맡은 외부 위탁사가 **12월 12일** 서버 침해를 탐지해 프랑스 법인에 보고했고, **12월 14일까지** 대상 서버 전부를 외부 접근에서 차단했다. 일부 서버 데이터가 **암호화**됐으나 랜섬웨어로 명시하진 않았다. 위탁사 이름은 공개되지 않았다.\n\n**유출 가능 정보** — 최대 약 **56만 건**이며 알파벳 표기 성명, 성별, 등록된 경우 연령, 호텔 예약 시 제공한 **특기사항**이다. 대상 시스템에는 이메일·주소·전화번호·신용카드·여권 정보가 저장되지 않았고, 개인정보가 외부로 전송됐다는 사실은 확인되지 않았다. 기존 예약 여행은 영향받지 않으며 이용자의 조치도 필요 없다고 안내했다. 다만 H.I.S.나 호텔을 사칭한 예약 확인·결제·환급 사기에 주의하라고 당부했다. 프랑스인 피해자 수는 공개되지 않았다.",
+    "pocDetail": "확인된 것: H.I.S. 12/23 공표, 프랑스 법인 호텔 예약관리 시스템 위탁사 침해, 12/12 통보·12/14 전 서버 차단, 일부 데이터 암호화, 최대 약 56만 건(성명·성별·연령·예약 특기사항), 이메일·주소·전화·카드·여권 미저장, 외부 유출 미확인, 기존 여행 영향 없음, 관계 당국 보고.\n확인되지 않은 것: 위탁사명, 침입 경로, 실제 유출 여부, 피해자 수·국적별 범위, 랜섬웨어 여부.",
+    "action": "① H.I.S. 프랑스 예약 고객은 H.I.S. 또는 호텔을 사칭한 예약 재확인·추가 결제·환급 요청을 공식 예약 서류·사이트에서 확인한다. ② 여행사·호텔 예약 대행사는 위탁 예약관리 시스템의 접근 통제·암호화·로그를 점검하고 사고 시 즉시 차단·통지 절차를 확인한다. ③ 예약 특기사항에 민감정보를 적지 않는다.",
+    "links": [
+      {
+        "label": "frenchbreaches — H.I.S. France hacked: 560,000 records at risk (2026-12-24 14:59 KST)",
+        "url": "https://frenchbreaches.com/en/alertes/h-i-s-international-tours-france-my13l1ay0xjz6q0n"
+      },
+      {
+        "label": "H.I.S. 뉴스릴리스 — 欧州におけるホテル予約管理システムへの不正アクセスに関するお知らせ (2026-12-23)",
+        "url": "https://www.his.co.jp/news/news/other/"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-basware-e-invoicing-breach-engie-belgium-ramirent-invoice-payment-disruption",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외] 핀란드 전자송장 Basware, 고객 데이터 무단 접근…12/18 침해, 12/21 고객 통지 · Ramirent '송장 결제 지연'·Engie 벨기에 Peppol 교환 중단 후 12/24 재개 · 공급사 정보·송장 데이터·사용자 계정 영향 가능, 규모 미공개 · 6,500여 고객",
+    "pocStatus": "na",
+    "pocLabel": "CIO Monitor 2026-12-24 16:47 KST · CyberSIXT 12-24 15:50 KST · Yle 12-23 · Ramirent 12-22 확인 · Helsingin Sanomat",
+    "title": "[해외] 핀란드 전자세금계산서 Basware 침해…Ramirent·Engie 벨기에 송장 결제 지연",
+    "summary": "핀란드 전자송장·매입채무 자동화 업체 **Basware**(1985년 설립, 고객 6,500여 곳)가 고객 데이터에 대한 **무단 접근**을 확인하고 12월 21일 밤까지 영향 고객에게 통지했다고 CIO Monitor가 12월 24일 16시 47분 KST 보도했다(CyberSIXT 15시 50분 KST).\n\n**경위·영향** — 침해는 **12월 18일** 시작돼 21일 발견됐다. 영향을 받은 시스템이 사용 불가 상태가 되면서 핀란드·벨기에·프랑스의 공공기관·기업 송장 처리와 결제가 지연됐다. **Engie 벨기에**는 송장 파트너 침해 통보를 받고 예방 차원에서 Basware와의 교환을 중단했다가 **12월 24일** Peppol 전자송장 연결을 재개했다. 장비임대업체 **Ramirent**(프랑스 Loxam 소유)은 12월 22일 사고를 확인하고 일부 송장의 결제·수금 지연 가능성을 경고했다. 프랑스의 **Groupe Atlantic**은 21일부터 송장 수신이 중단됐다고 공급사에 알렸다. 핀란드 **Provincia**(지자체·의료기관 재무 대행)와 **Oma Häme**, **Lahti**시도 구매·송장 시스템이 멈췄고, HSY는 인보이스 시스템은 복구됐지만 시스템 간 데이터 전송이 불안정하다고 밝혔다.\n\n**유출 가능 정보** — Ramirent는 공급사 관련 정보, 송장 데이터, 사용자 계정 정보가 영향을 받았을 수 있다고 했으나 정확한 범위와 규모는 확인되지 않았다. Basware는 침입 경로·공격자·데이터 복사 여부를 밝히지 않았다. Engie와 Ramirent는 **12월 18일 이후 수신한 송장·결제 요청**을 의심하라며, 계좌 변경 요청은 기존 담당자에게 전화로 확인하라고 당부했다.",
+    "pocDetail": "확인된 것: Basware 고객 데이터 무단 접근, 12/18 침해·12/21 통지, 고객 6,500여 곳, Ramirent 영향 항목(공급사 정보·송장·계정), Engie 벨기에 교환 중단·12/24 재개, Groupe Atlantic·Provincia·Oma Häme·Lahti·HSY 영향, 프랑스 세무당국 인증 전자송장 플랫폼 목록 등재.\n확인되지 않은 것: 침해 규모·유출 데이터 수, 침입 경로·공격 주체, 복사 여부, Basware 공식 홈페이지 성명 문구.",
+    "action": "① Basware·Peppol 경유 송장을 받는 기업은 12월 18일 이후 계좌 변경·결제 재요청을 원래 거래 담당자에게 전화로 확인한다. ② 자금·회계 담당자는 공급사 사칭 피싱에 대비해 송장 진위 확인 절차를 강화한다. ③ 전자송장·매입 자동화 위탁업체의 접근 권한·로그 모니터링과 사고 대응 계획을 점검한다.",
+    "links": [
+      {
+        "label": "CIO Monitor — Invoice giant Basware breached, disrupting payments at Michelin, VINCI suppliers (2026-12-24 16:47 KST)",
+        "url": "https://ciomonitor.com/articles/invoice-giant-basware-breached-disrupting-payments-at-michelin-vinci-suppliers"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-renault-retail-group-third-party-call-provider-breach-registration-contact-data",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외] 르노 프랑스 유통 자회사 RRG, 고객응대 위탁사 침해…이름·전화·이메일·차량 등록번호·서비스센터 문의 이력 유출 가능 · 12/14 침입, 12/15 위탁사 통보, 12/17 CNIL 신고 · 피해 인원 미공개",
+    "pocStatus": "na",
+    "pocLabel": "Escudo Digital 2026-12-24 15:20 KST · FrenchBreaches 12-23 · CNIL 신고 12-17 · 위탁사명 미공개",
+    "title": "[해외] 르노 유통 자회사 RRG, 위탁 고객센터 침해…차량번호·연락처 유출 가능",
+    "summary": "르노의 프랑스 딜러망(르노·다치아·알핀)을 운영하는 자회사 **Renault Retail Group(RRG)**이 고객 상담 전화·문의를 처리하는 **제3자 위탁 업체**에 대한 사이버 공격으로 고객 개인정보가 노출됐다고 확인했다고 Escudo Digital이 12월 24일 15시 20분 KST 보도했다.\n\n**경위** — 위탁사에 대한 침입은 **12월 14일** 발생했고 위탁사가 다음 날 RRG에 보고했다. 위탁사 이름은 공개되지 않았다. RRG는 **12월 17일** 프랑스 개인정보 감독기관 **CNIL**에 신고했고, 위탁사는 추가 무단 접근을 막기 위한 조치를 취했다. 르노 핵심 IT 시스템이 직접 침해됐다는 증거는 아직 없다.\n\n**노출 가능 정보** — 고객 **이름, 전화번호, 이메일 주소, 차량 등록번호**, 서비스센터에 이전에 문의한 내역이다. RRG는 피해 인원과 공격 주체를 공개하지 않았다. 회사는 차량번호·이름·전화번호·최근 정비 문의 이력이 함께 노출돼 사칭 공격에 악용될 수 있다며, 르노·다치아·알핀·Mobilize·RRG를 사칭한 결제 요구·가짜 정비 예약·차량 등록 절차 요구 전화·문자·메일에 주의하라고 당부했다. 이상한 요청은 거래 딜러에 직접 확인하거나 DPO(dpo.rrg@renault.com)에 신고하라고 안내했다. 15개월 전에도 위탁 데이터 처리업체 침해로 르노 UK·다치아 고객의 이름·전화번호·차량 등록번호가 유출된 바 있다.",
+    "pocDetail": "확인된 것: Escudo Digital 12/24 15:20 KST, RRG 위탁 고객응대 업체 침입 12/14·12/15 보고·12/17 CNIL 신고, 노출 가능 항목(이름·전화·이메일·차량 등록번호·상담 이력), 핵심 IT 미침해, 피해 인원·공격자 미공개, 2025년 10월 위탁사 침해 전력.\n확인되지 않은 것: 위탁사명, 피해 인원, 침입 경로, 유출 데이터 악용 여부.",
+    "action": "① 르노·다치아·알핀 차량 소유자는 차량번호·정비 이력을 언급하는 결제·예약 요청을 공식 딜러·채널에서 확인한다. ② 자동차 딜러·제조사는 고객 상담 위탁사의 접근 권한·로그를 점검하고 상담 이력 등 고객 정보의 보관 범위를 최소화한다. ③ 의심 연락은 RRG DPO나 CNIL 신고 절차로 이어 간다.",
+    "links": [
+      {
+        "label": "Escudo Digital — Renault data breach exposes customers' contact details and vehicle registration numbers (2026-12-24 15:20 KST)",
+        "url": "https://www.escudodigital.com/en/cybersecurity/renault-data-breach-exposes-customers-contact-details-vehicle-registration-numbers.html"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-endesa-digital-signing-provider-attack-name-phone-email-dni",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외] 스페인 전력 Endesa, 이메일·SMS 디지털 계약 서명 위탁사 공격…고객 이름·성·전화·이메일·주민등록번호(DNI) 유출 · 12/9 인지, 계좌 정보 미영향 · AEPD 신고, 피해 인원 미공개",
+    "pocStatus": "na",
+    "pocLabel": "Endesa 고객 안내(2026-12-22) · eldiario.es 12-24 15:12 KST · Xataka 12-24 15:47 KST · AEPD 신고",
+    "title": "[해외] 스페인 Endesa, 디지털 계약 서명 위탁사 피해…고객 이름·전화·DNI 유출",
+    "summary": "스페인 전력회사 **Endesa Energía**는 이메일·SMS 기반 **디지털 계약 서명 서비스**를 운영하는 기술 위탁사가 외부 공격을 받아 고객 개인정보가 유출됐다고 고객에게 안내했다고 eldiario.es가 12월 24일 15시 12분 KST 보도했다(Xataka 같은 날 15시 47분 KST).\n\n**경위·내용** — Endesa는 **12월 9일** 위탁사 시스템에 대한 외부 공격으로 사고를 인지했다. 부정 접근·추출된 정보는 **이름, 성씨, 전화번호, 이메일 주소, 주민등록번호(DNI)**이며 은행 계좌 정보는 유출되지 않았다. Endesa는 영향받은 디지털 서명 서비스를 비활성화하고 새 보안 인프라에 서비스를 재구축했으며, 스페인 개인정보보호청(AEPD)에 신고했다. 현재까지 정보의 부정 사용 증거는 없고 피해 가능성은 낮다고 평가했다. 피해 인원과 위탁사 이름은 공개되지 않았다.\n\n**주의** — Endesa는 비밀번호·인증코드·민감정보를 요구하는 의심 전화·이메일·문자에 주의하고, 사기 의심 시 경찰에 신고하라고 안내했다.",
+    "pocDetail": "확인된 것: Endesa 고객 안내(12/22), 12/9 인지, 이메일·SMS 디지털 계약 서명 서비스 위탁사 공격, 유출 항목(이름·성·전화·이메일·DNI), 계좌 정보 미영향, 서비스 비활성화·재구축, AEPD 신고, 부정 사용 증거 없음.\n확인되지 않은 것: 피해 고객 수, 위탁사명, 공격 주체·경로, 유출 규모.",
+    "action": "① Endesa 고객은 Endesa를 사칭해 개인정보·결제·계약 서명을 요구하는 전화·문자에 주의하고 공식 앱·고객센터에서 확인한다. ② 에너지·통신사는 계약 서명·동의 등 위탁 서비스의 접근 권한과 개인정보 전달 범위를 최소화한다. ③ DNI·연락처가 유출된 만큼 피싱·보이스피싱에 각별히 주의한다.",
+    "links": [
+      {
+        "label": "Endesa — Comunicado seguridad (고객 안내, 2026-12-22)",
+        "url": "https://www.endesa.com/en/incidence"
+      },
+      {
+        "label": "eldiario.es — Endesa denuncia el ciberataque a uno de sus proveedores y el robo de datos y números de teléfono de sus clientes (2026-12-24 15:12 KST)",
+        "url": "https://www.eldiario.es/tecnologia/endesa-denuncia-ciberataque-proveedores-robo-datos-numeros-telefono-clientes_1_13757707.html"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-skema-alumni-eudonet-netanswer-platform-breach",
+    "category": "global",
+    "severity": "low",
+    "severityLabel": "[해외] 프랑스 SKEMA 경영대, 동문 플랫폼 위탁사 Eudonet(NetAnswer) 침해…동문 6.6만 명 중 일부 이름·연락처·직무·경력 정보 노출 가능 · NetAnswer 150여 개 동문 네트워크 운영 · Eudonet 공식 발표 없음·영향 범위 미확인",
+    "pocStatus": "na",
+    "pocLabel": "frenchbreaches 2026-12-24 11:52 KST · SKEMA Alumni 통지(귀속) · Eudonet 공개 성명 미확인 · NetAnswer 150여 개 동문 네트워크",
+    "title": "[해외] 프랑스 SKEMA 경영대, 동문 플랫폼 Eudonet 침해로 동문 정보 노출 우려",
+    "summary": "프랑스 경영대학원 **SKEMA Business School**이 동문 커뮤니티 플랫폼을 운영하는 IT 위탁사 **Eudonet**(**NetAnswer** 플랫폼)이 사이버 공격을 받아 동문들에게 주의를 당부했다고 frenchbreaches가 12월 24일 11시 52분 KST 보도했다.\n\n**내용** — SKEMA는 145개국 6만 6,000명 동문 네트워크를 두고 있으며, NetAnswer는 전 세계 150여 개 동문 네트워크가 사용한다. SKEMA Alumni 명의 통지에서 학교는 즉시 위탁사에 연락해 동문 개인정보에 미칠 영향을 평가 중이라고 밝혔다. 영향을 받은 실제 동문 수는 아직 알려지지 않았다.\n\n**노출 가능 정보** — 통지에 정확한 항목은 아직 명시되지 않았으나, 플랫폼 특성상 동문 신원, 개인·직장 연락처, 학력, 경력, 고용주·직책 등이 잠재적으로 포함될 수 있다. 침입 시점·범위·피해 고객 수·데이터 유출 여부는 미확인이며, 12월 24일 기준 Eudonet의 공개 성명은 확인되지 않았다. frenchbreaches는 통지의 진위도 독립 확인되지 않았다고 덧붙였다.",
+    "pocDetail": "확인된 것: frenchbreaches 12/24 11:52 KST, SKEMA Alumni 명의 통지, Eudonet·NetAnswer 위탁 플랫폼 공격, SKEMA 동문 6.6만 명·NetAnswer 150여 동문 네트워크, 영향 평가 진행 중.\n확인되지 않은 것: 침입 시점·범위·유출 항목·피해 인원, Eudonet 공개 발표, 통지의 독립 확인.",
+    "action": "① SKEMA 동문은 학교·동문회·Eudonet을 사칭한 개인정보·링크 요청에 주의하고 공식 채널에서 확인한다. ② 대학·동문회는 위탁 동문관리(CRM) 플랫폼의 접근 권한·계약상 보안 의무를 점검한다. ③ 유출 확인 시 통지 내용과 비밀번호 재사용 여부를 점검한다.",
+    "links": [
+      {
+        "label": "frenchbreaches — Cyberattack at Eudonet: SKEMA alerts its graduates, their data potentially exposed (2026-12-24 11:52 KST)",
+        "url": "https://frenchbreaches.com/en/alertes/skema-alumni-cyberattack-eudonet-netanswer-data-leak-my0yw6y7f8h15t6z3sj"
+      }
+    ],
+    "date": "2026-12-24"
+  },
+  {
+    "id": "2026-12-24-nvd-critical-lookyloo-playwrightcapture-159278-lacuscore-159263",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[NVD] 12/24 오후 등재 크리티컬 2건(9.2)…Lookyloo PlaywrightCapture 팝업 경로 범위 우회 로컬 파일 접근(CVE-2026-159278) · ail-project LacusCore 프록시 경유 SSRF 내부 접근(CVE-2026-159263) · 공개 PoC·악용 정황 없음",
+    "pocStatus": "none",
+    "pocLabel": "NVD 2026-12-24 17:19 KST(CVE-2026-159263, 08:19 UTC)·18:18 KST(CVE-2026-159278, 09:18 UTC) 게시 · CVSS 3.1 9.2 · KEV 미등재 · 공개 PoC 미확인",
+    "title": "[NVD] Lookyloo·LacusCore 크리티컬 2건(CVE-2026-159278·159263, 9.2)…로컬 파일 접근·SSRF",
+    "summary": "NVD에 12월 24일 오후(한국시간) **CVSS 9.2 크리티컬 2건**이 등재됐다. 두 제품 모두 악성 URL 분석·캡처를 위한 오픈소스 도구(Lookyloo·LacusCore) 계열이다.\n\n**CVE-2026-159278** — Lookyloo **PlaywrightCapture < 1.43.12**의 팝업 창 라우트 범위 지정 우회로 **로컬 파일 접근**이 가능한 결함이다(CVSS 9.2). 12월 24일 18시 18분 KST(09:18 UTC) NVD 게시.\n\n**CVE-2026-159263** — ail-project **LacusCore < 1.28.10**(및 Lacus)에서 사용자가 제공한 프록시를 통해 **사설 IP 캡처 제한을 우회하는 SSRF** 결함이다(CVSS 9.2). 12월 24일 17시 19분 KST(08:19 UTC) NVD 게시. 같은 날 12시대 KNVD에도 등재됐다.\n\n두 결함 모두 CISA KEV 미등재이고 공개 PoC·실제 악용 정황은 확인되지 않았다. 해당 오픈소스 도구를 인터넷에 노출해 운영하는 조직은 최신 버전으로 업데이트하고 접근을 제한해야 한다.",
+    "pocDetail": "확인된 것: NVD 게시 시각(CVE-2026-159278 2026-12-24 09:18 UTC, CVE-2026-159263 08:19 UTC), CVSS 3.1 9.2, 영향 제품·버전(Lookyloo PlaywrightCapture < 1.43.12, LacusCore < 1.28.10), 결함 유형(팝업 라우트 범위 우회 로컬 파일 접근, 프록시 경유 SSRF).\n확인되지 않은 것: 공개 PoC, 실제 악용·KEV 등재 여부.",
+    "action": "① Lookyloo·LacusCore를 운영 중이면 PlaywrightCapture 1.43.12 이상, LacusCore 1.28.10 이상으로 업데이트한다. ② 인터넷에 직접 노출된 분석 도구는 접근 제어·네트워크 격리 뒤 운영하고, 외부 프록시 입력을 신뢰하지 않는다. ③ 위협 인텔리전스 목적 URL 분석 서비스는 내부망과 분리한다.",
+    "links": [
+      {
+        "label": "NVD — CVE-2026-159278 (Lookyloo PlaywrightCapture, CVSS 9.2)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159278"
+      },
+      {
+        "label": "NVD — CVE-2026-159263 (LacusCore, CVSS 9.2)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159263"
+      }
+    ],
+    "date": "2026-12-24"
   }
 ]
