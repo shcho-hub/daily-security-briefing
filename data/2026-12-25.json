@@ -986,5 +986,280 @@
    }
   ],
   "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-korea-customs-traveler-declaration-website-ai-hack-860000-exposed",
+  "category": "incident",
+  "severity": "critical",
+  "severityLabel": "[국내·긴급] 관세청 여행자 휴대품 세관신고 웹 'AI 해킹'…약 86만 명 정보 유출 추정 · 12/22 비정상 접근 확인·긴급 차단 · 성명·생년월일·여권번호 앞 3자리·일부 세관신고 내역 · 약 5년 누적분 · 국정원·KISA 합동 점검 요청",
+  "pocStatus": "na",
+  "pocLabel": "관세청 보도자료 2026-12-25 · 연합뉴스 14:54·15:24 KST · 동아일보 14:47 · 서울신문 15:01 · 한국일보 14:57 · 뉴시스/파이낸셜뉴스 15:57 · Yonhap English 15:22",
+  "title": "[국내·긴급] 관세청 여행자 세관신고 웹 AI 해킹…약 86만 명 정보 유출 추정",
+  "summary": "**관세청**이 12월 25일 보도자료를 통해 **여행자 휴대품 세관신고 웹**이 인공지능(AI)을 활용한 해킹으로 판단되는 비정상 접근을 당해 **약 86만 명**의 정보가 노출된 것으로 추정된다고 밝혔다(연합뉴스 12월 25일 14시 54분·15시 24분, 동아일보 14시 47분, 서울신문 15시 01분, 한국일보 14시 57분, 뉴시스·파이낸셜뉴스).\n\n**경과** — 관세청은 지난 **12월 22일** 해당 웹에서 AI를 활용한 해킹으로 판단되는 비정상적 접근을 확인하고 즉시 긴급 차단 등 보안 조치를 실시했다. 해킹으로 **약 5년간 축적된 정보**가 노출된 것으로 보이며, 해당 웹은 2021년 개설됐다. 정확한 유출 규모와 경위는 조사 중이다.\n\n**유출 추정 정보** — **성명, 생년월일, 여권번호 앞 3자리**(9자리 중 뒤 6자리는 마스킹 처리), 일부 세관신고 내역, 동반 가족 수, 승무원 여부 등이다.\n\n**대응** — 관세청은 12월 24일 **이종욱 관세청장** 주재로 긴급대책회의를 열어 사고 대응 현황과 추가 피해 차단 방안을 점검했고, 긴급대응팀 구성과 비상근무체계로 보안 모니터링을 강화하고 있다. 12월 25일에는 정보 유출이 의심되는 정보주체 전원에게 **알림톡**으로 유출 안내문 발송을 마쳤다. 해킹의 세부 과정과 원인을 정밀 분석하는 한편 **국가정보원과 한국인터넷진흥원(KISA)**에 합동 시스템 점검을 요청했고, 관계기관과의 협업을 강화할 방침이다. 관세청은 \"이번 사고로 국민 여러분께 심려를 끼쳐 드린 점 사과드리며 재발 방지를 위해 전력을 다하겠다\"고 밝혔다.\n\n**맥락** — 최근 공공·금융권에서 AI 활용 해킹으로 인한 개인정보 유출이 잇따르는 가운데, 연말 연휴를 앞두고 중앙행정기관 웹 서비스가 뚫린 사례로 기록됐다.",
+  "pocDetail": "확인된 것: 관세청 12/25 보도자료, 12/22 여행자 휴대품 세관신고 웹에서 AI 활용 해킹으로 판단되는 비정상 접근 확인·즉시 긴급 차단, 약 86만 명 노출 추정, 2021년 개설·약 5년간 축적 정보, 유출 추정 항목(성명·생년월일·여권번호 앞 3자리·일부 세관신고 내역·동반 가족 수·승무원 여부), 12/24 긴급대책회의(이종욱 청장), 긴급대응팀·비상근무체계, 12/25 알림톡 안내문 발송 완료, 국정원·KISA 합동 시스템 점검 요청.\n확인되지 않은 것: 정확한 유출 규모·경위, 공격 주체·수법, 여권번호 뒷자리 등 추가 항목 노출 여부, 2차 피해.",
+  "action": "① 2021년 이후 여행자 휴대품 세관신고 웹을 이용한 사람은 관세청 알림톡 안내를 확인하고, 여권번호·생년월일·성명을 조합한 사칭 전화·문자·메일에 주의한다. ② 세관·관세청을 사칭한 '유출 확인·보상·환급' 링크와 앱 설치 요구에 응하지 않는다. ③ 기관은 외부 노출 웹의 취약점·접근권한을 점검하고, 연휴 기간 비상 연락·모니터링 체계를 유지한다.",
+  "links": [
+   {
+    "label": "연합뉴스 — 여행자 세관신고 웹 뚫렸다…86만명 이름·여권번호 유출 추정(종합) (2026-12-25 15:24)",
+    "url": "https://www.yna.co.kr/view/AKR20261225038052002"
+   },
+   {
+    "label": "연합뉴스 — 관세청 여행자 세관신고 웹 해킹…86만명 개인정보 유출 추정 (2026-12-25 14:54)",
+    "url": "https://www.yna.co.kr/view/AKR20261225038051002"
+   },
+   {
+    "label": "동아일보 — [속보]관세청도 AI 해킹에 당했다…86만명 세관신고 정보 등 유출 (2026-12-25 14:47)",
+    "url": "https://www.donga.com/news/Society/article/all/20261225/135266490/1"
+   },
+   {
+    "label": "서울신문 — 관세청 여행자 세관신고 웹 해킹에 86만명 개인정보 유출 (2026-12-25 15:01)",
+    "url": "https://www.seoul.co.kr/news/economy/2026/12/25/20261225500119"
+   },
+   {
+    "label": "한국일보 — 관세청 \"여행자 세관신고 웹 AI 해킹… 86만명 정보 유출 추정\" (2026-12-25 14:57)",
+    "url": "https://www.hankookilbo.com/news/article/A2026122514550005179"
+   },
+   {
+    "label": "Yonhap News (English) — Data of 860,000 people may have been exposed in AI-assisted hack of S. Korea customs declaration site (2026-12-25 15:22)",
+    "url": "https://en.yna.co.kr/view/AEN20261225002500320"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-japan-mynaportal-unauthorized-access-300000-people-mynumber-9000-accounts-11000-followup",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[후속·일본] 마이나포털 불법 접근 피해 범위 확인…약 30만 명 정보 유출 가능 · 마이넘버 9,000명·계좌번호 1만 1,000명 · 12/19 탐지·전자신청 등 서비스 중단 지속 · 2027년 1월 초 복구 목표",
+  "pocStatus": "na",
+  "pocLabel": "후루카와 슌지 디지털상 2026-12-25 각의 후 기자회견 · NHK 13:39(15:23 수정) JST · 니혼케이자이 13:46 · 아사히 13:51 · 산케이 14:35 · FNN 15:12 · TBS 15:11",
+  "title": "[후속·일본] 마이나포털 불법 접근…약 30만 명 정보 유출 가능, 마이넘버 9,000명·계좌번호 1만 1,000명",
+  "summary": "일본 **디지털청**이 12월 25일 **마이나포털(マイナポータル)** 관련 시스템이 불법 접근을 받아 **약 30만 명분 개인정보가 유출됐을 가능성**이 있다고 밝혔다(후루카와 슌지 디지털상 각의 후 기자회견, NHK 12월 25일 13시 39분·15시 23분 수정, 니혼케이자이 13시 46분, 아사히 13시 51분, 산케이 14시 35분, FNN 15시 12분, TBS 15시 11분).\n\n**범위** — 불법 접근 대상은 마이나포털에서 이용하는 **전자신청 시스템**과 **법인설립 등 원스톱 서비스**다. 유출 가능 정보는 **성명·주소·메일 주소·전화번호 등 약 30만 명분**이며, 여기에 **마이넘버 약 9,000명분**, 급여·아동수당 등 신청 시 적은 **금융기관 계좌번호 약 1만 1,000명분**이 포함된다. 신청을 완료하지 않고 중단한 데이터 일부가 주로 노출된 것으로 보이며, 인원은 조사에 따라 변동될 수 있다. 디지털청은 대상자를 특정해 순차 통지하고 전용 문의 창구를 마련할 예정이다.\n\n**경과·현황** — 디지털청은 **12월 19일** 전자신청 시스템 불법 접근을 탐지해 같은 날 외부와의 통신을 차단했고, 예방 조치로 서비스를 중단했다. 현재 전입·전출 등 이사 신청과 여권 온라인 신청 등이 이용할 수 없으며, **2027년 1월 가능한 한 빠른 시기**의 서비스 복구를 목표로 한다. \"마이나보험증\"은 침해 시스템과 달라 정상 이용할 수 있다. 현재까지 2차 피해는 확인되지 않았다.\n\n**주의** — 디지털청은 개인정보가 사칭 메일·피싱 사기에 악용될 수 있다며, 디지털청 등을 사칭한 불의 메일·전화에 주의하고 모르는 연락에 개인정보를 입력하지 말라고 당부했다. 마이넘버가 유출돼도 세금·연금 정보를 당장 조회·악용할 수는 없다고 설명했다.",
+  "pocDetail": "확인된 것: 12/25 후루카와 디지털상 회견, 전자신청 시스템·법인설립 등 원스톱 서비스 불법 접근, 약 30만 명분 유출 가능(성명·주소·메일·전화 등), 마이넘버 약 9,000명·계좌번호 약 1만 1,000명 포함, 미완료 신청 데이터 일부 주로 노출, 12/19 탐지·당일 외부 통신 차단, 서비스 예방 중단(전입·전출·여권 신청 등), 마이나보험증은 정상, 2차 피해 미확인, 2027년 1월 초 복구 목표, 대상자 순차 통지·전용 창구.\n확인되지 않은 것: 침입 경로, 공격 주체, 정확한 대상자 수·명단, 실제 외부 반출 여부.",
+  "action": "① 일본 마이나포털을 이용 중인 사람은 디지털청·지자체 안내를 확인하고, 디지털청·마이나포털을 사칭한 메일·SMS·전화의 링크에 개인정보·계좌번호를 입력하지 않는다. ② 마이넘버·계좌번호를 알 수 있는 조합의 사칭 연락에 주의하고 통장·계좌 변동을 점검한다. ③ 서비스 재개 전까지는 지자체 창구·우편으로 신청한다.",
+  "links": [
+   {
+    "label": "NHK — 【更新】マイナポータル不正アクセス 約30万人分 情報漏えいか (2026-12-25 13:39, 15:23 수정 JST)",
+    "url": "https://news.web.nhk/newsweb/na/nd-20261225de97443"
+   },
+   {
+    "label": "日本経済新聞 — マイナンバー含む30万人分情報漏洩か マイナポータル不正アクセス (2026-12-25 13:46 JST)",
+    "url": "https://www.nikkei.com/article/DGXZQOUA253Z60V21C26A2000000/"
+   },
+   {
+    "label": "朝日新聞 — 30万人分漏洩か、マイナンバーも 「マイナポータル」不正アクセス (2026-12-25 13:51 JST)",
+    "url": "https://www.asahi.com/articles/ASVDT1GWVVDTUSPT00NM.html"
+   },
+   {
+    "label": "産経ニュース — マイナンバー漏洩か、個人情報約30万人分 システムに不正アクセス (2026-12-25 14:35 JST)",
+    "url": "https://www.sankei.com/article/20261225-4HRWYVXTFBPLTCBZGBBSYHCIXE/"
+   },
+   {
+    "label": "FNNプライムオンライン — 【速報】マイナンバーなど30万人分流出か 不正アクセス (2026-12-25 15:12 JST)",
+    "url": "https://www.fnn.jp/articles/-/1178795"
+   },
+   {
+    "label": "TBS NEWS DIG — 【速報】マイナポータルへ不正アクセス 約30万人分の個人情報が外部漏えいの可能性 (2026-12-25 15:11 JST)",
+    "url": "https://news.yahoo.co.jp/articles/4c9b82dd9d27add3b22a1e1d84f69ee49bdade25"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-korea-national-security-office-year-end-cyber-preparedness-kisa-visit",
+  "category": "incident",
+  "severity": "medium",
+  "severityLabel": "[국내·정책] 국가안보실, 연말연시 사이버공격 대비 태세 강화 · 송기호 3차장 KISA 방문 · 크리덴셜 스터핑·비정상 로그인 조기 탐지·차단 감시 상향 · 민관군 비상연락망 업데이트",
+  "pocStatus": "na",
+  "pocLabel": "국가안보실 2026-12-25 발표 · 연합뉴스 14:46 KST · 노컷뉴스 15:10 · 대통령실(청와대) 발표",
+  "title": "[국내·정책] 국가안보실, 연말연시 사이버공격 대비 강화…감시 태세 상향·KISA 방문",
+  "summary": "**국가안보실**이 12월 25일 연말연시 연휴 기간 사이버공격을 예방하기 위해 과학기술정보통신부·국가정보원·국방부 등 관계기관과 함께 **민·관·군 대비 태세를 강화**하고 있다고 밝혔다(연합뉴스 12월 25일 14시 46분, 노컷뉴스 15시 10분).\n\n**조치** — 최근 공공·민간 분야 사이버 침해사고가 잇따라 발생한 가운데 보안 관리가 소홀해질 수 있는 연휴를 노린 공격이 시도될 수 있다고 보고, 이미 유출된 아이디·비밀번호로 다른 인터넷 서비스에 접속하는 **크리덴셜 스터핑**과 비정상 로그인 등 공격 징후를 조기에 탐지·차단할 수 있도록 **감시 태세를 상향**했다. 연휴 기간 사고 발생 시 신속한 공동 대응이 이뤄지도록 **민관군 비상 연락망**을 업데이트하고 위협 정보를 신속히 공유하도록 했다.\n\n**현장 점검** — **송기호 국가안보실 3차장**은 이날 한국인터넷진흥원(KISA)을 방문해 연휴 기간 사이버 위협 감시·대응 태세를 점검하고 근무자들을 격려했다. 송 차장은 \"국민들이 안심하고 연말연시를 보낼 수 있도록 최신 취약점 정보의 신속한 공유와 선제적 보안점검에 만전을 기해달라\"고 당부했다.",
+  "pocDetail": "확인된 것: 국가안보실 12/25 발표, 과기부·국정원·국방부 등 관계기관과 민관군 대비 태세 강화, 크리덴셜 스터핑·비정상 로그인 등 조기 탐지·차단 감시 태세 상향, 민관군 비상 연락망 업데이트, 송기호 3차장 KISA 방문·격려 및 당부.\n확인되지 않은 것: 구체적 발령 단계, 추가 점검 대상·일정.",
+  "action": "① 기업·기관은 연휴 기간 계정 잠금·다중인증(MFA)·비정상 로그인 모니터링을 유지하고, 비상 연락체계를 최신화한다. ② 노출이 의심되는 계정의 비밀번호를 교체하고, 관리자 계정·외부 원격접속의 접근 범위를 점검한다. ③ 침해 정황 발견 시 KISA(118)에 즉시 신고한다.",
+  "links": [
+   {
+    "label": "연합뉴스 — 국가안보실, 연말연시 사이버공격 대비 강화…\"조기 탐지·차단\" (2026-12-25 14:46)",
+    "url": "https://www.yna.co.kr/view/AKR20261225037500001"
+   },
+   {
+    "label": "노컷뉴스 — 靑, 성탄절 사이버 안보태세 점검…\"선제적 보안점검 만전\" (2026-12-25 15:10)",
+    "url": "https://www.nocutnews.co.kr/news/6627252"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-nvd-critical-nec-univerge-sv9100-uc-suite-cve-2026-113346-authentication-bypass-9-3",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[NVD] 크리티컬…NEC UNIVERGE SV9100 UC Suite 인증 단계 누락(CVE-2026-113346, CVSS 4.0 9.3) · 무인증 원격 서버 정보 접근·임의 프로그램 실행 · V7.7.3 이하 Contact Center·InControl · UC Services V7.7.4 수정",
+  "pocStatus": "none",
+  "pocLabel": "NVD 2026-12-25 15:18 KST(06:18 UTC) · CVE.org(CNA NEC, 14:29 KST) · CVSS 4.0 9.3 · NEC NV26-007 2026-12-25 · 공개 PoC·악용 미확인",
+  "title": "[NVD] 크리티컬…NEC UNIVERGE SV9100 UC Suite 인증 우회(CVE-2026-113346, 9.3)",
+  "summary": "12월 25일 NVD에 **NEC Platforms**의 **UNIVERGE SV9100 UC Suite** 취약점 **CVE-2026-113346**이 게시됐다(한국시간 15시 18분, 06시 18분 UTC; CNA NEC 14시 29분 KST 공개, NEC 보안정보 NV26-007).\n\n**내용** — 인증 절차의 핵심 단계 누락(CWE-304)으로 **인증되지 않은 제3자가 서버 정보에 무단 접근하고 임의의 프로그램을 실행**할 수 있다. 영향 제품은 UC Suite의 **Contact Center와 InControl(UC Suite Contact Center·InControl)**, 영향 버전은 **UC Services v7.7.3 이하** 설치본이다.\n\n**점수** — **CVSS 4.0 9.3(CRITICAL**, 벡터 `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`)으로 원격·무인증·사용자 상호작용 없이 악용 가능한 구성이다. 발견은 Arian Eidizadeh가 책임 공개했다.\n\n**수정** — **UC Services v7.7.4**로 업데이트해야 한다. 공개 PoC나 실제 악용 정황은 확인되지 않았다.",
+  "pocDetail": "확인된 것: NVD 12/25 06:18 UTC 게시, CVE.org CNA NEC 05:29 UTC 공개, CVSS 4.0 9.3(CRITICAL), CWE-304 인증 단계 누락, 영향 UC Suite Contact Center·InControl(UC Services v7.7.3 이하 설치), 수정 UC Services v7.7.4, NEC NV26-007, 발견자 Arian Eidizadeh.\n확인되지 않은 것: 공개 PoC, 실제 악용, 기술 상세(누락된 인증 단계·요청 순서).",
+  "action": "① UNIVERGE SV9100 UC Suite(Contact Center·InControl)를 UC Services v7.7.4 이상으로 업그레이드한다. ② 업그레이드 전까지 UC Suite 서버의 인터넷·외부망 노출을 차단하고 관리망 접근을 제한한다. ③ 서버·관리 계정의 비정상 접근·프로그램 실행 흔적을 점검한다.",
+  "links": [
+   {
+    "label": "NVD — CVE-2026-113346",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113346"
+   },
+   {
+    "label": "NEC — NV26-007_en: Vulnerability in UNIVERGE SV9100 UC Suite (2026-12-25)",
+    "url": "https://jpn.nec.com/security-info/secinfo/nv26-007_en.html"
+   },
+   {
+    "label": "CVE.org — CVE-2026-113346 (CNA NEC)",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-113346"
+   },
+   {
+    "label": "NEC Platforms — Security Advisories (2026-12-25 갱신)",
+    "url": "https://www.necplatforms.co.jp/en/product/security_adv/index.html"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-anacron-cve-2026-159651-debian-testing-2-3-53-1-ubuntu-26-10-fix-preparing-followup",
+  "category": "vuln",
+  "severity": "high",
+  "severityLabel": "[후속·해외] anacron 백도어(CVE-2026-159651) 수정 패키지 동향 · Debian testing 2.3-53.1 12/25 반영 · Ubuntu 27.04 proposed 2.3-53.1ubuntu1 · Ubuntu 26.10은 2.3-50ubuntu1.1 준비 중(미배포) · Kali·Raspbian은 아직 2.3-53",
+  "pocStatus": "none",
+  "pocLabel": "Search & Shield 2026-12-25 06:08 UTC(15:08 KST) 갱신 · NVD CVE-2026-159651 · Debian 패키지 트래커 · Launchpad 버그 2194102 · oss-security(Dimitri John Ledkov) · 공개 PoC·악용 미확인",
+  "title": "[후속·해외] anacron 백도어(CVE-2026-159651) 패치 확산…Debian testing 반영, Ubuntu 26.10은 준비 중",
+  "summary": "12월 24일 Google Security가 공개한 **Debian `anacron` 백도어(CVE-2026-159651)**의 수정 패키지 동향이 12월 25일 15시 08분 KST 기준으로 구체화됐다(Search & Shield 갱신, Debian 패키지 트래커, Launchpad, oss-security).\n\n**Debian** — unstable에 이어 **testing(forky)에도 12월 25일 2.3-53.1이 반영**됐다. 다만 그 이후 업데이트하지 않은 시스템은 여전히 2.3-53일 수 있어 직접 확인이 필요하다.\n\n**Ubuntu** — **Ubuntu 26.10(Stonking)**은 아직 2.3-50ubuntu1(백도어 포함)만 제공되며, Launchpad 버그 2194102에 수정본 **2.3-50ubuntu1.1**이 제안 상태로 올라와 있다(상태 In Progress, 테스트 빌드 후 security pocket 이관 예정, riscv64 빌드로 지연 가능성). 개발판 **Ubuntu 27.04(Tenacious)**에는 2.3-53.1ubuntu1이 12월 25일 00시 17분 UTC proposed 포켓에 게시됐다. Ubuntu 버그를 신고한 Dimitri John Ledkov는 oss-security에서 \"26.04 LTS 이하(Resolute)는 영향 없음\"이라고 확인했다.\n\n**기타 배포판** — **Kali rolling**은 패키지 풀에 2.3-53.1 파일(12월 24일)이 있으나 트래커는 아직 2.3-53으로 표시한다. **Raspbian testing**은 2.3-53.1 소스가 있으나 armhf 설치 패키지는 아직 확인되지 않았다. Debian 12/13과 Ubuntu 26.04 LTS·24.04 LTS·22.04 LTS는 영향 범위 밖이다.\n\n**확인 방법** — `dpkg-query -W anacron`으로 2.3-46~2.3-53(2.3-50ubuntu1 포함)이면 백도어 버전이며, 2.3-53.1 이상 또는 Ubuntu 2.3-50ubuntu1.1이 수정본이다.",
+  "pocDetail": "확인된 것: Search & Shield 12/25 06:08 UTC(15:08 KST) 갱신, Debian testing 12/25 2.3-53.1 마이그레이션, Debian unstable 2.3-53.1, Ubuntu 27.04 proposed 2.3-53.1ubuntu1(12/25 00:17 UTC), Ubuntu 26.10은 2.3-50ubuntu1 유지·2.3-50ubuntu1.1 제안(In Progress, Launchpad 2194102), Kali 트래커 2.3-53·풀에 2.3-53.1 파일, Raspbian testing armhf 미빌드, Ubuntu 26.04 LTS 이하·Debian 12/13 미영향, Ledkov oss-security 확인.\n확인되지 않은 것: Ubuntu 26.10 수정본 정식 배포 시점, Kali·Raspbian 정식 반영 시점, 공개 PoC·실제 악용.",
+  "action": "① `dpkg-query -W anacron`으로 버전을 확인해 2.3-46~2.3-53(2.3-50ubuntu1 포함)이면 즉시 2.3-53.1 이상으로 올리거나 패키지를 제거한다. ② Ubuntu 26.10은 `apt update` 후 `apt policy anacron`이 2.3-50ubuntu1.1 이상을 제시할 때 `apt install --only-upgrade anacron`으로 업데이트한다(배포 전 임시 조치로 필요 시 anacron 제거). ③ `/tmp`에 `anacron-` + 7자 이름·4,096바이트 파일이 있는지 점검한다.",
+  "links": [
+   {
+    "label": "Search & Shield — CVE-2026-159651: anacron backdoor in Ubuntu 26.10, how to check (2026-12-25 15:08 KST 갱신)",
+    "url": "https://searchandshield.com/cve/cve-2026-159651-anacron"
+   },
+   {
+    "label": "NVD — CVE-2026-159651",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159651"
+   },
+   {
+    "label": "The Hacker News — Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian (2026-12-25)",
+    "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+   },
+   {
+    "label": "oss-security — Google Security anacron disclosure (2026-12-24)",
+    "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-second-street-japan-ec-54059-card-records-full-card-numbers-security-codes-backfill",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[보완·일본] 세컨드스트리트 EC 카드정보 5만4,059건 유출 · 카드번호 전체·보안코드·주소 등 비암호화 · 6/22~12/21 주문 고객 · 주문정보 로그 6개월 보관이 원인 · 세컨드리테일링 12/25 공시",
+  "pocStatus": "na",
+  "pocLabel": "세컨드리테일링 공시·공식 보도자료 2026-12-25 10:00 JST · 니혼케이자이 12:25 JST · ITmedia 12:49 · Impress Watch 14:12 · 요미우리 14:50 · 교도 13:03",
+  "title": "[보완·일본] 세컨드스트리트 EC 카드정보 5만4,059건 유출…카드번호 전체·보안코드 포함",
+  "summary": "중고품 매장 '세컨드스트리트'를 운영하는 **세컨드리테일링**(구 GEO홀딩스, 도쿄 프라임 2681)이 12월 25일 **세컨드스트리트 공식 EC 사이트 불법 접근으로 고객 5만 4,059건의 신용카드 정보와 개인정보가 유출**됐다고 공시했다(공시 10시 JST, 니혼케이자이 12시 25분, ITmedia 12시 49분, Impress Watch 14시 12분, 요미우리 14시 50분, 교도 13시 03분).\n\n**경과·원인** — 12월 21일 8시경 공식 사이트에 대한 부정 접근을 확인해 같은 날 9시 10분부터 그룹의 관련 앱·웹 서비스를 순차 중단하고 조사했다. **6월 22일 0시~12월 21일 9시 10분**에 세컨드스트리트 EC에서 주문 절차 중 신용카드 정보와 개인정보를 입력한 고객이 대상이다. 원인은 주문 시 입력한 정보가 **시스템 로그에 6개월간 기록되는 구조**였던 것으로, 회사는 \"정보 관리가 적절하지 않았다\"고 밝혔다.\n\n**유출 정보** — **신용카드 번호(전체 자릿수), 카드 명의, 유효기간, 보안코드(CVV)**와 이메일 주소, 배송지 성명, 우편번호, 주소, 전화번호다. 매장 및 세컨드스트리트 외 서비스의 카드 정보 유출은 확인되지 않았다.\n\n**대응** — 대상 고객에게 개별 메일로 안내하고 **카드 재발행**을 요청했으며 재발행 비용은 회사가 부담한다. 위로금도 준비 중이다. 경찰 신고와 관계기관 통보를 마쳤고, 외부 보안 전문기관과 원인·영향 범위를 조사 중이다. 세컨드스트리트 앱·온라인, 게오 앱·온라인, 게오모바일 등 관련 서비스는 중단 중이며 재개 시점은 미정이다.",
+  "pocDetail": "확인된 것: 세컨드리테일링 12/25 공시, 12/21 8시경 부정 접근 확인·9시 10분부터 서비스 중단, 대상 6/22~12/21 주문 고객 5만 4,059건, 카드번호 전체·명의·유효기간·보안코드·이메일·배송지명·우편번호·주소·전화번호, 주문 정보 시스템 로그 6개월 보관, 카드 재발행 비용 부담·위로금 예정, 경찰 신고·관계기관 통보, 관련 앱·웹 서비스 중단.\n확인되지 않은 것: 침입 경로, 공격 주체, 추가 피해·부정 사용, 서비스 재개 시점.",
+  "action": "① 6월 22일~12월 21일 세컨드스트리트 온라인에서 카드로 결제한 사람은 카드사에 재발행을 요청하고 이용 명세를 확인한다. ② 회사·카드사를 사칭한 주소·성명이 맞는 사칭 메일·SMS·우편에 주의한다. ③ 온라인 쇼핑몰은 카드 정보가 로그·평문으로 남지 않도록 마스킹·보관 기간을 점검한다.",
+  "links": [
+   {
+    "label": "セカンドリテイリング — 不正アクセスによる個人情報漏えいに関するお詫びとお知らせ (2026-12-25)",
+    "url": "https://japanir.jp/wp-content/uploads/2026/12/2681-20261225-01.pdf"
+   },
+   {
+    "label": "日本経済新聞 — セカンドストリートのセカンドリテイリング、顧客情報5.4万件漏洩 カード情報含む (2026-12-25 12:25 JST)",
+    "url": "https://www.nikkei.com/article/DGXZQOUC252FM0V21C26A2000000/"
+   },
+   {
+    "label": "ITmedia NEWS — セカスト通販、クレカ情報5.4万件漏えい 全ケタ＋セキュリティコードも (2026-12-25 12:49 JST)",
+    "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004406/"
+   },
+   {
+    "label": "Impress Watch — セカンドストリートで5.4万件の情報漏洩 カード番号・セキュリティコードも (2026-12-25 14:12 JST)",
+    "url": "https://www.watch.impress.co.jp/docs/news/2168078.html"
+   },
+   {
+    "label": "読売新聞 — 「セカンドストリート」不正アクセスで利用客のカード情報など5万4059件が流出 (2026-12-25 14:50 JST)",
+    "url": "https://www.yomiuri.co.jp/economy/20261225-GYT1T00172/"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-france-interior-ministry-hesperis-email-system-intrusion-dgsi-foreign-power-investigation-backfill",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[보완·해외] 프랑스 내무부 이메일 시스템 'Hesperis' 불법 접속 · 15,000개 계정 중 20개 미만 영향 · 파리검찰→DGSI 수사('외국 세력 이익' 혐의) · 시스템 차단·인증서 전면 갱신",
+  "pocStatus": "na",
+  "pocLabel": "프랑스 내무부 2026-12-24 발표 · 르몽드 12-24 19:58 CET · France24 12-24 12:57 · ICI(Radio France) 12-25 07:07 CET(15:07 KST) · ANSSI 통보",
+  "title": "[보완·해외] 프랑스 내무부 이메일 시스템 불법 접속…DGSI 수사, '외국 세력 이익' 혐의",
+  "summary": "프랑스 **내무부**가 12월 24일(현지시간) 직업용 휴대전화와 메일을 관리하는 정보시스템 **'Hesperis'**에 대한 악성 연결이 탐지됐다고 발표했다(내무부 성명, 르몽드 12월 24일 19시 58분 CET, France24 12시 57분, ICI·Radio France 12월 25일 07시 07분 CET=한국시간 15시 07분).\n\n**내용** — 내무부는 **ANSSI(프랑스 국가정보시스템보안청)**로부터 행정직원 약 **15,000명**의 메일함에 접근할 수 있는 Hesperis 시스템으로 향하는 의심스러운 악성 연결이 발견됐다는 통보를 받았다. 내무부는 \"경찰·헌병의 운영 수단은 영향받지 않았다\"고 밝혔다. 12월 25일에는 조사 결과 **15,000개 계정 중 20개 미만**이 영향을 받았고, 이 시스템은 내무부의 어떤 파일에도 접근할 수 없다고 설명했다.\n\n**수사** — 파리검찰청 사이버범죄 수사부는 **DGSI(국내정보총국)**에 수사를 맡겼다. 혐의는 조직적 정보처리시스템 침해(**외국 세력의 이익에 봉사할 목적**)와 전자 통신의 비밀 침해다.\n\n**조치** — 예방 조치로 해당 시스템을 전면 차단하고 관련 계정의 보안 인증서를 전부 갱신했으며, CNIL과 다른 부처에도 통보했다. 이와 별개로 같은 시기 **amendes.gouv.fr**(벌금 결제) 접속이 중단되며 ANTAI(자동과태료처리청)에 대한 공격 의심 신고가 예고됐다(당국은 게시된 자료가 내무부 정보시스템 무단 접근에서 나왔다고 볼 근거는 없다고 밝힘 — 대시보드 별도 항목 참고).\n\n**배경** — 내무부는 2025년 12월에도 메일 서버가 침해돼 범죄경력처리(TAJ)·수배자 명단(FPR) 일부가 열람된 사건이 있었다.",
+  "pocDetail": "확인된 것: 내무부 12/24 성명, ANSSI 통보로 Hesperis(직업용 휴대전화 관리·메일 접근, 행정직원 약 15,000명) 악성 연결 탐지, 경찰·헌병 운영 수단 무관, 파리검찰 사이버부→DGSI 수사(조직적 정보처리시스템 침해·외국 세력 이익 목적, 통신 비밀 침해), 시스템 차단·보안 인증서 전면 갱신·CNIL 및 타 부처 통보, 12/25 ICI 보도 20개 미만 계정 영향·내무부 파일과 무관, 별건 amendes.gouv.fr 결제 중단.\n확인되지 않은 것: 침입 경로·기간, 공격 주체·국가, 정확히 열람된 정보, 관련성 여부(amendes 건).",
+  "action": "① 공공기관은 행정·업무용 메일 계정의 다중인증(MFA)과 비정상 로그인 모니터링을 강화하고, 노출 의심 계정의 비밀번호·인증서를 교체한다. ② 외국 연계 APT의 공공기관 메일·협력업체 경유 침입을 가정해 접근 로그를 점검한다. ③ 기관을 사칭한 메일·문자에 주의하고, 출처가 불분명한 링크·첨부를 열지 않는다.",
+  "links": [
+   {
+    "label": "Le Monde — Le ministère de l'intérieur visé par deux piratages, dont un effectué « dans le but de servir les intérêts d'une puissance étrangère » (2026-12-24 19:58 CET)",
+    "url": "https://www.lemonde.fr/pixels/article/2026/12/24/le-ministere-de-l-interieur-vise-par-deux-piratages-dont-un-effectue-dans-le-but-de-servir-les-interets-d-une-puissance-etrangere_6825123_4408996.html"
+   },
+   {
+    "label": "France24 — Un système d'information du ministère de l'Intérieur ciblé par des \"activités malveillantes\" (2026-12-24 12:57 CET)",
+    "url": "https://www.france24.com/fr/info-en-continu/20261224-un-syst%C3%A8me-d-information-du-minist%C3%A8re-de-l-int%C3%A9rieur-cibl%C3%A9-par-des-activit%C3%A9s-malveillantes"
+   },
+   {
+    "label": "ICI (Radio France) — Suspicion de cyberattaque du système de traitement des contraventions… moins d'une vingtaine de comptes touchés (2026-12-25 07:07 CET)",
+    "url": "https://www.ici.fr/infos/faits-divers-justice/suspicion-de-cyberattaque-du-systeme-de-traitement-des-contraventions-l-acces-au-site-suspendu-5305568"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-bank-of-india-cyber-incident-suspends-fund-transfers-qr-payments-backfill",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[보완·해외] 인도은행(Bank of India), 사이버 공격 시도에 자금이체·QR결제 잠정 중단 · 일부 고객 로그인 자격증명 침해 의심 · 기업·리테일 인터넷뱅킹·모바일 거래 정지 · 복구 시점 미정",
+  "pocStatus": "na",
+  "pocLabel": "Bank of India 규제 공시 2026-12-24 · LiveMint 12-24 22:12 IST · Economic Times 12-24 22:04 IST · The Hindu BusinessLine 12-25 07:25 IST · PTI",
+  "title": "[보완·해외] 인도은행(Bank of India), 사이버 공격 시도에 자금이체·QR결제 잠정 중단",
+  "summary": "인도 공립은행 **Bank of India**가 12월 24일 규제 공시를 통해 **Universal Application(UA)의 거래 흐름에서 사이버 보안 사고 시도**를 탐지해 **일부 고객의 로그인 자격증명이 침해됐을 가능성**이 있다고 밝히고 디지털 뱅킹 서비스를 잠정 중단했다(LiveMint 12월 24일 22시 12분 IST, Economic Times 22시 04분, The Hindu BusinessLine 12월 25일 07시 25분, PTI).\n\n**중단 서비스** — 리테일 인터넷뱅킹·리테일 모바일뱅킹·기업 인터넷뱅킹의 **자금이체와 신규 수취인 등록**이 제한됐고, **QR 기반 결제**도 잠정 중단됐다. **Omni Retail Internet Banking**과 **Omni Biz Corporate Internet Banking**은 추후 공지까지 이용할 수 없다. Omni Neo 모바일 앱은 계좌 조회만 가능하고 거래 기능은 정지됐다.\n\n**은행 입장** — 은행은 예방 조치로 즉시 보안 프로토콜을 가동했다며, 영향 고객 수와 사고의 성격·범위는 공개하지 않았다. 현재까지 파악된 바로는 국내 영업·재무 실적·업무 연속성에 중대한 영향은 없다고 밝혔다. 복구 일정은 제시되지 않았다.",
+  "pocDetail": "확인된 것: Bank of India 12/24 규제 공시, UA 거래 흐름 사이버 보안 사고 시도 탐지, 일부 고객 로그인 자격증명 침해 의심, 인터넷·모바일·기업뱅킹 자금이체·수취인 등록 제한, QR 결제 중단, Omni 인터넷뱅킹 2종 이용 불가, Omni Neo 조회만 가능, 영향 고객 수·복구 일정 미공개.\n확인되지 않은 것: 침해 경로, 실제 자격증명 유출·부정 거래 여부, 영향 고객 수.",
+  "action": "① Bank of India 이용자는 은행 공지의 서비스 재개 안내를 확인하고, 복구 전까지 자금이체·모바일 거래는 지점 등 대체 경로를 이용한다. ② 은행을 사칭한 '자격증명 재설정·환급' 문자·전화·메일의 링크에 비밀번호·OTP를 입력하지 않는다. ③ 계좌 거래 내역을 점검하고 부정 거래가 보이면 은행에 즉시 신고한다.",
+  "links": [
+   {
+    "label": "LiveMint — Bank of India suspends fund transfers, QR payments after suspected cyber attack (2026-12-24 22:12 IST)",
+    "url": "https://www.livemint.com/industry/banking/bank-of-india-suspends-fund-transfers-qr-payments-after-cyber-threat-which-services-are-affected-11798128011427.html"
+   },
+   {
+    "label": "The Economic Times — Bank of India detects cyber incident, suspends online fund transfers and beneficiary additions (2026-12-24 22:04 IST)",
+    "url": "https://m.economictimes.com/industry/banking/finance/banking/bank-of-india-detects-cyber-incident-suspends-online-fund-transfers-and-beneficiary-additions/articleshow/137019366.cms"
+   },
+   {
+    "label": "The Hindu BusinessLine — Bank of India suspends internet banking, mobile transactions and QR payments amid cyberattack attempts (2026-12-25 07:25 IST)",
+    "url": "https://www.thehindubusinessline.com/money-and-banking/bank-of-india-suspends-digital-banking-services-amid-cyberattack-attempts/article71855432.ece"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-yonsei-university-police-no-confirmed-encryption-threat-email-sender-trace-followup",
+  "category": "incident",
+  "severity": "medium",
+  "severityLabel": "[국내·후속] 연세대 해킹 경찰 \"서버에서 실제로 암호화된 피해는 확인되지 않았다\" · 협박성 메일 수신은 확인·랜섬웨어 추정 유지 · 발신자 추적 중 · TV조선 12-25 15:12 수정",
+  "pocStatus": "na",
+  "pocLabel": "TV조선 2026-12-25 11:09 등록·15:12 수정 · 서울경찰청 사이버수사대 · 연합뉴스·뉴시스·뉴스1 2026-12-24~25",
+  "title": "[국내·후속] 연세대 해킹, 경찰 \"현재까지 실제 암호화 피해 확인 안 돼\"…협박 메일 발신자 추적",
+  "summary": "**서울경찰청 사이버수사대**가 12월 25일 연세대 서버 해킹과 관련해 \"대가를 요구하는 취지의 협박성 메일이 수신됐다는 점에서 랜섬웨어 공격으로 추정\"하면서도 **\"현재까지 서버에서 시스템이나 데이터가 실제로 암호화된 피해는 확인되지 않았다\"**고 밝혔다(TV조선 12월 25일 11시 09분 등록, 15시 12분 수정).\n\n**경찰 입장** — 경찰은 현장조사 등을 통해 **정확한 피해 규모와 협박 메일 발송자** 등을 추적할 계획이다. 협박성 메일이 접수된 것은 확인됐지만, 실제 암호화·유출 여부는 아직 확인되지 않았다.\n\n**현황** — 연세대 대표 홈페이지 접속 불가는 계속되고 있고, 학교는 정보시스템 접속을 교내 인터넷망으로 제한한 상태다. 유출된 시스템·데이터와 규모, 요구 금액, 공격 주체, 10월 연세포털서비스 해킹(1만 5,000여 명 유출)과의 연관성은 여전히 공개되지 않았다.",
+  "pocDetail": "확인된 것: 서울경찰청 사이버수사대 12/25 브리핑(TV조선 15:12 수정), 협박성 메일 수신 확인, 랜섬웨어 공격 추정 유지, 현재까지 실제 시스템·데이터 암호화 피해 미확인, 피해 규모·협박 메일 발신자 추적 계획, 홈페이지 접속 불가·정보시스템 교내망 제한 지속.\n확인되지 않은 것: 랜섬웨어 확정 여부, 암호화·유출 피해 유무·규모, 요구 금액·조건, 공격 주체, 10월 사건과의 연관성.",
+  "action": "① 연세대 구성원은 교내 계정 비밀번호를 바꾸고, 학교를 사칭한 '유출 확인·보상' 문자·메일의 링크·첨부를 열지 않는다. ② 학교·경찰의 추가 안내를 확인하고, 교내망 외 접속 제한이 해제되기 전까지 공식 창구로 문의한다.",
+  "links": [
+   {
+    "label": "TV조선 — 연세대, 랜섬웨어 추정 서버 공격…사이버수사대 현장 출동 (2026-12-25 11:09, 15:12 수정)",
+    "url": "https://news.tvchosun.com/site/data/html_dir/2026/12/25/2026122590038.html"
+   },
+   {
+    "label": "뉴시스 — 연세대 서버 해킹 신고 접수…경찰, 랜섬웨어 공격 여부 수사 (2026-12-24 22:53)",
+    "url": "https://www.newsis.com/view/NISX20261224_0003923818"
+   }
+  ],
+  "date": "2026-12-25"
  }
 ]
