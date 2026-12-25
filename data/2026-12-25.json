@@ -506,5 +506,253 @@
    }
   ],
   "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-cve-2026-159651-anacron-backdoor-cvss-7-0-mitre-nvd-assigned-fixed-2-3-53-1",
+  "category": "vuln",
+  "severity": "high",
+  "severityLabel": "[후속·해외] Debian anacron 백도어에 CVE-2026-159651 부여…CVSS 3.1 7.0(MITRE)·CWE-506, NVD 12/25 09:21 KST 게시 · 영향 2.3-46~2.3-53(2.3-53.1 수정, Ubuntu 26.10 2.3-50ubuntu1 포함) · 악용 미보고·KEV 미등재",
+  "pocStatus": "na",
+  "pocLabel": "NVD 2026-12-25 09:21 KST(00:21 UTC) · MITRE CNA · securityonline 12-25 08:36 KST · Google Security oss-security 12-24 · 실제 악용·공개 PoC 미확인",
+  "title": "[후속·해외] anacron 백도어에 CVE-2026-159651 부여…CVSS 3.1 7.0, 2.3-53.1에서 수정",
+  "summary": "12월 24일 Google Security가 공개한 **Debian `anacron` 백도어**에 12월 25일 **CVE-2026-159651**이 부여되고 NVD에 게시됐다(한국시간 09시 21분, 00시 21분 UTC; MITRE CNA, securityonline 08시 36분 KST).\n\n**점수·분류** — CVSS 3.1 기본점수 **7.0(HIGH**, 벡터 `AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H`)으로, 취약점 유형은 **CWE-506(악성 코드 삽입)**이다. NVD 설명은 로컬 접근이 필요한 점과, 해시와 일치하는 4,096바이트 파일 내용을 백도어 작성자만 알고 있을 가능성이 크다는 점을 완화 요소로 적고 있다.\n\n**영향·수정** — `anacron 2.3-46`부터 `2.3-53`까지(2.3-53.1 미만)이며 **Ubuntu 26.10(Stonking)의 2.3-50ubuntu1**도 포함된다. 수정 버전은 **2.3-53.1**이다. 기존 발표대로 Debian stable(trixie, 2.3-43)·Ubuntu 26.04 LTS(2.3-45ubuntu1)는 영향 범위 밖이고, 12월 24일 기준 Debian testing(forky)과 Kali rolling·Kali dev는 2.3-53이 배포 중이다(수정 패키지 미확인).\n\n**상태** — 실제 악용 정황은 보고되지 않았고 CISA KEV에도 등재되지 않았다. 다만 백도어는 조건이 맞으면 root로 페이로드를 실행하므로 취약 버전은 그대로 두지 말고 2.3-53.1 이상으로 올리거나 제거해야 한다.",
+  "pocDetail": "확인된 것: NVD 12/25 00:21 UTC 게시, CVE-2026-159651, CVSS 3.1 7.0(MITRE), CWE-506, 영향 2.3-46~2.3-53(2.3-53.1 미만, Ubuntu 26.10 2.3-50ubuntu1 포함), 수정 2.3-53.1. 참고 링크: Debian salsa 커밋 2개, oss-security 게시물, Ubuntu/Kali 패키지.\n확인되지 않은 것: 실제 악용, 4KB 페이로드 정체, Debian testing·Kali·Ubuntu 26.10용 수정 패키지 배포.",
+  "action": "① `dpkg-query -W anacron`으로 2.3-46~2.3-53(2.3-50ubuntu1)인지 확인하고 2.3-53.1 이상으로 올리거나 불필요하면 제거한다. ② `/tmp`에 `anacron-` + 7자, 4,096바이트 파일이 있으면 해시(`d7f2db3b…01d`)를 확인하고 삭제·재설치한다. ③ 취약 버전이 돌던 서버는 root 예약 작업·로그 이상을 점검한다.",
+  "links": [
+   {
+    "label": "NVD — CVE-2026-159651 (2026-12-25 09:21 KST)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159651"
+   },
+   {
+    "label": "CVE.org — CVE-2026-159651 (MITRE)",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-159651"
+   },
+   {
+    "label": "securityonline — Anacron Backdoor in Debian and Ubuntu Can Run Code as Root (2026-12-25 08:36 KST)",
+    "url": "https://securityonline.info/anacron-backdoor-debian-ubuntu/"
+   },
+   {
+    "label": "oss-security — backdoor in upstream anacron since Dec 2025 (2026-12-24 16:59 KST)",
+    "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+   },
+   {
+    "label": "HOL — Debian anacron backdoor in 2.3-46 to 2.3-53 runs payloads as root (2026-12-24)",
+    "url": "https://hol.org/blog/debian-anacron-backdoor"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-nvd-critical-mongodb-ops-manager-cve-2026-159612-backup-api-cleartext-credentials-9-6",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[NVD] MongoDB Ops Manager CVE-2026-159612…CVSS 3.1 9.6(4.0 7.6)·CWE-200, 백업 API 응답에 백업 스토어 DB 사용자명·비밀번호 평문 노출 · 7.0.0~7.0.22·8.0.0~8.0.24 영향, 7.0.23·8.0.25 패치 · PoC·악용 미확인",
+  "pocStatus": "none",
+  "pocLabel": "NVD 2026-12-25 09:21 KST(00:21 UTC) · CNA mongodb.com · CVSS 3.1 9.6 / 4.0 7.6 · HOL Guard·cve.bz·securityonline 12-25 07:15 KST · 공개 PoC·악용 미확인",
+  "title": "[NVD] MongoDB Ops Manager 백업 API가 백업 DB 자격증명 평문 반환(CVE-2026-159612, 9.6)…전역 읽기 전용 역할에",
+  "summary": "12월 25일 NVD에 **MongoDB Ops Manager**의 정보 노출 취약점 **CVE-2026-159612**가 게시됐다(한국시간 09시 21분, CNA mongodb.com).\n\n**내용** — Ops Manager의 **공개 관리자 백업 API** 응답이 백업 스토어(backing store) 연결 자격증명을 반환할 수 있다. **전역 읽기 전용(global read-only) 역할**을 가진 사용자에게 보내는 응답에서 저장된 데이터베이스 사용자명·비밀번호가 마스킹되지 않은 **평문**으로 돌아와 백업 DB 자격증명이 의도치 않게 노출된다(CWE-200).\n\n**점수** — CVSS 3.1 기본점수 **9.6(CRITICAL**, 벡터 `AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N`)이고 CVSS 4.0은 7.6(HIGH)이다. 권한이 낮은 읽기 전용 계정 하나로 백업 DB 자격증명을 읽어갈 수 있는 구조다.\n\n**영향·수정** — 영향 버전은 **7.0.0 이상 7.0.23 미만**, **8.0.0 이상 8.0.25 미만**이며 수정 버전은 **7.0.23·8.0.25**이다. 공개 PoC나 실제 악용 정황은 확인되지 않았다.",
+  "pocDetail": "확인된 것: NVD 12/25 00:21 UTC 게시, CVSS 3.1 9.6(CRITICAL)/4.0 7.6, CWE-200, 영향 7.0.0~7.0.22 및 8.0.0~8.0.24, 수정 7.0.23·8.0.25, MongoDB 릴리스 노트 참고 링크.\n확인되지 않은 것: 공개 PoC, 실제 악용, 영향 사례.",
+  "action": "① Ops Manager를 7.0.23 또는 8.0.25 이상으로 업그레이드한다. ② 업그레이드 전까지 전역 읽기 전용 계정의 최소 권한화·계정 목록 점검을 하고, 백업 API 호출 로그에서 비인가 조회가 있었는지 확인한다. ③ 노출됐을 수 있는 백업 DB 계정의 비밀번호를 교체한다.",
+  "links": [
+   {
+    "label": "NVD — CVE-2026-159612 (2026-12-25 09:21 KST)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159612"
+   },
+   {
+    "label": "CVE.org — CVE-2026-159612 (MongoDB CNA)",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-159612"
+   },
+   {
+    "label": "MongoDB Ops Manager 릴리스 노트 (current)",
+    "url": "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-900"
+   },
+   {
+    "label": "MongoDB Ops Manager 8.0 릴리스 노트",
+    "url": "https://www.mongodb.com/docs/ops-manager/v8.0/release-notes/application/#ops-manager-server-8027"
+   },
+   {
+    "label": "HOL Guard — CVE-2026-159612 요약 (2026-12-25 07:15 KST)",
+    "url": "https://hol.org/guard/security/cves/CVE-2026-159612-ops-manager-backup-api-returns-backing-store"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-fixer-cloud-config-gaixer-breach-azure-credentials-customers-japan-backfill",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[보완·일본] FIXER(5129) cloud.config 운영 보고서 도구·생성AI GaiXer 침해…12/17~21 보고서 열람, 12/18~21 일부 고객 Azure 환경 자격증명 악용 로그인·다수 고객 환경 연결 시도 · GaiXer 개발환경 직원 이메일 등 유출 · 12/24 1차 공지, 12/25 2차 보고 예정",
+  "pocStatus": "na",
+  "pocLabel": "FIXER 1차 공지 2026-12-24 19:23 JST · japanir.jp · rocket-boys 12-24 · cyber-incident.com 12-24 · breachhistory 12-24 · 영향 고객 수·개인정보 건수 미확정",
+  "title": "[보완·일본] FIXER, Azure 운영관리 cloud.config·생성AI GaiXer 침해…일부 Azure 환경 자격증명 악용·로그인 확인",
+  "summary": "일본 Azure 관리 대행 기업 **FIXER(도쿄증권거래소 그로스 5129)**가 12월 24일, 자사 클라우드 운영관리 서비스 **cloud.config**의 운영 보고서 작성 도구와 클라우드형 생성AI **GaiXer**에 대한 외부의 부정 접근을 1차 공지했다(19시 23분 JST).\n\n**cloud.config** — 과거 운영 보고서의 참조 설정 결함으로 제3자가 보고서를 볼 수 있는 상태였다. **12월 17일 23시 19분~21일 1시 25분** 사이에 보고서·프로젝트 목록 열람, 보고서 등록, 프로젝트 추가·변경 기록이 확인됐다. 보고서에는 고객 **Azure 환경 구성·연결 정보**, 운영 상태, 담당자 이메일 등이 들어갈 수 있으나 비밀번호·키는 확인되지 않았다. 가장 심각한 부분은 **12월 18일~21일 일부 Azure 환경에서 제3자의 자격증명 악용과 로그인**이 확인된 것이며, FIXER 시스템을 경유한 **다수 고객 환경 연결 시도**도 있었다(침입 성공 여부 조사 중).\n\n**GaiXer** — 제3자가 직접 가입한 계정으로 운영 환경에 로그인했으나 고객 데이터 접근은 거부됐다. 개발 환경에서 **직원 이메일 주소가 포함된 사용자 목록**과 테스트용 문의 데이터가 유출됐다.\n\n**대응** — FIXER는 12월 22일 10시 45분 사건을 발견하고 15분 뒤 도구를 중지, 연결 키가 포함된 보고서 참조 URL을 전부 무효화했으며 부정 이용 계정을 비활성화했다. 영향 고객 수와 개인정보 건수는 조사 중이며 **다음 보고는 12월 25일** 예정이다.",
+  "pocDetail": "확인된 것: 12/17 23:19~12/21 01:25 보고서 열람·등록·변경 기록, 12/18~21 일부 Azure 환경 자격증명 악용 로그인, FIXER 경유 복수 고객 환경 연결 시도, GaiXer 개발환경 사용자 목록(직원 이메일)·테스트 문의 데이터 유출, 운영환경 고객 데이터 접근 거부, 12/22 10:45 발견·11:00 도구 중지, 12/11~13 계정 이용 기간 포함 로그 조사 중.\n확인되지 않은 것: 영향 고객 수, 개인정보 건수, 고객 환경 침입 성공 여부, 보고서 열람과 자격증명 악용의 연관성, 침입 경로.",
+  "action": "① FIXER cloud.config를 이용하는 기업은 12/17~21 사이 발급된 보고서·연결 정보 노출 여부를 확인하고 관련 Azure 자격증명·키를 교체한다. ② Azure 로그에서 12/18~21 비정상 로그인·연결 시도를 점검한다. ③ GaiXer 이용자는 직원 이메일 노출에 따른 피싱을 경계하고 12/25 2차 보고를 확인한다.",
+  "links": [
+   {
+    "label": "FIXER — cloud.config·GaiXer 부정 접근 공지 (第1報, 2026-12-24 19:23 JST)",
+    "url": "https://japanir.jp/en/company/company-5129/ir/5129-20261224-01_wp_general_ir/"
+   },
+   {
+    "label": "セキュリティ対策Lab — FIXERにサイバー攻撃、GaiXerとcloud.configに不正アクセス (2026-12-24)",
+    "url": "https://rocket-boys.co.jp/security-measures-lab/fixer-cloud-config-gaixer-cyberattack-azure-unauthorized-access-2026/"
+   },
+   {
+    "label": "Cyber Incident Japan — FIXER：運用レポートのツールとGaiXerに不正アクセス",
+    "url": "https://cyber-incident.com/incidents/fixer-202612/"
+   },
+   {
+    "label": "BreachHistory — FIXER Breach: Azure Reports and GaiXer Staff Emails Taken (2026-12-24)",
+    "url": "https://breachhistory.com/blog/fixer-gaixer-data-breach-december-2026"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-supre-australia-card-skimming-32462-customers-skyglue-quickfetch-backfill",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[보완·호주] Supré(코튼온 그룹) 결제 페이지 스키밍…11/10~12/24 6주간 3만2,462명 카드 전체번호·유효기간·CVC·개인정보 · 위변조 외부 분석 스크립트 SkyGlue 경유, Sansec 'QuickFetch' 연결 · 12/24 전원 통지·OAIC/ACSC 신고",
+  "pocStatus": "na",
+  "pocLabel": "ABC 2026-12-24 19:12 AEDT(12-25 08:42 KST 수정) · 가디언 12-25 07:38 KST · 7NEWS 12-24 · nine.com.au 12-25 06:23 · OzBreach 12-24 · Sansec/Dvuln 분석 · 실제 카드 유출 건수 미공개",
+  "title": "[보완·호주] Supré 결제 스키밍…3만2,462명 카드번호·CVC·주소 유출, 외부 분석 스크립트 SkyGlue 오염",
+  "summary": "호주 패션 브랜드 **Supré**(코튼온 그룹)가 12월 24일, 온라인 결제 페이지에서 **카드 스키밍 공격**을 확인하고 잠재 영향 고객 **32,462명**에게 전원 직접 통지했다고 밝혔다.\n\n**기간·규모** — 공격은 **11월 10일~12월 24일** 6주 넘게 탐지되지 않았다. 외부 웹사이트 분석 서비스 **SkyGlue**의 스크립트가 위변조되면서 제3자가 결제 시 입력한 **카드 전체번호·유효기간·CVC**, 이름·이메일·전화번호·주소를 가로챘다. Dvuln 분석에 따르면 실제 결제창(Adyen)을 숨기고 그 위에 가짜 입력칸을 덮어 1차 결제가 실패한 것처럼 보이게 한 뒤 다시 입력하게 해 카드정보를 빼갔고, 결제 트래픽의 약 **30%**에만 동작했다. Apple Pay·Google Pay·PayPal 결제는 영향이 없는 것으로 봤다.\n\n**발견·연결** — 영국 연구자 Scott Helme와 네덜란드 Sansec이 12월 23일 처음 문서화했고, Sansec은 올해 10월 이후 전 세계 수십 개 유통사를 같은 방식으로 노린 공격 그룹 **QuickFetch**의 사례로 연결했다. Supré는 SkyGlue를 끄고 **호주 개인정보보호위원회(OAIC)와 호주 사이버보안센터(ACSC)**에 신고했다.\n\n**주의** — 11월 10일~12월 24일 사이 Supré에서 카드로 결제한 고객은 카드 명세서를 확인하고, 통지를 받았다면 카드 재발급을 고려해야 한다.",
+  "pocDetail": "확인된 것: 11/10~12/24 공격 기간, 잠재 영향 32,462명, SkyGlue 스크립트 경유, 카드 전체번호·유효기간·CVC·성명·이메일·전화·주소 노출 가능, 30% 트래픽 대상, 12/23 Scott Helme·Sansec 최초 문서화, 12/24 SkyGlue 비활성화·전원 통지·OAIC/ACSC 신고.\n확인되지 않은 것: 실제 카드정보 유출 건수, SkyGlue 스크립트 변조 경로, 피해 카드 부정 사용.",
+  "action": "① 11/10~12/24 Supré에서 카드 결제한 사람은 카드 내역을 확인하고 필요하면 카드사에 재발급·차단을 요청한다. ② Supré를 사칭한 환불·피해 보상 문자·메일 링크를 열지 않는다. ③ 자사 쇼핑몰 운영자는 결제 페이지에 로드된 제3자 스크립트·태그를 점검하고 결제 페이지의 WebRTC 연결·과도한 CSP 권한을 차단한다.",
+  "links": [
+   {
+    "label": "ABC News — Supré customers' card details stolen by hackers in six-week mass skimming attack (2026-12-24, 12-25 08:42 KST 수정)",
+    "url": "https://www.abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746"
+   },
+   {
+    "label": "The Guardian — Supré apologises to 32,000 online shoppers (2026-12-25 07:38 KST)",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks"
+   },
+   {
+    "label": "7NEWS — More than 30,000 Supré customers caught up in card-skimming cyberattack (2026-12-24)",
+    "url": "https://7news.com.au/news/cyber-attack/more-than-30000-supr-customers-caught-up-in-card-skimming-cyberattack-c-23339727"
+   },
+   {
+    "label": "OzBreach — Supré says 32,462 shoppers may have had card details captured (2026-12-24)",
+    "url": "https://ozbreach.com/incidents/supre-card-skimming-december-2026"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-partylin-card-skimming-300-payment-pages-guardio-webrtc-loader-backfill",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[보완·해외] Guardio Labs 'PartyLine'…주차 벌금·공과금·카운티 재산세·소셜시큐리티·교정시설 전화·티켓·가구 220여 개 매장 플랫폼 등 8개국 300여 결제 페이지 오염 · jsDelivr/GitHub 로더로 WebRTC(UDP 40000) 스키머 전달 · QuickFetch와 별개 클러스터",
+  "pocStatus": "na",
+  "pocLabel": "The Hacker News 2026-12-24 23:09 KST(14:09 UTC) Guardio Labs · Report URI 로더 11개(9개 GitHub 계정)·30일 106만 회 요청 · Guardio 11/10~12/18 169만 회 요청 · Sansec QuickFetch 12-23 · Spyglass 12-25",
+  "title": "[보완·해외] 결제 스키밍 'PartyLine'…8개국 300여 결제 페이지에 WebRTC 로더, 세금·소셜시큐리티 포털까지",
+  "summary": "보안기업 **Guardio Labs**가 12월 24일(한국시간 23시 09분), 미국 신문 결제 페이지에서 발견된 카드 스틸러가 더 큰 캠페인의 일부라고 밝혔다. 코드명 **PartyLine**으로, **8개국 300개 이상 결제 페이지**에 악성 로더가 심겼다.\n\n**표적** — 주차 벌금, 공과금, 카운티 재산세, **소셜시큐리티**, 교정시설 전화 충전, 티켓, 그리고 220개 이상 가구 매장을 운영하는 플랫폼의 결제 페이지가 포함된다. 첫 물결은 11월 미국 신문사 약 80곳(보스턴헤럴드·덴버포스트·뉴욕데일리뉴스 등)의 공유 결제 양식을 고친 **Payway** 사례였다.\n\n**수법** — 악성 한 줄이 **GitHub→jsDelivr**에 호스팅된 JavaScript 로더를 불러오고, 로더가 **WebRTC 데이터 채널(UDP 40000)**로 스키머를 내려받아 실행한다. 악성 코드는 Vue·jQuery·Bootstrap으로 위장하거나 **UserWay 접근성 위젯**(`cdn.userway.org/widget.js`)에 덧붙여졌으며, Lowe's·Spectrum 등 인기 사이트에서도 같은 WebRTC 방식이 탐지됐다. 첫 악성 줄은 11월 19일 제거됐지만 이후 다른 경로로 확산했다.\n\n**규모** — Report URI에 따르면 9개 GitHub 계정의 악성 로더 11개가 최근 30일간 **106만 회 이상** 요청됐고, Guardio는 11월 10일~12월 18일 **169만 회** 요청을 집계했다. Sansec이 추적하는 **QuickFetch**와는 별개 클러스터이지만 같은 수법(WebRTC 스키머)을 쓴다.",
+  "pocDetail": "확인된 것: Guardio Labs 보고(300+ 결제 페이지, 8개국), 표적 업종, GitHub→jsDelivr 로더·WebRTC UDP 40000 스키머, UserWay 위젯 악용, Payway 80개 신문사 사례, 11/19 악성 줄 제거, Report URI 로더 11개·9개 GitHub 계정·30일 106만 회 요청, Guardio 169만 회 요청(11/10~12/18).\n확인되지 않은 것: 피해자별 유출 카드 수, PartyLine과 QuickFetch의 직접 연관성, 전체 감염 사이트 수.",
+  "action": "① 자사 결제 페이지에서 알 수 없는 한 줄 스크립트, GitHub/jsDelivr 로더, UserWay 등 제3자 위젯 변조 여부를 확인한다. ② 결제 페이지에서 WebRTC 연결이 열리면 침해로 간주하고 차단한다. ③ CSP 권한을 최소화하고 제3자 스크립트 의존성을 고정·검증한다.",
+  "links": [
+   {
+    "label": "The Hacker News — Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals (2026-12-24 23:09 KST)",
+    "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html"
+   },
+   {
+    "label": "Spyglass — Card-skimming operation hits 300+ payment pages across eight countries (2026-12-25)",
+    "url": "https://spyglassnews.com/news/2026-12-25-cyber-4"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-joshin-final-report-388005-records-14-systems-passport-license-images-backfill",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[보완·일본] Joshin(구 조신전기) 10월 침해 최종보고…14개 시스템 38만8,005건(단순합), '최대 600만'서 회원DB 2만5,049건으로 확정 · 구독 20만4,829건 로그인ID·초기 비밀번호·서명, 신규 11개 시스템, 직원 해시 비밀번호 1만435건 · 여권번호 1,113건, 면허증 2·마이넘버카드 1·계좌번호 5 이미지",
+  "pocStatus": "na",
+  "pocLabel": "Joshin 확정보고 2026-12-24 15:30 JST · 닛케이 12-24 18:29 JST · rocket-boys 12-24 · breachhistory 12-24 · 마이넘버 자체 미유출 · 신용카드 정보 미보유",
+  "title": "[보완·일본] Joshin 최종 조사 38만8,005건…구독 로그인ID·초기 비밀번호, 운전면허·마이넘버카드·계좌번호 이미지까지",
+  "summary": "일본 가전양판점 **Joshin(구 조신전기, 도쿄증권거래소 프라임 8173)**이 12월 24일, 10월 부정 접근 사건의 **최종 조사 결과(확보)**를 공표했다. 공표 건수를 단순 합산하면 **14개 시스템, 38만8,005건**이다.\n\n**규모 정정** — 10월 26일 2차 보고에서는 회원정보 DB **최대 약 600만 건**, 구독 서비스 약 23만 건, 리모델링 사진 약 800건의 유출 가능성을 밝혔으나, 최종 조사에서 유출 흔적이 확인된 회원정보 DB는 **2만5,049건**이었다. 반대로 구독 서비스는 **20만4,829건**이 확인돼 거의 전부 유출됐다.\n\n**신규 11개 시스템** — ●구독(20만4,829건, 회원번호·전화번호·**수기 서명**·**로그인ID·초기 비밀번호**) ●점포 수령(5만8,495건), ●보조금 신청(2만9,141건), ●회원정보 DB(2만5,049건, 이름·주소·전화·생년월일·성별), ●에어컨 상담(2만2,012건), ●출장 수리(2만 건, 고장 증상·방문 약속), ●직원 파일서버(**1만435건**, 사원명·**해시된 비밀번호**), ●웹 견적(7,831건), ●콜센터 신청(6,571건) 등. 리모델링 사진 업로드(799건)에는 **운전면허증 이미지 2건, 마이넘버카드 이미지 1건, 계좌번호 이미지 5건**이 포함됐고, 면세 판매 확인에서 **여권번호 1,113건**이 확인됐다.\n\n**기타** — 마이넘버 자체의 유출은 없었고 신용카드 정보는 보유하지 않았으며, 회사는 MFA·24시간 감시·불필요한 개인정보 삭제를 추진하고 안전이 확인된 서비스부터 재개한다.",
+  "pocDetail": "확인된 것: 12/24 확정보고, 14개 시스템 단순합 388,005건, 시스템별 건수·항목(구독 204,829·점포 수령 58,495·회원DB 25,049·직원 파일서버 10,435 등), 면허증·마이넘버카드·계좌번호 이미지, 여권번호 1,113건, 마이넘버 자체 미유출, 10/16 침해 탐지·10/17 개인정보위 보고·12/18 최종보고서 수령.\n확인되지 않은 것: 실제 피해 실인원(중복 미제거), 침입 경로·체류 기간, 공격 주체.",
+  "action": "① Joshin 구독 이용자는 초기 비밀번호를 쓰고 있거나 다른 서비스와 같은 비밀번호를 쓴다면 즉시 변경한다. ② Joshin·가전점을 사칭한 보조금·수리·견적·면세 관련 연락에 주의하고, 신분증 이미지가 노출된 소수 고객은 금융 사고를 점검한다. ③ 유사 유출 사건 대응 시 '최대 건수'와 '유출 흔적 확인 건수'를 구분해 안내한다.",
+  "links": [
+   {
+    "label": "日本経済新聞 — Joshin、個人情報の漏洩のべ38万件 不正アクセス最終調査で (2026-12-24 18:29 JST)",
+    "url": "https://www.nikkei.com/article/DGXZQOUF246ME0U6A221C2000000/"
+   },
+   {
+    "label": "セキュリティ対策Lab — ジョーシンへのサイバー攻撃、38万8,005件の情報漏洩の痕跡を確認 (2026-12-24)",
+    "url": "https://rocket-boys.co.jp/security-measures-lab/joshin-cyberattack-data-breach-388005-final-report-20261224/"
+   },
+   {
+    "label": "BreachHistory — Joshin Breach: 388,000 Records Leaked, Not 6 Million (2026-12-24)",
+    "url": "https://breachhistory.com/blog/joshin-data-breach-final-report-december-2026"
+   },
+   {
+    "label": "日経会社情報DIGITAL — Joshin 適時開示 確報 (2026-12-24 15:30 JST)",
+    "url": "https://www.nikkei.com/nkd/disclosure/tdnr/20261222500557/"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-ransomware-claims-everest-16-victims-pennsylvania-dep-adient-lahsa-tus-network-backfill",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[보완·해외] 유출 사이트 주장(피해 확인 없음)…Everest 12/24 16곳 등재, 펜실베이니아주 환경보호부 8,019파일 86.97GB 주장(1/1 시한) · Eclipse 'Adient' HR·급여 415GB, Booba Team 'LAHSA' 326GB, Vexy '인도 TUS Network' · 24시간 37건 등재",
+  "pocStatus": "na",
+  "pocLabel": "Breachnews 2026-12-25 00:42 KST · ransomware.live·ransomnews 12-25 09:50 KST · DeXpose 12-25 · 기관 확인·파일 샘플 없음",
+  "title": "[보완·해외] 랜섬웨어 유출 주장 잇따라…Everest 16곳(펜실베이니아 환경부 87GB 포함)·Adient·LA 무주택자원국·인도 TUS Network",
+  "summary": "12월 24일 랜섬웨어 유출 사이트에 여러 대형 기관을 노린 **유출 주장**이 올라왔으나, 어느 곳도 피해 기관의 확인이나 파일 샘플로 검증되지 않았다.\n\n**Everest — 16곳 동시 등재** — 12월 24일 01시 22분~03시 35분 UTC에 16개 피해를 등재했고, 그중 정부 기관은 **펜실베이니아주 환경보호부(PA DEP)** 하나다. 8,019개 파일 **86.97GB**의 환경 규제 기록(점검 결과·시험 결과·위반 통지·지급 기록)을 빼갔다고 주장하며 공개 시한은 **2027년 1월 1일 23시 59분 UTC**다. 데이터센터·군 시설·제약·에너지·매립지·상하수도 등 다양한 사업장과 환경 엔지니어링 업체 작업물이 포함됐다고 열거했지만 샘플은 없다. 나머지 15곳은 미국 로펌·보험·권원회사 등이다.\n\n**다른 주장** — 자동차 시트 1위 **Adient US**는 Eclipse가 HR·급여 등 약 415GB(싱가포르·말레이시아 호스트)를 뺐다고 주장했고, **로스앤젤레스 무주택자원국(LAHSA)**은 Booba Team이 326GB, 인도 ISP **TUS Network**는 Vexy가 유출을 주장했다. Ransomnews는 12월 25일 00시 50분 UTC까지 24시간 동안 37건이 등재됐다고 집계했다.",
+  "pocDetail": "확인된 것: 유출 사이트 등재 시각·주장 규모(Everest PA DEP 8,019파일 86.97GB, Adient 약 415GB, LAHSA 326GB, TUS Network), 1/1 시한, 24시간 37건 등재.\n확인되지 않은 것: 피해 기관 확인, 파일 샘플, 실제 유출 여부·민감도, 공격과 등재의 시점 차.",
+  "action": "① 유출 사이트 주장만으로 피해를 단정하지 말고, 해당 기관·협력사는 환경 규제·인사 데이터 접근 로그를 점검한다. ② PA DEP 관련 인허가 업체·지자체는 환경부를 사칭한 협박·피싱을 경계한다. ③ 랜섬웨어 협박 메일에 대한 응답은 경찰·전문기관과 상의한다.",
+  "links": [
+   {
+    "label": "Breachnews — Everest Ransomware Claims 87GB Pennsylvania DEP Breach in 16-Victim Wave (2026-12-25 00:42 KST)",
+    "url": "https://breachnews.com/ransomware/everest-ransomware-claims-pennsylvania-dep-data-theft/"
+   },
+   {
+    "label": "Ransomware.live — Victim: Adient US LLC (Eclipse)",
+    "url": "https://www.ransomware.live/id/QWRpZW50IFVTIExMQ0BFY2xpcHNl"
+   },
+   {
+    "label": "Ransomware.live — Victim: Los Angeles Homeless Services Authority (Booba Project)",
+    "url": "https://www.ransomware.live/id/TG9zIEFuZ2VsZXMgSG9tZWxlc3MgU2VydmljZXMgQXV0aG9yaXR5QEJvb2JhIFByb2plY3Q="
+   },
+   {
+    "label": "Ransomnews — Ransomware attacks today: 37 victims listed, 25 Dec 2026",
+    "url": "https://ransomnews.com/ransomware-attacks-today/"
+   },
+   {
+    "label": "DeXpose — Eclipse Ransomware Strikes Adient US LLC (2026-12-25)",
+    "url": "https://www.dexpose.io/eclipse-ransomware-strikes-adient-us-llc/"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-yonsei-university-restrict-info-systems-campus-network-only-homepage-down-followup",
+  "category": "incident",
+  "severity": "medium",
+  "severityLabel": "[국내·후속] 연세대 '일부 정보시스템 사이버 공격 확인·긴급 보안 조치, 추가 피해 방지를 위해 정보시스템 접속을 교내 인터넷망으로 제한' 공지 · 12/25 오전 대표 홈페이지 접속 불가 지속 · 유출 규모·요구액·공격자 여전히 미확인",
+  "pocStatus": "na",
+  "pocLabel": "MBC 12-24 23:40(12-25 07:29 수정) · MBC 뉴스투데이 12-25 07:29(09:08 수정) · 뉴스1 12-25 00:01 · 경찰 '랜섬웨어 추정' · 추가 발표 없음",
+  "title": "[국내·후속] 연세대, 정보시스템 접속 '교내 인터넷망으로 제한'…대표 홈페이지 접속 불가 지속",
+  "summary": "12월 24일 대표 홈페이지 서버가 해킹(랜섬웨어 추정)을 당한 **연세대**가, 12월 25일 오전 기준 **정보시스템 접속을 교내 인터넷망으로 제한**한 상태다.\n\n**새로 확인된 조치** — 연세대는 재학생 등에게 \"**일부 정보시스템이 사이버 공격을 받은 사실을 확인해 긴급 보안 조치를 취하고 있다**\"며 \"추가 피해를 막기 위해 **정보시스템에 대한 접속을 교내 인터넷망으로 제한**한다\"고 공지했다(MBC 12월 25일 07시 29분 수정). 같은 보도에서 25일 오전까지 대표 홈페이지에 접속하면 '웹페이지를 찾을 수 없다'는 문구가 뜨는 것이 확인됐다.\n\n**여전히 미확인** — 실제 암호화·유출된 시스템과 데이터, 유출 규모·항목, 협박 메일의 요구 금액·조건, 공격 주체와 10월 연세포털서비스 해킹(1만 5,000여 명 유출)과의 연관성은 아직 공개되지 않았다. 학교는 유출 여부·범위를 조사해 확인되는 대로 구성원에게 추가 통지할 방침이다.",
+  "pocDetail": "확인된 것: 교내 공지(일부 정보시스템 사이버 공격 확인·긴급 보안 조치·정보시스템 접속을 교내 인터넷망으로 제한), 12/25 오전 대표 홈페이지 접속 불가, 서울경찰청 사이버수사대 수사·랜섬웨어 추정, 협박성 메일 접수, 교육부·KISA 신고.\n확인되지 않은 것: 암호화·유출 시스템·규모·항목, 요구 금액, 공격 주체·침입 경로, 10월 사건과 연관성.",
+  "action": "① 연세대 구성원은 외부에서 교내 시스템 접속이 안 되더라도 개인 계정 비밀번호를 먼저 변경하고, 학교가 아닌 사설 경로로 '유출 확인·보상'을 안내하는 메일·문자를 열지 않는다. ② 교내 VPN·원격접속 사용자는 학교 공식 공지의 복구 안내를 확인한 뒤 접속한다. ③ 교내 시스템에 같은 비밀번호를 쓰던 외부 서비스 자격증명도 함께 바꾼다.",
+  "links": [
+   {
+    "label": "MBC — 연세대, 두 달 만에 또 해킹당해‥경찰 \"랜섬웨어 추정\" (2026-12-24 23:40, 12-25 07:29 수정)",
+    "url": "https://imnews.imbc.com/news/2026/society/article/10003091_36918.html"
+   },
+   {
+    "label": "MBC 뉴스투데이 — 성탄절 이브 '만취 운전'에 참변‥연대 홈페이지 해킹 (2026-12-25 07:29, 09:08 수정)",
+    "url": "https://imnews.imbc.com/replay/2026/nwtoday/article/10003125_37012.html"
+   },
+   {
+    "label": "뉴스1/파이낸셜뉴스 — 연세대 두 달 만에 또 해킹 정황…개인정보 유출 여부 확인 중 (2026-12-25 00:01)",
+    "url": "https://www.fnnews.com/news/202612250001230941"
+   }
+  ],
+  "date": "2026-12-25"
  }
 ]
