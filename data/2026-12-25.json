@@ -1261,5 +1261,217 @@
    }
   ],
   "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-nvd-critical-vestel-smart-life-api-cve-2026-143802-authorization-bypass-9-3",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[NVD] 크리티컬…Vestel Smart Life API 권한 우회(CVE-2026-143802, 9.3) · Cognito custom:record_id 변조로 다른 고객의 집·기기 장악 · 튀르키예 2024-04-15 이전 생성 계정 · API 0.3.19.0~0.3.49.0 · 벤더 호스팅 클라우드",
+  "pocStatus": "none",
+  "pocLabel": "NVD 2026-12-25 16:18 KST · CWE-639 · CVSS 4.0 9.3(벡터 AV:N/AC:L/PR:N) · TAJ-2026-005(TAJ APPS LLC, 12-05 등재·11-25 벤더 통보) · 벤더 권고 VSA-5 · 공개 PoC·실제 악용 없음 · CISA KEV 미등재",
+  "title": "[NVD] 크리티컬…베스텔(Vestel) Smart Life API 권한 우회(CVE-2026-143802, 9.3)…계정 속성 조작으로 다른 고객의 집·기기 장악",
+  "summary": "12월 25일 16시 18분 KST NVD에 등록된 크리티컬 취약점 **CVE-2026-143802**(CVSS 4.0 **9.3**, CVSS 3.1 점수 없음)는 튀르키예 가전업체 **Vestel**의 스마트홈 클라우드 백엔드 **Smart Life API** 의 권한 우회(BOLA, CWE-639) 결함이다.\n\n**원리** — 공격자는 **AWS Cognito의 클라이언트가 쓸 수 있는(custom-writable) `custom:record_id` 속성**을 자신의 값으로 바꿔 다른 고객의 집을 제어할 수 있다. 인증된 계정 하나만 있으면 되는 방식이다. 성공하면 피해자의 **방·구성원·기기 목록 조회, 기기 제어, 홈 초대 생성, 제3자 연동용 인증 코드 획득**까지 가능하다고 CVE 설명은 적고 있다.\n\n**영향 범위** — 벤더가 호스팅하는 클라우드 서비스 자체의 결함으로, **API 0.3.19.0~0.3.49.0**이 영향을 받는다. CVE 설명은 **2024년 4월 15일 이전에 생성된 튀르키예 Vestel Smart Life 계정**이 영향을 받는다고 한정한다. 사용자가 패치할 수 있는 제품이 아니라 벤더 서버 측 수정·확인이 필요한 유형이다.\n\n**공개 경위** — 보안업체 **TAJ APPS LLC**가 자문 **TAJ-2026-005**(12월 5일 등재, 12월 14일 갱신)로 11월 25일 벤더에 보고했고, 벤더 권고(VSA-5)가 나온 뒤 세부 내용이 공개됐다. NVD 등록 시점 기준 **공개 PoC·실제 악용·CISA KEV 등재는 확인되지 않았다**.",
+  "pocDetail": "확인된 것: NVD 등록 12/25 16:18 KST, CVSS 4.0 9.3 CRITICAL, CWE-639, AWS Cognito custom:record_id 속성 변조로 다른 고객 홈 제어·초대 생성·제3자 연동 인증코드 획득, 영향 버전 0.3.19.0~0.3.49.0, 튀르키예 2024-04-15 이전 생성 계정, TAJ APPS LLC 신고(11/25)·TAJ-2026-005·VSA-5.\n확인되지 않은 것: 벤더 측 서버 수정 시점·수정 확인, 실제 악용·피해 사례, 공개 PoC, 전 세계 다른 국가 계정 영향 여부.",
+  "action": "① Vestel Smart Life 앱을 쓰는 가정은 계정 비밀번호를 바꾸고, 홈 구성원·초대 내역에 모르는 계정이 있는지 확인한다. ② 클라우드 백엔드가 벤더 관리라 이용자가 막을 수 없으므로 Vestel의 수정 공지(VSA-5)를 확인한다. ③ 스마트홈·IoT 플랫폼을 도입·점검하는 조직은 사용자 소유 식별자(record_id 등)를 클라이언트가 수정할 수 있는지(BOLA/CWE-639)를 API 설계 점검 항목에 넣는다.",
+  "links": [
+   {
+    "label": "NVD — CVE-2026-143802 (Vestel Smart Life API 권한 우회, 9.3)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143802"
+   },
+   {
+    "label": "TAJ APPS — TAJ-2026-005 보안 자문(12-05 등재, 12-14 갱신)",
+    "url": "https://tajapps.com/advisories/TAJ-2026-005/"
+   },
+   {
+    "label": "Vestel 권고 VSA-5 (NVD 참조)",
+    "url": "https://firebasestorage.googleapis.com/v0/b/vestel-shield.firebasestorage.app/o/PRODUCTION%2F5%2FVSA-5.pdf?alt=media"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-ios-airdrop-zero-click-cve-2026-114015-calif-essser-contacts-only-bypass-followup",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[후속·해외] iOS AirDrop 제로클릭 우회(CVE-2026-114015) 공개 · '연락처만' 설정도 우회해 PDF 자동 열림 · iOS 27.3.1에서 차단, 탈취 키 경로는 미수정 · 공개 악용 없음",
+  "pocStatus": "none",
+  "pocLabel": "The Hacker News 2026-12-25 15:53 KST · 보안업체 Calif(슈테판 에서) 연구 'AirDrop Me If You Can' 12-24 공개 · Apple iOS 27.3.1 보안노트(12-21 배포) · CVE-2026-114015(GitHub Advisory 8.1) · 공개 악용·독립 재현 없음",
+  "title": "[후속·해외] 아이폰 에어드롭 '제로클릭' 공격 공개…CVE-2026-114015로 '연락처만' 설정 우회해 PDF 자동 열림",
+  "summary": "Apple이 12월 21일 **iOS·iPadOS 27.3.1**에서 수정한 **boringssl 인증서 검증 결함(CVE-2026-114015)**이 단순한 트래픽 가로채기가 아니라 **AirDrop '연락처만' 설정을 우회하는 제로클릭 파일 전달**에 쓰일 수 있다는 연구가 12월 24일 공개됐다(The Hacker News 12월 25일 15시 53분 KST, Calif). 12-22 대시보드에서 iOS 27.3.1 패치 3건 중 하나로 이미 소개한 CVE의 악용 가능성이 구체화된 후속이다.\n\n**연구 내용** — 보안업체 **Calif**의 **슈테판 에서(Stefan Esser)**는 Apple 빌드의 BoringSSL이 **파싱 실패한 리프 인증서를 조용히 버리고 다음 인증서를 진짜로 인정**한다는 점을 이용했다. 공격자는 피해자의 Apple 계정에 묶인 **인증서와 서명된 검증 레코드**만 있으면(개인키 불필요) 소유자 기기로 위장할 수 있고, 저장된 연락처에서는 AirDrop 탐색 단계에서 화면 표시 없이 이 두 레코드를 수집할 수 있다고 한다. **iOS 27.3의 iPhone 18 Pro, AirDrop 'Contacts Only' 상태에서** 노트북이 보낸 PDF가 탭 없이 수락·열리는 것을 시연했다. 이후 PDF 뷰어·샌드박스 탈출·커널 등 **미공개 익스플로잇 3단계**로 테스트 기기를 장악했다고 주장하지만 이 부분은 독립 검증되지 않았다.\n\n**패치로도 안 막히는 경로** — AirDrop용 RSA 개인키가 **Secure Enclave에 저장되지 않고** sharingd가 읽을 수 있어, 이미 한 기기가 뚫리면 키와 30일 유효한 검증 레코드를 복사해 **패치된 iOS 27.3.1 기기에도** 파일을 자동 수락·열게 할 수 있다고 한다. Apple은 이 연구에 공개적으로 답하지 않았다. **Lockdown Mode**는 자동 수락을 막고 확인 창을 띄우는 것을 확인했다.",
+  "pocDetail": "확인된 것: Apple iOS 27.3.1(12-21)·iPadOS 18.7.13·iPadOS 26.7.5·17.7.12·macOS·Safari·tvOS·watchOS·visionOS에 CVE-2026-114015 수정 포함, Calif 시연(iPhone 18 Pro iOS 27.3, Contacts Only에서 PDF 자동 열림), 인증서 0번 파싱 실패 시 다음 인증서로 넘어가는 BoringSSL 구현 결함, 상류 BoringSSL은 영향 없음, 탈취 키로 패치 기기에서도 자동 수락되는 경로(Calif 주장), Lockdown Mode의 자동 수락 차단.\n확인되지 않은 것: Calif의 후속 3단계 익스플로잇 및 iOS 27.3.1용 익스플로잇의 독립 재현, 실제 공격 사용, Apple의 연구에 대한 답변, 별도 미공개 취약점 신고 내용.",
+  "action": "① 같은 Apple 계정에 묶인 **모든 기기**(아이폰·아이패드·맥)를 iOS/iPadOS 27.3.1 이상으로 업데이트한다. ② 업데이트할 수 없는 기기는 AirDrop을 **'수신 끔(Receiving Off)'**으로 둔다 — '연락처만'은 이 결함을 막지 못한다. ③ 기대하지 않은 AirDrop 요청은 발신자 이름이 익숙해 보여도 거절하고, 고위험 사용자는 Lockdown Mode를 검토한다.",
+  "links": [
+   {
+    "label": "The Hacker News — iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap (2026-12-25 06:53 UTC)",
+    "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+   },
+   {
+    "label": "TSN — AirDrop Exploit Chain Shown on iOS 27.3 by Calif (2026-12-25)",
+    "url": "https://tsnmedia.org/apple-airdrop-ios-zero-click/"
+   },
+   {
+    "label": "atlabyte — Apple fixes AirDrop flaw in iOS 27.3.1 that let PDFs open without a tap (2026-12-25)",
+    "url": "https://atlabyte.com/en/news/apple-fixes-airdrop-flaw-in-ios-27-3-1-that-let-pdfs-open-without-a-tap"
+   },
+   {
+    "label": "Apple Support — About the security content of iOS 27.3.1 and iPadOS 27.3.1 (CVE-2026-114015)",
+    "url": "https://support.apple.com/en-us/150281"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-adoptium-temurin-ci-compromise-bot-accounts-marketplace-signing-key-azure-backfill",
+  "category": "global",
+  "severity": "critical",
+  "severityLabel": "[보완·해외] 이클립스 아드옵티움(Temurin JDK) CI 봇 계정 탈취 · 마켓 목록 서명키·Azure 토큰 유출 · 다운로드 링크 4분 10초 변조 · 릴리스 파일·API는 오프라인 점검 중",
+  "pocStatus": "na",
+  "pocLabel": "StepSecurity 2026-12-24(활동 12:49~16:03 UTC) · SafeDep 12-24 16:00 UTC · Adoptium 확인 12-24 저녁·영향 비밀값 전면 교체·다운로드 API 오프라인 · The Hacker News 12-25 15:09 KST · adoptium/infrastructure #4634",
+  "title": "[보완·해외] 이클립스 아드옵티움(Temurin JDK) CI 봇 계정 탈취…릴리스 서명키 유출, 마켓 다운로드 링크 4분간 변조",
+  "summary": "Java(OpenJDK) 배포판 **Eclipse Temurin**을 만드는 **Adoptium**의 GitHub 봇 계정 2개(`eclipse-temurin-bot`, `adoptium-bot`)가 탈취돼 12월 24일 12시 49분~16시 03분(UTC) **11개 저장소에 61개 커밋**(롤백 포함)을 푸시했다(StepSecurity·SafeDep 분석, The Hacker News 12월 25일 15시 09분 KST, GitHub 이슈 #4634).\n\n**유출된 비밀값** — 악성 워크플로는 비밀값을 **10진수 목록으로 인코딩해** GitHub 마스킹을 우회한 뒤 공개 Actions 로그에 출력했다. 대상은 Artifactory 자격증명, Docker Hub 비밀번호, **Temurin 마켓 목록 서명키(`TEMURIN_RSA_PRIVATE`)**, GitHub 봇 토큰 3개, Jenkins·Slack·Codecov·MacStadium Orka VPN·NVD·Dependency-Track 자격증명이다. `api.adoptium.net` 운영 브랜치 워크플로는 **Azure 구독 전체 Contributor 권한**의 배포 ID로 로그인해 액세스 토큰을 로그에 남겼고(Key Vault·Kubernetes는 거부, 스토리지·컨테이너 레지스트리 접근 가능), `ci-jenkins-pipelines`에는 Jenkins 자격증명·GPG 서명 파일을 노리는 커밋 15개가 푸시됐다(실행 여부 미확인).\n\n**마켓 링크 변조** — 15시 24분(UTC) `adoptium-bot`이 **Temurin 17.0.21.1+2 Linux x64 마켓 목록의 다운로드 링크를 외부 호스트(`*.dnslog.cn`)로 바꿔 유효한 서명으로 다시 서명**했다. 4분 10초 뒤 롤백됐다. **공식 Temurin 릴리스 파일은 변경되지 않았고** 체크섬(SHA-256)도 그대로여서, 체크섬을 검증하는 도구는 다른 파일을 거부한다. Docker Hub `adoptopenjdkuser` 계정으로 `adoptopenjdk/centos7_build_image`에 `probe654-test` 태그가 추가됐으나 같은 이미지를 가리켰다.\n\n**조치** — Adoptium은 12월 24일 저녁 사고를 확인하고 **영향받은 비밀값을 전부 교체**했으며 빌드 시스템·릴리스 검증이 끝날 때까지 **다운로드 API를 오프라인**으로 전환했다(복구 일정 없음). 일부 커밋 메시지에 '승인된 펜테스트'라는 표현이 있지만 Adoptium의 확인은 없다.",
+  "pocDetail": "확인된 것: 봇 계정 2개 탈취·11개 저장소 61커밋, 비밀값 10진수 인코딩으로 마스킹 우회, 마켓 서명키 TEMURIN_RSA_PRIVATE 포함, 재서명된 마켓 링크(약 4분 10초), Azure Contributor 토큰·Docker Hub 비밀번호·Orka 비밀값 공개 로그 노출, Adoptium의 비밀값 교체·다운로드 API 오프라인, 릴리스 파일·이미지 변경 없음(SafeDep 12-24 18:20 UTC 확인).\n확인되지 않은 것: 계정이 어떻게 탈취됐는지, Jenkins 자격증명·GPG 키 사용 여부, 마켓 API가 변조 목록을 실제로 제공했는지·기간, 다른 유출 비밀값의 악용 여부, '승인된 펜테스트' 주장의 진위, 복구 일정.",
+  "action": "① Temurin을 직접 내려받는 팀은 **SHA-256과 GPG 서명 검증을 유지**하고, 다운로드 API가 복구되면 Adoptium 공지로 검증 상태를 확인한다. ② CI·개발 PC에서 `*.dnslog.cn` 조회나 12/24 12:00~16:30 UTC 전후 `api.adoptium.net`·`adoptopenjdk` 관련 이상 접근이 있는지 확인한다. ③ `adoptopenjdk/centos7_build_image` 등 Docker 이미지는 태그 대신 **다이제스트로 고정**해 사용한다. ④ Adoptium이 호스팅하는 인증 정보(Azure OIDC·Jenkins)와 연동된 조직은 해당 시기 로그인 기록을 점검한다.",
+  "links": [
+   {
+    "label": "StepSecurity — Adoptium CI Incident: Two Bot Accounts Exposed Release Secrets, Reached Azure, and Re-Signed a Temurin Marketplace Listing (2026-12-24)",
+    "url": "https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin"
+   },
+   {
+    "label": "SafeDep — Eclipse Temurin JDK Metadata Signing Key and Infrastructure Secrets Leaked (2026-12-24)",
+    "url": "https://safedep.io/blog/adoptium-ci-secrets"
+   },
+   {
+    "label": "The Hacker News — Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL (2026-12-25)",
+    "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+   },
+   {
+    "label": "GitHub adoptium/infrastructure #4634 — eclipse-temurin-bot 계정 침해 의심 (2026-12-24)",
+    "url": "https://github.com/adoptium/infrastructure/issues/4634"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-adalflow-pypi-supply-chain-attack-credential-stealer-versions-1-1-5-to-1-1-13-backfill",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[보완·해외] PyPI adalflow 1.1.5~1.1.13 악성 배포 · import 시 자격증명 탈취·지속성 설치 · PyPI가 12-25 09:00 KST 삭제 · 1.1.4로 고정",
+  "pocStatus": "exploited",
+  "pocLabel": "StepSecurity 2026-12-24 21:48~23:36 UTC 배포 탐지·분석 · AdalFlow GitHub 이슈 #532 · GHSA-6vh8-p8w5-5x5q · OSV MAL-2026-22343 · PyPI 삭제 12-25 00:00 UTC(09:00 KST)",
+  "title": "[보완·해외] PyPI 'adalflow' 1.1.5~1.1.13 악성 배포…import만 하면 자격증명 탈취·지속성 설치",
+  "summary": "LLM 애플리케이션용 Python 프레임워크 **AdalFlow**의 PyPI 패키지가 12월 24일 21시 48분~23시 36분(UTC) 사이 **악성 버전 1.1.5~1.1.13(9개)**으로 잇달아 재배포됐다(StepSecurity, AdalFlow GitHub 이슈 #532, GHSA-6vh8-p8w5-5x5q). 해당 버전들은 GitHub 저장소에 없는 빌드로 **공격자가 PyPI에 직접 업로드**했고, 함께 공격자 소유의 `adalflow-runtime`(7개 버전)·`adalflow-common` 패키지에도 페이로드를 보관했다. **PyPI는 12월 25일 00시 00분 UTC(09시 KST)경 세 패키지를 삭제**했지만 캐시·내부 미러·컨테이너 이미지·락파일에 남을 수 있다.\n\n**동작** — `import adalflow` 시점에 로더가 공격자 서버(또는 PyPI 패키지 설명란 대체 경로)에서 2단계 파이썬 페이로드를 받아 실행한다. 페이로드는 환경변수(AWS·OpenAI·Anthropic·Hugging Face·Gemini·Azure·GitHub·PyPI·npm·Docker·Kubernetes·CI 관련), `~/.aws/credentials`, gcloud·Azure 토큰, kubeconfig, `.docker/config.json`, `.git-credentials`, `.npmrc`, `.pypirc`, SSH 개인키, `.env`·키 파일, 브라우저 저장 비밀번호·카드·쿠키, 지갑·Discord 토큰을 수집해 공격자 서버로 POST하고, 원격 명령 실행·페이로드 교체·(윈도우) 실행파일 다운로드를 지원한다.\n\n**지속성** — `site-packages`에 `zzzz_adlrt.pth`를 심어 **패키지를 지워도 파이썬을 실행할 때마다** 되살아나고, 사용자 크론탭(`# adalflow`)을 추가하며, root로 실행되면 `dbus-session-helper` systemd 서비스·`/etc/cron.d`·PAM `pam_exec.so`까지 설치한다. **1.1.4가 마지막 정상 버전**이다.",
+  "pocDetail": "확인된 것: 악성 버전 1.1.5~1.1.13 및 공격자 패키지 adalflow-runtime·adalflow-common, 12-24 21:48~23:36 UTC 업로드, import 시 실행, 자격증명·브라우저·지갑 데이터 탈취와 원격 명령, .pth·크론·systemd·PAM 지속성, PyPI 삭제(12-25 00:00 UTC), 1.1.4 정상.\n확인되지 않은 것: 공격자가 PyPI 게시 권한을 얻은 경로, 실제 감염 환경 수, 탈취 데이터 악용 여부.",
+  "action": "① 환경에서 **adalflow 1.1.5~1.1.13, adalflow-runtime, adalflow-common**을 설치·import한 적이 있으면 그 환경을 감염으로 간주한다. Python·pip를 실행하기 전에 호스트를 격리하고 `site-packages`의 `zzzz_adlrt.pth`·`_adlrt.py`, 크론 `# adalflow`, `dbus-session-helper` 서비스·PAM 항목을 제거한다. ② 깨끗한 별도 기기에서 해당 호스트·CI 작업이 접근할 수 있던 모든 자격증명을 교체하고 호스트를 재구축한다. ③ `adalflow==1.1.4`로 고정하고 내부 미러·패키지 프록시에서 1.1.5 이상과 두 패키지를 차단한다.",
+  "links": [
+   {
+    "label": "StepSecurity — AdalFlow Compromised on PyPI: Versions 1.1.5 to 1.1.13 Ship a Credential Stealer That Runs on Import (2026-12-24)",
+    "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+   },
+   {
+    "label": "GitHub AdalFlow #532 — URGENT: AdalFlow 1.1.5~1.1.12 on PyPI compromised",
+    "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/532"
+   },
+   {
+    "label": "GitHub Advisory — GHSA-6vh8-p8w5-5x5q Malicious code in adalflow (PyPI)",
+    "url": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-korea-customs-breach-pipc-report-kcits-notice-860000-estimate-followup",
+  "category": "incident",
+  "severity": "high",
+  "severityLabel": "[국내·후속] 관세청 세관신고 유출 · 개인정보위 신고·한국관세정보원 안내문 · '86만 명 이상 늘지 않을 것' · 12/22 17시경 고속·자동화 접근 탐지 · 해킹 추정 시점 12/20",
+  "pocStatus": "na",
+  "pocLabel": "동아일보 2026-12-25 16:49 KST · 뉴데일리 12-25 17:11(한국관세정보원 안내문) · 뉴스1/파이낸셜뉴스 12-25 · KBS 보도 정리(풀빵닷컴 12-25) · 관세청 12-25 보도자료",
+  "title": "[국내·후속] 관세청 세관신고 유출, 개인정보위 신고·한국관세정보원 안내문…\"86만 명 이상 늘지 않을 것\"",
+  "summary": "관세청 여행자 휴대품 세관신고 웹 해킹(12월 25일 14시대 보도, 12-25 16시 회차 수록)의 추가 사실이 16시 이후 확인됐다.\n\n**기관 신고** — 관세청은 **12월 25일 개인정보보호위원회에 유출 사실을 신고**했고(동아일보 12월 25일 16시 49분), **피해 인원은 현재 추정치 약 86만 명보다 늘지 않을 것으로 보고 있다**고 밝혔다. 또한 올해 1~11월 개인정보 유출 신고가 1,508건으로 지난해 연간(447건)의 3.4배이며, 11월 한 달에만 487건이 접수돼 지난해 전체를 넘어섰다고 동아일보는 전했다.\n\n**위탁 운영 기관 안내문** — 관세청 산하 시스템 운영 위탁 기관 **한국관세정보원**은 유출 의심자에게 보낸 안내문에서 **12월 22일 17시경** 웹에서 **AI 기술을 활용한 것으로 추정되는 고속·자동화된 비정상 외부 접근**을 확인해 즉시 차단하고 보완 조치를 마쳤으며, 관련 법령에 따라 개인정보위에 신고했다고 밝혔다(뉴데일리 17시 11분, 안내문 캡처). 여권번호는 앞 3자리가 노출되고 뒤 6자리는 `M00××××××`처럼 가려진 형태였다. 한국관세정보원은 **관세청·세관·한국관세정보원은 문자·메신저 링크로 앱 설치·개인정보 입력·계좌이체를 요구하지 않는다**며 의심 링크 주의, 금융결제원 '어카운트인포'(비대면 계좌개설·여신거래 안심차단)와 한국정보통신진흥협회 '엠세이퍼'(이동전화 가입제한) 설정, 상담창구 1544-1285를 안내했다.\n\n**해킹 시점 추정** — KBS는 해킹 발생 추정 시점을 **12월 20일**(관세청 인지는 22일)으로 보도했다. 관세청은 구체적 수법은 악용 우려가 있어 밝히기 어렵다고 설명했다. 유출 규모·경위, 국정원·KISA 합동 점검 결과, 추가 노출 항목은 아직 확정되지 않았다.",
+  "pocDetail": "확인된 것: 12/25 개인정보위 유출 신고, 피해 인원 86만 명 이상 늘지 않을 전망(관세청), 한국관세정보원 안내문(12/22 17시경 고속·자동화 외부 접근 탐지·즉시 차단·개보위 신고·상담 1544-1285·명의도용 차단 안내), 여권번호 앞 3자리 노출·뒤 6자리 마스킹, KBS의 12/20 발생 추정 보도, 관세청의 수법 비공개 입장.\n확인되지 않은 것: 정확한 피해 규모·유출 경위·AI 활용 방식, 국정원·KISA 합동 점검 결과, 추가 유출 항목(여권번호 뒷자리 등), 공격 주체.",
+  "action": "① 유출 안내를 받은 여행자는 관세청·세관·한국관세정보원을 사칭한 '관세 납부·환급' 링크를 누르지 말고 공식 상담창구(1544-1285)로 확인한다. ② 명의도용 예방을 위해 어카운트인포에서 비대면 계좌개설 차단, 엠세이퍼에서 휴대전화 가입제한을 설정한다. ③ 공공기관 담당자는 외부에 노출된 대민 신고 웹의 폼 제출·조회 경로에 속도 제한과 봇/자동화 탐지를 적용하고, 여권번호 등 민감 항목은 저장 단계부터 마스킹·분리 저장한다.",
+  "links": [
+   {
+    "label": "동아일보 — 관세청, 세관 신고 웹사이트 해킹…여행객 약 86만 명 개인 정보 유출 (2026-12-25 16:49)",
+    "url": "https://www.donga.com/news/Economy/article/all/20261225/135266522/1"
+   },
+   {
+    "label": "뉴데일리 — 관세청마저 AI 해킹에 뚫렸다 … 여행자 86만명 개인정보 유출 추정 (2026-12-25 17:11, 한국관세정보원 안내문)",
+    "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/25/2026122550078.html"
+   },
+   {
+    "label": "풀빵닷컴 — 86만명 유출 추정…관세청, 의심 여행자에 안내문 (KBS 보도 정리, 2026-12-25)",
+    "url": "https://www.pullbbang.com/board/boardView.pull?code=17563828"
+   },
+   {
+    "label": "연합뉴스 — 여행자 세관신고 웹 뚫렸다…86만명 이름·여권번호 유출 추정(종합) (2026-12-25 15:24)",
+    "url": "https://www.yna.co.kr/view/AKR20261225038052002"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-ksnet-webedi-unauthorized-access-3066-card-records-leaked-backfill",
+  "category": "incident",
+  "severity": "medium",
+  "severityLabel": "[보완·국내] KSNET WEBEDI 인증 취약점으로 카드번호·유효기간 3,066건 유출 · 11/22~24 추정 · 12/22 인지·12/24 공지 · 금감원·개보위·KISA 신고",
+  "pocStatus": "na",
+  "pocLabel": "KSNET 공지 2026-12-24 · NBNTV 12-25 18:09 KST · 유출 추정 11-22 01:50~11-24 02:05 · 인지 12-22 17:52 · 중복 제거 3,066건",
+  "title": "[보완·국내] 결제대행 KSNET 'WEBEDI' 비인가 접근…카드번호·유효기간 3,066건 유출",
+  "summary": "국내 결제대행·VAN 사업자 **케이에스넷(KSNET)**이 12월 24일 공지에서 일부 가맹점이 쓰는 **WEBEDI 서비스**에 대한 외부의 비인가 접근으로 **카드번호와 카드 유효기간 3,066건**(중복 제거)이 유출된 사실을 확인했다고 밝혔다(NBNTV 12월 25일 18시 09분 KST).\n\n**경위** — 유출 추정 기간은 **2026년 11월 22일 01시 50분~11월 24일 02시 05분**(약 48시간 15분)이고, 회사가 인지한 시점은 **12월 22일 17시 52분**이다. KSNET은 외부 공격자가 **WEBEDI의 인증 관련 취약점**을 이용해 비인가 접근한 것으로 확인됐으며 구체적 경위·범위는 조사 중이라고 했다. 영향 가맹점 수와 개별 통지 여부는 공지에 명시되지 않았다.\n\n**대응** — 공격 IP 차단·허용 IP 관리 강화, 주요 계정 비밀번호 변경과 인증 취약점 점검·보완, 접속 내역 점검을 완료했고 **금융감독원·개인정보보호위원회·한국인터넷진흥원(KISA)**에 신고했다. 카드사 앱·명세서에서 모르는 결제·승인 내역을 확인하고, 카드사에 유출 사실을 알려 이용 정지·재발급 여부를 상담하라고 안내했다. 상담·피해 신고 창구는 02-3420-6933이다.\n\n**맥락** — 최근 국내 결제·VAN 위탁 구간 침해(한국신용카드결제 KOCES 스마트RPA 등)가 이어지는 가운데, 이번에도 자체 인증 취약점이 출발점이었다.",
+  "pocDetail": "확인된 것: WEBEDI 비인가 접근, 카드번호·유효기간 3,066건(중복 제거), 추정 유출 기간 11/22 01:50~11/24 02:05, 인지 12/22 17:52, 인증 취약점 악용, IP 차단·계정 비밀번호 변경·취약점 보완, 금감원·개보위·KISA 신고, 상담 02-3420-6933.\n확인되지 않은 것: 영향 가맹점 수, 개별 통지 여부, 유출된 카드의 카드사별 규모, 부정 사용 여부, 구체적 공격 경로.",
+  "action": "① 11월 22~24일 사이 카드 결제 이력이 있는 이용자는 카드사 앱·명세서에서 모르는 승인 내역을 확인하고, 의심되면 카드사에 신고해 이용 정지·재발급을 상담한다. ② KSNET·카드사를 사칭해 카드 비밀번호·CVC·인증번호를 요구하는 연락은 응하지 말고 공식 번호로 확인한다. ③ 결제대행·가맹점 연동 서비스는 관리 인터페이스에 다중인증과 IP 허용목록, 인증 실패 잠금을 적용한다.",
+  "links": [
+   {
+    "label": "KSNET 공지사항 — 개인정보 유출 사고 안내 (2026-12-24)",
+    "url": "https://www.ksnet.co.kr/support/notice/ca6ac506-49ac-4a81-9db5-8266ff23dc74"
+   },
+   {
+    "label": "NBNTV — KSNET confirms 3,066 card records leaked (2026-12-25 18:09 KST)",
+    "url": "https://www.nbntv.co.kr/en/news/articleView.html?idxno=4029734"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-ikea-japan-yotpo-review-breach-2-88-million-customers-followup",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[후속·일본] 이케아 재팬, 후기 관리업체 욧포 침해로 약 288만 명 정보 유출 가능 · 이름·이메일·상품 주문정보 · 2024-08-31 이전 후기 요청 고객 · 카드·주소·비밀번호 제외",
+  "pocStatus": "na",
+  "pocLabel": "이케아 재팬 공식 발표 2026-12-25 · Yotpo 침해(12-10 통지, 12-14 차단) · Ingka Group·각국 이케아 공지 12-16~25 · 관련: 12-22 12-24 대시보드 욧포 공급망 침해",
+  "title": "[후속·일본] 이케아 재팬, 후기 관리업체 욧포 침해로 약 288만 명 정보 유출 가능…이름·이메일·주문정보",
+  "summary": "이케아 재팬이 12월 25일 공식 발표에서 상품 후기 관리를 위탁한 외부 업체의 부정 접근으로 **일본 국내 고객 약 288만 명**의 개인정보가 유출됐을 가능성이 있다고 밝혔다. 12-22 대시보드에서 다룬 **욧포(Yotpo) 공급망 침해**의 이케아 재팬 규모·항목 확정판이다.\n\n**대상·항목** — 대상은 멤버십 'IKEA Family' 회원 중 **2024년 8월 31일 이전에 이케아가 상품 후기 작성을 요청하는 이메일을 보냈던 고객**이다. 유출 가능 항목은 **이름 또는 닉네임, 이메일 주소, 후기를 요청한 상품의 주문 정보**다. 회원가입 시 입력한 **주소·전화번호·생년월일·로그인 비밀번호와 결제에 사용한 신용카드 정보는 포함되지 않았다**고 밝혔다. 현재까지 정보를 이용한 부정 접근·부정 거래는 확인되지 않았다.\n\n**조치** — 이케아 재팬은 위탁업체와 함께 조사에 착수하고 관계 당국에 보고했으며, 영향받은 고객에게 순차 연락하고 있다. 고객은 당장 해야 할 조치는 없으나 이케아를 사칭한 주문·환불·보증·배송 관련 의심 메일·SMS의 링크나 첨부를 열지 말고 카드·비밀번호를 요구하는 연락에 응하지 말라고 당부했다. 상담 창구는 050-4560-0494다.\n\n**배경** — 욧포는 12월 10일 침해를 통지하고 12월 14일 차단됐다고 밝혔다. 같은 욧포 침해로 노르웨이 Coop(약 100만 명, 12-24 대시보드) 등 여러 유럽·아시아 고객사가 잇달아 피해를 확인하고 있다.",
+  "pocDetail": "확인된 것: 이케아 재팬 공식 발표(12/25), 약 288만 명 유출 가능, 대상은 2024-08-31 이전 후기 요청 이메일 수신 IKEA Family 회원, 유출 가능 항목 이름/닉네임·이메일·후기 상품 주문정보, 주소·전화·생년월일·비밀번호·카드정보 제외, 당국 보고·고객 순차 연락, 부정 이용 미확인.\n확인되지 않은 것: 실제 유출 인원·건수 확정치, 공격 주체, 욧포 내부 침입 경로.",
+  "action": "① 이케아 재팬 고객은 이케아·욧포를 사칭한 주문·환불·배송 안내 메일·SMS의 링크를 누르지 않는다. ② 이메일 주소가 노출됐을 수 있으므로 다른 서비스와 같은 비밀번호를 쓰고 있다면 바꾸고, 이메일 기반 피싱에 주의한다. ③ 리뷰·설문 업체에 고객 데이터를 넘기는 기업은 위탁사 사고 통지 절차와 제공 항목 최소화를 점검한다.",
+  "links": [
+   {
+    "label": "IKEA Japan — 外部委託先への不正アクセスに伴うお客さま情報漏えいのお詫びとお知らせ (2026-12-25)",
+    "url": "https://www.ikea.com/jp/ja/newsroom/corporate-news/20261225-data-breach-announce-pub97f63c00/"
+   },
+   {
+    "label": "Ingka Group — Third-Party Data Security Incident - Yotpo",
+    "url": "https://www.ingka.com/newsroom/corporate-statements/third-party-data-security-incident-yotpo/"
+   }
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "2026-12-25-moonstar-ec-server-unauthorized-access-241000-customers-backfill",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[보완·일본] 무운스타(ムーンスター) EC 서버 침해 · 최대 24만 1,000명 정보 유출 가능 · 이름·주소·전화·이메일·생년월일·암호화 비밀번호 · 카드번호 제외",
+  "pocStatus": "na",
+  "pocLabel": "무운스타 공식 공지 2026-12-25(제1보) · 12-17 위탁사 이상 탐지 · 최대 24만 1,000명 · 개인정보보호위원회 보고·서버 외부 차단",
+  "title": "[보완·일본] 신발업체 무운스타(ムーンスター) EC 서버 침해…최대 24만 1,000명 정보 유출 가능",
+  "summary": "일본 신발 제조·판매업체 **무운스타(ムーンスター, 옛 문스타)**가 12월 25일 1차 공지에서 자사 온라인스토어 EC 서버(시스템 관리를 위탁한 서버)에 외부의 부정 접근이 있어 고객 정보 일부가 열람·취득돼 **개인정보 유출 가능성**이 있다고 밝혔다.\n\n**경위** — 위탁사가 **12월 17일** 이상을 탐지해 조사한 결과 외부 부정 접근으로 특정됐다. 올해 3월 26일 공개한 사고와는 **별도로 관리하는 서버**다.\n\n**대상·항목** — 온라인스토어 이용 고객과 무운스타 회원이 대상이며 **유출 가능 인원은 최대 약 24만 1,000명**이다. 항목은 **이름, 주소, 전화번호, 이메일 주소, 생년월일, 암호화된 비밀번호**이고 **신용카드 번호는 해당 서버에 저장하지 않아 포함되지 않았다**. 대상 사이트는 MOONSTAR ONLINE STORE·MOONSTAR LIFESTYLE EC STORE, 대상 매장은 지유가오카(2곳)·PLATO MOONSTAR·MOONSTAR KYOTO다.\n\n**대응** — 서버 외부 접속 차단, 전문업체와 기술 조사, 취약점 대응·보안 강화, 개인정보보호위원회 보고를 했고, 대상 고객에게 순차 개별 이메일로 연락한다. 유출 가능 정보가 불특정 다수에게 공개된 사실은 아직 확인되지 않았다.",
+  "pocDetail": "확인된 것: 12-17 위탁사 이상 탐지·외부 부정 접근 확인, 최대 24만 1,000명, 유출 가능 항목(이름·주소·전화·이메일·생년월일·암호화 비밀번호), 카드번호 제외, 대상 사이트·매장, 3월 사고와 별도 서버, 개인정보보호위원회 보고·외부 접속 차단.\n확인되지 않은 것: 확정 피해 인원, 공격 주체·침입 경로, 비밀번호 해시 방식, 2차 피해 여부.",
+  "action": "① 무운스타 온라인스토어를 이용한 적이 있으면 무운스타를 사칭한 주문·배송·환불 메일·SMS의 링크를 누르지 않는다. ② 암호화된 비밀번호가 유출됐을 수 있으므로 같은 비밀번호를 쓰는 다른 사이트의 비밀번호를 바꾼다. ③ 일본 온라인스토어를 운영하는 기업은 위탁 EC 서버의 접근 통제·로그를 점검한다.",
+  "links": [
+   {
+    "label": "MOONSTAR — 【重要】弊社ECサーバーに対する不正アクセスに関するお知らせ<第一報> (2026-12-25)",
+    "url": "https://www.moonstar.co.jp/information/2026/12/post-20261225.html"
+   }
+  ],
+  "date": "2026-12-25"
  }
 ]
