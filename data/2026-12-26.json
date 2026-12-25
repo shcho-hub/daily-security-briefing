@@ -1,0 +1,466 @@
+[
+  {
+    "id": "2026-12-26-adminer-pre-auth-rce-ghsa-ppcf-545x-q33p-cvss-9-8-docker-image-still-6-3-2",
+    "date": "2026-12-26",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[긴급·해외] Adminer 로그인 페이지만 열면 서버 코드 실행(GHSA-ppcf-545x-q33p, CVSS 9.8)…PDO PostgreSQL의 NUL 바이트→libpq 옵션 주입→OpenSSL 엔진 로드 · 6.3.4 패치, 공식 Docker latest는 6.3.2 그대로 · CVE 미부여·공개 PoC 포함",
+    "pocStatus": "none",
+    "pocLabel": "GitHub Advisory GHSA-ppcf-545x-q33p 2026-12-25 05:24 EST(19:24 KST)·v6.3.4 05:15 EST(19:15 KST) · The Hacker News 12-26 00:53 KST · Rescana 12-26 03:14 KST · security-report.info 12-26 06:28 KST(제7판) · 공개 PoC(공식 이미지에서 id 실행)·실제 악용 보도 미확인 · CVE 미부여",
+    "title": "[긴급·해외] Adminer 무인증 원격 코드 실행(GHSA-ppcf-545x-q33p, CVSS 9.8)…공식 Docker 이미지는 아직 6.3.2",
+    "summary": "PHP 데이터베이스 관리 도구 **Adminer**가 12월 25일 **6.3.4**를 내며 무인증 원격 코드 실행 취약점 **GHSA-ppcf-545x-q33p**(CVSS 3.1 **9.8**, Critical)를 고쳤다(Adminer 메인테이너 Jakub Vrana 공지, The Hacker News 12월 26일 00시 53분 KST, Rescana 12월 26일 03시 14분 KST).\n\n**어떻게 뚫리나** — 공격자는 **로그인 화면에 접근할 수 있기만 하면** 된다. Adminer는 로그인 확인 **전에** 방문자가 지정한 DB 서버로 접속을 시도하는데(`auth.inc.php`), PDO PostgreSQL 드라이버가 `?db=` 값의 **NUL 바이트**(`%00`)를 막지 않는다. PHP가 그 지점에서 연결 문자열을 자르면서 닫는 따옴표가 사라지고, 뒤의 사용자명이 **libpq 연결 옵션**으로 읽힌다. 여기에 `sslkey=/proc/self/fd/…` 같은 OpenSSL **엔진 로드 옵션**을 넣고 같은 요청 본문에 공유 라이브러리를 첨부하면(16KB 초과 본문은 임시 파일로 저장됨) 웹 서버 계정 권한으로 코드가 실행된다. 비밀번호가 강해도 소용없다 — 검사가 연결 뒤에 이뤄지기 때문이다. 요건은 `pdo_pgsql` 확장 존재(같은 PHP에 `pgsql` 확장이 있어도 `?ext=pdo`로 PDO 경로를 고를 수 있음), 웹 서버의 외부 아웃바운드 연결, `noexec`가 아닌 임시 디렉터리, OpenSSL 3.x 엔진 지원이다.\n\n**영향·패치** — **6.3.3 이하 전 버전**(5.x 포함)이 영향 범위이고 **6.3.4**가 수정본이다. 같은 릴리스에서 MySQL/MariaDB 덤프 가져오기 시 저장된 텍스트가 SQL로 실행될 수 있는 **GHSA-g58q-jvwr-x3pg**(CVSS 8.0, 4.8.1~6.3.3)도 함께 고쳤다. 둘 다 **CVE가 아직 없어** CVE 기반 스캔·티켓 규칙에 잡히지 않는다(GHSA 또는 Packagist ID **PKSA-spqx-vywz-bqz9**로 추적).\n\n**Docker 주의** — 공식 이미지 `latest`·`6`·`standalone`·`fastcgi` 태그는 12월 25일 12시 14분 EST 확인 기준 아직 **Adminer 6.3.2**를 담고 있고(5 계열 태그는 5.5.1), 12월 26일 06시 28분 KST 7차 갱신에 따르면 6.3.4 상향 요청이 이미지 관리자에게 수락됐으나 **아직 병합되지 않았다**. `docker pull`만으로는 해결되지 않으니 컨테이너 안 실제 버전을 확인해 재생성해야 한다. Docker 이미지에서는 웹 서버 계정이 웹 루트 소유자라 Adminer 자체를 바꿔 DB 로그인을 수집할 수 있지만, 호스트 탈출은 이번 공지에 없다.\n\n**악용 상태** — 공지는 공식 이미지에서 `id` 명령을 실행하는 **작업 PoC를 포함**하지만 실제 공격 사례는 아직 공개되지 않았고 CISA KEV(카탈로그 2026.12.23)에는 (2021년 SSRF 항목만) 들어 있다. 관리자 도구가 인터넷에 열려 있는 경우가 흔해 실무 우선순위가 높다.",
+    "pocDetail": "확인된 것: 2026-12-25 05:15 EST Adminer 6.3.4 릴리스, 05:24 EST GHSA-ppcf-545x-q33p 공지, CVSS 3.1 9.8(CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H), CWE-88·CWE-158, 영향 ≤6.3.3(5.x 포함), 수정 6.3.4, 동반 취약점 GHSA-g58q-jvwr-x3pg(CVSS 8.0, 4.8.1~6.3.3), CVE 미부여, 공식 Docker 태그 latest·6·standalone·fastcgi·6-standalone·6-fastcgi → 6.3.2 / 5 계열 → 5.5.1(12-25 12:14 EST), Docker 6.3.4 상향 요청 수락·미병합(12-26 06:28 KST), 공개 PoC가 공식 이미지에서 실행 확인, `login-ip` 플러그인으로도 차단 안 됨, 로그에 `db=…%00`·사용자명에 `sslkey` 흔적.\n확인되지 않은 것: 실제 악용, CVE 부여, 호스트 탈출, Docker 새 태그 게시 시점.",
+    "action": "① 인터넷에서 접근 가능한 Adminer(6.3.3 이하)는 즉시 6.3.4 이상 PHP 파일로 교체하고, 다른 파일명으로 남은 사본이 없는지 찾는다(5.x는 수정판이 나오지 않아 6.3.4로 올려야 한다). ② Docker는 컨테이너 안 Adminer 버전을 확인하고, 6.3.4가 담긴 이미지가 나오면 컨테이너를 새로 만든다(`latest` 태그만 다시 받는 것으로는 6.3.2가 유지됨). ③ 교체 전까지 Adminer 앞에 HTTP 인증을 두거나 `%00`이 포함된 요청을 거부한다(공지는 두 방법 모두 미검증). ④ 접근 로그에서 `db=…%00`과 사용자명에 `sslkey`가 들어간 요청을 검색하고, 의심되면 DB 자격증명을 교체한다. ⑤ CVE가 없으므로 GHSA-ppcf-545x-q33p·PKSA-spqx-vywz-bqz9로 자산·취약점 관리에 등록한다.",
+    "links": [
+      {
+        "label": "GitHub Advisory — Anyone who can open the login page can run code on the server (GHSA-ppcf-545x-q33p) (2026-12-25)",
+        "url": "https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p"
+      },
+      {
+        "label": "The Hacker News — Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version (2026-12-26 00:53 KST)",
+        "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+      },
+      {
+        "label": "Rescana — Adminer Pre-Auth RCE Through PDO PostgreSQL: Upgrade to 6.3.4 Now (2026-12-26 03:14 KST)",
+        "url": "https://www.rescana.com/post/adminer-pre-auth-rce-pdo-postgresql-ghsa-ppcf-545x-q33p-upgrade-6-3-4-now"
+      },
+      {
+        "label": "Adminer v6.3.4 Release (GitHub)",
+        "url": "https://github.com/vrana/adminer/releases/tag/v6.3.4"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-anacron-cve-2026-159651-ubuntu-26-10-usn-9926-1-2-3-50ubuntu1-1-kali-27-04-fixed",
+    "date": "2026-12-26",
+    "category": "vuln",
+    "severity": "high",
+    "severityLabel": "[후속·해외] anacron 백도어(CVE-2026-159651) Ubuntu 26.10 수정본 2.3-50ubuntu1.1 정식 배포(USN-9926-1)…Ubuntu 27.04·Kali rolling·Debian testing도 수정 반영 · 26.04 LTS 이하 미영향 · Apiiro 트리거 파일 탐지 명령 공개",
+    "pocStatus": "none",
+    "pocLabel": "Ubuntu USN-9926-1 2026-12-25 · Ubuntu CVE 페이지 · Launchpad 10:51 UTC(19:51 KST) 2.3-50ubuntu1.1 보안 포켓 게시 · BleepingComputer 12-25 23:21 KST · Radixical 12-26 00:46 KST 갱신 · Corgea 갱신 · Apiiro(슈물릭 코헨) 탐지 grep · 실제 악용 미확인",
+    "title": "[후속·해외] anacron 백도어, Ubuntu 26.10 수정본(2.3-50ubuntu1.1) 나왔다…Kali·27.04도 반영",
+    "summary": "12월 24일 Google Security가 공개한 Debian `anacron` 백도어 **CVE-2026-159651**(CVSS 7.0)의 수정 패키지가 12월 25일 **Ubuntu 26.10까지 배포됐다**(Ubuntu 보안 공지 **USN-9926-1**, Ubuntu CVE 페이지, BleepingComputer 12월 25일 23시 21분 KST, Radixical 12월 26일 00시 46분 KST 갱신).\n\n**Ubuntu·배포판 현황** — **Ubuntu 26.10(Stonking)**용 수정본 **2.3-50ubuntu1.1**이 12월 25일 10시 51분 UTC(19시 51분 KST) security 포켓에 게시돼 bug 2194102가 'Fix Released'가 됐고, `stonking-security`·`stonking-updates` 양쪽에서 받을 수 있다. 개발판 **Ubuntu 27.04(Tenacious)**는 11시 15분 UTC에 **2.3-53.1ubuntu1**이 올라왔고, **Kali rolling**은 Debian에서 수정본 2.3-53.1을 12월 25일 가져왔으며 **Debian testing(forky)**도 같은 날 2.3-53.1로 마이그레이션됐다. Ubuntu 26.04 LTS(Resolute) 이하와 Debian 12/13은 코드가 없어 영향받지 않는다. Debian 수정은 해시 검증 기능 자체를 되돌린 것이고, Ubuntu 26.10 패키지도 같은 되돌리기를 백포트했다.\n\n**업데이트는 흔적 확인이 아니다** — Apiiro의 슈물릭 코헨은 유해 페이로드로 시험했을 때 백도어가 실행을 마치면 `/tmp/anacron-*` 트리거 파일 크기가 4,096바이트에서 커져 조건이 깨진다고 밝히며, 실제 페이로드 흔적은 다음 명령으로 찾으라고 권했다: `grep -laF 'Message-ID:1_LbOyJPOl_kNlU008ZLv4k_Uym-q9aY08ZfuTlk0B0=' /tmp/anacron-*`. 다만 공격자가 파일을 지울 수 있어 **일치하는 파일이 없다고 과거 실행이 없었다는 뜻은 아니다**. Radixical은 수정·구버전 패키지를 풀어 26.10의 숨김 문자열이 새 패키지에서 빠진 것을 확인했다(백도어 자체는 실행하지 않음).\n\n**실무 주의** — Ubuntu 데스크톱의 `ubuntu-desktop-minimal` 메타패키지가 anacron에 의존하므로 **제거하지 말고 업데이트**해야 한다. `apt-cache policy anacron`의 Installed 줄로 실제 설치 버전을 확인한다. 백도어는 /tmp의 특정 4KB 파일 해시가 맞을 때만 root로 페이로드를 실행하는 국지적(로컬) 백도어이고, 원래 페이로드 정체와 실제 악용 여부는 아직 알려지지 않았다.",
+    "pocDetail": "확인된 것: USN-9926-1(2026-12-25, 26.10 anacron 2.3-50ubuntu1.1), Launchpad 10:51 UTC 게시, 27.04 2.3-53.1ubuntu1(11:15 UTC), Kali rolling 12/25 2.3-53.1 반영(BleepingComputer), Debian testing 2.3-53.1 마이그레이션, 26.04 LTS 이하·Debian 12/13 미영향, 수정은 해시 검증 기능 되돌리기, Apiiro 트리거 파일 grep 명령·실행 후 파일 크기 증가, ubuntu-desktop-minimal이 anacron 의존.\n확인되지 않은 것: 실제 악용, 4KB 페이로드 정체, Raspbian armhf 패키지, Kali 트래커 갱신 시점.",
+    "action": "① Ubuntu 26.10·27.04, Kali rolling, Debian testing 사용자는 `apt-cache policy anacron`(또는 `dpkg-query -W anacron`)으로 설치 버전을 확인하고 2.3-50ubuntu1.1 / 2.3-53.1 / 2.3-53.1ubuntu1 이상으로 즉시 올린다. ② 이미 취약 버전을 돌린 적이 있는 호스트는 업데이트와 별개로 `/tmp/anacron-*` 파일과 위 grep 명령으로 과거 실행 흔적을 점검한다(없다고 안심하지 말 것). ③ CI·개발자 데스크톱·오프라인 설치 이미지를 다시 만들 때 anacron이 포함됐는지 확인한다.",
+    "links": [
+      {
+        "label": "Ubuntu Security Notice — USN-9926-1: Anacron vulnerability (2026-12-25)",
+        "url": "https://ubuntu.com/security/notices/USN-9926-1"
+      },
+      {
+        "label": "Ubuntu — CVE-2026-159651 (Fixed in 2.3-50ubuntu1.1)",
+        "url": "https://ubuntu.com/security/CVE-2026-159651"
+      },
+      {
+        "label": "Radixical — Ubuntu patches a root backdoor in 26.10's anacron scheduler (2026-12-26 00:46 KST 갱신)",
+        "url": "https://radixical.com/anacron-root-backdoor-debian-ubuntu"
+      },
+      {
+        "label": "BleepingComputer — Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux (2026-12-25 23:21 KST)",
+        "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+      },
+      {
+        "label": "Corgea — Anacron root backdoor: which Debian and Ubuntu packages are affected? (2026-12-25 갱신)",
+        "url": "https://corgea.com/research/anacron-root-backdoor-cve-2026-159651-december-2026"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-podlove-podcast-publisher-cve-2026-13001-cvss-9-8-vulncheck-kev-altea-team-webshell",
+    "date": "2026-12-26",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[긴급·해외] WordPress 'Podlove Podcast Publisher' 무인증 파일 업로드 RCE(CVE-2026-13001, CVSS 9.8) 실제 악용…VulnCheck KEV 등재, Censys 캠페인에서 'Alfa Team' 웹셸 확인 · 4.5.2 패치, CISA KEV 미등재",
+    "pocStatus": "exploited",
+    "pocLabel": "VulnCheck KEV 2026-12-23 등재 · Percio Castelo 12-24/12-25 갱신(Censys 12-12~12-23 캠페인·Alfa Team 웹셸 1곳·EPSS 3.56%) · Exploit Bulletin 12-25 20:00 KST · Wordfence 7-14 · Podlove 벤더 공지 7-06 · VulnCheck KEV 공개 · CISA KEV 미등재",
+    "title": "[긴급·해외] Podlove 팟캐스트 플러그인 제로데이급 RCE(CVE-2026-13001)·실제 악용…VulnCheck KEV 등재",
+    "summary": "WordPress 팟캐스트 플러그인 **Podlove Podcast Publisher**(4.5.1 이하)의 무인증 파일 업로드 원격 코드 실행 취약점 **CVE-2026-13001**(CVSS 3.1 **9.8**)이 실제 공격에 쓰이고 있다고 VulnCheck가 **12월 23일** 자체 악용 카탈로그(KEV)에 등재했고, Exploit Pulse·Exploit Bulletin(12월 25일 20시 KST)이 이를 전했다. **CISA KEV에는 아직 없다**.\n\n**취약 원리** — 이미지 캐시를 처리하는 `podlove_handle_cache_files`가 검증한 이름과 실제 저장 확장자를 다르게 쓰는 문제(CWE-20)로, 로그인 없이 원격 이미지 주소를 넘기면 이미지 헤더는 통과시키면서 **실행 가능한 확장자**로 `wp-content/cache/podlove`(또는 업로드 경로)에 파일이 저장돼 코드가 실행된다. 벤더는 **2026년 7월 6일** 4.5.2에서 수정하고 캐시를 비우도록 안내했으며(Wordfence 7월 14일 공지), 자동 업데이트가 늦을 수 있어 **수동 업데이트**와 업로드·캐시 디렉터리 PHP 실행 차단을 권고했다.\n\n**실제 악용 정황** — VulnCheck는 Censys 보고를 근거로 악용을 등재했고, Percio Castelo의 정리는 **2026년 12월 12일~23일 캠페인**에서 'Alfa Team'이라는 웹셸이 침해 사이트 1곳에 남은 것을 기록했다. EPSS는 12월 24일 3.56%. Exploit Bulletin은 Censys가 12월 23일 WordPress 파일 업로드 플러그인 취약점 여러 건(Podlove 포함)을 대량 악용 중이라고 밝혔다고 전한다 — 12월 26일 03시 28분 KST The Hacker News가 다룬 인도네시아 대학 방화벽 악용 캠페인(별도 항목)과 같은 'Alfa Team' 웹셸 이름이 등장한다.\n\n**패치해도 끝이 아니다** — 업데이트는 이미 심긴 웹셸을 지우지 않는다. `wp-content/cache/podlove`를 비우고(`rm -rf`), 업로드·캐시 디렉터리의 PHP 실행을 막고, 익명 업로드·새 PHP 파일 접근 로그를 점검해야 한다.",
+    "pocDetail": "확인된 것: CVE-2026-13001, CVSS 3.1 9.8, Podlove Podcast Publisher ≤4.5.1, 수정 4.5.2(벤더 공지 2026-07-06, Wordfence 07-14), 취약 함수 podlove_handle_cache_files, VulnCheck KEV 12-23 등재(Censys 인용), Censys 12-12~23 캠페인·Alfa Team 웹셸 1곳, EPSS 3.56%(12-24), CISA KEV 미등재, 공개 PoC 존재.\n확인되지 않은 것: 전 세계 침해 사이트 수, 공격자 귀속, CISA KEV 등재 여부.",
+    "action": "① WordPress에서 Podlove Podcast Publisher 플러그인 버전을 확인해 4.5.2 이상으로 수동 업데이트하고 `wp-content/cache/podlove`를 비운다. ② 업로드·캐시 디렉터리에서 PHP 실행을 차단하고, 12월 초부터 `wp-content/cache`·`uploads`에 새로 생긴 PHP 파일과 웹셸('Alfa Team') 흔적을 찾는다. ③ 침해가 의심되면 웹셸 제거·전체 파일 무결성 비교와 함께 관리자·DB 비밀번호를 교체한다. ④ WordPress 파일 업로드 플러그인(CFF 다중 파일 업로드·Forminator·File Manager 등)도 함께 최신 버전인지 점검한다.",
+    "links": [
+      {
+        "label": "Podlove — Security Advisory: Podlove Publisher 4.5.2 (CVE-2026-13001)",
+        "url": "https://podlove.org/blog/security-release-cve-2026-13001/"
+      },
+      {
+        "label": "Wordfence — Podlove Podcast Publisher <= 4.5.1 Unauthenticated Arbitrary File Upload (CVSS 9.8)",
+        "url": "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/podlove-podcasting-plugin-for-wordpress/podlove-podcast-publisher-451-unauthenticated-arbitrary-file-upload-via-podlove-image-cache-url-parameter"
+      },
+      {
+        "label": "ExploitPulse — CVE-2026-13001: exploited, listed by VulnCheck KEV (2026-12-23)",
+        "url": "https://exploitpulse.com/cve/CVE-2026-13001"
+      },
+      {
+        "label": "Percio Castelo — CVE-2026-13001: exploitation confirmed (2026-12-25 갱신)",
+        "url": "https://perciocastelo.com.br/en/cves/CVE-2026-13001.html"
+      },
+      {
+        "label": "The Exploit Bulletin — Friday, December 25, 2026 (2026-12-25 20:00 KST)",
+        "url": "https://buttondown.com/exploit-bulletin/archive/the-exploit-bulletin-friday-december-25-2026-3/"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-nvd-tastyigniter-core-cve-2026-159700-stored-xss-admin-table-widget-cvss-4-0-9-3",
+    "date": "2026-12-26",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[NVD] TastyIgniter Core 저장형 XSS(CVE-2026-159700, CVSS 4.0 9.3·3.1 8.7)…고객 이름에 스크립트를 넣으면 관리자가 쿠폰 사용 내역 표를 볼 때 실행→슈퍼유저 계정 생성 가능 · 4.0.0~4.6.4 영향, 4.6.5 패치 · 악용·PoC 미확인",
+    "pocStatus": "none",
+    "pocLabel": "NVD/CVE.org 2026-12-25 11:18 UTC 게시 · VulnCheck CNA · GHSA-w28g-2xc8-2wgg · 커밋 267f27c · Rapid7 DB · 악용 보도·공개 PoC 미확인",
+    "title": "[NVD] TastyIgniter Core 관리자 표 위젯 저장형 XSS(CVE-2026-159700, CVSS 4.0 9.3)",
+    "summary": "오픈소스 온라인 주문·예약 플랫폼 **TastyIgniter** 코어 4.0.0~4.6.4에 **저장형 크로스사이트 스크립팅(CVE-2026-159700)**이 있어 12월 25일 VulnCheck CNA로 NVD에 게시됐다(11시 18분 UTC).\n\n**내용** — 관리자 화면의 **Table 위젯**이 셀 값을 HTML로 이스케이프하지 않고 렌더링한다(CWE-79). 가입 고객이 **이름**에 스크립트 페이로드를 넣어 두면, 관리자가 쿠폰 사용 내역처럼 그 값을 표로 보는 순간 스크립트가 관리자 권한으로 실행돼 **슈퍼유저(최고 관리자) 계정을 만들 수 있다**. 점수는 **CVSS 4.0 9.3(Critical)**, CVSS 3.1은 8.7(High)이며 공격 조건은 인증된 고객 계정 하나(기본 회원가입 허용 시)다.\n\n**수정** — **4.6.5**(커밋 `267f27c`, GHSA-w28g-2xc8-2wgg)에서 고쳐졌다. 실제 악용이나 공개 PoC는 확인되지 않았고 KEV에는 없다. 국내외 음식점·카페 예약 주문 사이트가 TastyIgniter를 쓰는 경우 관리자 계정 권한과 쿠폰 사용 내역 표 확인이 필요하다.",
+    "pocDetail": "확인된 것: CVE-2026-159700, VulnCheck CNA, NVD 2026-12-25 11:18 UTC, CVSS 4.0 9.3 / CVSS 3.1 8.7, CWE-79, 영향 core 4.0.0~4.6.4, 수정 4.6.5(커밋 267f27c), GHSA-w28g-2xc8-2wgg, 인증 고객의 이름 필드→관리자 Table 위젯(쿠폰 사용 내역 등)→슈퍼유저 생성.\n확인되지 않은 것: 실제 악용, 공개 PoC.",
+    "action": "① TastyIgniter 코어를 4.6.5 이상으로 올린다. ② 올리기 전에는 관리자가 고객 이름·쿠폰 사용 내역 등 표 화면을 열기 전에 의심스러운 스크립트성 이름이 있는지 DB에서 확인하고, 회원가입을 필요할 때만 열어 둔다. ③ 관리자 계정의 최근 추가·권한 변경 이력을 점검한다.",
+    "links": [
+      {
+        "label": "NVD — CVE-2026-159700 (2026-12-25)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159700"
+      },
+      {
+        "label": "CVE.org — CVE-2026-159700",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-159700"
+      },
+      {
+        "label": "VulnCheck — TastyIgniter Core 4.0.0 before 4.6.5 Stored XSS via Admin Table Widget",
+        "url": "https://www.vulncheck.com/advisories/tastyigniter-core-4.0.0-before-4.6.5-stored-xss-via-admin-table-widget"
+      },
+      {
+        "label": "GitHub — tastyigniter/core v4.6.5 패치 커밋",
+        "url": "https://github.com/tastyigniter/core/commit/267f27c37022cfcc12e29b8acf391fc0fbe0931c"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-wordpress-alfa-team-campaign-indonesian-university-opnsense-firewall-351000-sites-scanned",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외] 인도네시아 대학 OPNsense 방화벽이 WordPress 공격 인프라로 악용…35만1,000여 사이트 스캔 · 5개 기관 6개 사이트에 'Alfa Team' 웹셸 · Censys",
+    "pocStatus": "na",
+    "pocLabel": "Censys(앤드루 노던·마크 엘지) · The Hacker News 2026-12-26 03:28 KST · 103.69.197.43/.44(인도네시아 대학 네트워크 OPNsense) · 12/22부터 방화벽이 웹셸·콜백 리스너 서비스 · Telegram 유출 · 14개 2026년 취약점 참조",
+    "title": "[해외] 대학 방화벽이 WordPress 공격 거점으로…35만 사이트 스캔, 6곳에 'Alfa Team' 웹셸",
+    "summary": "Censys 연구원 앤드루 노던·마크 엘지가 **인도네시아 대학 네트워크의 FreeBSD 기반 OPNsense 방화벽**(103.69.197[.]43, 103.69.197[.]44)이 WordPress 사이트 대량 공격의 거점으로 쓰인 캠페인을 공개했다(The Hacker News 12월 26일 03시 28분 KST).\n\n**규모** — 12월 22일부터 해당 방화벽이 공격자의 작업 디렉터리, **웹셸 페이로드, 콜백 리스너**를 서비스했다. 한 차례 작전으로 WordPress 플러그인 **Drag and Drop Multiple File Upload for Contact Form 7** 표적으로 **35만1,000여 개** 사이트를 스캔했고, 이어 Forminator 5만4,029개, File Manager 2만4,995개 사이트를 훑었다. 침해에 성공한 사이트는 **5개 기관 6개 사이트**(DNA 검사 기업, 직장 컨설팅 회사, 과학 커뮤니케이션 프로젝트, 소프트웨어 회사 데모 2곳, 우크라이나 사이트 1곳)로 Censys가 집계했다.\n\n**수법** — 취약한 플러그인의 공개 엔드포인트에 인증 없이 요청을 보내 업로드 약점을 exploit하고, 영속 원격 접근용 웹셸 **'Alfa Team'**을 심는다. 공격 툴킷은 2026년 공개된 취약점 14건과 CVE가 없는 플러그인 약점을 참조한다. 최종 단계에서 침해 사이트 정보는 Telegram으로 공격자에게 전송된다. 스캔 규모에 비해 성공 사례가 적은 것은 대상 다수가 이미 패치된 버전을 쓰고 있었기 때문으로 연구진은 봤다.\n\n**의미** — 같은 'Alfa Team' 웹셸 이름이 VulnCheck가 KEV에 올린 Podlove CVE-2026-13001 악용 캠페인에서도 나온다(별도 항목). 국내 WordPress 사이트도 같은 업로드 플러그인군과 OPNsense 등 경계장비가 공격 인프라로 쓰이는지 점검이 필요하다.",
+    "pocDetail": "확인된 것: Censys 보고(The Hacker News 2026-12-26 03:28 KST), 103.69.197.43/.44 = 인도네시아 대학 네트워크 OPNsense 방화벽, 12/22부터 웹셸·콜백 호스팅, 스캔 대상 351,000+(CFF 다중파일업로드)·54,029(Forminator)·24,995(File Manager), 웹셸 'Alfa Team' 6사이트/5기관, 취약점 14건+무CVE, Telegram 유출.\n확인되지 않은 것: 대학 방화벽 침해 경위, 공격자 귀속, 국내 피해 여부.",
+    "action": "① WordPress 사이트에서 Contact Form 7 다중 파일 업로드, Forminator, File Manager, Podlove 등 업로드 관련 플러그인을 최신 버전으로 올리고, 업로드 경로 PHP 실행을 차단한다. ② 웹서버 로그에서 업로드 엔드포인트에 대한 익명 대량 요청과 새 PHP 파일 접근을 점검한다. ③ OPNsense·VPN 등 경계장비 펌웨어를 최신으로 올리고 공개 관리 포트·기본 계정을 확인한다.",
+    "links": [
+      {
+        "label": "The Hacker News — Attacker Abuses University's Firewall in WordPress Campaign That Scanned Over 351,000 Sites (2026-12-26 03:28 KST)",
+        "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-lazarus-blindingcan-new-generation-x25519-chacha20-japan-november-2026",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[보완·해외·APT] 라자루스(북한), 재작성 'BLINDINGCAN' 새 세대…X25519·ChaCha20·LZMA·libcurl·간접 시스템 콜 · 11월 일본 표적 침해 전 과정 포착(Gen Digital) · 키로거·Chrome/Edge 저장 비밀번호 탈취 도구 동반",
+    "pocStatus": "na",
+    "pocLabel": "Gen Digital(Gen Threat Labs, 알렉산드루-크리스티안 바르다슈) 2026-12-23 보고서 · The Hacker News 12-25 19:01 KST · 지표: C_27098.NLS~C_27102.NLS, %LOCALAPPDATA%\\OpenAI·DnsCache·LINE 프록시 DLL · 일본 2차 감염(12/13~14)·필리핀(9/2) 동일 로더 패밀리",
+    "title": "[보완·해외·APT] 라자루스, 새 세대 'BLINDINGCAN' 백도어로 일본 표적…키로거·브라우저 비밀번호 탈취까지",
+    "summary": "북한 연계 **라자루스(히든 코브라)** 그룹이 **2026년 11월 일본의 한 기기**를 침해해 백도어 **BLINDINGCAN**의 **새 세대**를 포함한 공격 도구 전반을 사용한 정황이 포착됐다(Gen Threat Labs 보고서 12월 23일, The Hacker News 12월 25일 19시 01분 KST).\n\n**새 BLINDINGCAN** — 명령 세트와 응답 형식은 기존 빌드와 같지만 코드는 처음부터 다시 써서 **X25519 키 교환, ChaCha20 암호화, LZMA 압축, 정적 libcurl 전송(하드코딩 Chrome 91 UA, 인증서·호스트명 검증 비활성화), 간접 시스템 콜**로 바꿨다. 64비트 DLL로 `svchost.exe -k netsvcs -p -s WmdmPmSp` 서비스 프로세스에 로드되며, 스테이저는 설정을 Windows 코드 페이지 파일처럼 위장한 `C_27098.NLS`~`C_27102.NLS`에 숨기고 LSA 패키지로 설치될 때는 `lsass.exe`에서 WMI 서비스 호스트로 이동한다. 35개 명령 슬롯이 파일 관리·프로세스 제어·주입·지속성·플러그인 호스팅을 담당한다.\n\n**침해 타임라인** — 11월 9일 `%LOCALAPPDATA%\\DnsCache\\BdeUISrv.exe`가 가장 이른 흔적이고, 11월 11일 서비스 내 스테이저가 백도어를 메모리에 올리며 첫 키로거 빌드를 떨어뜨렸다. 12일에는 `OpenAI` 폴더(`wkspbroker.exe`+악성 `wininet.dll`)와 `DnsCache`(`AppVShNotify.exe`+악성 `sspicli.dll`) 지속성 거점을 만들고 ChromElevator를 실행했으며, 16일 브라우저의 **App-Bound Encryption 키**를 브라우저 자체 승격 서비스로 빼내는 도구를, 18일 `LINE` 폴더에 AES-256-CBC 로더를 심었다. 로더는 정상 System32 DLL로 export를 넘겨 실행이 이어지게 하고, 기밀 값으로 ChaCha20/AES로 페이로드(`dotnet.dll` 등)를 복호화한다.\n\n**확산·탐지** — Gen Digital은 로더 탐지 규칙으로 **일본의 다른 기기(12월 13~14일, `sspicli.dll`·`wininet.dll`)**와 **필리핀 기기(9월 2일, `WTSAPI32.dll`)**에서 같은 로더 패밀리를 찾았다. 초기 침입 경로는 관측되지 않았다. C2 도메인 `coolinfo.online`(8/19 등록), `directormanage.site`(8/27 등록)가 인프라로 지목됐다.",
+    "pocDetail": "확인된 것: Gen Threat Labs 2026-12-23 보고서, 2026년 11월 일본 기기 침해, 백도어 BLINDINGCAN 새 세대(X25519·ChaCha20·LZMA·libcurl·간접 시스템 콜·35개 명령·플러그인 슬롯), 스테이저 svchost(WmdmPmSp) 로드, C_27098.NLS~C_27102.NLS 설정 파일, OpenAI·DnsCache·LINE 폴더 사이드로딩, 키로거·클립보드 플러그인·App-Bound Encryption 키 도구·ChromElevator, 일본 2차 기기(12/13~14)·필리핀(9/2) 동일 로더, C2 coolinfo.online·directormanage.site, 최초 흔적 11/9.\n확인되지 않은 것: 초기 침입 경로, 탈취 데이터 규모·종류, 피해 기관의 구체 정체.",
+    "action": "① 보안·모니터링 담당자는 Gen Digital·The Hacker News의 IoC(%LOCALAPPDATA%\\OpenAI·DnsCache·LINE 폴더의 서명된 MS 실행 파일 옆 비정상 DLL, C_2709x.NLS, WmdmPmSp 서비스 이상)로 엔드포인트를 점검한다. ② 북한 APT 표적이 되는 보안·기술·암호화폐 분야 기기는 Chrome/Edge 프로필·저장 비밀번호·브라우저 App-Bound 키 도용 흔적을 확인하고, 노출 의심 시 브라우저 비밀번호·쿠키·토큰을 교체한다. ③ 외부 연결 모니터링에서 coolinfo.online·directormanage.site 도메인 조회를 차단·탐지한다.",
+    "links": [
+      {
+        "label": "The Hacker News — Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords (2026-12-25 19:01 KST)",
+        "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html"
+      },
+      {
+        "label": "Gen Digital — An almost complete Lazarus attack chain: new Sideloading, rewritten BLINDINGCAN, & Plugins (2026-12-23)",
+        "url": "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain"
+      },
+      {
+        "label": "Crypto Briefing — Lazarus Group deploys rewritten BLINDINGCAN backdoor against target in Japan (2026-12-25 19:45 KST)",
+        "url": "https://cryptobriefing.com/lazarus-rewritten-blindingcan-backdoor-japan/"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-tokyo-gas-facility-service-mit-system-lab-cloud-ransomware-655000-records",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[보완·일본] 도쿄가스 퍼실리티서비스, 위탁 콜센터 클라우드(MIT시스템연구소) 랜섬웨어로 최대 65만5,000건 유출 가능…LP가스 사업자 고객 성명·주소·전화·고객번호, 직원 정보 5,000건 · 도쿄가스네트워크 4,000건 별도 · 도시가스 계약·카드·계좌 미포함",
+    "pocStatus": "na",
+    "pocLabel": "도쿄가스 퍼실리티서비스(TGFS) 2026-12-25 공지(PDF) · 도쿄가스네트워크 12-25 공지 · MIT시스템연구소 공지 · NHK 12-25 20:02 · 니혼케이자이 12-25 22:33 · 로켓보이즈 12-25 17:47 · 12/12 23:00 시스템 장애·12/13 랜섬웨어 보고",
+    "title": "[보완·일본] 도쿄가스 계열사 위탁 클라우드 랜섬웨어…개인정보 약 65만5,000건 유출 가능",
+    "summary": "도쿄가스 자회사 **도쿄가스 퍼실리티서비스(TGFS)** 가 12월 25일, 전화 접수 대행 업무 등에 쓰는 외부 클라우드(주식회사 **MIT시스템연구소** 제공)가 **랜섬웨어 공격**을 받아 개인정보 약 **65만5,000건**이 외부로 유출됐을 가능성이 있다고 발표했다(니혼케이자이 12월 25일 22시 33분, NHK 20시 02분, 요미우리).\n\n**경과** — 12월 12일 23시경 해당 클라우드에서 시스템 장애가 발생해 MIT시스템연구소에 문의했고, 13일 랜섬웨어 공격 가능성 보고를 받았다. MIT시스템연구소도 자사 클라우드 서버 일부가 랜섬웨어 공격을 받았고 개별 이용 기업용 웹서버에 보관한 **서버 접속 정보** 등이 유출됐을 수 있다고 공지했다. 사고 발생 시각·침입 경로는 공개되지 않았으며 TGFS는 25일 개인정보보호위원회에 보고했다.\n\n**유출 범위** — ① 업무 위탁처(LP가스 사업자 등)에서 받은 **고객 정보 약 65만 건**: 성명, 주소, 전화번호, 고객번호. ② 위탁처 등 **직원 정보 약 5,000건**: 회사명, 성명, 전화번호, 이메일. ③ 메일 송수신 이력에 포함된 개인정보(건수·항목 조사 중). TGFS가 다루는 **도쿄가스와의 가정용 도시가스·전기 계약 정보는 포함되지 않았고**, 은행계좌·신용카드 정보도 없다. 25일 시점 2차 피해는 확인되지 않았다.\n\n**도쿄가스네트워크 별건** — 자동검침·집중감시 서비스의 문의 창구 업무를 TGFS에 위탁했던 **도쿄가스네트워크**도 12월 25일, 인프라 사업자 등 직원 정보 약 **4,000건**(회사명·성명·전화·이메일)이 유출됐을 수 있다고 발표했다. 문의 대응·메일 이력 약 5만3,000건 일부에도 개인정보가 있을 수 있다. 가스 공급·보안 업무에는 영향이 없다고 밝혔다. TGFS 건수와의 중복 여부는 공개되지 않았다.\n\n**참고** — 이번 사고는 12월 23일 도쿄가스가 밝힌 입금 대사 서비스 'Stream'(Miletos) 침해(약 4만5,000건)와는 다른 서비스·다른 업체 건이다.",
+    "pocDetail": "확인된 것: TGFS 2026-12-25 공지, MIT시스템연구소 클라우드 랜섬웨어, 12/12 23:00 장애·12/13 랜섬웨어 가능성 통보, 고객 정보 약 65만 건(성명·주소·전화·고객번호), 직원 정보 약 5,000건(회사명·성명·전화·이메일), 도쿄가스 계약 정보·계좌·카드 미포함, 메일 이력 조사 중, 개인정보보호위 보고, 도쿄가스네트워크 직원 약 4,000건·문의/메일 약 5.3만 건, 문의처 TGFS 050-5443-2697·도쿄가스네트워크 050-5443-2680.\n확인되지 않은 것: 공격 그룹·침입 경로, 메일 이력 포함 건수, TGFS·도쿄가스네트워크 수치 간 중복 여부, 실제 악용.",
+    "action": "① 도쿄가스 그룹·LP가스 사업자 등에 전화 접수나 콜센터 업무를 위탁했거나 TGFS를 거친 거래처는 MIT시스템연구소 클라우드를 쓰는지 확인하고, 위탁 데이터 포함 여부를 문의한다. ② TGFS·도쿄가스네트워크·LP가스 사업자를 사칭한 '고객번호·주소 확인' 전화·우편·방문·피싱에 주의하라고 고객·임직원에게 알린다. ③ TGFS와 연동된 내부 시스템 자격증명을 교체하고 외부 연계 클라우드의 접속 정보·보관 기간을 점검한다.",
+    "links": [
+      {
+        "label": "東京ガスファシリティサービス — 外部サービスへの不正アクセスによる個人情報流出の可能性について (2026-12-25, PDF)",
+        "url": "https://www.tgfs.co.jp/assets/images/news/20261225.pdf"
+      },
+      {
+        "label": "東京ガスネットワーク — 業務委託先が利用する外部サービスへの不正アクセスによる個人情報流出の可能性について (2026-12-25)",
+        "url": "https://www.tokyo-gas.co.jp/network/news/press/20261225-02.html"
+      },
+      {
+        "label": "株式会社エム・アイ・ティシステム研究所 — 弊社クラウドサービス用サーバーへの不正アクセスに関するお知らせ",
+        "url": "https://www.mitsys.co.jp/#news"
+      },
+      {
+        "label": "日本経済新聞 — 東京ガス系、個人情報65万件流出の恐れ 電話受付代行サービスで (2026-12-25 22:33)",
+        "url": "https://www.nikkei.com/article/DGXZQOUC25BLX0V21C26A2000000/"
+      },
+      {
+        "label": "NHK — 東京ガスグループ会社 約65万件の個人情報漏えいの可能性 (2026-12-25 20:02)",
+        "url": "https://news.web.nhk/newsweb/na/nd-20261225de97845"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-fujicco-ecommerce-2434597-records-homepage-91611-unauthorized-access",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[보완·일본] 후지콕코, 통판 사이트 침해로 고객정보 243만4,597건 유출 확인(카드정보 150건 참조)…별건 홈페이지 침해로 약 9만1,611명 가능 · 통판 사이트 12/22 폐쇄·개인정보위 보고",
+    "pocStatus": "na",
+    "pocLabel": "후지콕코(2908) 2026-12-25 16:00 JST 적시공시(TDNet) · 홈페이지 공지 12-25 · CHAPEe LAB 12-26 06:03 KST · 카드번호 앞4·뒤2 가림+암호화 저장, 비밀번호 변환 저장 · 12/20 DB 조작·12/21 부정 파일 삭제·12/22 사이트 폐쇄",
+    "title": "[보완·일본] 후지콕코 통판 고객정보 243만4,597건 유출…홈페이지 침해 9만1,611명은 별건",
+    "summary": "식품업체 **후지콕코(フジッコ, 도요 프라임 2908)** 가 12월 25일, 통신판매 사이트와 자사 홈페이지에서 각각 **별개의 불법 접근**이 있었다고 공지했다(후지콕코 공지, TDNet 적시공시 12월 25일 16시 JST, CHAPEe LAB 12월 26일 06시 03분 KST).\n\n**① 통신판매 사이트 — 유출 판단 243만4,597건** — 12월 20일 부정 파일을 경유해 통판 사이트와 **기간 업무가 공용하는 고객정보 데이터베이스**가 조작됐다. 21일 부정 파일을 확인해 데이터 수신 기능을 차단하고 파일을 삭제, 22일 통판 사이트를 폐쇄하고 외부 접근을 막았다. 23일 15시 30분 시점 **외부 유출로 판단한 데이터 243만4,597건**(데이터 건수, 인원 미확정)에는 성명, 주소, 생년월일, 성별, 연령, 전화·FAX, 이메일, 발송 메모, 주문일 등이 포함된다. 전화 주문 고객 정보도 공용 DB라 포함됐다.\n\n**카드·비밀번호** — 카드번호·로그인 ID·비밀번호·구매 이력 등은 **부정 참조 기록은 있으나 외부 반출 기록은 발견되지 않았다**. 카드 정보는 150건 참조가 확인됐고(인원 미확인), 번호는 앞 4자리·뒤 2자리 외에는 가려 암호화해 저장하고 있었으며 명의·유효기한이 평문이었는지는 조사 중이다. 비밀번호는 변환 저장했지만 짧거나 추측하기 쉬운 것은 위험하다고 밝혔다. 24일 개인정보보호위원회 보고, 경찰 상담·피해 신고 예정, 25일 시점 피해 신고 접수 없음.\n\n**② 홈페이지 — 약 9만1,611명** — 외부 위탁사가 관리하는 홈페이지 일부가 **12월 14일** 불법 접근을 받아 과거 캠페인 응모자·블로그 댓글 작성자·사내 검정 수험자 등 약 **91,611명**의 정보가 외부에서 읽혔을 수 있다. 취약점 악용과 해당 페이지에서 다른 DB로 연결되는 설정이 확인됐다. 주소·전화·이메일과 사내 검정 수험자의 로그인 비밀번호 등이 포함될 수 있고, 카드·계좌 정보는 없다. 10월 공지한 캠페인 접수 위탁사·메일 발송 서비스 사고와도 별건이다.\n\n**참고** — 243만여 건은 데이터 건수이고 중복·증정 대상자를 포함할 수 있어 인원은 확정되지 않았다. 후지콕코는 25일 두 건을 각각 공지했다.",
+    "pocDetail": "확인된 것: 후지콕코 12/25 공지·TDNet 16:00 JST, 통판 사건(12/20 부정 파일 경유 DB 조작, 12/21 파일 삭제·수신 차단, 12/22 사이트 폐쇄, 243만4,597건, 카드 참조 150건, 12/24 개인정보위 보고), 홈페이지 사건(12/14 침해, 약 91,611명, 취약점 악용·DB 연결 설정), 두 사건 및 10월 사건과 별건.\n확인되지 않은 것: 실제 인원, 카드번호 명의·유효기한 평문 여부, 침입 경로·공격자, 유출 데이터 유통.",
+    "action": "① 후지콕코 통판(후지콕코 웰니스)에서 2026년 6월~12월 주문·캠페인 응모·블로그 댓글·사내 검정 응시 이력이 있으면 카드 이용 내역을 확인하고 같은 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾼다. ② 후지콕코를 사칭한 '유출 확인·보상·재개 안내' 메일·SMS·전화의 링크를 누르지 않는다. ③ 기업 담당자는 쇼핑몰 서버와 기간계 DB를 같은 계정·경로로 공유하지 않는지, 카드번호 저장 범위와 기간이 규제에 맞는지 점검한다.",
+    "links": [
+      {
+        "label": "フジッコ — 新着情報（2026-12-25 不正アクセス関連 2건 공지）",
+        "url": "https://www.fujicco.co.jp/newsrelease/"
+      },
+      {
+        "label": "フジッコ — 当社通信販売サイトへの不正アクセスによる個人情報の漏えいに関するお知らせとお詫び (TDNet PDF, 2026-12-25 16:00)",
+        "url": "https://kabutan.jp/disclosures/pdf/20261225/140120261225503636/"
+      },
+      {
+        "label": "ティッカーコード — フジッコ(2908) 通信販売サイト不正アクセスと個人情報漏えいの開示本文 (2026-12-25)",
+        "url": "https://ticker-code.com/disclosure/tdnet/140120261225503636"
+      },
+      {
+        "label": "CHAPEe LAB — フジッコで別々の不正アクセス2件、通販情報243万件の漏えいを公表 (2026-12-26 06:03 KST)",
+        "url": "http://chapee.info/2026/12/26/%e3%83%95%e3%82%b8%e3%83%83%e3%82%b3%e3%81%a7%e5%88%a5%e3%80%85%e3%81%ae%e4%b8%8d%e6%ad%a3%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b92%e4%bb%b6%e3%80%81%e9%80%9a%e8%b2%a9%e6%83%85%e5%a0%b1243%e4%b8%87/"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-japan-post-bank-international-remittance-unauthorized-access-379-senders-360-recipients",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[보완·일본] 유초은행 '유초의 국제송금' 불법 접근…확인된 유출 송금인 379명·수취인 360명(교도통신: 송금측 최대 약 4만5,000명 가능) · 알파벳 성명·주소·계좌번호 · 12/24 사이트 중단·잔액·비밀번호 미유출",
+    "pocStatus": "na",
+    "pocLabel": "유초은행 2026-12-25 공지·보도자료 · 요미우리 12-26 00:17 KST · 비즈니스+IT(교도통신 인용) 12-26 02:00 KST · 12/20~21 침해, 12/24 검지·외부 통신 차단·임시 점검",
+    "title": "[보완·일본] 유초은행 국제송금 웹 불법 접근…송금인 379명·수취인 360명 정보 유출 가능",
+    "summary": "**유초은행(ゆうちょ銀行)** 이 12월 25일, 인터넷 국제송금 서비스 '**유초의 국제송금**' 웹사이트가 제3자 불법 접근을 받아 고객 일부의 개인정보가 유출됐다고 발표했다(유초은행 공지·보도자료 12월 25일, 요미우리 12월 26일 00시 17분 KST).\n\n**경과·범위** — 12월 20~21일 불법 접근이 있었던 것을 24일 검지해 같은 날 외부와의 통신을 차단하고 웹사이트를 중단(재개 시점 미정)했다. 요미우리에 따르면 지금까지 확인된 유출은 **송금인 379명, 수취인 360명**이며 알파벳 표기 성명·주소·계좌번호 등이 유출됐을 가능성이 있다. 공동통신은 **송금측 약 4만5,000명** 규모의 정보가 유출됐을 가능성이 있다고 보도했고 수취측은 조사 중이다.\n\n**확인되지 않은 피해** — 계좌 잔액·비밀번호(PIN)·비밀번호 유출은 확인되지 않았고, 관련 계좌에서 부정한 국제송금이 이뤄진 사실도 없다고 은행은 밝혔다. 유출 확인 고객에는 서면으로 개별 통지한다. 내부 시스템·다른 서비스에 대한 침해 여부는 확인되지 않았다.\n\n**의미** — 12월 25일 하루에만 일본에서 유초은행, 도쿄가스 계열사(65만5,000건), 후지콕코(243만4,597건), 스미토모생명(2만9,000명), 간사이TV(228명) 발표가 겹치며 일본 금융·식품·미디어로 공격이 번지고 있다.",
+    "pocDetail": "확인된 것: 유초은행 12-25 공지, 12/20~21 불법 접근, 12/24 검지·통신 차단·서비스 중단(재개 미정), 송금인 379명·수취인 360명 확인(요미우리), 알파벳 성명·주소·계좌번호, 교도통신 보도 송금측 약 4.5만 명 가능성, 잔액·PIN·비밀번호 미유출, 부정 송금 미확인, 개별 서면 통지.\n확인되지 않은 것: 최종 유출 규모·수취측 규모, 침입 경로·공격자, 다른 서비스 영향.",
+    "action": "① 유초은행 국제송금을 이용한 적이 있고 불법 접근·유출 안내를 받으면 해당 계좌의 거래 내역을 확인하고 이상 거래 시 즉시 은행에 신고한다. ② 유초은행을 사칭한 '국제송금 오류·환급·재개' 메일·SMS의 링크를 누르지 않는다. ③ 일본 송금·결제 서비스를 쓰는 국내 기업은 계좌번호 등 정보 노출을 전제로 해외 송금 상대 확인 절차를 강화한다.",
+    "links": [
+      {
+        "label": "ゆうちょ銀行 — 「ゆうちょの国際送金」における不正アクセスおよびお客さま情報の漏えいについて（お詫び）(2026-12-25)",
+        "url": "https://www.jp-bank.japanpost.jp/news/2026/news_id002656.html"
+      },
+      {
+        "label": "ゆうちょ銀行 — 「ゆうちょの国際送金」webサイトへの不正アクセスに伴う情報漏えいに関するお詫びとご報告について (2026-12-25)",
+        "url": "https://www.jp-bank.japanpost.jp/aboutus/press/2026/abt_prs_id002150.html"
+      },
+      {
+        "label": "読売新聞 — ゆうちょ銀行の「国際送金」ネットサービスに不正アクセス…利用者の口座番号など漏えいの可能性 (2026-12-26 00:17 KST)",
+        "url": "https://www.yomiuri.co.jp/economy/20261226-GYT1T00007/"
+      },
+      {
+        "label": "Yahoo!ニュース(ビジネス＋IT) — ゆうちょ銀行、国際送金サイトを24日から停止 送金側で約4万5千人分漏えいの可能性 (2026-12-26 02:00 KST)",
+        "url": "https://news.yahoo.co.jp/articles/537bd686b7e883089930f9262a93a3603b305d05"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-sumitomo-life-vitality-coin-site-outsourced-login-breach-29000-9000-fraudulent-exchange",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[보완·일본] 스미토모생명 'Vitality 코인' 사이트 위탁사 침해…약 2만9,000명 회원번호·코인 잔액·교환 이력(기프트코드) 유출, 9,000명 코인 부정 교환(전액 원상복구) · 성명·연락처·카드 미유출",
+    "pocStatus": "na",
+    "pocLabel": "스미토모생명 2026-12-25 공지 · 요미우리 12-25 15:45 · 니혼케이자이 12-25 15:10 · LainyZine 12-26 00:55 KST · 12/20 로그인 인증 기능 불법 접근 확인·사이트 중단",
+    "title": "[보완·일본] 스미토모생명 'Vitality 코인' 2만9,000명 정보 유출·9,000명 코인 부정 교환",
+    "summary": "**스미토모생명**이 12월 25일, 건강증진형 보험 'Vitality(バイタリティ)'의 **Vitality 코인 전용 사이트** 시스템 개발·유지보수를 맡긴 위탁사에서 불법 접근이 발생해 고객 약 **2만9,000명**의 정보가 유출되고 이 중 약 **9,000명**의 코인이 부정하게 전자머니 기프트 등으로 교환됐다고 공지했다(스미토모생명 12월 25일 공지, 요미우리·니혼케이자이 12월 25일).\n\n**경과** — 12월 20일 코인 전용 사이트의 **로그인 인증 기능**에서 불법 접근이 확인됐고, 같은 날 조사에서 정보 유출과 코인 부정 교환이 확인돼 사이트를 중단했다. 원인 대책을 마치고 안전성을 확인한 뒤 재개할 예정이다.\n\n**유출 정보** — Vitality 건강 프로그램(표준·가족·라이트·스마트플랜, 복리후생형 제외)에 현재 또는 과거 가입한 고객의 **Vitality 회원번호, Vitality 코인 잔액, 코인 교환 이력**(교환 일시·금액·교환처·**기프트코드**)이다. 사이트는 성명·주소·전화번호·신용카드 정보를 보유하지 않아 유출되지 않았고, 다른 서비스·보험계약에도 영향이 없다. 부정 교환된 코인은 **전액 원상복구**돼 고객 잔액 손실은 없으며, 25일 시점 2차 피해·인터넷 확산은 확인되지 않았다. 문의처 0120-550-997(12월 26일 토요일 운영, 12/31~1/3 휴무).\n\n**주의** — 교환 이력에 **기프트코드**가 포함돼 있어, 이미 교환해 쓴 기프트코드가 노출됐다면 타인이 사용했을 가능성 점검이 필요하다.",
+    "pocDetail": "확인된 것: 스미토모생명 12-25 공지, 12/20 불법 접근 확인, 위탁사 시스템, 대상 약 2만9,000명(현재·과거 Vitality 가입자), 유출 항목(회원번호·코인 잔액·교환 이력·기프트코드), 약 9,000명 코인 부정 교환·전액 원상복구, 성명·주소·전화·카드 미보유, 사이트 중단·재개 일정 미정, 2차 피해 미확인.\n확인되지 않은 것: 위탁사 이름, 침입자, 기프트코드의 추가 악용 여부.",
+    "action": "① Vitality 코인 사이트를 쓰는 가입자는 교환 이력에 포함된 기프트코드를 이미 등록한 경우 잔액과 사용 내역을 확인하고, 스미토모생명을 사칭한 메일·SMS·전화에 유의한다. ② 기업은 로그인 인증 기능을 위탁사에 맡길 때 재설정·검증 경로와 이상 로그인 탐지 범위를 계약으로 확인한다.",
+    "links": [
+      {
+        "label": "住友生命保険 — 委託先システムへの不正アクセスによるお客さま情報漏えいに関するお詫びとお知らせ (2026-12-25)",
+        "url": "https://www.sumitomolife.co.jp/news/detail/newsrelease_261225.html"
+      },
+      {
+        "label": "読売新聞 — 住友生命保険、２万９０００人分の顧客情報が漏えい…「バイタリティ」関連サイトが不正アクセス (2026-12-25 15:45)",
+        "url": "https://www.yomiuri.co.jp/economy/20261225-GYT1T00188/"
+      },
+      {
+        "label": "日本経済新聞 — 住友生命、健康増進サービスで情報漏洩 専用コインで一時不正交換 (2026-12-25 15:10)",
+        "url": "https://www.nikkei.com/article/DGXZQOUB254VN0V21C26A2000000/"
+      },
+      {
+        "label": "LainyZine — 住友生命「Vitalityコイン専用サイト」委託先システムに不正アクセス、約2.9万名の情報漏えい (2026-12-26 00:55 KST)",
+        "url": "https://www.lainyzine.com/ja/@lznews/sumitomo-life-vitality-coin-breach/"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-kansai-tv-hachisen-228-media-personnel-internal-system-unauthorized-access",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[보완·일본] 간사이TV(칸텔레) 잇단 불법 접근…방송 홍보 공유시스템 '하치센'에서 미디어 관계자 228명 성명·회사·이메일 유출, 별건 내부 업무 시스템도 침해 의심 · 방송 영향 없음",
+    "pocStatus": "na",
+    "pocLabel": "간사이TV 2026-12-25 17:00 발표 · 12/23 하치센·12/22 내부 업무 시스템 침해 확인 · 니칸스포츠 12-25 17:45 · FNN 12-25 19:03 · 개인정보보호위 등 보고 · 두 사건 수법·경로 달라 별건",
+    "title": "[보완·일본] 간사이TV 홍보 공유시스템 '하치센' 침해…미디어 관계자 228명 정보 유출",
+    "summary": "**간사이TV 방송(칸텔레)** 이 12월 25일, 자사 업무 시스템 일부에서 두 차례의 제3자 불법 접근을 확인했다고 공지했다(간사이TV 12월 25일 발표, 니칸스포츠 17시 45분, FNN 19시 03분).\n\n**① 방송 홍보 시스템 '하치센'** — 12월 23일, 미디어 관계자에게 방송 홍보 정보를 공유하는 시스템 **하치센(ハチセン)** 에서 불법 접근을 확인했다. 조사 결과 **228명**의 미디어 관계자 등의 성명, 회사명, 이메일 등 개인정보가 외부로 유출됐고, 등록돼 있던 방송 홍보 자료 일부(공개 전제로 만든 화보·텍스트, 개인정보 없음)도 유출됐다. 시청자 개인정보는 등록돼 있지 않다. 확인 후 시스템 일부를 정지하고 피해 확대 방지 조치를 했다.\n\n**② 내부 업무 시스템** — 12월 22일, 사내 업무용으로 구축한 시스템 일부에서도 불법 접근을 확인해 외부·관련 시스템과의 통신을 즉시 차단하고 조사 중이다. 회사가 보유한 개인정보를 포함한 정보 일부가 유출됐을 가능성이 있으나 건수는 공개되지 않았고 **방송에는 영향이 없다**. 조사 결과 두 사건은 수법·경로가 달라 **별개의 사건**으로 확인됐으며 둘 다 개인정보보호위원회 등에 보고했다. 25일 시점 유출 정보의 부정 이용은 확인되지 않았다.\n\n**의미** — 12월 25일 일본 미디어·출판·유통·금융·에너지 계열사에서 유출 공지가 연달아 나오는 가운데, 방송사도 홍보·협력사 접점 시스템에서 같은 유형의 침해를 겪었다.",
+    "pocDetail": "확인된 것: 간사이TV 12-25 발표, ① 하치센 12/23 침해 확인·228명 성명/회사명/이메일 유출·홍보 자료 일부 유출(개인정보 없음)·시청자 정보 미등록, ② 내부 업무 시스템 12/22 침해 확인·통신 차단·유출 가능성 조사 중·방송 영향 없음, 두 사건 별건, 개인정보위 등 보고, 부정 이용 미확인.\n확인되지 않은 것: ②의 유출 건수·항목, 침입 경로·공격자, 위탁사 관여 여부.",
+    "action": "① 간사이TV·하치센을 통해 홍보 자료를 받는 국내 미디어·제작 관계자는 회사·이메일 등 정보 노출을 전제로 이메일 첨부·링크를 한 번 더 확인한다. ② 방송·언론·홍보 대행사는 외부 관계자와 자료를 공유하는 시스템의 권한·다운로드 기록과 계정 관리를 점검한다.",
+    "links": [
+      {
+        "label": "関西テレビ放送 — 当社システムへの不正アクセスについて (2026-12-25)",
+        "url": "https://www.ktv.jp/info/ktvinfo/2026/20261225/"
+      },
+      {
+        "label": "関西テレビ ニュース — 関西テレビの社内システムに不正アクセス メディア関係者含む228人… (2026-12-25 17:32)",
+        "url": "https://www.ktv.jp/news/articles/?id=31882"
+      },
+      {
+        "label": "日刊スポーツ — 関西テレビに異なる2件の不正アクセスで個人情報漏えい「深くおわび」 (2026-12-25 17:45)",
+        "url": "https://www.nikkansports.com/entertainment/news/202612250001550.html"
+      },
+      {
+        "label": "FNNプライムオンライン — 関西テレビに不正アクセス メディア関係者ら228人の個人情報漏えい (2026-12-25 19:03)",
+        "url": "https://www.fnn.jp/articles/-/1179015"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-nexi-italy-payment-card-data-42000-transactions-cvv-stolen",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[해외] 이탈리아 결제 대기업 넥시(Nexi) 카드 거래 데이터 약 4만2,000건 유출·일부 CVV 포함…12/10 침해 탐지·12/21 공시, 12/25 규모 밝혀 · 강한 고객인증 없는 소액결제 예외 주의",
+    "pocStatus": "na",
+    "pocLabel": "Nexi 개인정보 보호 고지 2026-12-21 · Nexi 12-25 진술(약 4만2,000건=연간 420억 건의 0.0001%) · Reuters/CNA 12-26 01:34 KST · la Repubblica 12-25 23:40 KST · Il Sole 24 Ore 12-26 00:11 KST · CyberSIXT 12-26 02:56 KST 갱신",
+    "title": "[해외] 이탈리아 Nexi 결제 데이터 4만2,000건 유출…일부 카드 보안코드(CVV)도",
+    "summary": "이탈리아 최대 결제 그룹 **넥시(Nexi, 25개국 이상에서 은행·가맹점·공공기관에 결제 서비스 제공)** 가 12월 25일, 카드 거래 데이터 약 **4만2,000건**이 유출됐다고 밝혔다(Reuters/CNA 12월 26일 01시 34분 KST, la Repubblica, Il Sole 24 Ore).\n\n**경과** — Nexi는 **12월 10일** 자사 시스템 중 하나에 대한 비인가 접근을 탐지해 격리 조치했고, 11일 뒤인 **12월 21일** 홈페이지 고지로 \"결제 거래 관련 일부 데이터(카드 데이터 포함)가 도난당했다는 점을 높은 확신으로 확인했다\"고 알렸다(첫 공지엔 숫자가 없었음). 25일 언론 보도가 이탈리아 전역에 번지자 같은 날 규모를 밝히며 이미 영향 고객에게 알렸다고 설명했다.\n\n**유출 내용** — 카드 데이터, **제한적 사례에서 보안코드(CVV)**, 더 적은 사례에서 연락처 정보. Nexi는 \"카드의 극히 일부\"라며 유출 데이터가 앱 알림·생체인증 같은 **강한 고객인증(SCA)** 이 필요한 거래를 단독으로 완료하기에는 부족하다고 강조했다. 다만 EEA에서도 30유로 이하 소액결제(연속 5회 또는 누적 100유로까지 예외), 사기율 낮은 사업자의 소액 면제, 우편·전화 주문, 역외 발급/가맹점 거래는 예외라 소액 이상 거래 확인이 필요하다.\n\n**대응·미확인** — 부정거래 모니터링을 강화하고 이탈리아 개인정보보호청(Garante)·카드 네트워크·관련 당국에 통보했다. 카드번호 전체·유효기간 포함 여부, 카드·사람 수, 어느 국가·은행·가맹점인지, 침입 경로·기간·공격자는 공개하지 않았다. 유출 데이터와 연결된 부정 사용은 아직 보고되지 않았다.\n\n**맥락** — 이탈리아 국가사이버보안청(ACN)은 이번 주 AI 지원 해킹 공격 위험이 연말 연휴 기간 커진다며 경계를 당부했다.",
+    "pocDetail": "확인된 것: Nexi 12-21 고지, 12-10 비인가 접근 탐지·격리, 12-25 규모 발표(약 42,000건 거래 카드 데이터=연 420억 건의 0.0001%), CVV 제한적 포함, 연락처 극소수, SCA 필요 거래는 단독 사용 불가, Garante·카드 네트워크 통보, 영향 고객 통지 완료, 부정 사용 미보고, 25개국 이상 서비스.\n확인되지 않은 것: 카드 수·사람 수·CVV 건수, 카드번호 전체·유효기간 포함 여부, 거래 기간·국가, 침입 경로·공격자.",
+    "action": "① 이탈리아에서 신용·체크카드로 결제했고 Nexi 가맹점을 이용한 적이 있으면 카드 명세서의 소액 부정 결제를 특히 확인하고, 발급 은행에 영향 여부를 문의한다. ② 이탈리아 송장·세금·결제 관련 메일을 사칭한 링크·전화에 유의한다. ③ 국내 결제대행·카드사는 해외 결제대행사 유출 시 카드 네트워크 공지를 사고 대응 절차에 반영한다.",
+    "links": [
+      {
+        "label": "Nexi — Informativa sulla protezione dei dati personali (2026-12-21)",
+        "url": "https://www.nexi.it/it/news/2026/dicembre/informativa-protezione-dati-personali"
+      },
+      {
+        "label": "la Repubblica — Nexi cyber attack: card details and security codes stolen (2026-12-25 23:40 KST)",
+        "url": "https://www.repubblica.it/en/economy/2026/12/25/news/nexi_cyber-attack_card_details_and_security_codes_stolen-425825623/"
+      },
+      {
+        "label": "Channel NewsAsia/Reuters — Hackers stole payment data in cyber incident at Italy's Nexi, company blog says (2026-12-26 01:34 KST)",
+        "url": "https://www.channelnewsasia.com/business/hackers-stole-payment-data-in-cyber-incident-italys-nexi-company-blog-says-6737161"
+      },
+      {
+        "label": "CyberSIXT — Nexi data breach: 42,000 card transactions, some CVVs stolen (2026-12-26 02:56 KST 갱신)",
+        "url": "https://cybersixt.com/originals/nexi-data-breach"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-coinbase-deposit-processing-bug-corporate-funds-stolen-onchain-85-million",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[해외] 코인베이스 입금 처리 버그 악용해 자사 자금 탈취 주장…회사 \"소액·패치 완료·고객 자금 무관\" · 온체인 추적 약 8,500만 달러 상당 이동 관측(회사 미확인) · 12/25 크리스마스",
+    "pocStatus": "na",
+    "pocLabel": "The Hacker News 2026-12-26 02:19 KST · 코인베이스 CSO 제프 러글호퍼 X(12/25) · 룩온체인 40개 지갑 8,600만 달러→추적 약 8,560만 달러(42,454 ETH+1,868만 DAI) · MLM 온체인 약 8,000만 달러 USDC 관측 · 회사 금액·연관성 미확인",
+    "title": "[해외] 코인베이스 입금 처리 버그로 기업 자금 탈취…온체인엔 약 8,500만 달러 이동 관측",
+    "summary": "암호화폐 거래소 **코인베이스**가 12월 25일(현지시각) **입금 처리(deposit processing) 버그**가 악용돼 **자사 기업 자금 일부**가 탈취됐다고 밝혔다(The Hacker News 12월 26일 02시 19분 KST).\n\n**회사 설명** — 최고보안책임자(CSO) 제프 러글호퍼는 X에 \"오늘 아침 입금 처리 버그를 탐지했고, 그것이 악용돼 **소액의 기업 현금**이 빠져나갔다\"며 \"버그는 패치됐고 시스템·계정 접근은 없었으며 **고객 자금 피해는 없다**\"고 썼다. 범인 추적과 자금 회수를 진행 중이며, 해외 일부 자금은 아직 회수되지 않았다. 입금 처리 서비스는 들어온 결제에 언제 계정 크레딧을 줄지 판단하는 부분이라 계정·시스템 침해 없이도 플랫폼이 자기 돈을 잃을 수 있다. 버그 악용 방법·기술 세부는 공개되지 않았다.\n\n**온체인 관측(미확인)** — 회사 발표 수 시간 전부터 온체인 추적자들이 비정상 출금을 표시했다. 룩온체인은 같은 주체 소유로 의심되는 40개 지갑에서 **8,600만 달러 이상**이 빠져나갔다고 봤고, 후속 추적으로 물린 금액을 **약 8,560만 달러**(전부 42,454 ETH와 1,868만 DAI로 스왑)로 정리했다. MLM 온체인은 한 주체가 몇 시간에 걸쳐 주로 USDC로 **약 8,000만 달러**를 빼내 약 38,000 ETH와 1,870만 DAI로 바꿨다고 분석했다.\n\n**확인 상태** — 코인베이스는 금액을 밝히지 않았고, 온체인 출금과 버그의 연관성도 확인해 주지 않았다. 회사는 분기 보고서상 9월 30일 기준 현금성 자산 86억 달러(고객 보관 자금 44억6,000만 달러와 분리)를 보유하고 있었다.",
+    "pocDetail": "확인된 것: 12/25(현지) 코인베이스 CSO 제프 러글호퍼 X — 입금 처리 버그 탐지·악용 경위, 소액 기업 현금 탈취, 패치 완료, 시스템·계정 접근 없음, 고객 자금 무관, 추적·회수 진행, 금액 미공개. 온체인: 룩온체인 40개 지갑 8,600만 달러 이상→후속 8,560만 달러(42,454 ETH+1,868만 DAI), MLM 온체인 약 8,000만 달러 USDC→38,000 ETH+1,870만 DAI.\n확인되지 않은 것: 탈취 금액, 온체인 출금과 버그의 연관성, 공격자, 버그 기술 세부, 회수 금액.",
+    "action": "① 가상자산 거래소·핀테크 담당자는 입금 크레딧 지급 로직과 비정상 출금 이상행위 탐지를 점검한다. ② 거래소 이용자는 공지에 '고객 자금 무관'이 확인되더라도 이상 출금·입금 지연이 보이면 공식 채널로 확인하고 개인 키·비밀번호를 거래소 메시지로 요구받지 않도록 유의한다.",
+    "links": [
+      {
+        "label": "The Hacker News — Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds (2026-12-26 02:19 KST)",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html"
+      },
+      {
+        "label": "Cointelegraph — Coinbase says Christmas Day exploit did not affect user funds",
+        "url": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe"
+      },
+      {
+        "label": "Lookonchain (X) — 40 wallets withdrawal tracking",
+        "url": "https://x.com/lookonchain/status/2136407750443966845"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-france-amendes-gouv-fr-anssi-confirms-breach-paris-prosecutor-investigation",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[후속·해외] 프랑스 범칙금 사이트 'amendes.gouv.fr' 침해, ANSSI 확인·파리 검찰 사이버수사 개시…6.3GB·벌금 고지 273만 건 주장 데이터 유포 · 내무부 \"ANTAI 시스템 침입 징후 없음\"",
+    "pocStatus": "na",
+    "pocLabel": "RFI 2026-12-26 01:53 KST · 르몽드(파리 검찰) · FrenchBreaches(엔젤_바티스타 6.3GB·원시 700만 레코드 2005.3~2026.12, 부분 마스킹 카드 110만 파일·완전 카드번호 없음) · 내무부 12/24 사이트 중단 · CNIL 12/10 재무부에 6개월 시정 명령",
+    "title": "[후속·해외] 프랑스 범칙금 사이트 침해에 ANSSI 확인·파리 검찰 수사…'미확인 주장'에서 수사 단계로",
+    "summary": "12월 25일 12시 회차에서 '미확인 주장'으로 다룬 프랑스 범칙금 납부 사이트 **amendes.gouv.fr** 유출 건이 **ANSSI의 침해 확인과 파리 검찰 사이버범죄 수사**로 이어졌다(RFI 12월 26일 01시 53분 KST, 르몽드 인용).\n\n**수사** — 파리 검찰청 사이버범죄 수사부는 내무부가 12월 24일 포털을 중단한 뒤 수사에 착수했다. 검찰이 인용한 르몽드에 따르면 국가 사이버보안국 **ANSSI가 시스템이 침해됐다고 확인**했다. 다만 내무부는 범칙금 처리를 맡는 **ANTAI의 전산 시스템 자체가 침입당했다는 징후는 아직 없다**는 입장이다.\n\n**유포 데이터(비공식 수치)** — 유출 데이터 전문 사이트 FrenchBreaches는 'Angel_Batista'라는 이용자가 포럼에 **6.3GB 데이터베이스**를 게시했다고 밝혔다. 주장에 따르면 **2005년 3월~2026년 12월**의 원시 레코드 **700만 건**, 이 중 **부분 마스킹된 카드 정보가 담긴 파일 110만 건**을 포함한다. FrenchBreaches는 완전한 카드번호는 찾지 못했다고 했고, **3일간 탐지를 피한 탈취**가 이뤄졌으며 아직 계속될 수 있다고 주장했다. 수치는 공식 확인된 것이 아니다.\n\n**배경** — 최근 2주 전 경제재정부 재무국(Bercy) 해킹, 국세청 이전 침해에 이어 프랑스 국가 시스템 대상 공격이 이어지고 있다. CNIL은 12월 10일 재무부에 보안 개선을 위한 6개월 시정을 명했다. 이번 사건과의 직접 연관성은 밝혀지지 않았다.",
+    "pocDetail": "확인된 것: RFI 2026-12-26 01:53 KST, 파리 검찰 사이버범죄 수사부 수사 개시, ANSSI 침해 확인(검찰·르몽드 인용), 내무부 12/24 포털 중단·ANTAI 시스템 침입 징후 없다는 입장, FrenchBreaches 주장(6.3GB·273만 벌금 고지·원시 700만 레코드·부분 마스킹 카드 110만 파일·완전 카드번호 없음·3일간 미탐지 탈취 주장).\n확인되지 않은 것: 실제 유출 규모·항목·기간, 공격자, ANTAI와의 관계, 카드번호 마스킹 범위.",
+    "action": "① 프랑스에서 교통·주차 범칙금을 납부한 적이 있으면 amende.gouv.fr·ANTAI를 사칭한 '미납 범칙금·환급' 메일·SMS에 유의한다. ② 프랑스 거주·체류 중인 임직원에게 해당 포털의 공식 안내를 확인하도록 전달한다.",
+    "links": [
+      {
+        "label": "RFI — France suspends fines payment site after hackers leak millions of records (2026-12-26 01:53 KST)",
+        "url": "https://www.rfi.fr/en/france/20261225-france-suspends-fines-payment-site-after-hackers-leak-millions-of-records"
+      },
+      {
+        "label": "FrenchBreaches — amendes.gouv.fr / ANTAI 유출 주장 알림",
+        "url": "https://frenchbreaches.com/alertes/amendes-gouv-fr-antai-piratage-fuite-donnees-contraventions-my1nmgwwq8p34lcet4"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-adecco-falcon-ransomware-deadline-dec26-1810-kst-falcon-adds-aar-conduent",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외·D-데이] 아데코 그룹, Falcon 협박 공개 시한 오늘 18:10 KST(09:10 UTC) 도래…유출 사이트 등재 유지·아직 데이터 공개 없음 · Falcon, 미국 항공서비스 AAR(12/27 시한)·Conduent도 추가 등재",
+    "pocStatus": "na",
+    "pocLabel": "Ransomware.live 아데코 페이지(12/23 09:22 UTC 주장·시한 2026-12-26 09:10 UTC·노출 신호 0) · TLP:CLEAR 스레드 브리프 12-25 14:21 KST(AAR 12/24 등재·시한 12/27, Conduent) · Escudo Digital 12-25 00:06 KST · 아데코 \"잠재 사건·운영 중단 없음\"",
+    "title": "[해외·D-데이] 아데코 Falcon 공개 시한 오늘 18:10 KST…Falcon, AAR·Conduent에도 협박",
+    "summary": "인력 서비스 대기업 **아데코 그룹**에 대한 **Falcon** 랜섬웨어 그룹의 데이터 공개 예고 시한이 **오늘(12월 26일) 18시 10분 KST(09시 10분 UTC)** 로 다가왔다. Ransomware.live 확인 결과 12월 26일 06시 현재 유출 사이트 등재는 유지되고 있으나 **아직 데이터는 공개되지 않았고 노출 신호(Exposure signals)도 0건**이다.\n\n**아데코 건 정리** — Falcon은 **12월 23일 09시 22분 UTC** 아데코 그룹 AG(취리히, SIX: ADEN)를 유출 사이트에 올리고 \"Tox로 연락할 최종 기한을 줬다\"며 \"응답하지 않으면 데이터를 공개하겠다\"고 경고했다(12월 24일 12시 회차 수록). 데이터 규모·성격·영향 법인·국가는 밝히지 않았고, 아데코는 \"잠재적 사이버보안 사건을 인지해 대응팀을 가동했으며 현재까지 운영 중단은 확인되지 않았다\"고 답했다. 암호화 주장은 없고, 아데코 벨기에(약 6만 명)·Akkodis 프랑스 유출과의 연관성도 확인되지 않았다.\n\n**Falcon의 추가 협박** — TLP:CLEAR 위협 브리프(12월 25일)에 따르면 Falcon은 **12월 24일** 미국 항공 서비스 기업 **AAR Corp**(공개 시한 12월 27일)과 비즈니스 서비스 기업 **Conduent**도 유출 사이트에 추가했다. 둘 다 회사 확인이 없는 미확인 주장이고 침입 경로 정보는 없다. 인력·HR 데이터는 은행 계좌와 임시 파견 근로자 정보를 대량으로 담아 유출 시 2차 피싱·사기에 쓰이기 쉽다.\n\n**확인 상태** — 데이터 공개 여부, 아데코의 추가 입장, AAR·Conduent의 피해 확인은 오늘 저녁 시한 전후로 지켜봐야 한다.",
+    "pocDetail": "확인된 것: Ransomware.live 아데코 페이지(12/23 09:22 UTC 등재, 시한 2026-12-26 09:10 UTC, 노출 신호 0), 12/26 06시 KST 기준 등재 유지·데이터 미공개, 아데코 확인 입장(잠재 사건·운영 중단 없음), Falcon 12/24 AAR Corp(시한 12/27)·Conduent 등재(TLP:CLEAR 12/25).\n확인되지 않은 것: 아데코 데이터 존재·규모, 공개 실행 여부, AAR·Conduent 침해 여부, 공격 주체 세부.",
+    "action": "① 아데코·Akkodis·AAR·Conduent와 거래하거나 파견 근로자로 일한 적이 있으면 급여·계좌·HR 정보가 노출됐을 경우를 대비해 '채용·급여 확인'을 사칭한 메일·문자에 주의한다. ② 인사·채용 위탁 업체를 쓰는 기업은 계약상 침해 통지 시한과 파견 근로자 정보 보관 범위를 점검한다. ③ 12월 27일 아침 이후 유출 데이터 공개 여부를 추적한다.",
+    "links": [
+      {
+        "label": "Ransomware.live — Victim: Adecco Group AG (Falcon, 시한 2026-12-26 09:10 UTC)",
+        "url": "https://www.ransomware.live/id/QWRlY2NvIEdyb3VwIEFHQEZhbGNvbg"
+      },
+      {
+        "label": "TLP:CLEAR — Falcon claims Adecco, AAR and Conduent; Adecco confirms a potential incident (Threat Brief 25/12/2026)",
+        "url": "https://tlpclear.fr/editions/2026-12-25/a/a-falcon-claims-adecco-aar-and-conduent-adecco-confirms-a-pote?lang=en"
+      },
+      {
+        "label": "Digital Shield — Adecco investigates Falcon cyberattack following data breaches in France and Belgium (2026-12-24 21:06 KST)",
+        "url": "https://www.escudodigital.com/en/cybersecurity/adecco-investigates-falcon-cyberattack-following-data-breaches-in-france-and-belgium.html"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-whitearmor-ransomware-claims-csx-180154-rows-2-million-dollar-demand",
+    "date": "2026-12-26",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외·미확인 주장] WhiteArmor, 美 최대 화물철도 CSX에 18만154행 탈취·200만 달러(비트코인/모네로) 요구 주장…직원 3만307명·방문 기록 2만811건·공급업체 12만3,230건·차량 5,806대 · 샘플·증거 미공개",
+    "pocStatus": "na",
+    "pocLabel": "BreachNews 2026-12-25 23:51 KST · WhiteArmor 유출 사이트 12/25 01:34 등재 · CSX 미확인 · 샘플·카운트다운 없음 · 암호화·운영 중단 주장 없음",
+    "title": "[해외·미확인 주장] 랜섬웨어 WhiteArmor, 美 화물철도 CSX에 200만 달러 요구 주장",
+    "summary": "랜섬웨어·협박 그룹 **WhiteArmor**가 12월 25일 유출 사이트에 미국 최대 화물철도 기업 중 하나인 **CSX Corporation**(플로리다 잭슨빌, 23개 주·DC·캐나다 2개 주 약 2만 마일 노선)을 올리고 내부 데이터 약 **18만154행**을 탈취했다고 주장하며 **비트코인 또는 모네로로 200만 달러**를 요구했다(BreachNews 12월 25일 23시 51분 KST).\n\n**주장 내용** — ① 직원·급여: 명명된 직원 **3만307명**(그중 2만8,708명 업무용 이메일·사번·계약직 구분), 주민등록번호(SSN)·생년월일·집주소·전화·개인 이메일·은행 라우팅/계좌번호·급여명세·세금 원천징수 정보를 포함한다고 주장. ② 시설 방문 기록: SPLAN 방문객 관리 시스템에서 나온 **2만811건**(방문자 6,993명, 외부 기관 2,038곳, CSX 내부 접대 담당자 675명). ③ 공급업체 디렉터리: **12만3,230건**(공급업체 11만7,713곳, 담당자 연락처). ④ 차량: **5,806대**(VIN·번호판·브랜드·모델).\n\n**확인 상태** — WhiteArmor는 **샘플 파일이나 침해 증명 스크린샷을 공개하지 않았고** 공개 카운트다운도 없다. BreachNews는 데이터의 진위·최신성·출처를 독립적으로 확인하지 못했다. CSX의 철도 운영·배차 시스템 암호화나 중단은 주장하지 않았다. CSX는 아직 공식 확인·부인을 내지 않은 것으로 보인다.\n\n**참고** — WhiteArmor는 12월 22일 보안업체 CloudSEK를 협박 대상으로 올려 18GB 탈취를 주장한 그룹으로(12월 24일 회차 수록), 이번 CSX 주장도 독립 검증 전까지는 미확인 주장이다.",
+    "pocDetail": "확인된 것: BreachNews 12-25 23:51 KST, WhiteArmor 유출 사이트 12/25 01:34 등재('CSX Group'), 주장 180,154행(직원 30,307·방문 20,811·공급업체 123,230·차량 5,806), 200만 달러 비트코인/모네로 요구, 샘플·카운트다운 없음, 암호화 주장 없음.\n확인되지 않은 것: 데이터 진위·최신성, CSX 확인 여부, 유출 경로.",
+    "action": "① CSX와 거래하거나 계약직·방문객으로 등록된 적이 있으면 SSN·급여·연락처 노출을 가정해 CSX를 사칭한 메일·전화에 주의한다. ② 철도·물류 기업은 협력업체·방문객 관리 시스템의 개인정보 보관 범위와 접근 권한을 점검한다.",
+    "links": [
+      {
+        "label": "BreachNews — WhiteArmor Claims CSX Data Theft, Demands $2M Ransom (2026-12-25 23:51 KST)",
+        "url": "https://breachnews.com/ransomware/whitearmor-ransomware-claims-csx-data-theft-2-million-demand/"
+      }
+    ]
+  }
+]
