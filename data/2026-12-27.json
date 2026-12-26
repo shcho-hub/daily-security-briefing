@@ -1,0 +1,207 @@
+[
+ {
+  "id": "2026-12-27-nvd-critical-8-dotsocr-kotori-codefever-ycode-easydiscuss-jsjobs-eventsource-mysqlconnector",
+  "date": "2026-12-27",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[NVD] 크리티컬 8건(12-26 22:18~12-27 03:19 KST 등재) · dots.ocr Gradio 데모 코드실행 9.3 · Kotori eval 주입 9.3 · CodeFever TOTP 무차별 대입 9.3 · Ycode 인증 우회 9.3 · EasyDiscuss SQLi 9.3 · JS Jobs SQLi 9.2 · eventsource·MySqlConnector TLS 검증 누락 9.1",
+  "pocStatus": "none",
+  "pocLabel": "NVD 2026-12-26 13:18~18:19 UTC(12-26 22:18~12-27 03:19 KST) 일괄 등재 85건 중 CVSS 9.0+ 8건 · 공개 PoC·실제 악용 보도 미확인 · CVSS 4.0 기준",
+  "title": "[NVD] 크리티컬 8건…dots.ocr·Kotori·CodeFever·Ycode 무인증 코드실행(9.3)·EasyDiscuss·JS Jobs SQLi·eventsource·MySqlConnector TLS 검증 누락(9.1)",
+  "summary": "NVD가 12월 26일 13시 18분~18시 19분 UTC(12월 26일 22시 18분~12월 27일 03시 19분 KST) 사이 여러 차례에 걸쳐 85건의 CVE를 공개했고, 이 중 CVSS 9.0 이상 크리티컬은 8건이다(모두 CVSS 4.0 기준).\n\n**9.3 크리티컬 5건** — ① **dots.ocr**(커밋 36d7248까지, CVE-2026-160205): `demo/demo_gradio_batch.py`의 고급 스크립트 패널이 `exec()`로 넘어가며, 0.0.0.0에 바인딩된 Gradio 데모에 닿는 무인증 공격자가 `Path` 클래스와 객체 내성으로 `_safe_builtins()`를 빠져나와 데모 사용자 권한으로 코드를 실행한다. ② **Kotori**(0.29.1까지, CVE-2026-160222): `get_timedelta()`의 eval 주입으로 HTTP 내보내기 엔드포인트의 `from`/`to` 값이나 PNG 플롯 테마 파라미터에 조작된 값을 보내 무인증 Python 실행이 가능하다(커밋 dc2984d에서 수정). ③ **PGYER CodeFever**(커밋 21078db 이전, CVE-2026-160227): `resetPassword()`의 TOTP 재설정 코드가 4의 배수로만 이뤄져 21개 시간 단계에 걸친 무차별 대입으로 계정을 탈취할 수 있다(커밋 1a89c07·PR #240에서 수정). ④ **Ycode**(1.8.0~1.42.x, CVE-2026-160235): `proxy.ts`의 `verifyApiAuth()`가 Supabase 환경 설정이 null일 때 통과(fail-open)해, 직접 연결로 설정된 인스턴스에서 무인증으로 `/ycode/api/*` 보호 경로를 호출해 API 키 발급·콘텐츠 게시·파일 업로드까지 가능하다(1.43.0에서 수정). ⑤ **Joomla 확장 EasyDiscuss**(1.0.0~5.0.20, CVE-2026-156692): 댓글 불러오기의 제외 댓글 ID 목록이 정제 없이 쿼리에 들어가는 무인증 SQL 주입(5.0.21에서 수정).\n\n**9.2·9.1 크리티컬 3건** — ⑥ **Joomla JS Jobs**(1.0.0~1.5.9, PHP 8.1 미만, CVE-2026-156691): 체크박스·다중 선택 커스텀 필드 값이 HTML 이스케이프만 거쳐 무인증 SQL 주입(1.6.0에서 수정). ⑦ **eventsource**(1.0.0~2.x, CVE-2023-54430): EventSource 생성자가 `rejectUnauthorized`를 생략하면 TLS 검증이 꺼져, 같은 네트워크 위치의 공격자가 아무 인증서로 이벤트 스트림 서버를 사칭해 요청 헤더 자격증명을 읽고 이벤트를 주입할 수 있다(3.0.0에서 수정). ⑧ **MySqlConnector**.NET(2.4.0~3.0.x, CVE-2026-160212): `SslMode=VerifyCA/VerifyFull`에서도 인증 전에 아무 TLS 인증서나 받아들여 중간자가 세션을 가로챌 수 있다(3.1.0에서 수정).\n\n그 밖에 같은 구간에 8점대 높음 등급 다수(Patchstack·Wordfence 계열 Joomla 확장 묶음, Python 패키지 eval·코드 주입, Node.js Engine.IO 등)가 함께 등재됐다. 8건 모두 공개 PoC나 실제 악용은 아직 확인되지 않았고 CISA KEV에도 없다.",
+  "pocDetail": "확인된 것: NVD 12-26 13:18·14:19·16:19·17:17·18:18·18:19·19:17·20:18·21:18 UTC 배치 85건, 9.0+ 8건(CVE-2026-160205, 160222, 160227, 160235, 156692, 156691, CVE-2023-54430, 160212), 수정 버전(Ycode 1.43.0, EasyDiscuss 5.0.21, JS Jobs 1.6.0, eventsource 3.0.0, MySqlConnector 3.1.0, Kotori 커밋 dc2984d, CodeFever 커밋 1a89c07·PR #240), GitHub 이슈·커밋 링크 NVD 참조에 포함.\n확인되지 않은 것: 공개 PoC, 실제 악용, CISA KEV 등재, dots.ocr 수정 커밋.",
+  "action": "① 인터넷에 노출된 dots.ocr Gradio 데모·Kotori HTTP 엔드포인트·CodeFever·Ycode 인스턴스는 즉시 최신 커밋/버전으로 올리거나 외부 접근을 차단한다. ② Joomla 사이트는 EasyDiscuss 5.0.21, JS Jobs 1.6.0 이상으로 업데이트한다. ③ .NET·Node 서비스에서 MySqlConnector 3.1.0, eventsource 3.0.0 미만을 쓰면 의존성을 갱신하고, TLS 검증 설정이 실제로 적용되는지 확인한다.",
+  "links": [
+   {
+    "label": "NVD — CVE-2026-160205 dots.ocr code injection",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160205"
+   },
+   {
+    "label": "NVD — CVE-2026-160222 Kotori eval injection",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160222"
+   },
+   {
+    "label": "NVD — CVE-2026-160227 PGYER CodeFever TOTP brute force",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160227"
+   },
+   {
+    "label": "NVD — CVE-2026-160235 Ycode authentication bypass",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160235"
+   },
+   {
+    "label": "NVD — CVE-2026-156692 Joomla EasyDiscuss SQL injection",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156692"
+   },
+   {
+    "label": "NVD — CVE-2026-156691 Joomla JS Jobs SQL injection",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156691"
+   },
+   {
+    "label": "NVD — CVE-2023-54430 eventsource TLS verification",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-54430"
+   },
+   {
+    "label": "NVD — CVE-2026-160212 MySqlConnector TLS certificate validation",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160212"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-obsoft-ransomware-yonsei-university-420gb-claim",
+  "date": "2026-12-27",
+  "category": "incident",
+  "severity": "high",
+  "severityLabel": "[후속·국내·미확인 주장] 랜섬웨어 'Obsoft' 연세대 지목 · 420.86GB 유출 주장 · 12-24 'Company #10'으로 익명 등재 후 12-26 20:22 UTC(12-27 05:22 KST) 실명 공개 · 시한 12-27 06:00 KST 경과 · 데이터 공개 미확인",
+  "pocStatus": "na",
+  "pocLabel": "ransomware.live · SOCRadar RansomwareRadar · OffSet7 · cybercrime.works 12-26 20:22 UTC(12-27 05:22 KST) · 유출 사이트 주장만 확인, 학교·수사기관 확인 없음 · 공개(유출) 미확인",
+  "title": "[후속·국내] 랜섬웨어 'Obsoft', 연세대 지목해 420.86GB 유출 주장…시한은 12-27 06:00 KST 지나, 공개는 아직 확인 안 돼",
+  "summary": "랜섬웨어·데이터 갈취 그룹 **Obsoft**가 12월 26일 20시 22분 UTC(12월 27일 05시 22분 KST) 유출 사이트에서 피해자를 **연세대학교**(www.yonsei.ac.kr)로 실명 공개하고 **420.86GB**를 빼냈다고 주장했다(ransomware.live, SOCRadar RansomwareRadar, OffSet7, cybercrime.works 모두 같은 시각에 포착). 이 그룹은 12월 24일 08시 53분 UTC에 같은 규모의 피해자를 **'Company #10'**으로 이름 없이 먼저 올린 뒤 이틀 만에 이름을 밝혔다.\n\n유출 사이트 게시문은 상태 **Pending**, 크기 **420.86GB**, 국가 **South Korea**, 분류 **University**, 공개 시한 **2026-12-26 21시 00분 UTC = 12월 27일 06시 00분 KST**로 적혀 있다. 요구 금액은 공개되지 않았고, 시한이 지난 뒤에도 실제 데이터 공개는 확인되지 않았다(cybercrime.works 'deadline passed · release unconfirmed').\n\n이는 연세대가 12월 24일 대표 홈페이지 비정상 접근을 인지해 경찰에 신고하고 '대가 요구 협박성 메일'을 받은 것으로 전해진 사건과 시점이 맞물린다. 다만 **유출 규모·주장의 진위는 학교 측이나 수사기관이 확인해 발표한 것이 아니며**, Obsoft는 12월 21일 KISA가 국내 의료·기업을 겨냥한 신종 이중 갈취 그룹으로 분석 보고서를 낸 곳이다. 한국인터넷진흥원·교육부·연세대 모두 이번 주장에 대해 공지한 바가 확인되지 않는다.",
+  "pocDetail": "확인된 것: ransomware.live(12-26 20:22 UTC 실명 공개, 12-24 08:53 UTC Company #10 등재, 시한 2026-12-26 21:00 UTC, 420.86GB, Pending), SOCRadar·OffSet7·cybercrime.works 동일 포착, KISA 12-21 Obsoft 분석 보고서 존재, 연세대 12-24 침해 정황·경찰 신고·협박성 메일 보도.\n확인되지 않은 것: 유출 데이터의 실제 존재·내용·공개, 요구 금액, 연세대·수사기관의 확인, Obsoft와 연세대 사고의 직접 연결.",
+  "action": "① 연세대 구성원은 학교 공지와 경찰·KISA 안내를 기준으로 비밀번호·계정 잠금을 점검하고, 개인정보를 요구하는 메일·전화에 주의한다. ② 연계 침해를 가정해 교내 계정 재사용이 있는 외부 서비스 비밀번호를 바꾼다. ③ 유출 사이트 주장만으로 피해 규모를 단정하지 말고, 학교의 공식 확인을 기다린다.",
+  "links": [
+   {
+    "label": "ransomware.live — Victim: Yonsei University (Obsoft, 2026-12-26)",
+    "url": "https://www.ransomware.live/id/WW9uc2VpIFVuaXZlcnNpdHlAT0JTT0ZU"
+   },
+   {
+    "label": "SOCRadar RansomwareRadar — Yonsei University Ransomware Attack by OBSOFT",
+    "url": "https://ransomware.socradar.io/victims/yonsei-university-obsoft-ef8b96b2"
+   },
+   {
+    "label": "OffSet7 (Set7 Safe) — Yonsei University named in a claim by the obsoft group (2026-12-26)",
+    "url": "https://www.set7.app/en/dark-web/yonsei-university-named-in-a-claim-by-the-6b302b207ce9da75e85e178e/"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-rogers-canada-telecom-customer-data-breach-internal-system",
+  "date": "2026-12-27",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[해외] 캐나다 로저스 통신 내부 시스템 무단 접근 · 온타리오·뉴브런즈윅·뉴펀들랜드 인터넷·TV 고객 이름·주소·이메일·전화·계좌번호 노출 가능 · 12-20 인지, 12-26 고객 통지 · 피해 규모 미공개 · 올해 두 번째",
+  "pocStatus": "na",
+  "pocLabel": "CBC·The Canadian Press 12-26 09:42 EST(23:42 KST) · Global News · MobileSyrup · The Next Web 12-26 · 로저스 대변인 확인, 피해 규모·침입 경로 미공개",
+  "title": "[해외] 캐나다 로저스, 내부 시스템 무단 접근…인터넷·TV 고객 개인정보 노출 가능성, 12-20 인지 뒤 6일 만에 통지",
+  "summary": "캐나다 통신사 **로저스 커뮤니케이션스(Rogers Communications)**가 일부 인터넷·TV 고객의 개인정보가 노출됐을 수 있다고 12월 26일(토) 고객에게 알렸다(CBC·캐나다 통신 12월 26일 09시 42분 EST = 23시 42분 KST, Global News, MobileSyrup, The Next Web). 회사는 **제3자가 직원용 내부 시스템에 무단 접근**했다고 밝혔다.\n\n**영향 범위** — 이 시스템은 **온타리오·뉴브런즈윅·뉴펀들랜드와 래브라도**의 인터넷·TV 고객을 응대하는 직원들이 쓰는 것이다. 노출 가능 정보는 **이름, 주소, 이메일, 전화번호, 로저스 계좌번호**다. 회사는 신용카드 번호·생년월일·비밀번호 같은 금융·인증 정보는 포함되지 않았다고 했다. **영향 고객 수는 밝히지 않았다.**\n\n**타임라인** — 로저스는 **12월 20일** 예방 모니터링으로 인지해 즉시 플랫폼을 차단하고 조사에 들어갔으며 법 집행기관에 알렸다. 고객 통지는 6일 뒤인 12월 26일 오전에 이뤄졌다. The Next Web은 9월 말 기준 로저스의 인터넷 고객 약 450만·TV 고객 약 240만(전 지역 합산)이라는 실적 수치를 인용하며, 이번이 **올해 두 번째 고객 데이터 침해**라고 짚었다. 개인정보보호위원회(캐나다 프라이버시 커미셔너) 신고 여부는 확인되지 않았다.\n\n회사는 사칭 메일·문자·전화에 주의하고, 링크를 누르거나 비밀번호·결제 정보를 제공하지 말라고 당부했다.",
+  "pocDetail": "확인된 것: 로저스 대변인 세라 슈미트 성명, 12-20 인지, 12-26 09:42 EST CBC 보도, 영향 지역 3개 주, 노출 가능 항목(이름·주소·이메일·전화·계좌번호), 금융정보·비밀번호·생년월일 제외, 법 집행기관 협조, 올해 두 번째 침해(TNW).\n확인되지 않은 것: 영향 고객 수, 침입 경로·접근 기간, 프라이버시 커미셔너 신고 여부, 공격자 신원.",
+  "action": "① 로저스 고객에게 오는 '보안 안내' 사칭 메일·문자는 로저스 공식 앱·웹사이트에서 직접 확인한다. ② 국내 통신·인터넷 사업자도 직원용 내부 응대 시스템의 접근 권한과 계좌번호 등 조회 범위를 점검한다. ③ 이름·주소·계좌번호 조합을 아는 사칭 전화에 대비해 가족·동료에게 공유한다.",
+  "links": [
+   {
+    "label": "CBC News — Rogers warns customer data may have been accessed in cybersecurity incident (2026-12-26)",
+    "url": "https://www.cbc.ca/news/canada/rogers-data-cybersecurity-9.7474997"
+   },
+   {
+    "label": "Global News — Rogers says customer data may have been accessed in cyberattack (2026-12-26)",
+    "url": "https://globalnews.ca/news/12207217/rogers-cyberattack-customer-data/"
+   },
+   {
+    "label": "The Next Web — Canadian telecom Rogers warns of its second customer data breach this year (2026-12-26)",
+    "url": "https://thenextweb.com/news/rogers-data-breach-internet-tv-customers-canada"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-pointclickcare-senior-care-ehr-security-incident-christmas-outage",
+  "date": "2026-12-27",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[해외] 北美 요양시설 EHR 'PointClickCare' 크리스마스날 전면 중단(12-25 05:00 EST) → 12-26 14:04 EST '보안 사고' 확인 · 30여 핵심 서비스(QuickMAR·Pharmacy Connect·eMAR 백업 포함) 중단 · 단계적 복구 · 유출·랜섬웨어 여부 미공개",
+  "pocStatus": "na",
+  "pocLabel": "PointClickCare 상태 페이지 12-26 14:04 EST(12-27 04:04 KST) · The Next Web 12-26 18:12 UTC · hacked.com · LeadingAge Ohio 12-26 · 벤더 확인, 원인·데이터 접근 여부 미공개",
+  "title": "[해외] 요양시설 EHR 'PointClickCare', 크리스마스날 멈춰…30여 서비스 중단, 12-26 '보안 사고' 확인 후 단계적 복구",
+  "summary": "미국·캐나다 양로·요양시설이 쓰는 클라우드 전자의무기록 **PointClickCare**의 핵심 '시니어 케어 EHR' 플랫폼이 **12월 25일 오전 5시(EST)**부터 전면 중단됐다. 회사는 약 9시간 뒤인 같은 날 오후 2시 '의심스러운 활동을 감지해 예방 차원에서 시스템을 내렸다'고 공지했다. 전면 중단은 핵심 EHR 외에 **QuickMAR**(투약 기록), **Pharmacy Connect**(약국 연동), **eMAR 백업 전달**(미국·캐나다), **SSO**, Secure File Exchange 등 **30여 개 서비스**로 번졌고, 시설에는 즉시 비상(다운타임) 절차를 쓰라고 요청했다.\n\n**12월 26일 오후 2시 4분 EST(12월 27일 04시 4분 KST)** 회사는 **\"조사 결과 이번 장애는 보안 사고(security incident)임을 확인했다\"**며 외부 보안 컨설턴트와 점검을 마치고 이날부터 **단위별로 순차 복구**한다고 밝혔다. 그러나 같은 시각에도 상태 페이지에는 시니어 케어 EHR 등 상당수 서비스가 '전면 장애'로 남아 있었고, TNW는 오후 8시 56분 UTC 기준 핵심 기록 플랫폼이 여전히 완전히 내려가 있다고 전했다.\n\n회사는 **랜섬웨어 여부, 침입 경로, 입주민 건강정보 접근·유출 여부, 영향 시설 수**를 모두 밝히지 않았다. 같은 주 초 MatrixCare·Shiftcare·HHAeXchange·WellSky 등 다른 홈케어·요양 EHR도 공격을 받아 시스템이 내려갔다고 LeadingAge Ohio가 전했으며, 연관성은 확인되지 않았다.",
+  "pocDetail": "확인된 것: 12-25 05:00 EST 중단 시작, 12-25 14:00 EST '의심 활동' 공지, 12-26 14:04 EST 보안 사고 확인·단계적 복구 발표, 중단 서비스 목록(QuickMAR, Pharmacy Connect, eMAR Backup Delivery US/CDN, ChartPic·Companion 앱 등), 회사 규모(27,000 요양시설·2,700 병원과 연결).\n확인되지 않은 것: 랜섬웨어·공격자, 데이터 접근·유출 여부, 영향 시설 수, MatrixCare 등 타 EHR 사고와의 연관성.",
+  "action": "① PointClickCare 고객 시설은 복구 후에도 종이·백업 투약 기록과 전자 기록의 차이를 대조하고, 연동 약국·SSO·SFTP 자격증명을 교체할지 벤더 안내를 확인한다. ② 국내 요양·의료기관도 크리스마스·연말 연휴를 노린 EHR 표적을 가정해 다운타임 절차와 오프라인 백업을 점검한다. ③ 침해 여부가 확인되면 입주민·환자 통지 의무와 규제 보고 일정을 미리 확인한다.",
+  "links": [
+   {
+    "label": "PointClickCare SaaS Service Status (2026-12-26 14:04 EST 업데이트)",
+    "url": "https://status.pointclickcare.com/"
+   },
+   {
+    "label": "The Next Web — Nursing home software PointClickCare confirms a security incident (2026-12-26)",
+    "url": "https://thenextweb.com/news/pointclickcare-security-incident-nursing-homes-records"
+   },
+   {
+    "label": "LeadingAge Ohio — Christmas Day Outages Hobble Senior Living (2026-12-26)",
+    "url": "https://www.leadingageohio.org/aws/LAO/pt/show/40685"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-coupler-io-breach-stored-credentials-15-percent-ai-agents",
+  "date": "2026-12-27",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[보완·해외] 데이터 연동 서비스 Coupler.io 침해(12-21) · 등록 기관 약 15% 영향, 1.5%는 저장 연결 자격증명·데이터 접근 가능 · 공격자 IP 65.108.206.145 · '자율 AI 에이전트' 공격로 추정 · 12-23 복구",
+  "pocStatus": "na",
+  "pocLabel": "Coupler.io 공식 블로그 12-24·12-25 갱신 · CyberSIXT 12-26 20:24 UTC(12-27 05:24 KST) · Salesforce 12-23 연결 앱 비활성화 · 벤더 확인, 피해 기관 수·데이터 규모 미공개",
+  "title": "[보완·해외] 데이터 연동 'Coupler.io' 침해…등록 기관 약 15% 영향, 1.5%는 저장 자격증명·데이터, 'AI 에이전트 공격' 의심",
+  "summary": "스프레드시트·BI·데이터베이스 사이의 데이터 연동 서비스 **Coupler.io**가 12월 21일 침해를 당해 고객이 연결해 둔 **저장 자격증명**(OAuth 토큰·API 키·DB 비밀번호·서비스 계정 키)과 일부 고객 데이터에 접근당했다고 12월 24일 공지하고 12월 25일 갱신했다(CyberSIXT 12월 26일 20시 24분 UTC = 12월 27일 05시 24분 KST 보도).\n\n**경위** — 공격자는 12월 20일 09시 21분 UTC에 일반 사용자처럼 계정을 만든 뒤 반복된 실패와 수시간 탐색 끝에 **데이터 변환 파이프라인이 사용자 입력을 처리하는 약점**을 이용해 서비스 안에서 명령을 실행하고 첫 저장 자격증명을 빼냈다. 회사는 이 공격이 **자율 AI 에이전트**로 수행됐다고 믿는다고 밝혔다. 훔친 자격증명의 첫 사용은 12월 21일 13시 49분 UTC에 감사 로그에서 확인됐고, 같은 날 17시 23분 탐지·18시 14분 패치, 23시 14분부터 자체 비밀·API 토큰 회수와 연결 앱의 장기 토큰 폐기를 진행했다. 12월 22일 20시 10분 공격자가 새 계정으로 재시도했으나 차단됐고, 회사는 파이프라인을 껐다가 12월 23일 15시 17분 추가 통제와 함께 복구했다.\n\n**규모** — 회사 추정으로 **등록 기관의 약 15%**가 영향(대부분 이메일 같은 계정 정보), **약 1.5%**는 접근된 파일에 **저장 연결 자격증명이나 데이터**가 포함됐을 수 있다. 공격자 IP는 **65.108.206.145**이며 EU 인프라는 영향이 없었다고 밝혔다. Salesforce는 12월 23일 의심 활동을 이유로 Coupler.io 연결 앱을 비활성화했다.\n\n**대응** — Coupler.io는 모든 고객에게 각 연결 시스템(Google·Salesforce·DB 등)에서 Coupler.io 자격증명을 **직접 폐기·교체**하고, 12월 21일부터 회수 시점까지 로그에서 낯선 활동(특히 위 IP)을 확인하라고 요청했다. 서비스 비밀번호 변경만으로는 연결된 시스템의 접근 권한이 사라지지 않는다.",
+  "pocDetail": "확인된 것: 공식 사고 공지(12-24, 12-25 갱신)의 타임라인·공격자 IP 65.108.206.145·영향 비율(15%·1.5%)·복구 시각(12-23 15:17 UTC)·Salesforce 연결 앱 비활성화·CyberSIXT 12-26 보도.\n확인되지 않은 것: 영향 기관 절대 수·유출 데이터 규모, 훔친 자격증명으로 실제 접근된 고객 시스템, 공격자 신원, CVE 유무.",
+  "action": "① Coupler.io를 쓰거나 썼다면 연결된 모든 시스템에서 Coupler.io의 접근을 제거하고 API 토큰·OAuth 동의·DB 비밀번호를 새로 발급한다. ② 12월 21일~회수 시점 로그에서 IP 65.108.206.145와 낯선 조회·변경·삭제를 확인한다. ③ 자동화·데이터 파이프라인에 연결된 자격증명은 최소 권한·키 회전·이상 활동 감지를 적용한다.",
+  "links": [
+   {
+    "label": "Coupler.io Blog — Update on the December 21, 2026 Security Incident (updated 2026-12-25)",
+    "url": "https://blog.coupler.io/security-incident-dec-2026/"
+   },
+   {
+    "label": "CyberSIXT — Coupler.io data breach: stored customer credentials stolen (2026-12-26)",
+    "url": "https://cybersixt.com/originals/coupler-io-data-breach"
+   },
+   {
+    "label": "Martech Notes — Salesforce Disables Coupler.io Connected App After Suspicious Activity (2026-12-23)",
+    "url": "https://www.martechnotes.com/salesforce-disables-coupler-io-connected-app-after-suspicious-activity/"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-redwire-qilin-payload-leak-claims-healthcare-usa-infflux-linvosges",
+  "date": "2026-12-27",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[해외·미확인 주장] 레드와이어, 美 헬스케어 3곳 유출 주장(블루KC 88만·Eating Recovery 380만·BCBS 노스다코타 300만+) · 시한 12-28 · Qilin·Payload 추가 등재 · 프랑스 '더 젠틀맨' 인플럭스 침해는 린보주가 고객 유출 확인",
+  "pocStatus": "na",
+  "pocLabel": "ransomware.live·securityyy Incident Ledger·CIO Monitor 12-26(UTC) · 대부분 유출 사이트 주장(미확인) · Linvosges 확인은 12-26·CNIL 통보",
+  "title": "[해외·미확인 주장] 레드와이어, 美 헬스케어 3곳 유출 주장(블루KC 88만·Eating Recovery 380만·노스다코타 300만+)…프랑스 인플럭스 침해는 고객사가 확인",
+  "summary": "12월 26일(현지) 유출 사이트 여러 곳에 새 주장이 잇따라 올랐다. 대부분은 공격자 주장으로 독립 확인이 없다.\n\n**레드와이어(Redwire) — 미국 헬스케어 3곳** ① **블루 KC(Blue KC)**에 12월 26일 등재, **88만 건 이상** 보유 주장. ② **Eating Recovery Center**에 등재, **380만 건** 주장·공개 시한 12월 28일. ③ **노스다코타 블루크로스블루실드**에 등재, **300만 건 이상** 주장·시한 12월 28일(랜섬웨어.live는 예비 수치로 50만+ 연락처, 170만+ 계약·회원 기록, 49만+ 계정 기록, 1,000+ 건은 사회보장·세금 번호 포함 가능성).\n\n**다른 그룹** — **Qilin**이 캐나다 기술기업 mantiscan, 영국 금융서비스 The Standard Club을 등재했고, **Payload**가 독일 FIBONA GmbH, Lahntechnik GmbH(163GB 주장)를 등재했다. 모두 확인되지 않았다.\n\n**확인된 사례 — 프랑스 Infflux / Linvosges** — 프랑스 창고관리 소프트웨어 업체 **Infflux**(Carrefour·L'Oréal 고객을 둔 벤더)를 랜섬웨어 그룹 **'더 젠틀맨(The Gentlemen)'**이 11월 16일경부터 유출 사이트에 올렸고, **12월 26일 프랑스 소매업체 Linvosges가** 자사 물류 업체 Infflux를 통해 **고객의 성·이름·우편주소·전화번호·고객번호가 유출됐다고 확인**해 CNIL에 통보했다(CIO Monitor 12-26). 몸값은 공개되지 않았고 Infflux나 다른 고객사 피해 확인은 아직 없다.",
+  "pocDetail": "확인된 것: Redwire·Qilin·Payload 유출 사이트 등재(12-26, ransomware.live·securityyy), Linvosges의 Infflux 유출 확인·CNIL 통보(12-26), The Gentlemen의 Infflux 등재(11-16경 기록).\n확인되지 않은 것: 레드와이어·Qilin·Payload 주장의 진위와 실제 데이터, 피해 기관 확인, 몸값·협상 여부.",
+  "action": "① 블루크로스·BCBS 가입자 등에게 '유출 안내' 사칭 전화·메일이 예상되니 공식 채널로 확인한다. ② 자사가 SaaS·물류 벤더를 통해 고객 데이터를 넘긴다면, 벤더 침해 시 통지·법정 보고 절차를 점검한다. ③ 유출 사이트 주장만으로 벤더를 단정하지 않고 공급사 확인·로그 점검으로 사실을 확인한다.",
+  "links": [
+   {
+    "label": "securityyy Incident Ledger — Redwire claims breach of Blue Cross Blue Shield of North Dakota (2026-12-26)",
+    "url": "https://www.securityyy.com/en/events/NDI-2026-1643"
+   },
+   {
+    "label": "CIO Monitor — Ransomware Group Targets Infflux Warehouse Software Vendor (2026-12-26)",
+    "url": "https://ciomonitor.com/articles/ransomware-group-targets-infflux-wms-vendor-to-carrefour-and-l-oreal"
+   },
+   {
+    "label": "securityyy briefing archive — Dec 21–27 2026 (12-27 Redwire·Qilin·Payload items)",
+    "url": "https://www.securityyy.com/en/newsletter/archive/2026-12-21"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-japan-casio-yotpo-review-breach-1-35-million-followup",
+  "date": "2026-12-27",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[보완·일본] 카시오 온라인몰, 상품 후기 위탁사 美 욧포(Yotpo) 서버 침해로 고객정보 135만 867건 유출 가능성 · 12-14 통보받아 12-22 공표 · 일본·미국·영국 온라인몰 합산",
+  "pocStatus": "na",
+  "pocLabel": "데일리시큐 12-26(카시오 12-22 발표 인용) · 보안뉴스 긴급경보 목록 12-26 · 벤더 발표 기반, 고유 고객 수 미공개",
+  "title": "[보완·일본] 카시오 온라인몰, 후기 위탁사 '욧포' 침해로 고객정보 135만여 건 유출 가능성…일본·미국·영국 온라인몰",
+  "summary": "일본 전자업체 **카시오(Casio)**가 온라인몰 상품 후기 기능을 제공하는 미국 **욧포(Yotpo)** 서버에 외부인이 무단 접근해 **고객 개인정보 135만 867건**이 유출됐을 가능성이 있다고 12월 22일 밝혔다(데일리시큐 12월 26일). 수치는 카시오와 계열사가 운영하는 **일본·미국·영국** 온라인몰을 합산한 것이고, 영향을 받은 고유 고객 수는 공개되지 않았다.\n\n카시오는 온라인몰 구매자가 상품 후기를 쓰고 마케팅 정보를 수집하는 데 욧포의 도구를 썼고, **12월 14일 욧포로부터 통보를 받아** 위탁사에 제공한 고객정보 일부가 유출됐을 가능성을 파악했다. 앞서 12월 25일에는 같은 욧포 침해로 **이케아 재팬 약 288만 명**의 정보 유출 가능성이 보도됐다. 이번 건은 전날(12-26) 파일에 담지 못한 카시오분 보완이다.",
+  "pocDetail": "확인된 것: 카시오 12-22 발표(데일리시큐 12-26 보도), 135만 867건, 일본·미국·영국 온라인몰 합산, 욧포 서버 침해·12-14 통보, 고유 고객 수 미공개.\n확인되지 않은 것: 정보 항목 상세, 실제 유출 고유 고객 수, 한국 고객 영향.",
+  "action": "① 카시오·이케아 등 욧포를 쓰는 온라인몰 이용자는 최근 들어온 후기 요청·마케팅 메일의 링크를 확인하고 피싱에 주의한다. ② 국내 쇼핑몰도 후기·리뷰 SaaS에 고객 정보를 위탁한 범위를 점검한다.",
+  "links": [
+   {
+    "label": "데일리시큐 — 카시오, 상품 후기 위탁사 침해로 고객정보 135만여 건 유출 가능성 (2026-12-26)",
+    "url": "https://www.dailysecu.com/"
+   },
+   {
+    "label": "SharedIT Security Watch — 보안 뉴스 피드(데일리시큐 12-26)",
+    "url": "https://connect.sharedit.co.kr/boan"
+   }
+  ]
+ }
+]
