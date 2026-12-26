@@ -930,5 +930,240 @@
     "url": "https://www.abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746"
    }
   ]
+ },
+ {
+  "id": "2026-12-26-vulncheck-kev-dec26-ui-tars-mcp-cve-2026-81735-ilias-cve-2026-80428-tenda-rx3-cve-2026-136549-langflow-110245",
+  "date": "2026-12-26",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[긴급·보완·해외·실제 악용] VulnCheck KEV 12/26 신규 등재(CISA KEV는 12/23 그대로) — ① 바이트댄스 UI-TARS-desktop @agent-infra MCP 서버 무인증 RCE(CVE-2026-81735, CVSS 4.0·3.1 10.0, CWE-306) ② ILIAS LMS 무인증 PHP 객체 주입 RCE(CVE-2026-80428, CVSS 3.1 9.8·4.0 9.3, 공개 PoC 다수·VulnCheck 센서 악용 시도) ③ Tenda RX3 펌웨어 명령 주입(CVE-2026-136549, CVSS 3.1 10.0, 공개 익스플로잇) ④ IBM Langflow OSS 인증 미흡(CVE-2026-110245, 7.5) · 19시 회차 누락 보완",
+  "pocStatus": "exploited",
+  "pocLabel": "VulnCheck KEV 2026-12-26 등재(ExploitPulse 첫 관측 12-26 07:33 UTC = 16:33 KST)·Exploit Bulletin 12-26 20:00 KST · CISA KEV 카탈로그 2026.12.23(1,867건) 신규 없음 · ILIAS 공개 PoC 다수(GitHub 9/3·9/16·10/9, Exploit-DB 52682 9/11, PacketStorm 9/30) · Tenda RX3 공개 익스플로잇 · UI-TARS 수정 커밋 c2ad42e · VulnCheck 센서 악용 시도 포착(ILIAS)",
+  "title": "[긴급·누락 보완·해외] VulnCheck KEV 12/26 신규 4건…UI-TARS MCP 무인증 RCE(CVE-2026-81735, 10.0)·ILIAS LMS RCE(CVE-2026-80428, 9.8)·Tenda RX3(10.0)·Langflow(7.5)",
+  "summary": "12월 26일 VulnCheck KEV(익스플로잇 인텔리전스) 카탈로그에 **실제 악용이 보고된 취약점 4건**이 새로 등재됐다(ExploitPulse 첫 관측 12월 26일 07시 33분 UTC = 16시 33분 KST, Exploit Bulletin 12월 26일 20시 KST). CISA 공식 KEV 카탈로그는 12월 23일자(1,867건) 그대로로 **CISA 신규 등재는 없다**. 19시 회차에서 다루지 못한 누락 보완 건이다.\n\n**① 바이트댄스 UI-TARS-desktop MCP 서버 — CVE-2026-81735 (CVSS 4.0·3.1 10.0, CWE-306)** — AI 에이전트 제품 UI-TARS-desktop의 `@agent-infra/mcp-server-commands`·`@agent-infra/mcp-server-filesystem`은 MCP HTTP/SSE 서버를 **모든 네트워크 인터페이스(`::`)에 인증 없이** 바인딩한다. `startServer.ts` 기본 바인딩이 `::`이고 인증 미들웨어는 호출자가 넘길 때만 적용되는데 두 진입점은 넘기지 않는다. commands 서버의 `run_command`는 넘어온 문자열을 그대로 `child_process.exec`에 넣어, 포트에 닿는 누구나 **서버 실행 계정 권한으로 임의 명령**을 실행할 수 있다. 수정은 커밋 `c2ad42e`(기본 바인딩 127.0.0.1)이며 **npm 버전은 1.2.4 그대로라 버전만으로는 구분이 안 된다**. 발견 Avishai Gonen(Pluto Security), CVE 게시 8월 27일.\n\n**② ILIAS LMS — CVE-2026-80428 (CVSS 3.1 9.8·4.0 9.3, CWE-502)** — 오픈소스 학습관리시스템 ILIAS에서 **인증 없이** PHP 객체 주입으로 원격 코드 실행이 가능하다. LTI 인증 엔드포인트로 직렬화 객체를 세션에 넣고, 인증 예외 경로인 Shibboleth 백채널 로그아웃(`components/ILIAS/AuthShibboleth/resources/shib_logout.php`)이 모든 세션 행을 `unserialize`하는 POP 가젯을 타 웹 루트에 PHP 파일을 쓰는 방식이다. 영향은 **9.x < 9.22, 10.x < 10.10, 11.x < 11.3**(현재 최신 9.27·10.15·11.8), 수정본 9.22·10.10·11.3은 로그아웃 통지 구현을 제거했다. GitHub·Exploit-DB(52682)·PacketStorm에 **공개 PoC가 다수**이며, VulnCheck는 **센서에서 당일 악용 시도를 포착**했다고 밝혔다.\n\n**③ Tenda RX3 펌웨어 16.03.13.11_multi — CVE-2026-136549 (CVSS 3.1 10.0·4.0 9.3, CWE-74·77)** — `/goform/SetRemoteWebCfg`의 `formSetSafeWanWebMan`이 `remoteIp` 값을 검증 없이 NVRAM(`wans.wanwebip`)에 저장하고, `netctrl`이 이를 `iptables` 명령에 넣어 `system()`으로 실행한다. 인증 없이 원격 명령 주입(root)이 가능하고 **공개 익스플로잇이 나와 있다**. 수정 펌웨어는 확인되지 않아 원격 관리 포트를 인터넷에 열지 않는 것이 우선이다.\n\n**④ IBM Langflow OSS 1.0.0~1.12.4 — CVE-2026-110245 (CVSS 3.1 7.5, CWE-287)** — 인증 미흡으로 원격 공격자가 민감정보를 조회할 수 있다. 1.12.5에서 수정됐다.\n\n같은 날 VulnCheck 목록에는 오래된 **Apache Struts CVE-2012-0394(6.8)·Debian Horde CVE-2009-0932(6.4)**도 새로 올라왔는데, 신규 이슈보다 재등재 성격이다.",
+  "pocDetail": "확인된 것: VulnCheck KEV 12/26 등재(ExploitPulse 관측 12/26 07:33 UTC, The Hunter's Ledger 스냅샷 12/26 12:32 UTC), Exploit Bulletin 12/26 20:00 KST, CISA KEV 2026.12.23(1,867건) 변동 없음. CVE-2026-81735(CVSS 4.0·3.1 10.0, CWE-306, UI-TARS-desktop 수정 커밋 c2ad42e 미만, 127.0.0.1 바인딩으로 수정·npm 1.2.4 유지, 발견 Avishai Gonen/Pluto Security, CVE 게시 2026-08-27, PR #1918). CVE-2026-80428(CVSS 3.1 9.8·4.0 9.3, CWE-502, ILIAS 9.0~<9.22·10.0~<10.10·11.0~<11.3, 수정 9.22/10.10/11.3, 공개 PoC: GitHub 9/3·9/16·10/9, Exploit-DB 52682 9/11, PacketStorm 9/30, VulnCheck 센서 악용 시도, CISA KEV 미등재). CVE-2026-136549(CVSS 3.1 10.0·4.0 9.3, Tenda RX3 16.03.13.11_multi, 공개 익스플로잇, 수정 펌웨어 미확인, CVE 게시 2026-11-25). CVE-2026-110245(CVSS 3.1 7.5, Langflow OSS 1.0.0~1.12.4, 수정 1.12.5, IBM 공지 10/29).\n확인되지 않은 것: 국내외 실제 피해 사례·공격 주체, 각 CVE의 악용 규모, Tenda 수정 펌웨어.",
+  "action": "① AI 에이전트·MCP를 운영하면 `@agent-infra/mcp-server-commands`·`-filesystem`(UI-TARS-desktop)의 HTTP/SSE 포트가 외부에 열려 있는지 확인하고, 커밋 c2ad42e 이상으로 재빌드하거나 방화벽으로 로컬만 허용한다(1.2.4 설치는 버전만으로 판별 불가). ② ILIAS LMS는 9.22·10.10·11.3 이상(권장 9.27·10.15·11.8)으로 즉시 올린다. 어렵다면 웹 프론트엔드 접근을 신뢰 구간으로 제한하고, LTI 인증 엔드포인트→Shibboleth 로그아웃 엔드포인트로 이어지는 비정상 요청과 웹 루트의 새 .php 파일을 점검한다. ③ Tenda RX3는 원격 관리(SetRemoteWebCfg)를 끄고 관리 화면을 인터넷에 노출하지 않는다. ④ Langflow OSS는 1.12.5 이상으로 올린다. ⑤ 같은 IP·시간대에서 위 엔드포인트를 스캔·요청한 흔적을 확인한다.",
+  "links": [
+   {
+    "label": "VulnCheck KEV Catalog (2026-12-26 등재)",
+    "url": "https://www.vulncheck.com/kev"
+   },
+   {
+    "label": "The Exploit Bulletin — Saturday, December 26, 2026 (2026-12-26 20:00 KST)",
+    "url": "https://buttondown.com/exploit-bulletin/archive/the-exploit-bulletin-saturday-december-26-2026-1/"
+   },
+   {
+    "label": "The Hunter's Ledger — VulnCheck/CISA KEV events (snapshot 2026-12-26 12:32 UTC)",
+    "url": "https://the-hunters-ledger.com/wire/agent/kevs/"
+   },
+   {
+    "label": "NVD — CVE-2026-81735 (UI-TARS-desktop MCP servers)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81735"
+   },
+   {
+    "label": "VulnCheck Advisory — ILIAS PHP Object Injection via Shibboleth Logout (CVE-2026-80428)",
+    "url": "https://www.vulncheck.com/advisories/ilias-php-object-injection-via-shibboleth-logout"
+   },
+   {
+    "label": "ExploitPulse — CVE-2026-80428 VulnCheck KEV listed 2026-12-26",
+    "url": "https://exploitpulse.com/cve/CVE-2026-80428"
+   },
+   {
+    "label": "NVD — CVE-2026-136549 (Tenda RX3 command injection)",
+    "url": "https://nvd.nist.gov/vuln/detail/cve-2026-136549"
+   },
+   {
+    "label": "NVD — CVE-2026-110245 (IBM Langflow OSS improper authentication)",
+    "url": "https://nvd.nist.gov/vuln/detail/cve-2026-110245"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-26-nvd-critical-pruvasoft-apinizer-api-gw-cve-2026-160189-160190-160191-cvss-9-1-9-4-9-8",
+  "date": "2026-12-26",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[NVD] PruvaSoft Apinizer API Gateway 인증 우회 크리티컬 3건 — CVE-2026-160191 하드코딩 암호화 키(CWE-321, 9.8)·CVE-2026-160190 API Gateway Cache Module 인증 누락(CWE-306, 9.4)·CVE-2026-160189 암호 서명 검증 미흡(CWE-347, 9.1) · 2027.01.02 미만 영향 · 12/26 21:18 KST NVD 게시(터키 USOM TR-26-1820) · 악용 미확인",
+  "pocStatus": "none",
+  "pocLabel": "NVD 2026-12-26 12:18 UTC(21:18 KST) 게시 · CNA iletisim@usom.gov.tr(터키 USOM 권고 TR-26-1820) · CVSS 3.1 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H(160191) · 공개 PoC·실제 악용·CISA KEV 미확인",
+  "title": "[NVD] 크리티컬 3건…PruvaSoft Apinizer API GW 인증 우회(160191 하드코딩 키 9.8·160190 캐시 모듈 무인증 9.4·160189 서명 검증 9.1)",
+  "summary": "12월 26일 21시 18분(KST) NVD에 **터키 소프트웨어 PruvaSoft의 API 게이트웨이 'Apinizer API GW' 인증 우회 취약점 3건**이 CVSS 9점 이상 크리티컬로 게시됐다(NVD 게시 12시 18분 UTC, 등록기관 iletisim@usom.gov.tr = 터키 국가사이버보안원 USOM 권고 TR-26-1820). 영향 버전은 **2027.01.02 미만** 전부다.\n\n**CVE-2026-160191 (CVSS 3.1 9.8, CWE-321)** — API Gateway Manager에 **하드코딩된 암호화 키**가 있어 인증을 우회할 수 있다.\n\n**CVE-2026-160190 (CVSS 3.1 9.4, CWE-306)** — API Gateway Cache Module에서 **핵심 기능에 대한 인증이 빠져** 인증이 우회된다.\n\n**CVE-2026-160189 (CVSS 3.1 9.1, CWE-347)** — 암호 서명 검증이 미흡해 인증을 우회할 수 있다.\n\n세 건 모두 **인증 없이 네트워크에서 접근** 가능(PR:N·UI:N)하며, 공개 PoC나 실제 악용은 확인되지 않았다.",
+  "pocDetail": "확인된 것: NVD 2026-12-26 12:18 UTC(21:18 KST) 게시, CNA iletisim@usom.gov.tr, USOM 권고 TR-26-1820, 영향 Apinizer API GW < 2027.01.02, CVSS 3.1 9.8(160191, CWE-321 하드코딩 키)·9.4(160190, CWE-306 캐시 모듈 인증 누락)·9.1(160189, CWE-347 서명 검증 미흡), 벡터 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H(160191).\n확인되지 않은 것: 공개 PoC·실제 악용, 국내 도입 기관, 수정 버전 2027.01.02의 배포 여부.",
+  "action": "① Apinizer API GW를 2027.01.02 이상으로 올린다. ② 올릴 때까지 API Gateway Manager·Cache Module 관리 경로를 신뢰 구간으로 제한하고 외부 노출을 막는다. ③ 하드코딩 키가 포함된 구성이라는 점을 전제로, 게이트웨이 토큰·백엔드 연계 비밀값 교체를 검토한다. ④ 터키 USOM 권고 TR-26-1820 원문에서 완화 지침을 확인한다.",
+  "links": [
+   {
+    "label": "NVD — CVE-2026-160191 (Apinizer API GW hard-coded cryptographic key, 9.8)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160191"
+   },
+   {
+    "label": "NVD — CVE-2026-160190 (Apinizer API GW missing authentication, 9.4)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160190"
+   },
+   {
+    "label": "NVD — CVE-2026-160189 (Apinizer API GW improper signature verification, 9.1)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160189"
+   },
+   {
+    "label": "USOM — TR-26-1820 Apinizer API Gateway security advisory",
+    "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1820"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-26-usael-triphoo-followup-1-7m-bookings-650k-customer-records-passport-780-agency-staff-2-35m",
+  "date": "2026-12-26",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[후속·일본] USAEL, TRIPHOO 침해 범위 공개 — 예약 기록 약 170만 건(귀국일 2023-01-01 이후)·고객 등록정보 약 65만 건(여권번호 포함, AES-256 암호화됐지만 복호키가 범위 내일 가능성)·여행사 담당자 780명 · 12/2 최초 흔적·12/6 23시경 탐지·12/7 수정·12/11 22시 예약 재개 · 연계 서비스 비밀번호 변경 권고 · NHK 12-26 20:41",
+  "pocStatus": "na",
+  "pocLabel": "USAEL 공지 2026-12-25 · NHK 12-26 20:41 · ForeThreat 12-26 · 日本橋夢屋 공지 12-25 · 12/24 대시보드 '日本旅行CS 약 2만 명' 항목의 상위 사업자 전체 규모 후속 · 카드 정보 미보관 · 외부 유출·악용 미확인",
+  "title": "[후속·일본] USAEL 'TRIPHOO' 침해…예약 170만 건·여권번호 포함 고객등록 65만 건 등 약 235만 건 유출 가능",
+  "summary": "일본 여행사 예약·판매·관리 시스템 **TRIPHOO**를 운영하는 **USAEL**이 12월 25일 자사 시스템 불법 접근으로 **약 235만 건**의 개인정보가 유출됐을 가능성이 있다고 공표했다(NHK 12월 26일 20시 41분 KST, ForeThreat 12월 26일). 12월 24일 대시보드에 수록한 日本旅行コーポレートソリューションズ(약 2만 명) 항목의 **상위 사업자 전체 규모 후속**이다.\n\n**규모·항목** — ① **예약 기록 약 170만 건**(성명·예약번호·목적지·일자 등, 원칙적으로 귀국일 2023년 1월 1일 이후 예약) ② **고객 등록정보 약 65만 건**(성명·생년월일·성별·주소·**여권번호**·국적·전화·이메일) ③ **여행사 담당자 780명**(성명·이메일). 고객 등록정보는 AES-256으로 암호화돼 있었지만 **복호 키가 침해 범위 안에 있었을 가능성**을 배제하지 못해 포함됐고, 가려져 있던 여권번호도 복원될 수 있어 대상에 넣었다.\n\n**경위** — 최초 불심 흔적 12월 2일, **12월 6일 23시경 탐지**, TRIPHOO 프로그램 취약점을 이용한 제3자 접근으로 확인돼 **12월 7일 수정**·서버 점검·인증키·암호화 키 교체를 마쳤다. 예약 기능(TRIPHOO WEB)은 12월 7일 22시~11일 22시 중단 후 재개됐다.\n\n**유의점** — TRIPHOO는 신용카드 정보를 보관하지 않아 카드 정보는 범위 밖이다. 다만 여행사가 TRIPHOO에 등록한 **GDS·OTA·결제 연계 서비스 비밀번호**가 유출됐을 수 있어 USAEL은 여행사에 즉시 변경을 요청했다. 외부 유출·2차 피해는 아직 확인되지 않았으며 개인정보보호위원회에는 12월 10일 속보, 18일 연명 보고가 이뤄졌다.",
+  "pocDetail": "확인된 것: USAEL 공지 2026-12-25, NHK 12-26 20:41 KST, ForeThreat 12-26, 日本橋夢屋 공지 12-25, 日本旅行コーポレートソリューションズ 12-23(약 2만 명). 예약 약 170만 건·고객등록 약 65만 건(여권번호 포함)·여행사 담당자 780명, 12/2 최초 흔적·12/6 23시경 탐지·12/7 취약점 수정·12/7 22시~12/11 22시 예약 중단, 카드 정보 미보관, PPC 12/10 속보·12/18 연명 보고.\n확인되지 않은 것: 실제 외부 유출 여부·악용, 침해 기간 정확한 범위, 국내 이용 여행사 피해.",
+  "action": "① TRIPHOO를 쓰는 여행사는 TRIPHOO 로그인 비밀번호와 GDS·OTA·결제 연계 서비스 비밀번호를 지금 교체한다. ② 2023년 이후 TRIPHOO로 예약한 적이 있으면 여행사·항공사·호텔을 사칭한 메일·전화·문자에 주의하고, 예약 정보를 아는 사칭에 대비한다. ③ 여권번호가 포함됐을 수 있어 여권 재발급 필요 여부는 외교부·여권과 안내를 확인하고, 다른 서비스와 같은 비밀번호를 쓰고 있다면 변경한다.",
+  "links": [
+   {
+    "label": "NHK — 旅行会社に予約システム提供の会社 個人情報約235万件漏えいか (2026-12-26 20:41 KST)",
+    "url": "https://news.web.nhk/newsweb/na/nd-20261226de98257"
+   },
+   {
+    "label": "USAEL — 当社システムへの不正アクセスによる個人情報の漏えいのおそれに関するお詫びとお知らせ (2026-12-25)",
+    "url": "https://www.usael.co.jp/news/incident-202612/"
+   },
+   {
+    "label": "ForeThreat — USAEL says unauthorized access to its TRIPHOO travel system may have leaked about 1.7 million booking records",
+    "url": "https://forethreat.com/news/usael-triphoo-travel-system-breach-japan-dec-2026/"
+   },
+   {
+    "label": "日本橋夢屋 — 予約管理システム「TRIPHOO」への不正アクセスに関するお知らせ (2026-12-25)",
+    "url": "https://www.tokutenryoko.com/notice/2026/dec/triphoo/"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-26-poland-parishes-eparafia-ransomware-christmas-eve-28-parishes-0-5-btc-deadline-dec27",
+  "date": "2026-12-26",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[해외·D-데이] 폴란드 실롱스크 중심 교구 27~28곳 성탄전야(12/24) 홈페이지 암호화·몸값 0.5 BTC(약 10만 즈워티·2만2,600유로) 요구 · 공유 호스팅(wiara.org.pl 16개) 단일 서버 표적 · eParafia DB·신도 연락처·사제 전화번호 유출 주장(미확인) · 마감 12/27 10:00 CET(18:00 KST) · NASK CERT 조사 · 12/25 저녁 복구",
+  "pocStatus": "na",
+  "pocLabel": "Niebezpiecznik 12-25 · rp.pl 12-25 · Polskie Radio 12-25 17:29 CET · TVP World 12-26 06:59 CET(20:59 KST) · 공격자 주장·미확인, 12/25 저녁 사이트 복구, NASK CERT 조사 · 랜섬웨어 계열 미상",
+  "title": "[해외] 폴란드 교구·교회 누리집 27~28곳, 성탄전야 랜섬웨어 습격…0.5 BTC 요구, 마감 12/27 10:00(폴란드시간)",
+  "summary": "폴란드의 교구·교회 누리집 **27~28곳**이 **성탄전야인 12월 24일** 랜섬웨어 공격을 받아 홈페이지가 몸값 요구 화면으로 바뀌었다(보안매체 Niebezpiecznik 12월 25일, Polskie Radio 12월 25일 17시 29분 CET, TVP World 12월 26일 06시 59분 CET = 20시 59분 KST). 피해는 실롱스크(Śląskie) 지역에 몰려 있고, 27개 주소 중 16개가 `wiara.org.pl` 도메인으로 **하나의 공유 호스팅 서버**를 쓰고 있었다.\n\n**요구** — 공격자는 영어 메시지로 '모든 데이터베이스·파일·백업·메일·호스팅 계정이 암호화됐다'며 전체 사이트를 한 번에 풀어주는 조건으로 **0.5 BTC(약 10만 즈워티·2만2,600~2만3,300유로)**를 요구했다. 마감은 **12월 27일(일) 10시 폴란드시간 = 18시 KST**다. 공격자는 신도 개인·연락처, 교구 서신, 사제·교회 직원 전화번호, **eParafia**(전국 교구 관리 플랫폼) DB(성사·미사 지향 정보)를 빼냈다고 주장하지만 **독립 확인은 없다**. 이번 메시지는 파일 암호화만 언급하고 유출 공개 위협은 하지 않았다.\n\n**대응** — 피해 사이트는 12월 25일 저녁까지 대부분 복구됐고, 폴란드 국가 사이버보안 대응팀(NASK CERT)이 조사 중이다. 리브니크 성 안토니오 대성당 측은 교구 사이트에 공개 정보만 있고 신도 개인정보는 없다고 밝혔다.",
+  "pocDetail": "확인된 것: Niebezpiecznik 12-25, rp.pl 12-25, Polskie Radio 12-25 17:29 CET, TVP World 12-26 06:59 CET, 12/24 공격·27~28곳·공유 호스팅(wiara.org.pl 16개)·몸값 0.5 BTC·마감 12/27 10:00 CET·12/25 저녁 복구·NASK CERT 조사.\n확인되지 않은 것: 랜섬웨어 계열, 신도·eParafia DB 실제 유출, 공격자 신원.",
+  "action": "① 국내 교회·종교단체·소규모 기관이 공유 호스팅에 사이트를 두고 있다면, 호스팅 계정 비밀번호·FTP·DB 비밀번호를 교체하고 오프라인 백업이 있는지 확인한다. ② 공유 호스팅에 설치된 CMS·플러그인·PHP 버전을 점검하고 불필요한 관리 경로 노출을 줄인다. ③ 개인정보(신도 연락처·성사 기록 등)를 교구 사이트와 같은 계정·서버에 저장하지 않는다.",
+  "links": [
+   {
+    "label": "TVP World — Christmas Eve cyberattack hits dozens of Polish churches (2026-12-26 06:59 CET)",
+    "url": "https://tvpworld.com/97233989/christmas-eve-cyberattack-targets-dozens-of-church-websites-across-poland"
+   },
+   {
+    "label": "Polskie Radio — Hacker attack hits Polish parishes on Christmas Eve (2026-12-25)",
+    "url": "https://www.polskieradio.pl/395/7784/artykul/3767384,hacker-attack-hits-polish-parishes-on-christmas-eve"
+   },
+   {
+    "label": "rp.pl — Wigilijny atak hakerski na parafie (2026-12-25)",
+    "url": "https://www.rp.pl/spoleczenstwo/art45682921-wigilijny-atak-hakerski-na-parafie-zagrozone-dane-o-sakramentach-i-intencjach-mszalnych"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-26-bescom-bengaluru-lockbit-3-0-solar-dspv-server-mysql-encrypted-fir-cert-in",
+  "date": "2026-12-26",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[해외] 인도 BESCOM 분산태양광(DSPV) 신청 서버 LockBit 3.0 추정 랜섬웨어 — 12/24 15:00~15:30 IST 공격, 파일 전부·MySQL 8.0 DB 암호화(.LockBit 확장자·몸값 메모), 웹·앱 완전 불통 · IT법 66·66C FIR, CERT-In 통보 · The Hindu 12-26 17:29 IST(20:59 KST) · 유출 규모 미공개",
+  "pocStatus": "na",
+  "pocLabel": "The Hindu 12-26 17:29 IST(20:59 KST) · BESCOM 고발장·CEN 사이버경찰 FIR · 국가 사이버범죄 신고 포털 접수 · CERT-In 통보 · 유출·복구 여부 미공개",
+  "title": "[해외] 인도 벵갈루루 전력공사(BESCOM) 태양광 신청 서버 LockBit 3.0 랜섬웨어…웹·앱 마비, MySQL DB 암호화",
+  "summary": "인도 벵갈루루의 전력 배전회사 **BESCOM(Bangalore Electricity Supply Company)** 의 분산 태양광(DSPV) 신청 서버가 **LockBit 3.0** 랜섬웨어 공격을 받았다(The Hindu 12월 26일 17시 29분 IST = 20시 59분 KST).\n\n**피해** — 공격은 **12월 24일 15시~15시 30분(IST)** DSPV 애플리케이션 서버를 겨냥했다. 공격자는 **MySQL 8.0 데이터베이스를 포함해 서버의 모든 파일을 암호화**하고 확장자를 `.LockBit`로 바꿨으며 서버 바탕화면에 몸값 메모를 남겼다. DSPV 웹 애플리케이션과 홈페이지가 완전히 접속 불가가 돼 온라인 신청 서비스가 중단됐다.\n\n**수사** — BESCOM 측 고발로 중앙 사이버·경제·마약범죄(CEN) 경찰이 **정보기술법 66조·66조의2** 위반으로 FIR(사건 접수)를 등록했다. 국가 사이버범죄 신고 포털에 접수했고 **CERT-In**에도 통보했다. 유출된 데이터 규모와 복구 여부는 아직 공개되지 않았다.",
+  "pocDetail": "확인된 것: The Hindu 12-26 17:29 IST(20:59 KST), BESCOM 고발장·CEN 경찰 FIR(IT법 66·66C), 12/24 15:00~15:30 IST 공격, DSPV 서버·MySQL 8.0 DB 포함 전 파일 암호화(.LockBit 확장자·몸값 메모), 웹·앱 불통, 국가 신고 포털·CERT-In 통보.\n확인되지 않은 것: 유출 데이터 유무·규모, 복구·복원 협상, 공격자 신원.",
+  "action": "① 국내 전력·에너지·태양광 신청 같은 대민 웹 서비스 운영 기관은 인터넷에 노출된 서버의 관리 포트를 점검하고 백업이 오프라인으로 분리돼 있는지 확인한다. ② MySQL 등 DB 백업의 정기 복원 테스트와 계정 최소 권한을 점검한다. ③ `.LockBit` 확장자·몸값 메모·비정상 계정 같은 흔적을 확인하고, 감염 시 서버를 격리한 뒤 KISA 등에 신고한다.",
+  "links": [
+   {
+    "label": "The Hindu — LockBit 3.0 ransomware attack cripples BESCOM’s solar rooftop application and website (2026-12-26 17:29 IST)",
+    "url": "https://www.thehindu.com/news/cities/bangalore/lockbit-30-ransomware-attack-cripples-bescoms-solar-rooftop-application-and-website/article71858826.ece"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-26-luxembourg-central-bank-bcl-provider-breach-coin-shop-suspended-customer-passwords",
+  "date": "2026-12-26",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[해외] 룩셈부르크 중앙은행(BCL), 주화 판매 서비스 위탁업체 침해 — 성명·주소·이메일·전화·로그인 ID·비밀번호 유출 가능 · 온라인 숍(eshop.bcl.lu) 잠정 중단 · 피해 인원·업체명 미공개 · FrenchBreaches 12-26 12:21 UTC(21:21 KST)",
+  "pocStatus": "na",
+  "pocLabel": "FrenchBreaches 12-26 12:21 UTC(고객 통지문 확인) · BCL 조사 중 · 위탁 업체명·피해 규모·비밀번호 저장 방식 미공개 · 당국 통보 진행",
+  "title": "[해외] 룩셈부르크 중앙은행, 외부 업체 침해로 고객 정보 유출…기념주화 온라인 숍 잠정 중단",
+  "summary": "**룩셈부르크 중앙은행(BCL)** 이 주화·기념주화 판매 서비스의 사용자 데이터를 관리하는 **외부 IT 업체**가 침해돼 고객 개인정보가 유출됐을 수 있다고 고객에게 통지했다(FrenchBreaches가 12월 26일 12시 21분 UTC = 21시 21분 KST 입수한 통지문).\n\n**피해 범위** — 유출 가능 정보는 **성명, 우편 주소, 이메일 주소, 전화번호, 로그인 ID, 비밀번호**(온라인 숍에서 주문한 고객)다. 피해 인원, 업체 이름, 비밀번호 저장 방식은 공개되지 않았다. BCL은 예방 조치로 **온라인 판매 사이트(eshop.bcl.lu)를 잠정 중단**했다.\n\n**대응** — BCL은 사이버보안 전문가와 조사를 진행 중이며, 업체는 상황을 통제하고 추가 보호 조치를 적용했다고 밝혔다. 관할 당국 통보가 진행 중이다. 은행은 직원 사칭·사기 시도에 주의하고 다른 서비스와 같은 비밀번호를 쓰고 있다면 변경하라고 안내했다.",
+  "pocDetail": "확인된 것: FrenchBreaches 12-26 12:21 UTC(고객 통지문 확인), BCL 주화 판매 서비스 위탁업체 침해, 유출 가능 항목(성명·주소·이메일·전화·로그인 ID·비밀번호), 온라인 숍 잠정 중단, 조사·당국 통보 진행.\n확인되지 않은 것: 피해 인원, 위탁업체명, 침해 경로·시점, 비밀번호 저장 방식, 실제 유출.",
+  "action": "① 룩셈부르크 중앙은행 온라인 주화 숍을 이용한 적이 있으면 같은 비밀번호를 쓰는 다른 계정을 바꾸고, BCL·직원을 사칭한 메일·전화에 주의한다. ② 금융사·공공기관의 온라인 판매·부가 서비스를 외부 업체에 맡긴 경우, 위탁 업체의 고객 인증정보 관리와 비밀번호 해시 방식을 점검 대상에 넣는다.",
+  "links": [
+   {
+    "label": "FrenchBreaches — Luxembourg Central Bank hit by cyberattack at a provider, customer data exposed (2026-12-26 12:21 UTC)",
+    "url": "https://frenchbreaches.com/en/blog/luxembourg-central-bank-cyberattack-customer-data-leak"
+   },
+   {
+    "label": "BCL — Banque centrale du Luxembourg (official)",
+    "url": "https://www.bcl.lu/fr/"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-26-france-la-ciotat-town-website-christmas-cyberattack-kezuraa-11gb-8269-emails",
+  "date": "2026-12-26",
+  "category": "global",
+  "severity": "low",
+  "severityLabel": "[해외·미확인 주장] 프랑스 라 시오타(La Ciotat)시 홈페이지 12/25 성탄절 공격 추정 — 공격자 'Kezuraa' 11GB·파일 약 8,000개·고유 이메일 8,269·전화 5,894 유출 주장, 신분증·여권·체류증·운전면허·출생증명서 언급 · 시 측 \"공격 메시지 잠시 게시\" 확인 · AA 12-26 12:27 UTC(21:27 KST)",
+  "pocStatus": "na",
+  "pocLabel": "Anadolu Agency 12-26 12:27 UTC(21:27 KST) · FrenchBreaches · 시 페이스북 성명 12-26 · 피해 규모·실제 유출 미확인",
+  "title": "[해외·미확인 주장] 프랑스 라 시오타시 홈페이지 성탄절 공격…'Kezuraa' 11GB·이메일 8,269·전화 5,894 유출 주장",
+  "summary": "프랑스 남부의 **라 시오타(La Ciotat) 시** 홈페이지가 **12월 25일 성탄절** 공격을 받은 것으로 보인다(Anadolu Agency 12월 26일 12시 27분 UTC = 21시 27분 KST, FrenchBreaches). 시는 12월 26일 페이스북 성명에서 '공격자로 추정되는 이름의 메시지가 홈페이지에 잠시 나타난 뒤 홈페이지가 사이버 공격을 받은 것으로 본다'고 밝혔다.\n\n**공격자 주장** — 'Kezuraa'라는 이름의 공격자는 **약 11GB, 파일 약 8,000개, 고유 이메일 8,269개, 전화번호 5,894개**를 빼냈다고 주장했다. 파일에는 신분증·여권·체류증·운전면허·출생증명서 관련 자료가 포함됐다고 한다. 시는 주민에게 'Kezuraa' 이름의 메시지를 열지 말라고 당부했다. 피해 규모와 실제 유출은 공식 확인되지 않았다.",
+  "pocDetail": "확인된 것: Anadolu Agency 12-26 12:27 UTC(21:27 KST), FrenchBreaches, 시 페이스북 성명 12-26, 공격자 'Kezuraa' 주장(11GB·약 8,000파일·이메일 8,269·전화 5,894, 신분증·여권류 언급).\n확인되지 않은 것: 실제 유출·피해 주민 수, 공격자 신원, 시 시스템 침해 경로.",
+  "action": "① 프랑스 라 시오타시와 관련된 민원·행정 절차가 있으면 'Kezuraa' 등 수상한 메시지의 링크를 열지 말고 시 공식 창구로 확인한다. ② 공공기관 홈페이지 운영자는 웹 루트·CMS 파일 무결성과 관리자 계정 권한을 점검하고, 외부에 노출된 관리자 페이지에 다중인증을 적용한다.",
+  "links": [
+   {
+    "label": "Anadolu Agency — Cyberattack on French town of La Ciotat may have exposed personal data (2026-12-26)",
+    "url": "https://aa.com.tr/en/europe/cyberattack-on-french-town-of-la-ciotat-may-have-exposed-personal-data-report/4171747"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-26-mott-adb-botnet-android-tv-boxes-2720-ips-83-countries-adb-exposed",
+  "date": "2026-12-26",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[해외] CloudSEK, 안드로이드 TV박스·모바일 기기 원격 디버깅(ADB) 노출 악용 봇넷 'MOTT.ADB' 분석 — 공격자 서버 기록 4,678건·고유 IP 2,720개(83개국·지역), 미국 629·일본 193·독일 159 · 자가 전파·DDoS 기능, 루팅 기기 재부팅 후에도 지속 · 특정 버전 취약점 악용 아님 · CloudSEK 12/22, 데일리시큐 12-26 19:08",
+  "pocStatus": "na",
+  "pocLabel": "CloudSEK 2026-12-22 · 데일리시큐 12-26 19:08 · 실제 감염 기기 수·최초 감염 시점·DDoS 피해 미공개 · 특정 안드로이드 버전 취약점 악용 증거 없음",
+  "title": "[해외] 안드로이드 TV박스·모바일 노린 봇넷 'MOTT.ADB'…노출된 ADB 악용, 83개국 IP 2,720개 확인",
+  "summary": "보안업체 **클라우드섹(CloudSEK)** 이 안드로이드 TV박스와 모바일 기기의 원격 디버깅 기능을 악용해 디도스 공격용 기기를 확보하려 한 봇넷 **'MOTT.ADB'** 를 분석했다(CloudSEK 12월 22일, 데일리시큐 12월 26일 19시 8분 KST).\n\n**내용** — 공격자는 개발·유지보수용 **안드로이드 디버그 브리지(ADB)** 가 인터넷에 노출된 기기를 노렸다. 인증이 꺼져 있거나 공격자가 이미 승인된 키를 가진 경우 원격 접속이 가능했다. 특정 안드로이드 버전 취약점을 악용한 증거는 없었다. 공격자 서버 기록은 4,678건이고 **중복을 제외한 IP 2,720개가 83개 국가·지역**에서 확인됐다(미국 629·일본 193·독일 159 순). 악성코드는 다른 기기를 찾아 감염을 확산하고 여러 기기에서 특정 서비스로 트래픽을 집중시키는 **DDoS 기능**을 갖췄으며, 최고 권한을 얻은 기기에서는 재부팅해도 다시 실행됐다. 실제 감염 기기 수·최초 감염 시점·DDoS 피해는 공개되지 않았다.",
+  "pocDetail": "확인된 것: CloudSEK 2026-12-22, 데일리시큐 12-26 19:08, 공격자 서버 기록 4,678건·고유 IP 2,720개(83개국·지역), 미국 629·일본 193·독일 159, 노출된 ADB(인증 꺼짐 또는 승인된 키) 악용, 자가 전파·DDoS 기능, 루팅 기기 재부팅 지속.\n확인되지 않은 것: 실제 감염 기기 수, 최초 감염 시점, DDoS 피해 조직·규모, 국내 감염 여부.",
+  "action": "① 호텔·매장·교육기관·사무실의 객실용 TV박스·키오스크·무인 안내 단말에 ADB(원격 디버깅)가 켜져 있는지 확인하고 쓰지 않으면 끈다. ② 원격 점검이 필요하면 유지보수 담당자만 접근하도록 방화벽·VPN으로 제한하고 기본 비밀번호를 바꾼다. ③ 인터넷에 노출됐던 기기는 외부 접속을 차단한 뒤 재설치·감염 흔적 조사를 한다.",
+  "links": [
+   {
+    "label": "데일리시큐 — 안드로이드 TV박스 노린 봇넷…공격자 서버에서 83개국·지역 IP 2,720개 발견 (2026-12-26 19:08 KST)",
+    "url": "https://www.dailysecu.com/news/articleView.html?idxno=210504"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-26-canada-cccs-ncta-2027-2028-agentic-ai-prepositioning-ics-ot",
+  "date": "2026-12-26",
+  "category": "global",
+  "severity": "low",
+  "severityLabel": "[해외·정책] 캐나다 통신보안국(CSE) 산하 CCCS, '2027~2028 국가 사이버 위협 평가' 공개 — 중국·러시아의 핵심 인프라(전력·수도·통신·ICS/OT) 사전 배치, 자율형 AI 에이전트가 공격 속도·규모 변화, 사내 AI 에이전트도 공격 표면 · 2026-11-25까지 정보 기준 · 데일리시큐 12-26 20:59",
+  "pocStatus": "na",
+  "pocLabel": "CCCS(캐나다 사이버보안센터) 'National Cyber Threat Assessment 2027-2028' · 데일리시큐 12-26 20:59 KST · 취약점·사고 아님(정책·전망)",
+  "title": "[해외·정책] 캐나다 CCCS '2027~2028 국가 사이버 위협 평가'…AI 자율형 공격·중국·러시아 핵심 인프라 사전 침투 경고",
+  "summary": "**캐나다 통신보안국(CSE) 산하 캐나다 사이버보안센터(CCCS)** 가 **'2027~2028 국가 사이버 위협 평가(National Cyber Threat Assessment 2027-2028)'** 를 공개했다(데일리시큐 12월 26일 20시 59분 KST). 2026년 11월 25일까지 확보한 정보를 바탕으로 지정학적 분쟁, 경제안보, 디지털 주권, 기술 변화 4개 영역을 분석했다.\n\n**핵심** — ① **중국·러시아 국가 지원 조직이 유사시 핵심 인프라를 무력화하기 위해 미리 접근 권한을 확보하는 사전 배치(pre-positioning)** 를 하고 있다. 전력·수도·통신·에너지·교통물류와 ICS/OT가 대상이며, 2026년 여름 인터넷에 노출된 산업용 PLC 대상 공격이 크게 늘었다. ② **자율형 AI 에이전트**가 정찰·취약점 분석·오류 수정을 자동화해 공격 속도와 규모를 바꾸고, 비전문 공격자도 일정 수준의 공격 역량을 갖게 된다. 사내에 도입한 AI 에이전트 자체도 공격 표면이 된다. ③ 해외 클라우드·디지털 서비스 의존, 기술 부채(노후 시스템·지원 종료 소프트웨어)가 위험을 키운다. ④ 그럼에도 피싱 방지형 다중인증, 신속한 패치, 안전한 설정, 로그, 백업·복구 검증 같은 기본 통제가 더 중요해진다고 강조했다.",
+  "pocDetail": "확인된 것: CCCS 'National Cyber Threat Assessment 2027-2028'(2026-11-25까지 정보), 데일리시큐 12-26 20:59 보도, 4개 영역(국가 간 분쟁·경제안보·디지털 주권·기술 발전) 분석.\n확인되지 않은 것: 취약점·사고 아님(정책·전망), 국내 적용 지침 아님.",
+  "action": "① 연말·연초 보안 계획에서 인터넷 노출 ICS/OT·PLC 자산 목록과 외부 접근 경로를 재점검한다. ② 사내 AI 에이전트·자동화 계정의 권한과 비밀값 관리, 행위 로그를 점검한다. ③ 피싱 방지형 MFA·패치·백업 복구 검증 같은 기본 통제의 이행 여부를 확인한다.",
+  "links": [
+   {
+    "label": "데일리시큐 — 캐나다 정부, 2027~2028 사이버 위협 전망…AI 자율형 해킹·국가 핵심 인프라 침투 경고 (2026-12-26 20:59 KST)",
+    "url": "https://www.dailysecu.com/news/articleView.html?idxno=210510"
+   }
+  ]
  }
 ]
