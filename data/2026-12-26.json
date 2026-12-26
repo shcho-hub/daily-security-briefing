@@ -462,5 +462,83 @@
         "url": "https://breachnews.com/ransomware/whitearmor-ransomware-claims-csx-data-theft-2-million-demand/"
       }
     ]
+  },
+  {
+    "id": "2026-12-26-jungwon-university-academic-db-personal-info-leak-suspected-resident-number-account-password",
+    "date": "2026-12-26",
+    "category": "incident",
+    "severity": "high",
+    "severityLabel": "[국내·긴급] 중원대학교 학사 DB 침해로 개인정보 유출 추정…12/22 10:37 외부 서버 조회 기록 인지, 이름·주민등록번호·계좌번호·보호자 정보·사진·아이디·비밀번호 등 11개 항목 · 12/24 공지·교육부·개보위 신고 · 보안뉴스 12-26 09:31",
+    "pocStatus": "na",
+    "pocLabel": "중원대학교 공지 2026-12-24(조회 2,020) · 보안뉴스 12-26 09:31 · LeakDex 12-25 23:31 갱신 · 지금 털린 곳 12-25 · 내외경제TV 12-25 · 인지 12/22 10:37 · 공격자 IP 차단·로그 확보·교육부·개보위 신고",
+    "title": "[국내·긴급] 중원대학교 학사 DB 침해로 개인정보 유출 추정…주민번호·계좌번호·비밀번호 포함",
+    "summary": "**중원대학교**(충북 괴산)가 12월 24일 홈페이지 공지로 학사 데이터베이스(DB) 개인정보 유출이 추정된다고 밝혔다(중원대 공지 12월 24일, 보안뉴스 12월 26일 09시 31분).\n\n**경위** — 12월 22일 오전 10시 37분 학사 DB 접근 기록을 확인하던 중 **외부 서버에서 개인정보를 조회한 기록**을 발견해 유출로 추정했다. 대학은 공격자 IP와 관련 시스템 통신을 차단하고 관련 로그를 확보해 원인을 조사 중이며, **교육부와 개인정보보호위원회**에 신고했다.\n\n**유출 추정 항목(11개)** — 이름, **주민등록번호**, 휴대전화번호, 일반전화번호, 이메일, 주소, **계좌번호**, **보호자 정보(이름·관계·전화번호)**, 사진, **아이디**, **비밀번호**. 보안뉴스는 이를 12개 항목으로 셌다. 실제 유출 여부와 피해 인원·규모는 아직 확정되지 않았다.\n\n**안내** — 대학은 통합정보시스템·포털 비밀번호(같은 비밀번호를 쓰는 다른 사이트 포함) 변경, 학교·은행·수사기관을 사칭한 전화·문자·이메일 주의, 명의도용방지서비스(msafer.or.kr)에서 휴대전화 개통 여부 확인을 당부했다. 피해 시 「개인정보 보호법」 제39조·제39조의2에 따른 손해배상 청구와 제43조 개인정보분쟁조정위원회 분쟁조정을 안내했다. 문의·신고는 기획처 전산팀(043-830-8215, 평일 9~18시, privacy@jwu.ac.kr).\n\n**미확인** — 실제 외부 반출 여부, 유출 인원·규모, 침입 경로·악용 취약점, 공격자 신원.",
+    "pocDetail": "확인된 것: 중원대 공지(2026-12-24, 조회 2,020), 인지 12/22 10:37 학사 DB 접근 기록 점검 중 외부 서버 조회 기록, 유출 추정 11개 항목(이름·주민등록번호·휴대전화·일반전화·이메일·주소·계좌번호·보호자 정보·사진·아이디·비밀번호), 공격자 IP·관련 시스템 통신 차단, 로그 확보·원인 조사, 교육부·개보위 신고, 문의 창구(043-830-8215, privacy@jwu.ac.kr), 보안뉴스 12-26 09:31 보도, LeakDex 12-25 23:31 갱신.\n확인되지 않은 것: 실제 외부 반출 여부, 유출 인원·규모, 침입 경로·악용 취약점, 공격자 신원, 다른 시스템 영향.",
+    "action": "① 중원대 재학생·졸업생·교직원·보호자 등은 통합정보시스템·포털 비밀번호를 바꾸고, 같은 비밀번호를 쓰는 다른 사이트도 함께 변경한다. ② 주민등록번호·계좌번호 포함 가능성이 있어 금융결제원 계좌정보통합관리(어카운트인포)·명의도용방지서비스(msafer.or.kr)로 계좌 개설·휴대전화 가입 내역을 확인하고, 대학·은행·수사기관을 사칭한 '유출 확인·보상' 문자·전화에 응하지 않는다. ③ 대학은 학사 DB 접근 권한·조회 로그·외부 서버 연계를 점검하고, 다른 부서 시스템까지 추가 조회 흔적이 있는지 확인한다.",
+    "links": [
+      {
+        "label": "중원대학교 — 개인정보 유출 추정 안내 및 사과문 (2026-12-24)",
+        "url": "https://www.jwu.ac.kr/boards/notice/25748"
+      },
+      {
+        "label": "보안뉴스 — 중원대학교, 외부 해킹으로 개인정보 유출 추정... 긴급 보안조치 착수 (2026-12-26 09:31)",
+        "url": "https://www.boannews.com/news/articleView.html?idxno=148246"
+      },
+      {
+        "label": "LeakDex — 중원대학교 학사 DB 개인정보 유출 추정 (2026-12-25 갱신)",
+        "url": "https://leakdex.co.kr/incident/a9b4b4e9-aacb-4d5b-bd8d-bf049c93444d/"
+      },
+      {
+        "label": "지금 털린 곳 — 중원대학교 해킹·유출, 학사 DB 개인정보 유출 추정 (2026-12-25)",
+        "url": "https://now-hacked.com/incidents/81955"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-26-nvd-critical-docusnap-cve-2026-108172-infoscale-cve-2026-112890-imperia-cve-2026-110355-haivision-streamhub-150062-150061",
+    "date": "2026-12-26",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[NVD] 크리티컬 5건…Docusnap 역직렬화 RCE(CVE-2026-108172, 9.6·공개 PoC)·InfoScale LMS 무인증 OS 명령 주입(CVE-2026-112890, 9.3)·imperia CMS 무인증 SSTI RCE(CVE-2026-110355, 9.2·공개 PoC)·Haivision Streamhub 하드코딩 JWT(150062, 9.8)·명령 주입(150061, 9.1) · 12/26 08:18·09:18 KST NVD 게시 · 악용 미확인",
+    "pocStatus": "poc",
+    "pocLabel": "NVD 2026-12-26 08:18·09:18 KST 게시 · CNA cve@mitre.org · Docusnap RedTeam Pentesting rt-sa-2026-002(12/08, 공개 PoC) · imperia RCE Security(10/20, 공개 PoC) · InfoScale Cloud Software Group 게시판 1000766234(10/21) · Streamhub Haivision 공지 · CISA KEV 미등재·악용 미확인",
+    "title": "[NVD] 크리티컬 5건…Docusnap 역직렬화 RCE(9.6)·InfoScale LMS 명령 주입(9.3)·imperia CMS SSTI RCE(9.2)·Haivision Streamhub 2건(9.8·9.1)",
+    "summary": "12월 26일 오전(08시 18분·09시 18분 KST) NVD에 **CVSS 9점 이상 크리티컬 5건**(4개 제품)이 새로 게시됐다. Docusnap과 imperia CMS는 공개 PoC가 있고, 실제 악용은 확인되지 않았다.\n\n**① Docusnap 서버 — CVE-2026-108172 (CVSS 3.1 9.6)** — IT 자산 대장 소프트웨어 **Docusnap**의 스냅샷 업로드 API(`:9001/Discovery/UploadSnapshot/{MD5}`) 취약점(CWE-502). 탐색 클라이언트 비밀번호를 **고정 솔트**로 계산해 누구나 유효한 클라이언트 ID를 만들 수 있고, 서버가 스냅샷 JSON을 `TypeNameHandling.Objects`로 역직렬화하면서 악성 개체가 실행돼 **로그인 없이 OS 명령**을 실행한다. 영향 15.0.528.26302 미만·14.0.2895.26300 미만, 수정 **15.0.528.26302·14.0.2895.26300**(발견자 RedTeam Pentesting은 15.0.517.26300으로 표기). 12월 8일 공개 공지에 **공개 PoC**가 포함돼 있다.\n\n**② Veritas InfoScale License Management Service — CVE-2026-112890 (CVSS 4.0 9.3)** — **9.2.0 미만** LMS의 OS 명령 주입(CWE-78). 인증 없이 네트워크에서 명령을 실행할 수 있다. 수정은 **9.2.0 이상**이며, 벤더(Cloud Software Group)는 9.0.x·8.x·7.x는 보안 패치 지원이 종료됐다고 밝혔다.\n\n**③ imperia CMS — CVE-2026-110355 (CVSS 4.0 9.2, 발견자 채점 10.0)** — 독일 기업용 CMS **imperia CMS 11.7.2 이하**의 무인증 `cgi-bin/site_active.pl` `TEMPLATE` 값으로 서버 측 템플릿 주입(CWE-1336)이 가능하며, PHP 바이너리가 있으면 `PHPExec` 변환기를 거쳐 **명령이 실행**된다. 수정 **11.8.0**, 10월 20일 공개된 RCE Security 공지에 **공개 PoC**가 있다.\n\n**④⑤ Haivision(Aviwest) Streamhub — CVE-2026-150062 (CVSS 3.1 9.8)·CVE-2026-150061 (CVSS 3.1 9.1)** — 영상 중계 장비 Streamhub **4.0.0 미만**은 제품에 박힌 고정 값으로 **관리자 JWT를 위조**해 WebSocket 리소스에 접근·설정을 탈취할 수 있다(CWE-798). **4.4.9 미만**은 Samba/FTP 비밀번호 변경 화면 입력값을 통해 **인증된 사용자가 관리자 권한으로 명령**을 실행할 수 있다(CWE-78). **4.4.9 이상**이면 두 건 모두 해결된다.\n\n같은 배치에 strongSwan 10건(최대 8.2, 6.2.0 수정)·MIT Kerberos CVE-2026-144715(8.0, 1.22.5 수정)도 NVD에 올랐으나 9.0 미만이라 제외했다. CISA KEV 등재와 실제 악용은 없다.",
+    "pocDetail": "확인된 것: NVD 12/26 08:18·09:18 KST 게시(CNA cve@mitre.org), CVE-2026-108172(CVSS 3.1 9.6, CWE-502, Docusnap 15 <15.0.528.26302·<14.0.2895.26300, 고정 솔트·TypeNameHandling.Objects, 9001 포트 UploadSnapshot, RedTeam Pentesting rt-sa-2026-002 12/08 공개 PoC, 수정 15.0.528.26302·14.0.2895.26300), CVE-2026-112890(CVSS 4.0 9.3, CWE-78, LMS <9.2.0, 수정 9.2.0, Cloud Software Group 게시판 1000766234, 9.0.x·8.x·7.x 지원 종료), CVE-2026-110355(CVSS 4.0 9.2·발견자 10.0, CWE-1336, imperia CMS ≤11.7.2, 수정 11.8.0, RCE Security 10/20 공개 PoC, PHPExec), CVE-2026-150062(CVSS 3.1 9.8, CWE-798, Streamhub <4.0.0, 하드코딩 값 JWT 위조, 수정 4.0.0), CVE-2026-150061(CVSS 3.1 9.1, CWE-78, Streamhub <4.4.9, Samba/FTP 비밀번호 변경, 수정 4.4.9).\n확인되지 않은 것: 실제 악용, CISA KEV 등재, Streamhub EPSS·독립 분석, Haivision 공지 페이지 직접 열람(자바스크립트 포털).",
+    "action": "① Docusnap 서버(9001 포트)를 15.0.528.26302 이상·14.0.2895.26300 이상으로 올리고, 올릴 때까지 9001 포트 접근을 허용된 이용자·서버로 제한한다. ② InfoScale LMS를 9.2.0 이상으로 올린다(구 9.0.x·8.x·7.x는 지원 종료). ③ imperia CMS는 11.8.0 이상으로 올리고 올릴 때까지 `cgi-bin/site_active.pl`의 외부 노출을 차단한다. ④ Haivision Streamhub는 4.4.9 이상으로 올리고 관리 화면을 인터넷에 열지 않는다. ⑤ Docusnap·imperia는 공개 PoC가 있으니 인터넷 노출 자산부터 점검한다.",
+    "links": [
+      {
+        "label": "NVD — CVE-2026-108172 (Docusnap, 2026-12-26 NVD 게시)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108172"
+      },
+      {
+        "label": "RedTeam Pentesting — Remote Code Execution in Docusnap Snapshot Upload (rt-sa-2026-002, 공개 PoC)",
+        "url": "https://www.redteam-pentesting.de/advisories/rt-sa-2026-002"
+      },
+      {
+        "label": "NVD — CVE-2026-112890 (InfoScale License Management Service, 2026-12-26 NVD 게시)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112890"
+      },
+      {
+        "label": "InfoScale(Cloud Software Group) — Security Bulletin for CVE-2026-112890",
+        "url": "https://supportinfoscale.cloud.com/support-home/kbsearch/article?articleNumber=1000766234&articleTitle=InfoScale_License_Management_Service_LMS_Security_Bulletin_for_CVE_2026_112890&"
+      },
+      {
+        "label": "NVD — CVE-2026-110355 (imperia CMS, 2026-12-26 NVD 게시)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110355"
+      },
+      {
+        "label": "RCE Security — imperia CMS <= 11.7.2 SiteActive Template unauthenticated SSTI RCE (CVE-2026-110355, 공개 PoC)",
+        "url": "https://www.rcesecurity.com/advisories/cve-2026-110355/"
+      },
+      {
+        "label": "NVD — CVE-2026-150062 (Haivision Streamhub hardcoded JWT, 2026-12-26 NVD 게시)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150062"
+      },
+      {
+        "label": "NVD — CVE-2026-150061 (Haivision Streamhub command injection, 2026-12-26 NVD 게시)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150061"
+      }
+    ]
   }
 ]
