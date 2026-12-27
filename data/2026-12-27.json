@@ -431,5 +431,191 @@
     "url": "https://wasteland.me/intel/rheem-takahashi-ransomware"
    }
   ]
+ },
+ {
+  "id": "2026-12-27-yonsei-university-confirms-personal-data-leak-11-items-dec24-2h15m",
+  "date": "2026-12-27",
+  "category": "incident",
+  "severity": "high",
+  "severityLabel": "[후속·국내] 연세대 정보통신처 12-27 문자 안내 — 외부 비인가자가 대표홈페이지·연세포털 불법 접근, 12-24 10:51~13:06(약 2시간 15분) 유출 · 주민등록번호·ID(학번·직번)·성명(국문·영문)·생년월일·연락처·이메일·주소·기본학적정보·기본재직정보·병역정보·계좌번호 11개 항목(개인별 상이), 피해 규모 미공개 · 서버 격리·공격자 IP 차단, 교육부·개보위·KISA 신고, 서울경찰청 사이버수사대 수사 · 12-28 09:00부터 유출 항목 확인 링크",
+  "pocStatus": "na",
+  "pocLabel": "연합뉴스 12-27 11:32 · 뉴시스 12-27 12:20 · 연세대 정보통신처 공지(12-24) · 학교 공식 확인 · 랜섬웨어 추정·협박성 메일, 실제 암호화 피해는 경찰 \"확인 안 돼\" · Obsoft 420.86GB 탈취 주장과의 연관 미확인",
+  "title": "[후속·국내] 연세대, 개인정보 유출 공식 확인…주민등록번호·계좌번호 등 11개 항목, 12-24 약 2시간 15분 유출",
+  "summary": "연세대학교가 12월 27일 학내 구성원들에게 문자메시지로 **대표홈페이지·연세포털에서 일부 구성원의 개인정보가 실제로 유출됐다**고 공식 안내했다(연합뉴스 11:32, 뉴시스 12:20, 동아일보 12:36). 12월 25일 회차에서 전한 '서버 해킹 정황'이 개인정보 유출 확인 단계로 넘어간 것이다.\n\n**확인된 유출 범위** — 유출은 12월 24일 오전 10시 51분부터 오후 1시 6분까지 약 2시간 15분에 걸쳐 발생했다. 현재까지 확인된 유출 항목은 ① 주민등록번호 ② ID(학번·직번) ③ 성명(국문·영문) ④ 생년월일 ⑤ 연락처 ⑥ 이메일 ⑦ 주소 ⑧ 기본학적정보 ⑨ 기본재직정보 ⑩ 병역정보 ⑪ 계좌번호 등 11개이며, 구성원별로 유출된 항목은 다르다. 구체적인 피해 인원은 공개되지 않았다.\n\n**대응** — 학교는 사고 인지 직후 서버를 격리하고 공격자 IP와 유출 경로를 차단했으며, 교육부와 개인정보보호위원회, 한국인터넷진흥원(KISA)에 신고하고 12월 24일 서울경찰청 사이버수사대에 수사를 요청했다. 시스템 보안점검과 이상행위 모니터링을 진행 중이며, 유출 대상자에게 문자메시지(LMS)·이메일로 개별 통지했다. 구체적인 유출 항목은 12월 28일 오전 9시부터 대학 홈페이지 공지의 확인 링크에서 볼 수 있다. 피해대응 콜센터는 02-2123-7015~7017, privacy@yonsei.ac.kr이다.\n\n**성격** — 이번 공격은 랜섬웨어 공격으로 추정되며 학교에는 대가를 요구하는 협박성 이메일도 접수됐지만, 경찰은 12월 25일까지 실제 데이터 암호화 피해는 확인되지 않았다고 밝혔다. 랜섬웨어 조직 Obsoft의 '420.86GB 탈취' 주장과 이번 확인된 유출의 연관성은 아직 공식 확인되지 않았다. 연세대는 지난 10월 20~21일에도 포털이 해킹돼 재학생·졸업생 등 약 1만 명의 정보가 유출된 바 있다. 학교는 학내 구성원에게 학교를 사칭한 문자·전화·이메일에 주의하라고 당부했으며, 이번 사고와 관련해 링크가 포함된 문자는 발송하지 않는다고 밝혔다.",
+  "pocDetail": "확인된 것: 12-24 10:51~13:06(KST) 약 2시간 15분 유출, 유출 항목 11개(주민등록번호·ID(학번·직번)·성명(국문·영문)·생년월일·연락처·이메일·주소·기본학적정보·기본재직정보·병역정보·계좌번호), 서버 격리·공격자 IP·유출 경로 차단, 교육부·개보위·KISA 신고, 서울경찰청 사이버수사대 수사 요청, 12-28 09:00부터 유출 항목 확인 링크 제공, 개별 통지(LMS·이메일) 완료, 피해대응 콜센터 02-2123-7015~7017·privacy@yonsei.ac.kr.\n확인되지 않은 것: 피해 인원·구성원별 유출 규모, 침입 경로·악용 취약점, 유출 데이터의 다크웹 게재 여부(Obsoft 420.86GB 주장과의 연관), 랜섬웨어 여부(경찰 \"실제 암호화 피해 확인 안 돼\").",
+  "action": "① 연세대 구성원은 12-28 09:00부터 학교 공지의 유출 항목 확인 링크에서 본인 항목을 확인하고, 주민등록번호·계좌번호가 포함됐다면 학교 비밀번호와 같은 비밀번호를 쓰는 다른 사이트도 바꾼다. ② 연세대를 사칭해 유출 항목 확인·보상·구제 절차를 안내하거나 링크를 보내는 문자·메일·전화에 주의한다(학교는 링크 포함 문자를 보내지 않는다). ③ 명의도용이 걱정되면 한국인터넷진흥원 개인정보침해 신고센터(118)와 엠세이퍼·어카운트인포에서 본인 명의 계좌·휴대전화 개설 내역을 확인한다.",
+  "links": [
+   {
+    "label": "연합뉴스 — 연세대서 계좌번호 등 개인정보 유출 사고…수사 의뢰 (2026-12-27 11:32)",
+    "url": "https://www.yna.co.kr/view/AKR20261227026000004"
+   },
+   {
+    "label": "뉴시스 — 연세대 또 개인정보 유출…주민번호·계좌번호 등 포함 (2026-12-27 12:20)",
+    "url": "https://www.newsis.com/view/NISX20261227_0003924728"
+   },
+   {
+    "label": "동아일보(뉴시스) — 연세대 또 개인정보 유출…주민번호·계좌번호 등 포함 (2026-12-27 12:36)",
+    "url": "https://www.donga.com/news/Society/article/all/20261227/135270523/1"
+   },
+   {
+    "label": "연세대학교 미래캠퍼스 공지 — 개인정보 유출 사실 안내 및 사과문 (2026-12-24, 정보통신처)",
+    "url": "https://mirae.yonsei.ac.kr/wj/1415/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGd2olMkYxMDQlMkY5NDUwODklMkZhcnRjbFZpZXcuZG8lM0Y%3D"
+   },
+   {
+    "label": "전자신문 — 성탄절 전후 잇단 해킹 피해…공공·민간 가리지 않았다 (2026-12-27 11:32)",
+    "url": "https://www.etnews.com/20261227000066"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-hilokal-hiworker-breach-backup-files-messages-paypal-tbm-records",
+  "date": "2026-12-27",
+  "category": "incident",
+  "severity": "high",
+  "severityLabel": "[국내] 하이로컬(Hilokal) 12-21 20:30~12-22 01:30 약 5시간 · 하이워커(HiWorker) 12-21 21:00경~12-22 01:30 약 4시간 30분 · 회원 이메일·이름·전화번호·IP·일부 메시지, 일부 회원 암호화 비밀번호·페이팔 계정·정산 정보, 강사 지원서·음성 링크, 하이워커 TBM 대화·유해물질 취급 기록·명함 정보 · 전 회원 로그아웃·취약점 수정 · KISA 12-22·개보위 12-23 신고 · 규모 미공개",
+  "pocStatus": "na",
+  "pocLabel": "데일리시큐 12-27 11:22(하이로컬) · 내외경제TV 12-27 00:48(하이워커) · 하이로컬 공지 12-24 기반 · 전체 인원·백업 파일 규모·취약점 유형·침입 경로 미공개 · 하이로컬 최초 보도 12-25(대시보드 미수록)",
+  "title": "[국내] 하이로컬·하이워커 해킹…내부 백업 파일·회원 메시지·강사 지원서·페이팔 정보 유출",
+  "summary": "라이브 오디오 기반 외국어 학습·언어교류 플랫폼 **하이로컬(Hilokal)**과 같은 회사가 운영하는 외국인 근로자 통번역·다국어 안전교육 플랫폼 **하이워커(HiWorker)**가 같은 날 밤 연달아 침해를 당한 사실이 12월 27일 보도로 확인됐다(데일리시큐 11:22, 내외경제TV 00:48). 회사는 12월 24일 개인정보 유출 공지·사과문을 게시했다.\n\n**하이로컬** — 12월 21일 오후 8시 30분경부터 22일 오전 1시 30분경까지 약 5시간 동안 외부 공격자가 시스템에 무단 접근해 내부 백업 파일을 내려받고 트레이너 지원서와 일부 회원 정보를 조회했다. 유출 항목은 일반 회원의 경우 이메일 주소·이름·전화번호·생일·성별·국가·최근 접속 IP 주소·직접 작성한 글·일부 노트 및 메시지 내용이고, 일부 회원은 암호화된 비밀번호와 페이팔(PayPal) 계정 정보, 정산 관련 정보도 포함됐다. 트레이너 지원자는 이름·이메일·전화번호·생년월일·성별·국가·사용 언어·자기소개서·지원 상태·페이팔 계정 정보·음성 메시지 링크가 유출됐다.\n\n**하이워커** — 하이로컬 침해 시작 30분 뒤인 12월 21일 오후 9시경부터 22일 오전 1시 30분경까지 약 4시간 30분 동안 외부 공격자가 무단 접근해 고객사 구성원 정보를 조회하고 영업 문서 일부를 내려받았다. 근로자·고객사 관리자는 사용자 번호·이름·로그인 ID·역할·부서·직무·직위 7개 항목이, 일부 이용자는 작업 전 안전점검회의(TBM) 세션 제목·시각·진행자·텍스트 대화 내용·음성 재생 링크 1건·유해물질 취급 기록(취급자 이름·작업 위치·제품)이 유출됐다. 영업 상담 고객사 담당자의 명함 정보(이름·직함·휴대전화번호·이메일 주소)도 포함됐다. 회사는 음성 파일을 내려받은 기록은 없고 구성원 목록에 전화번호·비밀번호는 포함되지 않았다고 밝혔다.\n\n**대응과 한계** — 회사는 무단 접근을 차단하고 모든 회원을 로그아웃 처리했으며 악용된 취약점을 수정하고 외부 접속 제한·접근 권한 축소에 나섰다. 12월 22일 KISA에 침해사고를, 23일 개인정보보호위원회에 유출을 신고했다. 이용자에게 비밀번호 변경(같은 비밀번호를 쓰는 다른 서비스 포함)과 페이팔 로그인 기록·거래 내역 확인을 권고했다. 전체 피해 인원·백업 파일 규모·취약점 유형·침입 경로는 공개되지 않았다.",
+  "pocDetail": "확인된 것: 하이로컬 12-21 20:30~12-22 01:30 약 5시간 무단 접근·내부 백업 파일 다운로드·트레이너 지원서 및 일부 회원 정보 조회, 공지 12-24(12-21 인지), 전체 회원 로그아웃·취약점 수정·내부 시스템 외부 접속 제한, 12-22 KISA 침해사고 신고·12-23 개보위 신고; 하이워커 12-21 21:00경~12-22 01:30 약 4시간 30분, 고객사 구성원 7개 항목·일부 TBM 대화·음성 재생 링크 1건·유해물질 취급 기록·영업 담당자 명함 정보, 음성 파일 다운로드 기록 없음.\n확인되지 않은 것: 전체 유출 인원·고객사 수·내려받은 영업 문서 건수, 악용된 취약점 유형·침입 경로, 비밀번호 암호화 방식, 정산 정보 세부 항목.",
+  "action": "① 하이로컬·하이워커 이용자는 비밀번호를 바꾸고 같은 비밀번호를 쓰는 타 서비스도 교체하며, 페이팔 계정을 연동했다면 로그인 기록·거래 내역을 확인한다. ② 하이로컬·하이워커를 사칭한 메일·문자·전화와 출처 불명 링크에 주의한다. ③ 하이워커를 쓰는 기업은 고객사 담당자 명함 정보가 영업 문서에 포함돼 있으므로 거래처를 사칭한 연락을 공식 번호로 재확인한다.",
+  "links": [
+   {
+    "label": "데일리시큐 — 하이로컬 해킹, 내부 백업 파일 탈취…회원 메시지·비밀번호·페이팔 계정 정보 유출 (2026-12-27 11:22)",
+    "url": "https://www.dailysecu.com/news/articleView.html?idxno=210518"
+   },
+   {
+    "label": "내외경제TV 기사 정리(리뷰10K) — 하이로컬, 하이워커도 뚫려…TBM 대화·유해물질 기록까지 샜다 (2026-12-27 00:48)",
+    "url": "https://appzin.tistory.com/6571"
+   },
+   {
+    "label": "LeakDex — 하이로컬 무단 접근으로 회원·지원자 정보 유출",
+    "url": "https://leakdex.co.kr/incident/820d768c-ae92-4fb9-8552-21f3150b9f69/"
+   },
+   {
+    "label": "내외경제TV 기사 정리(리뷰10K) — 하이로컬, 회원·트레이너 지원자 정보 샜다…전 회원 로그아웃 처리 (2026-12-25 16:26)",
+    "url": "https://appzin.tistory.com/6555"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-goodoc-exfs-team-3-3gb-darkweb-claim-second-listing",
+  "date": "2026-12-27",
+  "category": "incident",
+  "severity": "medium",
+  "severityLabel": "[국내·미확인 주장] EXFS Team, 12-27 07:33 KST 랜섬피드에 굿닥(goodoc.co.kr)·3.3GB 탈취 주장 게시 · 11-27 사고(공지 기준 9만3,332명) 및 12-12 'exfs' 580만 건 무료 배포 주장과 명칭 유사 · 동일 주체·재유포·추가 유출 여부 미확인 · 굿닥·당국 확인 없음",
+  "pocStatus": "na",
+  "pocLabel": "데일리시큐 12-27 10:48 단독 · ransomware.live·OffSet7 12-27 01:40 UTC 등재 · 공격자 주장만 확인, 굿닥·개보위·KISA 확인 없음",
+  "title": "[국내·미확인 주장] 굿닥, 또 다크웹 피해 명단에…EXFS Team \"3.3GB 탈취\" 주장",
+  "summary": "지난 11월 27일 해킹으로 개인정보 유출을 공지했던 의료 플랫폼 **굿닥(Goodoc)**이 12월 27일 다시 다크웹 피해 명단에 올랐다. 데일리시큐 단독 보도에 따르면 해외 위협 인텔리전스 플랫폼 랜섬피드(Ransomfeed)에 이날 오전 7시 33분경(한국시간) 해킹 조직 **EXFS Team**이 굿닥 공식 도메인 'goodoc.co.kr'과 3.3GB 규모의 데이터 탈취 주장을 명시한 게시물이 수집됐다.\n\n다만 이 데이터가 11월 27일 사고로 이미 탈취된 자료인지, 새로운 침해사고로 확보한 것인지는 확인되지 않았다. 굿닥은 11월 27일 예약관리 서비스의 API 인증 취약점을 악용한 공격으로 개인정보가 유출돼 11월 30일 공지했고(공지 기준 9만3,332명), 12월 6일 추가 공지에서 암호화된 고유식별정보·연계정보(CI)·중복가입확인정보(DI)·리뷰 내용·이메일을 유출 항목에 더했다. 앞서 12월 12일에는 'exfs' 계정이 굿닥에서 탈취했다며 약 580만 건의 데이터를 무료로 배포한다고 주장한 바 있어, 이번 EXFS Team과 기존 게시자의 명칭이 유사하다는 점에서 동일 주체인지 재유포인지 추가 검증이 필요하다는 지적이 나온다. 굿닥과 개인정보보호위원회, KISA의 확인은 아직 없다.",
+  "pocDetail": "확인된 것: 랜섬피드에 12-27 07:33 KST EXFS Team의 굿닥(goodoc.co.kr)·3.3GB 탈취 주장 게시물 수집(데일리시큐 10:48 단독), ransomware.live·OffSet7에 12-27 01:40 UTC 등재, 기존 11-27 사고(API 인증 취약점, 공지 기준 9만3,332명) 및 12-6 추가 공지, 12-12 'exfs' 계정 580만 건 무료 배포 주장.\n확인되지 않은 것: 새 침해사고 여부, 기존 사고 데이터 재유포 여부, 유출 데이터 진위·샘플, 굿닥·개보위·KISA 입장.",
+  "action": "① 굿닥을 통해 병원 예약을 한 적이 있으면 11-27 사고 공지의 유출 항목(이름·휴대전화·주소·생년월일·접수 내역·법정대리인 연락처, 추가로 CI·DI·리뷰·이메일 등)을 확인하고 굿닥·병원을 사칭한 전화·문자를 주의한다. ② 이번 건은 공격자 주장 단계이므로 굿닥 공식 공지와 개인정보보호위원회·KISA 확인을 지켜본다. ③ 굿닥 계정 비밀번호를 다른 사이트와 다르게 쓰고 다중인증을 켠다.",
+  "links": [
+   {
+    "label": "데일리시큐 — [단독] 11월 해킹당한 굿닥, 12월 두번째 다크웹에 등장…해커 조직 EXFS Team \"3.3GB 데이터 탈취\" 주장 (2026-12-27 10:48)",
+    "url": "https://www.dailysecu.com/news/articleView.html?idxno=210516"
+   },
+   {
+    "label": "OffSet7/SET7 — 굿닥 named in a claim by the exfs group (2026-12-27 01:40 UTC)",
+    "url": "https://www.set7.app/en/dark-web/named-in-a-claim-by-the-exfs-group-6b307f917ce9da75e866a752/"
+   },
+   {
+    "label": "The Night Desk — Exfs claims 3.3GB data theft from South Korea's Goodoc (2026-12-27)",
+    "url": "https://www.securityyy.com/en/incidents/1rldzlt1fd"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-adminer-docker-latest-6-tags-updated-6-3-4-1148-kst-all-tags",
+  "date": "2026-12-27",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[후속·긴급] Adminer 공식 Docker 이미지 `latest`·`6`·`standalone`·`6-fastcgi`·`fastcgi`까지 6.3.4로 갱신(12-27 11:48~11:49 KST) — 10시 회차의 'latest·6=6.3.2' 해소 · `latest`·`6`·`6.3.4` amd64 이미지 ADMINER_VERSION=6.3.4 확인 · GHSA-ppcf-545x-q33p CVSS 9.8 무인증 RCE, 공개 PoC 있음 · 실제 악용 미확인",
+  "pocStatus": "poc",
+  "pocLabel": "공개 PoC 있음 · 실제 악용 미확인 · PR #23108 병합 2026-12-26 23:07 UTC · Docker Hub library/adminer 태그 갱신 12-27 02:48~02:49 UTC(11:48~11:49 KST) · CVE 미부여",
+  "title": "[후속·긴급] Adminer 공식 Docker `latest`·`6` 태그도 6.3.4로 갱신…이미지 전 태그 6.3.4 적용 완료",
+  "summary": "Adminer 로그인 화면만 열면 서버 코드가 실행되는 무인증 원격 코드 실행 **GHSA-ppcf-545x-q33p**(CVSS 3.1 9.8)의 6.3.4 수정판이 12월 27일 오전 11시 48~49분(KST)부터 공식 Docker 이미지의 **모든 태그**에 반영됐다. 10시 회차에서 '6.3.4·6.3.4-fastcgi·6.3.4-standalone만 게시됐고 `latest`·`6`은 아직 6.3.2'라고 전했던 부분이 해결된 것이다.\n\n**확인된 변화** — Docker Hub `library/adminer`에서 `latest`(02:49:16 UTC)·`6`(02:48:36 UTC)·`standalone`·`6-standalone`·`6.3.4`·`6.3.4-standalone`·`6.3.4-fastcgi`·`6-fastcgi`·`fastcgi`가 모두 12월 27일 02:48~02:49 UTC(11:48~11:49 KST)에 갱신됐다. 레지스트리에서 amd64 이미지 설정을 직접 확인한 결과 `latest`·`6`·`6.3.4`·`fastcgi` 모두 `ADMINER_VERSION=6.3.4`, `ADMINER_DOWNLOAD_SHA256=97c850d1…a826b70`으로 같다. docker-library/official-images의 `library/adminer` 파일도 `Tags: 6.3.4, 6, latest, 6.3.4-standalone, 6-standalone, standalone`(GitCommit 950dac9)과 `Tags: 6.3.4-fastcgi, 6-fastcgi, fastcgi`로 바뀌어 있다.\n\n**의미** — 이제 `docker pull adminer:latest`·`adminer:6`만 다시 받아도 6.3.4가 받아진다. 다만 이미 실행 중인 컨테이너는 이미지를 다시 받아 재생성해야 하며, 내려받은 이미지가 6.3.4인지 컨테이너 안에서 확인하는 것이 안전하다. 공개 PoC는 확인됐지만 실제 악용 보도는 아직 확인되지 않았다.",
+  "pocDetail": "확인된 것: Docker Hub library/adminer 9개 태그(latest·6·standalone·6-standalone·6.3.4·6.3.4-standalone·6.3.4-fastcgi·6-fastcgi·fastcgi) 2026-12-27 02:48~02:49 UTC 갱신, amd64 이미지 설정 ADMINER_VERSION=6.3.4(생성 2026-12-26 23:20 UTC), official-images library/adminer 'Tags: 6.3.4, 6, latest…'(GitCommit 950dac9), PR #23108 병합 2026-12-26 23:07 UTC, 공개 PoC 확인(10시 회차).\n확인되지 않은 것: 실제 악용 보도(자칭 이용자 침해 주장 1건 외), CVE 부여, 레지스트리 캐시에 남은 구버전 레이어.",
+  "action": "① Adminer를 Docker로 쓰면 `docker pull adminer:latest`(또는 `adminer:6`·`adminer:6.3.4`)로 이미지를 다시 받고 기존 컨테이너를 삭제 후 재생성해 `php -r 'echo ADMINER_VERSION;'` 등으로 6.3.4를 확인한다. ② 운영 이미지는 태그 고정·다이제스트 고정으로 재배포하고, 불가능하면 지금 외부 접근을 차단한다. ③ 로그에서 `db=…%00`·`sslkey`가 들어간 요청과 웹서버 프로세스의 비정상 자식 프로세스를 점검한다.",
+  "links": [
+   {
+    "label": "Docker Hub — library/adminer tags (latest·6 등 2026-12-27 02:48~02:49 UTC 갱신)",
+    "url": "https://hub.docker.com/_/adminer/tags"
+   },
+   {
+    "label": "GitHub — docker-library/official-images library/adminer (Tags: 6.3.4, 6, latest…)",
+    "url": "https://github.com/docker-library/official-images/blob/master/library/adminer"
+   },
+   {
+    "label": "GitHub — docker-library/official-images PR #23108 Update to Adminer 6.3.4 (merged 2026-12-26 23:07 UTC)",
+    "url": "https://github.com/docker-library/official-images/pull/23108"
+   },
+   {
+    "label": "GitHub Advisory — Adminer GHSA-ppcf-545x-q33p (CVSS 9.8)",
+    "url": "https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-volumio-cve-2026-160415-public-poc-repo-googlesky",
+  "date": "2026-12-27",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[후속·해외] Volumio CVE-2026-160415 공개 PoC 저장소 등장(googlesky/CVE-2026-160415, 12-27 11:04 KST 생성) — Socket.IO callMethod setTimezone·setHostname로 무인증 OS 명령 주입, 4.264 미만, 수정 커밋 96d25e92·PR #368 · 실험실·PoC·익스플로잇 포함, 스타 0 · OpenSign·xmlseclibs 공개 PoC·악용 미확인 · CISA/VulnCheck KEV 신규 없음",
+  "pocStatus": "poc",
+  "pocLabel": "GitHub 공개 PoC 저장소 1건(2026-12-27 02:04 UTC 생성) · OpenSign CVE-2026-160414 PoC 추적 0건(MetaDefender)·TheHackerWire 없음 · xmlseclibs GitHub PoC 저장소 0건 · CISA KEV 2026.12.23 이후 신규 없음 · VulnCheck KEV 12-27 12:32 KST 기준 최신 등재일 12-26",
+  "title": "[후속·해외] Volumio CVE-2026-160415 공개 PoC 저장소 등장…Socket.IO로 무인증 명령 실행, 4.264에서 수정",
+  "summary": "10시 회차에서 NVD 크리티컬 3건 중 하나로 전한 **Volumio OS 명령 주입(CVE-2026-160415, GHSA-p4c9-76qc-9vp2, CVSS 3.1 9.8 / 4.0 9.3)**의 공개 PoC·익스플로잇 저장소가 12월 27일 오전 11시 4분(KST) GitHub에 올라왔다.\n\n**확인된 내용** — `github.com/googlesky/CVE-2026-160415`(12-27 02:04:40 UTC 생성, 스타 0)는 Volumio 4.264 미만이 Socket.IO `callMethod` 이벤트로 plugin 메서드를 무인증 호출할 수 있고, `setTimezone()`·`setHostname()` 인자에 셸 명령을 주입해 `execSync`로 volumio 사용자 또는 root 권한으로 실행된다고 설명한다. 예시 페이로드는 타임존 `UTC; id; #`, 호스트명 `foo;id;bar`이며, 취약·패치 버전을 비교하는 Podman 실험실과 `poc/poc.py`, `exploit/exploit.py`를 포함한다. 수정은 4.264(커밋 `96d25e92`, PR #368)로, 타임존 허용 목록 검증과 `execFile` 인자 배열 방식으로 바뀌었다. 공격자는 3000 포트에 접근할 수 있어야 하고, 실험실은 실제 Volumio 인스턴스 없이 명령 구성만 모델링한다고 밝혔다.\n\n**주변 상태** — 같은 배치의 OpenSign(CVE-2026-160414)과 xmlseclibs(CVE-2026-160417)는 공개 PoC가 확인되지 않았다(GitHub 저장소 검색 0건, MetaDefender 0건, TheHackerWire 'No Public PoC', nday 0/4). CISA KEV는 카탈로그 2026.12.23 이후, VulnCheck KEV도 12월 26일 등재분 이후 신규 추가가 확인되지 않았다(12-27 12:32 KST 기준).",
+  "pocDetail": "확인된 것: GitHub googlesky/CVE-2026-160415 2026-12-27 02:04:40 UTC 생성(0 스타·1 기여자, MIT), Socket.IO callMethod→setTimezone/setHostname 주입, 영향 4.264 미만, 수정 4.264·커밋 96d25e92·PR #368, PoC·익스플로잇·실험실 포함; OpenSign CVE-2026-160414·xmlseclibs CVE-2026-160417 공개 PoC 미확인; CISA KEV(2026.12.23)·VulnCheck KEV 신규 없음.\n확인되지 않은 것: 실제 악용·요격 시도, 저장소 코드의 독립 검증, 다른 PoC 배포.",
+  "action": "① 인터넷에 노출된 Volumio 기기는 4.264 이상으로 올리거나 3000 포트(웹 UI·Socket.IO)를 외부에서 차단한다. ② 노출 이력이 있으면 프로세스·cron·권한 변경을 점검하고, 가능하면 기기를 초기화 후 재설치한다. ③ 자체 호스팅 OpenSign은 수정판이 나올 때까지 외부 접근을 막고 연락처 이메일=비밀번호 로그인 여부를 확인·비밀번호를 재설정하며, xmlseclibs는 3.2.1·5.0.3 이상으로 올린다.",
+  "links": [
+   {
+    "label": "GitHub — googlesky/CVE-2026-160415 Volumio OS command injection PoC·exploit (2026-12-27 02:04 UTC)",
+    "url": "https://github.com/googlesky/CVE-2026-160415"
+   },
+   {
+    "label": "VulnCheck Advisory — Volumio before 4.264 unauthenticated OS command injection via Socket.IO callMethod",
+    "url": "https://www.vulncheck.com/advisories/volumio-before-4.264-unauthenticated-os-command-injection-via-socket-io-callmethod"
+   },
+   {
+    "label": "NVD — CVE-2026-160415",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160415"
+   },
+   {
+    "label": "MetaDefender — CVE-2026-160414 OpenSign (Public PoC 0건, Modified 2026-12-27)",
+    "url": "https://tri.opswat.com/vulnerabilities/CVE-2026-160414"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-pointclickcare-senior-care-ehr-back-online-1249-kst-monitoring",
+  "date": "2026-12-27",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[후속·해외] PointClickCare 상태페이지 12-26 22:49 EST(12-27 12:49 KST) — Senior Care EHR '다시 온라인, 임상·운영 워크플로 재개' · 12-26 21:48 EST 부분 복구 → 22:49 EST 정상 복구 · SNF ADT 성능 저하 등 일부 항목·통합 지연 지속 · 원인·거주자 정보 접근 여부 미공개",
+  "pocStatus": "na",
+  "pocLabel": "status.pointclickcare.com 12-26 22:49 EST(2026-12-27 03:49 UTC) 갱신 · 12-26 14:07 EST '보안 사고' 확인 · 12-25 14:04 EST 선제 오프라인 · 침해 원인·데이터 접근·공격자 미공개",
+  "title": "[후속·해외] PointClickCare Senior Care EHR 복구 완료…12-27 12:49 KST \"다시 온라인, 임상·운영 업무 재개\"",
+  "summary": "크리스마스에 보안 사고를 이유로 전면 중단됐던 요양시설 EHR **PointClickCare**의 **Senior Care EHR** 플랫폼이 12월 26일 오후 10시 49분 EST(12월 27일 12시 49분 KST) **다시 온라인 상태가 됐다**. 회사는 상태페이지에 \"Senior Care EHR 플랫폼이 이제 다시 온라인이며 정상적인 임상·운영 워크플로를 재개할 수 있다. 팀은 모든 환경의 시스템 성능·안정성·보안을 계속 모니터링한다\"고 밝혔다.\n\n**진행 경과** — 12월 25일 오전 5시 EST(19시 KST) 플랫폼 장애가 시작됐고, 회사는 오후 2시 4분 EST에 Senior Care EHR 관련 의심 활동을 탐지해 선제적으로 시스템을 중단했다고 알렸다. 12월 26일 오후 2시 7분 EST에는 \"조사 결과 보안 사고가 확인됐으며 보안팀과 외부 전문 컨설턴트가 필요한 보안 점검을 마치고 단계적으로 복구 중\"이라고 밝혔고, 같은 날 오후 9시 48분 EST(12-27 11:48 KST) 부분 복구를 알린 뒤 한 시간 뒤 전면 재개를 공지했다.\n\n**남은 것** — 상태페이지에는 아직 'SNF ADT 성능 저하(National Care Collaboration Network·PAC Management IQ)'와 '부분 서비스 중단' 항목이 남아 있어 일부 환경·제3자 파트너 통합은 지연될 수 있다. 회사는 침해 원인, 공격자, 거주자·환자 정보 접근 또는 유출 여부를 아직 밝히지 않았다.",
+  "pocDetail": "확인된 것: status.pointclickcare.com 갱신 12-26 22:49 EST(12-27 03:49 UTC) 'platform is now back online…resume normal clinical and operational workflows', 12-26 21:48 EST 부분 복구, 12-26 14:07 EST 보안 사고 확인·외부 컨설턴트 보안 점검 완료, 12-25 14:04 EST 선제 중단, 장애 시작 12-25 05:00 EST경, 현재 활성 장애 SNF ADT 성능 저하.\n확인되지 않은 것: 침해 원인·공격자·공격 기법, 환자·거주자 데이터 접근 여부, 영향받은 시설 수.",
+  "action": "① PointClickCare를 쓰는 요양·요양병원 시설은 종이 다운타임 기록을 시스템과 대조하고, 아직 통합 지연이 남은 Pharmacy Connect·Secure FTP·제3자 연동의 처리 결과를 확인한다. ② 사고 원인·정보 접근 여부가 아직 공개되지 않았으므로 회사 공지가 나오면 환자 통지·신고 의무 여부를 확인한다. ③ 크리스마스 연휴 동안 MatrixCare·WellSky 등 다른 요양 EHR도 침해를 겪은 것으로 보도됐으나 PointClickCare와의 연관성은 아직 확인되지 않았다.",
+  "links": [
+   {
+    "label": "PointClickCare SaaS Service Status (12-26 22:49 EST 'now back online' 업데이트)",
+    "url": "https://status.pointclickcare.com/"
+   },
+   {
+    "label": "PointClickCare 상태페이지 — Service Disruption (12-25 14:04 EST 선제 오프라인·12-26 14:07 EST 보안 사고 확인)",
+    "url": "https://status.pointclickcare.com/pages/incident/5294ba94eb31165352000040/6b2ebe591c9a31195ed83306"
+   },
+   {
+    "label": "IsDown — PointClickCare Service Disruption (Dec 2026) 타임라인",
+    "url": "https://isdown.app/status/pointclickcare/incidents/717027-service-disruption"
+   },
+   {
+    "label": "itbusinessdigest — PointClickCare outage: what do care facilities do now? (2026-12-27)",
+    "url": "https://itbusinessdigest.com/pointclickcare-outage-security-incident-nursing-homes/"
+   }
+  ]
  }
 ]
