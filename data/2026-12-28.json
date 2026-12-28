@@ -1452,5 +1452,195 @@
    }
   ],
   "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-korean-medical-association-website-admin-account-hack-member-info-leak",
+  "category": "incident",
+  "severity": "high",
+  "severityLabel": "[국내·의료] 대한의사협회 홈페이지 해킹…해커가 12-24 오후 관리자 계정 무단 생성 후 회원정보 다운로드 · 12-27 홈페이지 구축업체 연락으로 인지, KISA·개보위 신고 · 12-28 회원 문자·이메일 통지 · 성명·면허번호·전문과목·출신 의대·주소·연락처·근무정보 등 유출, 비밀번호는 미유출 주장 · 회원 최대 14만3,000여 명, 피해 규모 미공개",
+  "pocStatus": "na",
+  "pocLabel": "중앙일보 12-28 18:55 단독 · 뉴시스 19:47 · 뉴스핌 20:17 · 한국일보 21:17 · Korea JoongAng Daily 21:43 · 의협 회원 문자·이메일 안내(12-28) · 12-24 침입, 12-27 인지·KISA·개보위 신고, 수사 의뢰 예정",
+  "title": "[국내·의료] 대한의사협회 홈페이지 해킹…관리자 계정 무단 생성돼 회원정보 유출, 최대 14만3천 명 대상",
+  "summary": "대한의사협회(의협) 홈페이지가 해킹당해 회원인 의사들의 개인정보가 유출됐다. 의협은 12월 28일 회원들에게 문자메시지와 이메일로 유출 사실을 알리고 사과했다. 중앙일보가 18시 55분 단독 보도했고, 뉴시스(19:47)·뉴스핌(20:17)·한국일보(21:17)가 뒤이었다.\n\n**경위** — 해커는 **12월 24일 오후** 의협 홈페이지에 침입해 **관리자 계정을 몰래 만든 뒤 회원정보를 내려받았다.** 의협은 개인정보가 빠져나간 지 사흘이 지난 **12월 27일** 홈페이지 구축업체의 연락을 받고 사고를 인지했다. 의협은 27일 한국인터넷진흥원(KISA)과 개인정보보호위원회에 신고했고 수사기관에 수사를 의뢰할 예정이라고 밝혔다.\n\n**유출 정보** — 성명, 면허번호, 성별, 생년월일, 휴대전화·자택전화, 이메일, 자택주소 등 인적사항과 의사 면허 취득일, 면허 신고 상태, 전문과목, 출신 의대 등 면허·학력 정보, 소속 의사회·직역·직책·직위 등 근무정보다. 기본 인적사항뿐 아니라 학력·면허 정보가 포함돼 2차 피해(사칭·타깃 피싱) 우려가 크다.\n\n**규모** — 의협 전체 회원 수는 최대 **14만3,000여 명**으로 알려졌다. 의협은 이날 회원들에게 보낸 안내에 구체적인 피해 회원 수와 전체 유출 규모를 넣지 않았다.\n\n**대응** — 해커가 만든 계정과 접속을 차단하고 승인 없는 관리자 계정 생성과 회원정보 다운로드를 막았다. 비밀번호는 유출되지 않았다고 안내하면서도 예방 차원에서 변경을 권고하고, 협회를 사칭한 전화·문자와 링크가 담긴 문자, 비밀번호·계좌번호 요구에 주의하라고 당부했다. 의협은 이번 사고를 이유로 URL이 담긴 문자를 보내거나 금융 정보를 요구하지 않는다고 밝혔다.\n\n**미확인** — 실제 피해 회원 수, 침입 경로(홈페이지 취약점), 홈페이지 구축업체와의 책임 관계, 공격자 신원은 공개되지 않았다.",
+  "pocDetail": "확인된 것: 의협 12-28 회원 문자·이메일 안내, 12-24 오후 홈페이지 침입·관리자 계정 무단 생성·회원정보 다운로드, 12-27 홈페이지 구축업체 연락으로 인지, 12-27 KISA·개보위 신고, 수사 의뢰 예정, 해커 계정 차단·관리자 계정 생성 및 회원정보 다운로드 제한, 비밀번호 미유출 주장(변경 권고), 회원 최대 14만3,000여 명, 유출 항목(성명·면허번호·성별·생년월일·휴대전화·자택전화·이메일·자택주소·면허 취득일·신고 상태·전문과목·출신 의대·소속 의사회·직역·직책·직위), 중앙일보 12-28 18:55 보도·뉴시스 19:47·뉴스핌 20:17·한국일보 21:17·Korea JoongAng Daily 21:43.\n확인되지 않은 것: 실제 피해 회원 수·전체 유출 규모, 침입 경로·취약점, 공격자 정체와 요구 조건, 경찰 수사 의뢰 진행 여부, 비밀번호 외 계정 토큰·회비 납부 정보 등 추가 항목 유출 여부.",
+  "action": "① 의협 회원인 의사는 다른 서비스와 같은 비밀번호를 쓰고 있다면 즉시 변경하고, 의협·의료기관을 사칭한 전화·문자·메일에 주의한다. ② 면허번호·전문과목·출신 의대가 노출됐으므로 보이스피싱·명의도용에 대비해 금융·보험사 사칭 연락을 별도 채널로 확인한다. ③ 의협은 관리자 계정 생성·권한 변경에 대한 승인 절차와 회원정보 대량 다운로드 차단·모니터링을 적용하고, 홈페이지 구축·운영 위탁업체의 접근 권한을 점검한다. ④ 최근 국내에서 의료·공공 분야 개인정보 유출이 잇따르는 만큼 기관·협회 홈페이지의 관리자 계정 이력과 외부 접속 로그를 점검한다.",
+  "links": [
+   {
+    "label": "중앙일보 — [단독] 대한의사협회 개인정보 유출…성명·면허번호·출신 의대 등 털렸다 (2026-12-28 18:55)",
+    "url": "https://www.joongang.co.kr/article/25491388"
+   },
+   {
+    "label": "뉴시스 — '회원 14만명' 의협 털렸다…의사 개인정보 유출 (2026-12-28 19:47)",
+    "url": "https://www.newsis.com/view/NISX20261228_0003926595"
+   },
+   {
+    "label": "뉴스핌 — 의협, 해킹으로 회원정보 유출…성명·연락처·출신의대 털려 (2026-12-28 20:17)",
+    "url": "https://newspim.com/news/view/20261228001140"
+   },
+   {
+    "label": "한국일보 — 의사 14만 명 개인정보 새어나갔나… 대한의사협회, 해커에 뚫렸다 (2026-12-28 21:17)",
+    "url": "https://www.hankookilbo.com/news/article/A2026122821080000623"
+   },
+   {
+    "label": "Korea JoongAng Daily — Korean Medical Association hack exposes doctors' personal and licensing data (2026-12-28 21:43)",
+    "url": "https://www.koreajoongangdaily.com/korea/korean-medical-association-hack-exposes-doctors-personal-and-licensing-data/13043860"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-japan-medical-specialty-board-jmsb-204664-doctors-leak-second-report-unencrypted-passwords",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[해외·의료] 日本専門医機構(일본 전문의기구) 제2보 — 시스템 위탁처 사이버 공격으로 204,664명 개인정보 유출 확인 · 12-22 1차 공표, 12-28 2차 보고 · 이름·주소·연락처·의적등록번호·출신대학·전문의자격·로그인 비밀번호(비암호화 저장) 포함 · 40명은 의사면허증 사본 · 148,207명 개별 통지, 56,457명 연락 불가 · 시스템 중단 지속",
+  "pocStatus": "na",
+  "pocLabel": "日本専門医機構 공식 '개인정보 누설에 관한 안내와 사과(제2보)' 12-28 · LainyZine 12-28 20:51 KST · 日本医学放射線学会 12-28 전파 · 12-22 1차 공표 · 경시청 협력, 후생노동성 자격확인 철저 주지",
+  "title": "[해외·의료] 日 전문의기구, 위탁사 사이버 공격 피해 규모 공개…의사 204,664명 정보·비암호화 비밀번호 유출",
+  "summary": "일본의 전문의·전공의 등록을 관리하는 일반사단법인 **일본전문의기구(日本専門医機構)** 가 12월 28일 '개인정보 누설에 관한 안내와 사과(제2보)'를 공개하며, 시스템 위탁처에 대한 사이버 공격으로 **204,664명분의 개인정보가 유출된 것을 확인**했다고 밝혔다. 기구는 지난 12월 22일 1차 공표에서 위탁처 사이버 공격으로 의사 개인정보 일부가 유출됐다고 알리고 시스템을 중단한 상태였는데, 이번 2차 보고에서 규모와 항목을 구체화했다.\n\n**유출 정보** — 이름, 성별, 생년월일, 이메일 주소, 주소, 전화번호, **의적등록번호(医籍登録番号)**, 의적등록연월일, 출신 대학, 초기 임상연수 정보, e러닝 ID, 전문의 자격, **로그인 비밀번호**다. 이 가운데 로그인 비밀번호는 **암호화되지 않은 상태로 저장**돼 있었으며, 기구는 누설 대상자의 비밀번호를 무효화했다. 일부(40명분)는 **의사면허증 사본**도 유출된 것으로 확인됐다. 신용카드 등 결제정보와 가족 정보는 유출되지 않았다고 밝혔다.\n\n**통지·조치** — 이메일이 등록된 148,207명에게는 유출 항목에 맞춰 개별 통지했고, 면허증 사본이 유출된 40명에는 별도 문면으로 안내했다. 이메일·주소가 등록되지 않은 56,457명은 개별 연락이 어려워 홈페이지 공지를 유지하고 다른 통지 방법을 검토 중이다. 시스템은 피해 확산 방지와 안전성 확인을 위해 **현재도 가동 중단** 상태이며, 필요한 안전 조치와 확인 후 재개할 예정이다. 기구는 경시청과 협력해 대응하고 있고, 후생노동성은 의사 자격 확인·본인 확인 철저를 주지하는 문서를 보냈다.\n\n**주의** — 기구는 같은 비밀번호를 메일·SNS·인터넷뱅킹·근무처 시스템에 쓰고 있다면 즉시 변경하고, 기구를 사칭한 수상한 메일·전화·우편물에 주의하라고 당부했다.",
+  "pocDetail": "확인된 것: 日本専門医機構 제2보(2026-12-28) — 專攻醫·專門醫登録システム 등록자 204,664명분 유출 확인, 유출 항목(氏名·性別·生年月日·メールアドレス·住所·電話番号·医籍登録番号·医籍登録年月日·出身大学·初期臨床研修情報·eラーニングID·専門医資格·ログインパスワード), 로그인 비밀번호 비암호화 저장·무효화, 40명분 의사면허증 사본 유출, 148,207명 개별 통지, 56,457명 메일·주소 미등록으로 개별 연락 곤란, 결제정보·가족 정보 미유출, 시스템 가동 중단 지속, 경시청 협력, 후생노동성 주지 문서 발송, 12-22 1차 공표, LainyZine 12-28 20:51 KST.\n확인되지 않은 것: 위탁처 이름·침입 경로·취약점, 공격자 신원·요구 조건, 시스템 재개 시점, 유출 항목별 대상자 수(40명 면허증 사본 외).",
+  "action": "① 해당 기구 등록 의사는 같은 비밀번호를 쓰는 다른 서비스의 비밀번호를 즉시 바꾸고, 전문의기구를 사칭한 메일·전화·우편에 주의한다. ② 의사 면허·의적등록번호가 노출된 만큼 자격 확인을 사칭하는 연락은 후생노동성·기구 공식 창구로 확인한다. ③ 일본 의료기관·학회는 위탁 등록 시스템의 비밀번호 저장 방식(해시·솔트)과 관리자 권한을 점검한다. ④ 국내에서도 대한의사협회 등 의료계 개인정보 유출이 잇따르는 만큼 의료 단체·병원의 회원·등록 시스템 계정 관리와 대량 다운로드 차단을 재점검한다.",
+  "links": [
+   {
+    "label": "日本専門医機構 — 個人情報漏えいに関するお知らせとお詫び（第2報）(2026-12-28)",
+    "url": "https://jmsb.or.jp/kiko_news/72050/"
+   },
+   {
+    "label": "LainyZine — 日本専門医機構 個人情報漏えい：204,664人分が流出、未暗号化パスワードを無効化 (2026-12-28 20:51 KST)",
+    "url": "https://www.lainyzine.com/ja/@lznews/jmsb-doctor-personal-data-leak-204664/"
+   },
+   {
+    "label": "日本医学放射線学会 — 日本専門医機構の個人情報漏えいについて（機構 第2報）(2026-12-28)",
+    "url": "https://www.radiology.jp/member_info/relation/20261228_03.html"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-halopsa-halo2shell-fixed-versions-2-250-115-2-264-9-second-route-rca-followup",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[후속·해외·긴급] HaloPSA 'Halo2Shell' 후속 — 수정 버전 2.250.115(stable)·2.264.9(beta) 확인(레딧 Halo 담당자, 상태 페이지엔 번호 없음) · 두 번째 경로 /api/kbarticle/vote, 추가 크리티컬 결함 패치·고위험군은 조사 중 · 19:20 KST 상태 페이지 \"전 인스턴스 온라인 유지·모니터링, RCA 7일 내\" · CVE 미부여, 실제 악용 미관측",
+  "pocStatus": "poc",
+  "pocLabel": "Halo 상태 페이지 12-28 10:20 UTC(19:20 KST) 업데이트 · HackCurrent 12:01 UTC · Root Notes 10:18 UTC · Daily Security Review 10:32 UTC · Halentra 릴리스 노트(2.250.115·2.264.9, 12-28) · Huntress·Field Effect·Previdian 분석 · CVE 없음 · CISA KEV 미등재",
+  "title": "[후속·해외·긴급] HaloPSA 'Halo2Shell' 수정판 2.250.115·2.264.9 확인…두 번째 공격 경로와 추가 결함 패치, RCA는 7일 내 예고",
+  "summary": "HaloPSA **Halo2Shell** 사고의 후속으로 수정 버전과 추가 결함 내용이 확인됐다. Halo는 12월 28일 10시 20분 UTC(19시 20분 KST) 상태 페이지에서 **\"모든 인스턴스가 온라인 상태를 유지 중이며 상황을 모니터링하고 있다. RCA(원인 분석 보고서)는 7일 이내에 게시할 예정\"** 이라고 밝혔다.\n\n**수정 버전** — Halo 상태 페이지에는 버전 번호가 없지만, Halo 담당자가 레딧(r/msp)에서 현재 설치 중인 버전은 **2.250.115(안정판)** 과 **2.264.9(베타)** 라고 밝혔고, Halentra 릴리스 노트에도 두 버전이 12월 28일 자로 올라왔다. 공격 코드는 2.250.112에서 검증됐으며 Halo는 영향 버전 전체 목록을 공개하지 않았다. 버전 번호가 높다고 안전하지는 않으므로(이전 테스트 빌드가 더 높을 수 있음) Halo 지원팀 확인 후 `? > About`에서 확인하라고 권고된다.\n\n**추가 결함·두 번째 경로** — 12월 27일 22시 56분 UTC 연구자가 추가 발견을 공개했고 Halo는 00시 43분 UTC 일부가 실제 결함임을 확인했다. Halo는 01시 34분 UTC **추가 크리티컬 취약점은 모두 패치**했고 남은 고위험군은 영향 평가·패치를 진행 중이라고 밝혔다. Halo가 제시한 WAF 차단 규칙은 `POST /api/tickets`와 **`POST /api/kbarticle/vote`** 두 경로이며, 후자가 두 번째 진입 경로다. 안정판이 고위험 결함까지 모두 닫는지는 Halo가 명시하지 않았다.\n\n**권고** — 자체 운영 고객은 12월 27일 첫 수정판을 이미 설치했더라도 **다시 업데이트**해야 한다(첫 패치 후 두 번째 경로와 추가 결함이 나왔다). 업데이트 전에는 인스턴스를 내리거나 WAF 규칙으로 두 경로를 막는다. 로그를 먼저 보존하고(공격 코드는 자기 파일을 삭제), 관리자 비밀번호 재설정·알 수 없는 관리자 API 애플리케이션·attachments 폴더 변화·`wkhtmltoimage`가 띄운 프로세스·`HALOPSA-OP-*` API 애플리케이션을 점검한다(Field Effect·Previdian·Huntress). 당분간 고객 포털·지식베이스·견적/요청 승인 등 로그인 없는 기능은 꺼 두라고 Halo 담당자는 권고했다. Field Effect는 \"업데이트만으로는 이미 들어온 공격자의 접근이 사라지지 않는다\"며 자격증명 교체를 강조했다.\n\n**상태** — CVE 번호와 벤더 CVSS는 여전히 없고(9.8은 연구자 자체 점수), Huntress는 자사 보호 고객 환경(추정 HaloPSA 서버 약 56대)에서 실제 악용을 관측하지 못했다. Halo의 'WAF 로그상 침해 증거 없음'은 자사 호스팅에 한정된 것이다.",
+  "pocDetail": "확인된 것: Halo 상태 페이지 10:20 UTC(전 인스턴스 온라인 유지·모니터링, RCA 7일 내 예정), 06:25 UTC 전 호스팅 패치·복구 및 자체 운영용 파일 업로드, 01:34 UTC 추가 크리티컬 결함 패치·고위험군은 평가 중, 00:43 UTC 추가 공개 결함 일부 유효 확인, 12-27 22:56 UTC 추가 결함 공개, Halo WAF 규칙 POST /api/tickets·/api/kbarticle/vote, 수정 버전 2.250.115(stable)·2.264.9(beta)(Halo 레딧 담당자·Halentra 릴리스 노트 12-28), 공격 코드 검증 버전 2.250.112, 영향 버전 목록 미공개, Huntress 정적 분석·약 56대 후보·실제 악용 미관측, Field Effect(업데이트 후에도 잔존 접근 점검·자격증명 교체), Previdian(공개 코드로 시험 금지 — 관리자 비밀번호 재설정·권한 있는 API 앱 잔존).\n확인되지 않은 것: CVE 번호·벤더 CVSS, 영향 버전 전체 범위, 안정판이 고위험 결함까지 모두 닫는지, 자체 운영 서버의 실제 침해 사례, Halo가 확인한 추가 결함의 상세 내용.",
+  "action": "① 자체 운영 HaloPSA는 2.250.115(안정판) 또는 2.264.9(베타) 이상으로 재업데이트하고, 업데이트 전에는 서버를 내리거나 WAF에서 `POST /api/tickets`·`POST /api/kbarticle/vote`를 차단한다. ② 업데이트 전에 웹·HaloPSA·DB·Windows 로그와 서버 스냅샷을 보존하고, 모르는 관리자 API 앱(`HALOPSA-OP-*` 포함)·비밀번호 재설정·attachments 폴더 변화·wkhtmltoimage 자식 프로세스를 점검한다. ③ 침해 흔적이 있으면 서버를 격리하고 HaloPSA에 저장된 연동 자격증명(M365·RMM·결제·이메일)을 전부 교체한다. ④ 고객 포털·지식베이스·견적/요청 승인의 익명 접근을 끄고, 7일 내 나올 RCA와 CVE 부여 여부를 추적한다.",
+  "links": [
+   {
+    "label": "Halo Service Solutions 상태 페이지 — Zero day vulnerability found in the /api/tickets endpoint (12-28 10:20 UTC 업데이트)",
+    "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"
+   },
+   {
+    "label": "HackCurrent — HaloPSA Flaw \"Halo2Shell\": Halo Says Hosted Systems Are Patched, Self-Hosted Servers Must Update (12-28 12:01 UTC)",
+    "url": "https://hackcurrent.com/halopsa-halo2shell-flaw-self-hosted-servers-update-now/"
+   },
+   {
+    "label": "Root Notes — HaloPSA goes offline after public exploit (12-28 10:18 UTC)",
+    "url": "https://rootnotes.in/article/halopsa-halo2shell-hosted-offline-self-hosted-fix"
+   },
+   {
+    "label": "Daily Security Review — HaloPSA Restores Hosted Service After Halo2Shell Exploit Release (12-28 10:32 UTC)",
+    "url": "https://dailysecurityreview.com/resources/halopsa-restores-hosted-service-after-halo2shell-exploit-release/"
+   },
+   {
+    "label": "Halentra — Halo 2.250 release notes (Current stable 2.250.115 · Latest beta 2.264.9, 12-28)",
+    "url": "https://www.halentra.com/en/solutions/halo/release-notes/2.250"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-nvd-critical-1-wing-ftp-cve-2026-149663-apache-karaf-4-cves",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[NVD] 크리티컬 1건…Wing FTP Server 8.2.7 미만 권한 상승(CVE-2026-149663, CVSS 4.0 9.4, CERT Polska) · 같은 배치 Apache Karaf 4건(CVE-2026-135274·139910·146959·149701, important, viewer 권한→admin·OS 명령 실행, 4.4.14·4.5.1 수정) · Karaf 항목 NVD CVSS 미부여 · 실제 악용·공개 PoC 확인 안 됨",
+  "pocStatus": "none",
+  "pocLabel": "NVD 2026-12-28 11:18 UTC(20:18 KST) 게재 · CERT Polska 공지 12-28 · Apache Karaf 보안 공지 4건 · Wing FTP 8.2.7에서 수정 · Karaf 4.4.14·4.5.1에서 수정 · CISA KEV 미등재 · 실제 악용 보고 없음",
+  "title": "[NVD] 크리티컬 1건…Wing FTP Server 세션 파일 Lua 실행 권한 상승(CVE-2026-149663, 9.4)·Apache Karaf viewer→admin 상승 4건",
+  "summary": "NVD에 12월 28일 11시 18분(UTC, 20시 18분 KST) 게재된 배치에서 **Wing FTP Server 권한 상승(CVE-2026-149663, CVSS 4.0 9.4)** 과 **Apache Karaf 콘솔 권한 우회·코드 실행 4건**이 나왔다.\n\n**CVE-2026-149663 — Wing FTP Server (8.2.7 미만)** — 웹 패널이 세션 파일을 Lua 형식으로 저장하면서 내용을 이스케이프하지 않고 `loadfile()`로 불러와, 세션 파일에 쓰인 데이터가 그대로 코드로 실행된다. 또한 일반(비관리자) 서비스 계정을 가진 로컬 사용자가 세션 폴더를 이름 변경·교체할 수 있어, 공격자는 세션 폴더를 교체하고 세션 파일에 명령을 주입할 수 있다. 로그인된 사용자나 관리자가 웹 패널을 새로고침하면 주입된 명령이 **root 권한**으로 실행된다. **8.2.7에서 수정**됐다. CERT Polska가 조정·공개했고 CVSS 4.0은 9.4(CRITICAL, PR:L·UI:N)다.\n\n**Apache Karaf 4건 (4.5.0 및 4.4.13 이하 → 4.4.14·4.5.1 수정)** — Apache는 4건 모두 \"important\"로 분류했다(NVD CVSS는 아직 미부여). 공통점은 **viewer·ssh 역할만 가진 인증된 콘솔 사용자**가 기본 ACL 설정 누락을 이용해 admin 권한이나 OS 명령 실행에 도달한다는 점이다. ① **CVE-2026-135274** — `shell:.invoke`·`shell:.redirect` ACL이 빠진 CVE-2018-11786의 불완전 수정, viewer가 OS 명령 실행·파일 쓰기·admin 승격 가능. ② **CVE-2026-139910** — Gogo 셸 POSIX·내장 명령(cat·grep·sort·head·tail·wc·less·ls·tac·source·history)에 ACL이 없어 `etc/users.properties`(기본 평문 admin 비밀번호), `etc/host.key`, 임의 파일 읽기·SSRF·파일 쓰기 가능. ③ **CVE-2026-146959** — `shell:alias --persist`가 `etc/shell.init.script`에 검증 없이 추가돼 다음 admin 콘솔 세션에서 공격자 명령 실행. ④ **CVE-2026-149701** — viewer가 `feature:repo-add`·`feature:refresh`를 실행해 feature를 재정의·설치, Karaf JVM 내 코드 실행.\n\n**현황** — NVD 게재 시점 기준 공개 PoC나 실제 악용, CISA KEV 등재는 확인되지 않았다. Karaf 완화책은 ACL에 admin 규칙 추가 또는 `karaf.secured.command.compulsory.roles=admin` 설정이며, 콘솔(SSH·JMX) 접근을 신뢰된 관리자로 제한해야 한다.",
+  "pocDetail": "확인된 것: NVD 게재 2026-12-28 11:18 UTC, CVE-2026-149663(CERT Polska CNA, CVSS 4.0 9.4, CWE-94, Wing FTP Server 8.2.7 미만, 8.2.7에서 수정, 웹 패널 세션 파일 Lua loadfile() 실행·세션 폴더 교체로 root 권한 명령 실행, CERT Polska 12-28 공지·제보자 Olkek Malinowski), CVE-2026-135274·CVE-2026-139910·CVE-2026-146959·CVE-2026-149701(Apache Karaf 4.5.0·4.4.13 이하, 4.4.14·4.5.1 수정, Apache severity important, NVD CVSS 미부여, 각 보안 공지 cve-2026-*.txt).\n확인되지 않은 것: Karaf 4건의 NVD CVSS 점수와 KEV 등재 여부, 실제 악용 사례, Wing FTP·Karaf 인터넷 노출 현황, Wing FTP 패널 외 다른 공격 경로.",
+  "action": "① Wing FTP Server 운영자는 즉시 8.2.7 이상으로 업그레이드하고, 일반 서비스 계정의 세션 폴더 접근 권한과 웹 패널 관리자 새로고침 이력을 점검한다. ② Apache Karaf 운영자는 4.4.14 또는 4.5.1로 업그레이드하고, 기존 etc 폴더를 유지한 경우 각 공지의 ACL 규칙(`cat = admin` 등 POSIX 명령, `alias[/.*(-p|--persist).*/] = admin`, `refresh = admin`, `repo-add = admin`)을 직접 추가한다. ③ Karaf 콘솔(SSH·JMX)을 신뢰된 관리자만 쓸 수 있게 제한하고, `etc/users.properties` 평문 비밀번호 저장을 점검한다. ④ 두 제품 모두 NVD 게재·공개 PoC 등장 여부를 다음 회차에도 추적한다.",
+  "links": [
+   {
+    "label": "NVD — CVE-2026-149663 (Wing FTP Server privilege escalation, 2026-12-28 11:18 UTC)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149663"
+   },
+   {
+    "label": "CERT Polska — Podatność w oprogramowaniu Wing FTP Server (2026-12-28)",
+    "url": "https://cert.pl/posts/2026/12/CVE-2026-149663"
+   },
+   {
+    "label": "NVD — CVE-2026-135274 (Apache Karaf shell ACL bypass, incomplete fix for CVE-2018-11786)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135274"
+   },
+   {
+    "label": "Apache Karaf — CVE-2026-139910 보안 공지 (console file-access built-ins not restricted by RBAC)",
+    "url": "https://karaf.apache.org/security/cve-2026-139910.txt"
+   },
+   {
+    "label": "Apache Karaf — CVE-2026-146959 보안 공지 (shell:alias --persist)",
+    "url": "https://karaf.apache.org/security/cve-2026-146959.txt"
+   },
+   {
+    "label": "Apache Karaf — CVE-2026-149701 보안 공지 (feature repo-add/refresh)",
+    "url": "https://karaf.apache.org/security/cve-2026-149701.txt"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-poland-logistics-services-centre-cul-qilin-ransomware-accounting-system",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[해외·공공] 폴란드 내무부 산하 경찰 지원기관 물류서비스센터(CUL) 랜섬웨어 — 12-18 메인 서버 침입해 회계 시스템·파일 암호화 · Qilin 12-25 공격 주장(CyberDefence24) · 유출 여부 미확인, 직원에 PESEL 차단 권고 · 경찰·개인정보 감독기관·CERT Polska 통보, 새 서버에 복구 중",
+  "pocStatus": "na",
+  "pocLabel": "CUL 공지 12-19·12-23(폴란드어) · CyberDefence24 보도 · CyberSIXT 정리 12-28 11:25 UTC(20:25 KST) · Qilin 주장은 갱 자체 게시 기준, 기관 공지에 갱 이름 없음 · 경찰 데이터 유출 보도 없음",
+  "title": "[해외·공공] 폴란드 경찰 지원기관 CUL, 랜섬웨어로 회계 시스템 암호화…Qilin 공격 주장",
+  "summary": "폴란드 내무부 산하이자 경찰을 지원하는 기관인 **물류서비스센터(CUL, Centrum Usług Logistycznych)** 가 랜섬웨어 공격을 당했다. 침입자는 **12월 18일** CUL의 메인 서버에 들어가 파일과 **회계 시스템**을 암호화했고, 랜섬웨어 조직 **Qilin** 이 12월 25일 공격을 주장했다고 CyberDefence24가 전했다(12월 28일 CyberSIXT 정리).\n\n**기관 성격** — CUL은 내무부에 속해 경찰과 내무부 산하 기관에 물류·기술 지원을 제공하며, 바르샤바 호텔, 17개 연수·휴양 시설, 바르샤바-바비체 비행장을 운영하고 직원은 300명이 넘는다.\n\n**영향 데이터** — 회계 시스템에는 CUL이 거래하는 기업의 상호, 주소, 세금번호(NIP), 은행 계좌번호, 이체 문구·금액이 들어 있었다. 침입자가 데이터를 복사했는지는 밝혀지지 않았으나, 기관은 공격 다음 날 **유출 가능성을 배제할 수 없다**고 밝히고 직원들에게 국가 식별번호(**PESEL**)를 오용 차단(zastrzeżenie)하라고 권고했다. 경찰 자체 데이터가 유출됐다는 보도는 없다.\n\n**조치** — 기관은 회계 서버를 끄고 새로 설치한 서버에 데이터를 복구 중이며, 네트워크를 재구축하고 접근 권한을 재설정했다. 경찰, 개인정보 감독기관, 국가 대응팀 CERT Polska에 통보했다.\n\n**미확인·주의** — 침입 경로와 몸값 요구 여부, 유출 여부는 공개되지 않았고, 기관 공지에는 갱 이름이 없어 Qilin 연계는 갱의 자체 주장에 근거한다. 기관은 CUL을 사칭해 자료·결제·로그인을 요구하는 연락과 **계좌번호가 바뀐 청구서**에 주의하라고 경고했다.",
+  "pocDetail": "확인된 것: CUL 공지 12-19·12-23, 12-18 메인 서버 침입·파일 및 회계 시스템 암호화, Qilin 12-25 공격 주장(CyberDefence24 경유), 회계 시스템 보유 데이터(기업명·주소·세금번호·계좌번호·이체 문구·금액), 유출 가능성 배제 못 함·직원 PESEL 차단 권고, 회계 서버 중지·새 서버 복구·네트워크 재구축·권한 재설정, 경찰·개인정보감독기관·CERT Polska 통보, 직원 300명 이상·바르샤바 호텔·연수원 17곳·바비체 비행장 운영, CyberSIXT 12-28 11:25 UTC.\n확인되지 않은 것: 침입 경로·취약점, 데이터 유출·복사 여부와 규모, 몸값 요구·협상 여부, Qilin 연계의 공식 확인, 경찰 관련 데이터 영향.",
+  "action": "① 폴란드 CUL과 거래하는 기업은 계좌번호가 바뀐 청구서·결제 요청을 받으면 기존에 알고 있던 번호로 담당자에게 확인한다(과거 이체 내역이 노출됐을 수 있음). ② CUL을 사칭한 전화·문자·메일로 자료·결제·로그인을 요구하는 연락에 주의한다. ③ 공공기관·경찰 지원 조직은 회계·물류 시스템을 인터넷과 분리하고 백업의 오프라인 보관·복구 훈련을 점검한다. ④ Qilin의 다크웹 게시와 유출 데이터 공개 여부를 추적한다.",
+  "links": [
+   {
+    "label": "CyberSIXT — Polish police support agency hit by ransomware, Qilin claims it (12-28 11:25 UTC)",
+    "url": "https://cybersixt.com/originals/poland-police-logistics-ransomware"
+   },
+   {
+    "label": "CyberDefence24 — Atak ransomware na Centrum Usług Logistycznych. Zaszyfrowano dane",
+    "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/atak-ransomware-na-centrum-uslug-logistycznych-zaszyfrowano-dane"
+   },
+   {
+    "label": "CUL (Centrum Usług Logistycznych) — 기관 공지",
+    "url": "https://cul.com.pl/"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-cleverreach-email-marketing-breach-dkim-oauth-tokens-customer-data",
+  "category": "global",
+  "severity": "medium",
+  "severityLabel": "[해외·공급망] 독일 뉴스레터 발송 서비스 CleverReach 침해 — 12-22 미상 취약점으로 일시 시스템 접근, 발송 자격증명 탈취 시도 · 고객사 계정 정보·bcrypt 해시, DKIM 키·REST OAuth 토큰, 일부 발송 구역 수신자 이메일 주소 노출 · 12-28 13:20 CET 갱신 · OAuth 토큰 전량 삭제·발송 재개, 감독기관·LKA 신고",
+  "pocStatus": "na",
+  "pocLabel": "CleverReach 지원 공지 'Important Information About a Security Incident'(12-28 13:20 CET 갱신) · iSec News 12-28 14:30 KST · CyberExperts 12-28 20:00 KST · 사고 12-22 06:02~06:52 CET · CVE·CVSS 없음 · 피해 고객사 수 미공개",
+  "title": "[해외·공급망] 뉴스레터 발송서비스 CleverReach 침해…DKIM 키·OAuth 토큰·고객사 정보 노출, 고객사에 키 재발급 권고",
+  "summary": "독일의 이메일 마케팅·뉴스레터 발송 서비스 **CleverReach** 가 보안 사고를 공지했다. 12월 22일 밤(중부유럽시간 06시 02분 탐지, 06시 52분 차단) 알려지지 않은 취약점을 이용해 제3자가 일시적으로 시스템 일부에 접근했고, 공격 양상은 **피싱 메일 발송에 쓰는 발송 자격증명을 노리는 일반적 공격**이었다고 설명했다. CleverReach는 12월 28일 13시 20분(CET) 공지를 갱신했다.\n\n**영향 데이터** — 고객사 마스터 데이터(사용자명, 사용자 이메일 주소, 우편 주소, 전화번호(입력한 경우), **bcrypt 일방향 해시** 비밀번호), 기술 정보(**DKIM 키·REST API OAuth 토큰**), 그리고 영향받은 발송 구역(sending zone)의 고객사 계정은 **수신자 이메일 주소**까지 노출됐다. 결제 카드·PayPal·SEPA 위임·트래킹 데이터와 수신자 이름·주소·전화번호·태그·메일 본문 등 다른 수신자 정보는 영향받지 않았다고 밝혔다.\n\n**조치** — IT 환경을 보호하고, 예방 차원에서 **모든 OAuth 토큰을 삭제**했으며, 일부 계정의 메일 발송을 중단했다가 완전히 재개했다. 독일 니더작센주 개인정보 감독기관과 니더작센주 형사경찰청(LKA) 사이버범죄과에 신고했고 외부 개인정보 보호책임자(datenschutz nord GmbH)와 협력 중이다.\n\n**고객사 조치 체크리스트** — ① 비밀번호 변경 ② 2단계 인증(2FA) 활성화 ③ **DKIM 키 재발급**(기존 DKIM 레코드를 먼저 삭제한 뒤 새 키 생성·DNS 갱신) ④ REST API 연동(쇼핑몰 플러그인 등) 재연결 ⑤ 계정 내 사용자 데이터·설정에서 이상 활동·무단 변경 확인. DKIM 키가 노출되면 공격자가 해당 도메인에서 인증을 통과하는 피싱 메일을 보낼 수 있어 주의가 필요하다.\n\n**미확인** — 침해 취약점의 상세 내용과 CVE, 영향받은 고객사 수는 포렌식·수사 진행 중이라 공개되지 않았다.",
+  "pocDetail": "확인된 것: CleverReach 지원 공지(12-28 13:20 CET 갱신 — 사고 12-22 06:02~06:52 CET, 미상 취약점으로 일시 접근, 발송 자격증명 대상 공격, 고객사 마스터 데이터·bcrypt 해시·DKIM 키·OAuth 토큰·영향 발송 구역 수신자 이메일 주소 노출, OAuth 토큰 전량 삭제, 일부 계정 발송 중단 후 재개, 니더작센주 감독기관·LKA 신고, 외부 DPO), 고객사 조치 안내(비밀번호·2FA·DKIM 재발급·API 재연결·점검), iSec News 12-28 14:30 KST·CyberExperts 12-28 20:00 KST.\n확인되지 않은 것: 취약점 상세·CVE·CVSS, 영향 고객사 수·수신자 주소 규모, 공격자 신원, 실제 피싱 메일 발송 피해.",
+  "action": "① CleverReach를 쓰는 국내 고객사는 공지 체크리스트대로 비밀번호 변경·2FA·DKIM 키 재발급(DNS 갱신)·REST API 연동 재연결·계정 내 이상 활동 확인을 진행한다. ② DKIM 키가 노출됐으므로 해당 도메인을 사칭한 피싱 메일이 실제로 인증을 통과할 수 있다고 보고, 수신 고객·거래처에 사칭 메일 주의를 안내한다. ③ 뉴스레터 발송을 외부 서비스에 맡기는 기관은 발송 자격증명·API 토큰·DKIM 키의 최소 권한과 주기적 회전을 점검한다. ④ CleverReach 후속 공지와 피해 규모 공개를 추적한다.",
+  "links": [
+   {
+    "label": "CleverReach Support — Important Information About a Security Incident (as of 2026-12-28 13:20 CET)",
+    "url": "https://support.cleverreach.com/hc/en-us/articles/42002378710930-Important-Information-About-a-Security-Incident"
+   },
+   {
+    "label": "iSec News — CleverReach Says Unknown Vulnerability Exposed Customer Data (2026-12-28 14:30 KST)",
+    "url": "https://www.isec.news/2026/12/28/cleverreach-unknown-vulnerability-customer-data/"
+   },
+   {
+    "label": "CyberExperts — CleverReach Security Incident: Change Passwords, Enable 2FA, Rotate DKIM Keys (2026-12-28 20:00 KST)",
+    "url": "https://cyberexperts.com/2026-12-28-cleverreach-breach-customers-should-change-passwords-and-rotate-dkim-keys/"
+   }
+  ],
+  "date": "2026-12-28"
  }
 ]
