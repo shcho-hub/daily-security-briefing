@@ -673,5 +673,261 @@
    }
   ],
   "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-nvd-critical-4-sshpiper-160651-papercut-smtp-160657-magic-160675-trendnet-160487",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[NVD] 12-28 02:19·03:18 UTC(11:19·12:18 KST) 배치 신규 CVSS 9.0+ 4건 · sshpiper 인증 우회 10.0 · Papercut SMTP 무인증 RCE 9.8(PaperCut NG/MF와 별개 제품) · Magic 관리자 계정 탈취 9.8 · TRENDnet TEW-632BRP 10.0(2012년 EOL·패치 없음·공개 익스플로잇)",
+  "pocStatus": "poc",
+  "pocLabel": "NVD 2026-12-28 02:19·03:18 UTC 배치 · CVSS 3.1 기준 10.0·9.8·9.8·10.0(VulnCheck·vuldb) · sshpiper v1.6.4·Papercut SMTP 8.1.1·Magic 24.5.19에서 수정, TRENDnet은 수정 계획 없음 · CISA KEV 미등재(카탈로그 2026.12.23, 1,867건)",
+  "title": "[NVD] 크리티컬 4건…sshpiper 인증 우회 10.0, Papercut SMTP 무인증 RCE 9.8, Magic 관리자 탈취 9.8, TRENDnet TEW-632BRP 10.0",
+  "summary": "NVD가 12월 28일 02시 19분·03시 18분 UTC(12월 28일 11시 19분·12시 18분 KST) 두 배치로 새로 공개한 CVE 가운데 CVSS 9.0 이상 크리티컬이 **4건**이다.\n\n**CVSS 10.0 — sshpiper 1.6.4 미만(CVE-2026-160651)** — SSH 배스천·프록시 도구 sshpiper의 **kubernetes·yaml 플러그인**에서 `TestPassword()` 함수가 htpasswd나 authorized_keys가 설정되지 않은 경우 항상 true를 반환하는 인증 우회(CWE-287, CVSS 3.1 10.0, PR:N). 일치하는 사용자 이름으로 **아무 비밀번호나 입력해 로그인**할 수 있고, 저장된 키·시크릿 또는 pods/exec 권한으로 업스트림 호스트·파드에 접근할 수 있다. GitHub 보안권고 GHSA-37w2-qqmw-fjcw와 함께 **v1.6.4**에서 수정됐다.\n\n**CVSS 9.8 — Papercut SMTP 8.0.0~8.1.1 미만(CVE-2026-160657)** — Changemaker Studios의 오픈소스 메일 테스트 서버 Papercut SMTP에서 `PUT /api/rules` 핸들러에 인증이 없어(CWE-306) 미인증 공격자가 Invoke Process 규칙(ProcessToRun·ProcessCommandLine)을 저장한 뒤 SMTP 메시지 한 통을 보내 서비스 계정 권한으로 임의 프로그램을 실행할 수 있다. GHSA-p66m-wwm8-j346, **8.1.1**에서 수정. **인쇄관리 소프트웨어 PaperCut NG/MF와는 다른 제품**이다(PaperCut NG/MF는 12월 29일 08:00 KST 패치 예고).\n\n**CVSS 9.8 — Magic 24.5.19 미만(CVE-2026-160675)** — 폴터가이(Magic)의 `magic.auth.change-password` 슬롯에서 기존 비밀번호·역할 검증 없이 비밀번호를 바꿀 수 있다(CWE-620). 공격자는 서버 서명 토큰을 발급하는 자기등록 경로로 root로 가입한 뒤 `PUT /magic/system/auth/change-password`를 호출해 **실제 root 계정을 탈취**할 수 있다. **24.5.19**에서 수정됐고, 같은 배치에서 Magic 관련 CVE가 다수 공개됐다.\n\n**CVSS 10.0 — TRENDnet TEW-632BRP 1.10B32(CVE-2026-160487)** — `/sbin/httpd`의 HNAP 핸들러(httpd_main)에 권한 검증 누락(CWE-862·863)이 있어 원격에서 악용할 수 있다(CVSS 3.1 10.0, CVSS 4.0 9.3, vuldb 평가). 공개 익스플로잇 문서가 GitHub에 게시됐고, 제조사는 **2012년 생산 종료(EOL) 제품이라 확인·패치가 불가능해 수정 계획이 없다**고 확인했다.\n\nCISA KEV에는 새로 등재되지 않았고(카탈로그 2026.12.23 기준 1,867건) 실제 악용 보도도 확인되지 않았다.",
+  "pocDetail": "확인된 것: NVD 12-28 02:19 UTC 배치(sshpiper·Papercut SMTP·Magic 등 VulnCheck 다수 권고), 12-28 03:18 UTC 배치(TRENDnet), CVSS 3.1 기준 160651 10.0, 160657 9.8, 160675 9.8, 160487 10.0. sshpiper 1.6.4 수정(GHSA-37w2-qqmw-fjcw, 커밋 e23b80e), Papercut SMTP 8.1.1 수정(GHSA-p66m-wwm8-j346), Magic 24.5.19 수정, TRENDnet TEW-632BRP 공개 익스플로잇(limou89/vul GitHub)·EOL로 패치 없음. CISA KEV 2026.12.23 카탈로그에 미등재.\n확인되지 않은 것: 실제 악용 사례, 인터넷 노출 자산 규모, sshpiper kubernetes·yaml 플러그인을 쓰는 운영 환경의 영향 범위.",
+  "action": "① sshpiper를 v1.6.4 이상으로 올리고 kubernetes·yaml 플러그인이 htpasswd·authorized_keys 없이 열려 있지 않은지 확인한다. ② Papercut SMTP를 8.1.1 이상으로 올리고 API 포트를 인터넷에 노출하지 않는다(PaperCut NG/MF 패치 12-29 08:00 KST와 혼동하지 않는다). ③ Magic을 24.5.19 이상으로 업데이트하고 root 비밀번호·자기등록 경로를 점검한다. ④ TRENDnet TEW-632BRP는 지원 종료 제품이므로 교체하고, 관리 페이지의 인터넷 노출을 막는다.",
+  "links": [
+   {
+    "label": "NVD — CVE-2026-160651 sshpiper kubernetes·yaml 플러그인 인증 우회 (10.0)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160651"
+   },
+   {
+    "label": "GitHub Advisory — GHSA-37w2-qqmw-fjcw sshpiper 1.6.4 수정",
+    "url": "https://github.com/tg123/sshpiper/security/advisories/GHSA-37w2-qqmw-fjcw"
+   },
+   {
+    "label": "NVD — CVE-2026-160657 Papercut SMTP Rules API 무인증 RCE (9.8)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160657"
+   },
+   {
+    "label": "GitHub Advisory — GHSA-p66m-wwm8-j346 Papercut SMTP 8.1.1 수정",
+    "url": "https://github.com/ChangemakerStudios/Papercut-SMTP/security/advisories/GHSA-p66m-wwm8-j346"
+   },
+   {
+    "label": "NVD — CVE-2026-160675 Magic change-password 계정 탈취 (9.8)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160675"
+   },
+   {
+    "label": "NVD — CVE-2026-160487 TRENDnet TEW-632BRP HNAP 인증 우회 (10.0)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160487"
+   },
+   {
+    "label": "GitHub limou89/vul — TRENDnet TEW-632BRP HNAP1 인증 우회 공개 익스플로잇 문서",
+    "url": "https://github.com/limou89/vul/blob/main/TRENDnet_TEW-632BRP_HNAP1_Authentication_Bypass.md"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-halopsa-halo2shell-public-exploit-unauthenticated-system-hosted-offline",
+  "category": "vuln",
+  "severity": "critical",
+  "severityLabel": "[해외·긴급] HaloPSA 'Halo2Shell' 무인증 익스플로잇 체인 공개(연구자 평가 9.8, CVE 없음) · /api/Tickets SQL 실행→관리자 API 키→SYSTEM 장악 · Halo, 호스팅 인스턴스 전면 오프라인·원본 패치 확인(00:03 UTC), 추가 취약점 패치 중(베타 04:30 UTC 예정) · 실제 악용 미확인",
+  "pocStatus": "poc",
+  "pocLabel": "Huntress 2026-12-27(공개 20:35 UTC=12-28 05:35 KST) · Halo Service Solutions 상태 페이지 12-28 03:48 UTC(12:48 KST) 기준 · 공개 PoC GitHub 게시 · CVE·CVSS 벤더 점수 미배정 · Huntress 실제 악용 미관측, 자사 파트너 중 약 56개 서버 통지",
+  "title": "[해외·긴급] HaloPSA 'Halo2Shell' 무인증 SYSTEM 장악 익스플로잇 공개…Halo, 호스팅 전체 오프라인·임시 패치 배포 중",
+  "summary": "12월 27일 20시 35분 UTC(12월 28일 05시 35분 KST) 독립 연구자 션 베일스(Sean Bales)가 MSP·IT서비스 관리 플랫폼 **HaloPSA**의 무인증 원격 코드 실행 익스플로잇 체인 **'Halo2Shell'**과 동작하는 PoC를 GitHub에 공개했다. 연구자가 HaloPSA 2.250.112(DB 2250)에서 평가한 심각도는 **9.8(치명적)**이며, **CVE는 아직 없다**(Huntress 12월 27일 분석, Halo 상태 페이지).\n\n**공격 체인** — ① 익명 요청을 허용하는 `POST /api/Tickets`에 Slack 가져오기 플래그(`_importtype=slack`)를 붙여 익명 제한을 우회한다(같은 결함이 `/api/kbarticle/vote`에도 있어 Halo WAF 규칙이 두 경로를 모두 막는다). ② 필드에 넣은 `sqllookup`으로 IIS 앱풀 DB 로그인 권한의 SQL을 실행해 DB 읽기·쓰기가 가능해진다. ③ 관리자 API 키를 새로 발급받는다(API 애플리케이션 이름 `HALOPSA-OP-*`). ④ 필요하면 관리자 비밀번호도 재설정한다. ⑤ 이메일 저장소에 파일을 올리고 이메일 템플릿 미리보기(`POST /api/EmailTemplate/preview`)의 `wkhtmltoimage.exe`(WebKit 0.12.5) 취약점으로 `cmd.exe`와 PowerShell을 실행한다. ⑥ IIS 앱풀의 `SeImpersonatePrivilege`를 악용해 `NT AUTHORITY\\SYSTEM`으로 권한을 올리고 리버스 셸을 연다. ⑦ 흔적을 스스로 삭제한다. 전체 권한 상승은 서버 구성에 따라 달라질 수 있다.\n\n**Halo 대응 경과** — Halo는 21:39 UTC WAF 규칙 적용, 22:37 UTC **전 호스팅 인스턴스 오프라인**(영국·EU·캐나다·미국·APAC·남아프리카, 핵심 앱·이메일·통합 동기화·리포트·자동화·라이브채팅·체험판 영향). 12월 28일 00:03 UTC 원본 취약점 패치·검증 완료, 00:43 UTC 추가 공개된 취약점 일부도 유효하다고 확인, 01:34 UTC 추가 크리티컬 취약점 패치 완성·고위험군 패치 작업 중이라고 밝혔다. **03:48 UTC(12:48 KST) 현재 패치 빌드·테스트 지연으로 베타 배포가 04:30 UTC(13:30 KST)로 미뤄졌고, 안정판은 그 뒤에 나온다.** 복구 시에는 익명 접근·무인증 기능을 비활성화한다고 예고했다.\n\n**영향과 주의** — HaloPSA에는 고객사 정보, 결제 정보, Microsoft 365·결제시스템·RMM(RMM) 연동 자격증명이 저장되고 고객 전원에게 신뢰된 주소로 메일을 보낼 수 있어, **MSP 서버 한 대가 뚫리면 하위 고객 환경으로 이어질 수 있다**. Huntress는 현재까지 실제 악용을 관측하지 못했고, 자사 고객 중 HaloPSA로 추정되는 서버 약 **56대**에 안내를 보냈다. 자체 운영(self-hosted) 고객은 WAF가 있으면 `POST /api/tickets`·`POST /api/kbarticle/vote` 차단 규칙을 적용하고, WAF가 없으면 수정 버전이 나올 때까지 인스턴스를 내려야 한다. Halo는 영향 버전 범위를 아직 공개하지 않았다.",
+  "pocDetail": "확인된 것: Huntress 12-27 분석(공개 시각 20:35 UTC, 연구자 션 베일스, HaloPSA 2.250.112·DB 2250 테스트, 연구자 평가 9.8, CVE 없음, GitHub 공개 PoC, Huntress 악용 미관측·약 56개 서버 통지), Halo 상태 페이지 12-27 21:39 UTC~12-28 03:48 UTC 업데이트(전 호스팅 인스턴스 오프라인, 00:03 UTC 원본 패치 검증, 추가 취약점 유효 확인·패치 중, 03:48 UTC 베타 04:30 UTC 예정·안정판 후속, 복구 시 익명 접근 비활성화), 자체 운영 고객용 WAF 규칙(POST /api/tickets, /api/kbarticle/vote 차단).\n확인되지 않은 것: CVE 번호·벤더 CVSS 점수, 영향 버전 전체 범위, 수정 버전 공개 시점·호스팅 복구 시점, 실제 악용·침해 사례, 자체 운영 서버 피해 여부.",
+  "action": "① 자체 운영 HaloPSA는 수정 버전이 나올 때까지 인스턴스를 내리거나 WAF로 `POST /api/tickets`·`/api/kbarticle/vote`를 차단한다. ② Halo 관리자는 `HALOPSA-OP-*` 이름의 API 애플리케이션, 최근 생성된 관리자 API 키, 비정상 이메일 템플릿·플러그인·`wkhtmltoimage` 실행 흔적, IIS 로그의 익명 `/api/Tickets` POST를 점검한다. ③ 관리자 비밀번호와 HaloPSA에 저장된 연동 자격증명(Microsoft 365·RMM·결제)을 교체하고, 복구 후에는 익명 접근을 다시 켜지 않는다.",
+  "links": [
+   {
+    "label": "Huntress — Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers (2026-12-27)",
+    "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+   },
+   {
+    "label": "Halo Service Solutions 상태 페이지 — Zero day vulnerability found in the /api/tickets endpoint (12-28 03:48 UTC 업데이트)",
+    "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"
+   },
+   {
+    "label": "Halo Service Solutions 상태 페이지 — 전체 현황",
+    "url": "https://status.haloservicesolutions.com/"
+   },
+   {
+    "label": "TMC Insight — Public Halo2Shell Exploit Prompts Global HaloPSA Shutdown (2026-12-28 03:37 UTC)",
+    "url": "https://insight.tmcnet.com/insight/public-halo2shell-exploit-prompts-global-halopsa-shutdown-2b5da8"
+   },
+   {
+    "label": "Field Effect — Halo2Shell could compromise Windows servers (2026-12-27)",
+    "url": "https://fieldeffect.com/blog/halo2shell-could-compromise-windows-servers"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-vim-cve-2026-160591-modeline-keycode-terminal-command-execution",
+  "category": "vuln",
+  "severity": "high",
+  "severityLabel": "[해외·취약점] Vim 9.2.1608 미만 파일 열기만으로 명령 실행(CVE-2026-160591, CVSS 4.0 8.5) · 'modelinestrict' 켜져 있어도 터미널 키 코드 설정 가능 · 터미널 Vim만 영향(GUI 제외) · 공개 악용 미확인 · 9.2.1608·9.2.1611 수정",
+  "pocStatus": "none",
+  "pocLabel": "NVD 2026-12-27 20:19 UTC(12-28 05:19 KST) 등재 · Vim 보안권고 GHSA-f7c2-f595-5frh · The Hacker News 2026-12-28 12:04 KST · CVSS 4.0 8.5 · 실제 공격 보도 없음",
+  "title": "[해외·취약점] Vim 파일 열기만으로 명령 실행(CVE-2026-160591, 8.5)…'modelinestrict'도 우회, 9.2.1608에서 수정",
+  "summary": "Vim 프로젝트가 12월 27일, 터미널에서 Vim으로 조작된 텍스트 파일을 열기만 해도 파일 작성자의 명령을 실행할 수 있는 취약점 **CVE-2026-160591**(CVSS 4.0 8.5)을 고치는 **패치 9.2.1608**을 공개했다(The Hacker News 12월 28일 12시 04분 KST 보도, NVD 12월 28일 05시 19분 KST 등재).\n\n**원리** — 모델라인은 파일 안에 Vim 표시·편집 방식을 적어 두는 줄로, root를 제외한 사용자는 기본으로 읽는다. 모델라인 제한 설정 `'modelinestrict'`가 켜져 있어도 **터미널 키 코드(t_xx)를 모델라인이나 샌드박스에서 설정**할 수 있는 결함이 있었다. 조작된 파일은 터미널이 스스로 보내는 응답(커서 위치 질의·포커스 변경 응답)을 키 입력으로 해석하게 만들어, 사용자가 파일을 열면 명령을 실행한다. 이미 실행 중인 편집기도 포커스 응답을 통해 노출된다. 모델라인을 끄는 것만으로는 완전한 방어가 아니며, 샌드박스에도 같은 틈이 있어 `tags` 파일로도 명령이 실행될 수 있다.\n\n**영향 범위** — 유닉스 계열 운영체제의 **터미널 Vim** 9.2.1608 미만 모든 버전이 해당하고, **GUI 버전(gVim 등)은 영향받지 않는다**. 공개 시점까지 실제 공격 사용 보도는 없다.\n\n**조치** — **9.2.1608** 이상으로 업데이트하고, 12월 27일 공개된 6건의 보안 패치를 모두 포함한 **9.2.1611 이상** 권장. 배포판 패키지는 벤더 권고를 확인한다(Alpine edge는 9.2.1611-r0 반영). 패치 전에는 신뢰할 수 없는 파일과 낯선 프로젝트의 `tags` 파일을 터미널 Vim으로 열지 않는다.",
+  "pocDetail": "확인된 것: NVD 등재 12-27 20:19 UTC(CVSS 4.0 8.5), Vim 보안권고 GHSA-f7c2-f595-5frh, 수정 커밋 d94aed7, 터미널 Vim 9.2.1608 미만 영향·GUI 미영향, 'modelinestrict' 우회·샌드박스 tags 파일 경로, The Hacker News 12-28 12:04 KST 보도(9.2.1611 이상 권장, 6건 패치 중 유일한 High).\n확인되지 않은 것: 실제 악용 사례, PoC 공개 여부, 각 리눅스 배포판의 패치 반영 시점.",
+  "action": "① 서버·개발 PC의 Vim을 9.2.1611 이상으로 업데이트한다(최소 9.2.1608). ② 업데이트 전까지 신뢰할 수 없는 텍스트 파일·남의 프로젝트 tags 파일을 터미널 Vim으로 열지 않는다. ③ `:set modeline? modelines? modelinestrict?`로 설정을 확인하고, 배포판 보안 패치 반영 여부를 점검한다.",
+  "links": [
+   {
+    "label": "NVD — CVE-2026-160591 Vim 모델라인 키 코드 설정 명령 실행 (CVSS 4.0 8.5)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160591"
+   },
+   {
+    "label": "GitHub Advisory — GHSA-f7c2-f595-5frh Vim 9.2.1608 수정",
+    "url": "https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh"
+   },
+   {
+    "label": "The Hacker News — Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks (2026-12-28 12:04 KST)",
+    "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-springer-nature-cyber-incident-nature-springerlink-snapp-offline-phased-restore",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[해외·출판] 스프링거 네이처(네이처 발행사) 사이버 사고…12-24 여러 시스템 선제 차단 · nature.com·SpringerLink·BMC·원고제출(Snapp, 1,000여 저널) 등 503 중단 · 12-27 '이번 주부터 단계적 복구' 발표, 연구기록 영향 증거 없음 · 원인·공격자 미공개",
+  "pocStatus": "na",
+  "pocLabel": "Springer Nature 보도자료 2026-12-27 21:20 CET(12-28 05:20 KST, EQS News) · 데일리시큐 2026-12-28 10:18 KST · CASRAI 12-27 · LinkedIn 성명 12-25 · nature.com 등 503 지속(CASRAI 12-27 21:16 UTC 확인)",
+  "title": "[해외·출판] 스프링거 네이처 사이버 사고…네이처·SpringerLink·원고제출(Snapp) 며칠째 503, '이번 주부터 단계적 복구' 발표",
+  "summary": "국제 학술지 **네이처(Nature)** 발행사 **스프링거 네이처(Springer Nature)** 가 12월 24일 사이버 사고 징후를 확인하고 데이터 보호를 위해 여러 시스템·플랫폼을 **선제 차단**했으며, 12월 27일 21시 20분 CET(12월 28일 05시 20분 KST, EQS 배포) 보도자료에서 접속을 **'다음 주(12월 28일 주간)부터 단계적 방식'** 으로 복구할 예정이라고 밝혔다(데일리시큐 12월 28일 10시 18분 보도).\n\n**중단된 서비스** — nature.com, SpringerLink, BioMed Central, palgrave 등 저널·전자책 사이트와 원고 제출·심사 플랫폼 **Snapp**(`submission.springernature.com`). CASRAI 확인에 따르면 12월 24일 11:05 UTC부터 12월 27일 21:16 UTC까지 모두 '503 Service Unavailable'을 반환했다. Snapp은 스프링거 네이처 포트폴리오의 절반 이상, **1,000개 이상 저널**이 쓰는 제출 시스템이다. 연구자들은 이미 출판된 논문(오픈액세스 논문 포함) 열람과 새 원고·수정 원고 제출이 모두 막혔다. DOI 링크도 출판사 오류 페이지로 연결된다. Research Square 프리프린트 서버와 고객지원 사이트는 정상 동작했다.\n\n**회사 발표** — 외부 보안 전문가와 함께 조사 중이며, 12월 25일 첫 성명은 \"고객 데이터 영향 증거 없음\", 12월 27일 보도자료는 \"**연구기록(research records)이 영향을 받았다는 증거 없음**\"이라고 밝혔다. '조사가 끝나면 시스템을 복구한다'는 조건도 함께 달아 완전 정상화 시점과 순서는 공개하지 않았다. 사고 원인·공격 방식·공격 주체는 밝히지 않았다.\n\n**국내 영향** — 국내 대학·연구기관도 논문 열람과 원고 투고가 막혀, 투고·수정 마감이 임박한 연구자는 편집부에 기한 연장·대체 접수 방법을 문의하고 접속 오류 화면과 시각을 남겨 두는 것이 좋다.",
+  "pocDetail": "확인된 것: 스프링거 네이처가 12-24 사고 징후 확인 후 다중 시스템 선제 차단, 12-27 21:20 CET 보도자료(EQS) '이번 주부터 단계적 복구·조사 완료 시 복구·연구기록 영향 증거 없음', 12-25 LinkedIn '고객 데이터 영향 증거 없음', CASRAI 12-24 11:05 UTC~12-27 21:16 UTC 503 확인(nature.com·SpringerLink·BMC·palgrave·submission.springernature.com), Snapp 1,000개 이상 저널, Research Square 정상. 데일리시큐 12-28 10:18.\n확인되지 않은 것: 사고 원인·침입 경로·공격자(랜섬웨어 여부), 완전 복구 시점·복구 순서, 미발표 원고·심사 보고서·저자 계정 영향 여부, 국내 기관별 피해.",
+  "action": "① 국내 대학·연구기관은 Nature·SpringerLink·Snapp 이용 중단을 안내하고, 마감 임박 투고자는 편집부에 연장·대체 접수를 문의한다. ② 스프링거 네이처는 복구 일정과 순서, 원고·심사 자료 보존 여부를 구체적으로 공지한다. ③ 조사 결과가 나오면 침해 경로와 연구기록 영향 여부를 추가로 전한다.",
+  "links": [
+   {
+    "label": "Springer Nature (EQS News) — Notice of Cybersecurity Incident at Springer Nature (2026-12-27 21:20 CET)",
+    "url": "https://www.eqs-news.com/news/corporate-news/notice-of-cybersecurity-incident-at-springer-nature/7c5854e5-6f40-4c69-bc29-2ec9c372b592_en"
+   },
+   {
+    "label": "데일리시큐 — 국제 학술지 '네이처' 출판사, 사이버 사고로 논문 열람·투고 차질 (2026-12-28 10:18)",
+    "url": "https://www.dailysecu.com/news/articleView.html?idxno=210542"
+   },
+   {
+    "label": "CASRAI — Springer Nature Plans Phased Return of Journals (2026-12-27)",
+    "url": "https://casrai.org/news/springer-nature-phased-restoration-research-records-2026"
+   },
+   {
+    "label": "Anadolu Agency — Cybersecurity incident at Springer Nature disrupts access to scientific publications worldwide (2026-12-27)",
+    "url": "https://www.aa.com.tr/en/science-technology/cybersecurity-incident-at-springer-nature-disrupts-access-to-scientific-publications-worldwide/4172417"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-university-of-arizona-christmas-eve-cyber-incident-netid-systems-offline",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[해외·교육] 美 애리조나대, 성탄 전날(12-24) 사이버 사고…NetID 로그인 필요 시스템(Outlook·Teams·Zoom·UAWiFi·Brightspace·Box·UAccess) 4일째 차단 · 12-27(현지) 겨울학기 수업 잠시 연기·12-28 학생 안내 예고 · 개인정보 유출·복구 일정 미확인",
+  "pocStatus": "na",
+  "pocLabel": "University of Arizona UITS 사고 페이지 2026-12-27 19:40 MST(12-28 11:40 KST) 최신 업데이트 · KOLD 12-26 · KGUN9 12-27 · iPcrime 12-27 · 사고 발생 2026-12-24",
+  "title": "[해외·교육] 美 애리조나대, 성탄 전날 사이버 사고로 넷ID 시스템 4일째 멈춰…겨울학기 수업 연기, 12-28 안내 예고",
+  "summary": "미국 애리조나대학교(University of Arizona)가 12월 24일(현지) 사이버 사고를 겪고 **NetID(교내 계정) 로그인이 필요한 모든 시스템 접근을 선제 차단**했다. 12월 27일 오후 7시 40분 MST(12월 28일 11시 40분 KST) 최신 업데이트에서 학교는 사고 대응팀(Critical Incident Response Team)을 가동해 온라인 교육·기숙사·행사·보건·연구·식당·등록·재무·인사 등 운영 영향을 평가 중이라고 밝혔다.\n\n**중단 서비스** — Microsoft 365(Outlook 이메일·Teams·SharePoint·OneNote), UAccess(학사·등록), EDGE Learning, Brightspace(D2L), Zoom, Box, 캠퍼스 Wi-Fi(UAWiFi) 등. 아이튠즈·계정 복구 외 일반 인터넷은 되지만 교내 계정 기반 서비스는 모두 열리지 않는다.\n\n**수업 영향** — 겨울학기(winter session) 수업 시작이 잠시 연기됐고, 영향받는 학생과 강사에게는 **12월 28일** 추가 안내가 나간다. 복구 일정은 \"확정할 수 없다\"며 24시간 외부 업체·보안 전문가와 작업 중이라고 밝혔다. 개인정보가 유출됐는지, 사고 원인·공격 주체가 무엇인지는 아직 확인되지 않았다.\n\n**주의** — 학교는 출처 불분명한 이메일 활동이나 본인이 요청하지 않은 Duo 2단계 인증 요청을 `security@arizona.edu`로 신고하라고 안내했다. 캠퍼스 이메일이 막힌 경우 24시간 IT 지원 전화(520-626-8324)로 연락한다. 캠퍼스 경찰은 물리적 위협은 없다고 밝혔다.",
+  "pocDetail": "확인된 것: 사고 발생 12-24(현지), 12-26 첫 공지·NetID 필요 시스템 선제 차단, 12-27 19:40 MST 업데이트(Critical Incident Response Team 가동, 겨울학기 수업 잠시 연기·12-28 추가 안내, Outlook·Teams·SharePoint·OneNote·UAccess·EDGE Learning·Brightspace·Zoom·Box·UAWiFi 차단 지속, 복구 일정 미정), 신고 이메일 security@arizona.edu·24시간 전화 520-626-8324, 캠퍼스 경찰 물리적 위협 없음.\n확인되지 않은 것: 사고 원인·공격 유형(랜섬웨어 여부)·공격자, 개인정보·연구 데이터 유출 여부, 복구 시점, 피해 인원.",
+  "action": "① 애리조나대 교직원·학생은 공식 사고 페이지(it.arizona.edu/incident)로 복구 상황을 확인하고, 요청하지 않은 Duo 인증·피싱 메일에 응하지 않는다. ② 겨울학기 수강생·강사는 12-28 학교 안내를 확인한다. ③ 사고 원인과 개인정보 영향이 확인되면 추가로 전한다.",
+  "links": [
+   {
+    "label": "University of Arizona UITS — Cybersecurity Incident Updates (2026-12-27 19:40 MST)",
+    "url": "https://it.arizona.edu/incident"
+   },
+   {
+    "label": "KOLD 13 News — Christmas Eve cybersecurity incident disrupts University of Arizona systems (2026-12-27)",
+    "url": "https://www.kold.com/2026/12/27/christmas-eve-cybersecurity-incident-disrupts-university-arizona-systems-leaves-students-with-unanswered-questions/"
+   },
+   {
+    "label": "KGUN9 — University of Arizona students and faculty navigate cybersecurity disruptions (2026-12-27)",
+    "url": "https://www.kgun9.com/news/local-news/university-of-arizona-news/we-couldnt-access-anything-ua-students-and-faculty-navigate-cybersecurity-disruptions"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-saraswat-cooperative-bank-india-digital-banking-suspended-cyber-incident",
+  "category": "global",
+  "severity": "high",
+  "severityLabel": "[해외·금융] 인도 사라스와트 협동은행(335개 지점·고객 300만 명), 12-27 사이버 사고로 모바일·인터넷뱅킹·홈페이지 전면 중단 · 계좌 영향 없다고 밝혀, 포렌식 감사 착수 · 12-28(월) 오전 재개 목표 · 인도 은행권 연쇄 사고 중",
+  "pocStatus": "na",
+  "pocLabel": "Hindustan Times 2026-12-28 07:46 IST(12-28 11:16 KST) · Indian Express 12-28 04:30 IST · India Today 12-28 08:55 IST · Economic Times 2026-12-27 17:07 IST · 은행 공식 X 공지 12-27",
+  "title": "[해외·금융] 인도 사라스와트은행, 사이버 사고로 모바일·인터넷뱅킹·홈페이지 중단…'계좌 영향 없음', 월요일 오전 재개 목표",
+  "summary": "인도 뭄바이 소재 **사라스와트 협동은행(Saraswat Co-operative Bank, 335개 지점·고객 약 300만 명)** 이 12월 27일(일) 사이버 사고를 이유로 소매·기업 모바일뱅킹, 인터넷뱅킹, 공식 홈페이지 등 디지털 채널을 전면 중단했다.\n\n**은행 발표** — 공식 X(옛 트위터)에서 \"사이버 사고로 인한 예방 조치로 디지털 채널을 일시 중단한다, 고객 계좌는 영향받지 않았다\"고 밝혔다. 아르티 파틸(Arti Patil) 행장은 힌두스탄타임스에 \"확인 후 필요한 조치를 마치고 곧 서비스를 복구하겠다\"며 **12월 28일(월) 오전 재개를 목표**한다고 말했다. IT·포렌식 감사관을 투입해 영향을 평가 중이며, 구체적 사실이 나오면 사이버 경찰에 신고하겠다고 설명했다. 사고의 성격·탐지 시점·데이터 유출 여부는 공개하지 않았다.\n\n**고객 상황** — 일부 고객은 토요일부터 UPI 결제와 앱 접속이 되지 않았다고 불편을 호소했고, 홈페이지는 HTTP 504(게이트웨이 타임아웃)를 반환했다(India Today 12-28).\n\n**배경** — 12월 인도에서는 SBI, 인도중앙은행, 인도은행, 코탁 마힌드라 은행, 인디안 뱅크, 펀자브앤신드은행 등 주요 은행에서 잇달아 데이터 유출·부정 이체·디지털뱅킹 장애가 보도됐다. 마하라슈트라 사이버경찰 총감은 은행들에 24시간 네트워크 모니터링 등 보안 재점검을 주문했다.",
+  "pocDetail": "확인된 것: 12-27 은행 공식 X 발표(소매·기업 모바일뱅킹, 인터넷뱅킹, 홈페이지 일시 중단, 계좌 미영향, 예방 조치), 행장 발언(IT·포렌식 감사관 투입, 월요일 오전 재개 목표, 사이버 경찰 신고 가능), 335개 지점·고객 300만 명 규모, 고객 UPI·앱 불편(토요일부터), 홈페이지 504. Hindustan Times 12-28 07:46 IST, Indian Express 12-28 04:30 IST, India Today 12-28 08:55 IST, Economic Times 12-27.\n확인되지 않은 것: 사고 유형·원인·경로, 탐지 시점, 데이터 유출 여부·규모, 서비스 실제 재개 시점.",
+  "action": "① 사라스와트은행 고객은 공식 공지로 서비스 재개 여부를 확인하고, 복구를 빙자한 문자·링크·전화에 응하지 않는다. ② 은행은 사고 성격과 고객 데이터 영향을 공개하고, 복구 후 비밀번호·PIN 변경을 안내한다. ③ 인도 은행권 연쇄 침해와 같은 수법인지 후속 보도를 확인한다.",
+  "links": [
+   {
+    "label": "Hindustan Times — Saraswat Bank shuts digital channels after suspected breach (2026-12-28 07:46 IST)",
+    "url": "https://www.hindustantimes.com/cities/mumbai-news/saraswat-bank-shuts-digital-channels-after-suspected-breach-101798398436943.html"
+   },
+   {
+    "label": "The Indian Express — Saraswat Bank suspends digital banking services over cyber incident (2026-12-28 04:30 IST)",
+    "url": "https://indianexpress.com/article/cities/mumbai/saraswat-bank-suspends-digital-banking-services-over-cyber-incident-11023342/"
+   },
+   {
+    "label": "India Today — Saraswat Bank cyber incident: Mobile banking, internet banking and website suspended (2026-12-28 08:55 IST)",
+    "url": "https://www.indiatoday.in/business/story/saraswat-bank-cyber-incident-attack-ai-digital-banking-website-suspended-customer-money-safe-3069788-2026-12-28"
+   },
+   {
+    "label": "The Economic Times — Cyber scare at Saraswat Bank (2026-12-27 17:07 IST)",
+    "url": "https://economictimes.indiatimes.com/industry/banking/finance/banking/cyber-scare-at-saraswat-bank-mumbai-based-lender-suspends-mobile-internet-banking-and-website/articleshow/137081014.cms"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-pipc-agentic-ai-personal-information-guide-published-risk-model",
+  "category": "incident",
+  "severity": "medium",
+  "severityLabel": "[국내·정책] 개인정보위, '에이전틱 AI 개인정보 처리 안내서' 발간(12-28) · 에이전트가 자율 처리해도 보호 책임은 사업자 · 최소 권한·실행기록·이용자 통제·고위험 행동 사전승인 · 간접 프롬프트 인젝션·AI 레드티밍 담은 리스크 관리모델 개정 · 해외 사업자(메타·오픈AI·피클)에도 적용, 내년 실태점검 가능",
+  "pocStatus": "na",
+  "pocLabel": "개인정보보호위원회 보도자료 2026-12-28(제1385호) · 발간 설명회 12-28 정부서울청사 · 연합뉴스 11:00 · ZDNet 11:00 · 한겨레 11:54 · YTN 12:22 · 아이뉴스24 12:29",
+  "title": "[국내·정책] 개보위, '에이전틱 AI 개인정보 처리 안내서' 발간…자율처리 책임은 사업자, 고위험 행동은 사람이 사전승인",
+  "summary": "개인정보보호위원회가 12월 28일 **'에이전틱 AI 개인정보 처리 안내서'** 를 발간하고 **'AI 프라이버시 리스크 관리모델'** 개정본을 함께 내놓았다. 올해 2월부터 운영한 AI 프라이버시 민·관 정책협의회(전문가 36명) 논의와 국내외 16개 기업·기관 인터뷰를 바탕으로 현행 개인정보 보호법의 해석 기준과 실무 지침을 마련한 것이다.\n\n**책임 원칙** — AI 에이전트가 자율적으로 개인정보를 처리하더라도 개인정보 보호 책임은 **개인정보를 처리하는 사업자**가 진다. 모델·플랫폼·외부 도구 제공자 등 여러 사업자가 관여하면 각자의 법적 지위와 의무를 정하고 공동 대응 협력체계를 갖추도록 했다. 이용자가 고의로 위법한 처리를 지시한 경우는 관련 법령을 함께 고려한다.\n\n**최소 처리·기록** — 에이전트가 맡은 과업에 필요한 **최소한의 권한과 개인정보**만 활용하도록 설계하고 실행기록으로 점검·검증한다. 예컨대 최저가 검색 요청에는 가격 비교 정보만 쓰고 상세 주소에는 접근하지 않는다.\n\n**적법 근거** — 과업 수행에 필요한 개인정보는 **계약 이행(개인정보 보호법 §15①4)** 을 근거로 수집·이용할 수 있고, 외부 서비스 전달도 당초 수집 목적 관련성·이용자 예측 가능성 등 요건(§17④)을 충족하면 별도 동의 없이 제공할 수 있다(호텔 예약을 부탁받은 에이전트가 숙소에 성명·연락처를 전달하는 경우).\n\n**이용자 통제** — 에이전트가 기억하는 개인정보를 이용자가 확인·수정·삭제할 수 있게 해야 하며, 대규모 삭제·외부 전송·인사 평가처럼 위험하거나 되돌리기 어려운 행동은 **사람이 사전에 검토·승인**하도록 했다.\n\n**리스크 관리모델 개정** — 이메일·웹페이지에 숨은 악성 지시로 개인정보를 외부로 보내는 **간접 프롬프트 인젝션** 위험, 과도한 권한·자율성 위험을 추가하고 최소권한 권한 관리, 행위 추적, **AI 레드티밍** 절차·점검 항목·사례를 부록에 담았다.\n\n**적용 범위** — 개인정보위는 메타·오픈AI·**피클** 등 해외 사업자도 국내 이용자를 대상으로 하면 안내서가 그대로 적용되고, 이행이 미흡하면 실태점검으로 개선을 권고하겠다고 밝혔다(피클은 초안 의견수렴에 참여). 당장 강제성이 있는 새 법규는 아니며, 현행법 체계로 대응이 어려운 민감정보 추론·대리 동의 등은 입법을 별도 준비한다.",
+  "pocDetail": "확인된 것: 개인정보보호위원회 12-28 보도자료 제1385호·설명회(발간: 에이전틱 AI 개인정보 처리 안내서, AI 프라이버시 리스크 관리모델 개정), 책임 사업자 원칙, 최소 권한·실행기록, §15①4 계약 이행·§17④ 제3자 제공 근거, 이용자 확인·수정·삭제, 고위험 행동 사전 승인, 간접 프롬프트 인젝션·AI 레드티밍, 메타·오픈AI·피클 등 해외 사업자 적용·내년 실태점검 가능, AI프라이버시팀 과 단위 전환 추진.\n확인되지 않은 것: 안내서 원문 세부 조항 전체, 실태점검 시기·대상, 사업자별 이행 현황, 관련 입법 일정.",
+  "action": "① AI 에이전트 서비스 사업자는 에이전트 권한을 최소화하고 실행기록·이용자 열람·삭제 기능, 고위험 행동 승인 절차를 점검한다. ② 간접 프롬프트 인젝션 대비 외부 콘텐츠 처리와 외부 전송 경로를 분리하고 레드티밍을 실시한다. ③ 해외 서비스도 국내 이용자 대상이면 적용되므로 국내 사업자와 같은 기준으로 내부 검토를 진행한다.",
+  "links": [
+   {
+    "label": "개인정보보호위원회 — 보도자료 게시판(제1385호 에이전틱 AI 개인정보 처리 안내서 발간, 2026-12-28)",
+    "url": "https://pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=D010030000"
+   },
+   {
+    "label": "연합뉴스 — 개보위 \"AI에 예약·쇼핑 맡겨도 개인정보보호는 사업자 책임\" (2026-12-28 11:00)",
+    "url": "https://www.yna.co.kr/view/AKR20261228027100530"
+   },
+   {
+    "label": "ZDNet Korea — \"에이전틱 AI 사고시 책임은 사업자가\"…개보위, 안내서 발간 (2026-12-28 11:00)",
+    "url": "https://zdnet.co.kr/view/?no=20261228110003"
+   },
+   {
+    "label": "한겨레 — 숙소 예약 맡은 AI 비서, 호텔에 내 번호 넘겨도 될까…개인정보위 처리 기준 마련 (2026-12-28 11:54)",
+    "url": "https://www.hani.co.kr/arti/economy/it/1293933.html"
+   },
+   {
+    "label": "아이뉴스24 — [일문일답] 개보위 \"피클·메타에도 안내서 적용⋯필요시 실태점검\" (2026-12-28 12:29)",
+    "url": "https://www.inews24.com/view/9992496"
+   }
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "id": "2026-12-28-koscom-fsec-2027-reorganization-incident-response-two-teams-ai-threat",
+  "category": "incident",
+  "severity": "medium",
+  "severityLabel": "[국내·정책] 금융보안원 2027년 조직개편(12-28 발표) · 사이버대응본부→보안위협대응본부·금융보안평가본부 2개 본부로 분리 · 침해사고조사팀 1→2팀 확대, 위협선제대응팀(ASM·AI에이전트 관제) 신설 · 모의해킹 부서 승격·GA보안지원팀 신설·수탁사 제3자리스크 확대 · 정보보호실 부서 승격(CIO/CISO 분리)",
+  "pocStatus": "na",
+  "pocLabel": "금융보안원 2026-12-28 2027년 조직개편·정기인사 발표 · 데일리시큐 10:29 · 연합뉴스 11:21 · 뉴스1·파이낸셜뉴스 11:58",
+  "title": "[국내·정책] 금융보안원, AI 해킹 대응 조직 2개 본부로 확대…침해사고 조사 2팀·위협선제대응팀 신설, CIO·CISO 조직 분리",
+  "summary": "금융보안원이 인공지능(AI)을 악용한 해킹 등 금융권 침해사고 증가에 대응해 **2027년 조직개편과 정기인사**를 12월 28일 단행했다.\n\n**2개 본부 체제** — 기존 사이버대응본부를 침해사고 조사·보안관제를 맡는 **보안위협대응본부**와 취약점 분석·평가·모의해킹을 맡는 **금융보안평가본부**로 나눈다.\n\n**확대·신설 조직** — ▲침해사고조사팀을 **1개 팀에서 2개 팀**으로 확대 ▲**위협선제대응팀** 신설(공격표면관리 ASM 고도화, AI 에이전트 기반 보안관제 체계 검토) ▲모의해킹 조직을 실에서 **부서로 승격**, 보안평가지원팀 신설 ▲보험업권 법인보험대리점(GA) 전담 **GA보안지원팀** 신설 ▲**제3자리스크보안팀** 기능 확대(금융회사 수탁사 보안 관리 지원) ▲중소금융사 대상 24시간 365일 보안관제·AI 기반 소스코드 점검 인력 추가 배치.\n\n**자체 보안 거버넌스** — 정보보호실을 부서 단위로 확대하고 IT 운영 조직에서 분리해 보안위협대응본부에 편제(CIO·CISO 조직 분리). IT정보부는 금융AI보안연구소로 옮기고 IT 개발·운영 조직도 분리한다. 디지털인증평가부·클라우드평가부는 금융플랫폼평가부로, 보안연구부·AI보안총괄부는 AI보안지원센터로 통합한다.\n\n**인사** — 침해사고 조사·모의해킹·평가 업무 연속성을 위해 부서장 17명 중 8명(47%)을 유임했고, 2015년 출범 이후 처음으로 공채 출신 4명(김동진·서상헌·안성현·정노아)을 팀장으로 발탁했다. 박상원 원장은 \"AI 기반 보안 위협으로 침해사고가 나날이 증가하는 시점\"이라며 금융회사 지원과 자체 정보보호 역량 강화를 강조했다.",
+  "pocDetail": "확인된 것: 금융보안원 12-28 2027년 조직개편·정기인사 발표(연합뉴스 11:21, 데일리시큐 10:29, 뉴스1·파이낸셜뉴스 11:58). 사이버대응본부→보안위협대응본부+금융보안평가본부, 침해사고조사 1→2팀, 위협선제대응팀 신설(ASM·AI 에이전트 관제), 모의해킹 부서 승격·보안평가지원팀 신설, GA보안지원팀 신설, 제3자리스크보안팀 확대, 정보보호실 부서 승격·IT 운영조직 분리, IT정보부→금융AI보안연구소, 중소금융사 관제·AI 소스코드 점검 인력 추가, 부서장 17명 중 8명 유임·공채 출신 팀장 4명.\n확인되지 않은 것: 조직개편 시행일·인력 규모, 중소금융사 지원 대상 범위, 기존 진행 중인 침해사고 조사와의 직접 연관성.",
+  "action": "① 금융회사·수탁사는 금보원의 확대된 침해사고 조사·제3자리스크·GA보안 지원 창구를 확인해 위탁사 보안 점검에 활용한다. ② 중소금융사는 24시간 관제·AI 소스코드 점검 지원 신청 절차를 확인한다. ③ 금융권은 침해사고 조사 대응 창구가 2개 팀으로 나뉜 만큼 사고 보고·공유 절차를 재점검한다.",
+  "links": [
+   {
+    "label": "연합뉴스 — 금융보안원, 침해사고 대응 조직 확대…AI 위협 대응 강화 (2026-12-28 11:21)",
+    "url": "https://www.yna.co.kr/view/AKR20261228073300002"
+   },
+   {
+    "label": "데일리시큐 — 금융보안원, 침해사고 조사 2개 팀으로 확대…금융권 위협 대응·보안평가 분리 (2026-12-28 10:29)",
+    "url": "https://www.dailysecu.com/news/articleView.html?idxno=210543"
+   },
+   {
+    "label": "파이낸셜뉴스(뉴스1) — 금보원, 'AI 해킹' 대응 2개 본부로 확대…출범 첫 공채 출신 팀장 발탁 (2026-12-28 11:58)",
+    "url": "https://www.fnnews.com/news/202612281158384142"
+   }
+  ],
+  "date": "2026-12-28"
  }
 ]
