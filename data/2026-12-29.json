@@ -1,0 +1,380 @@
+[
+  {
+    "id": "2026-12-29-nvd-critical-23-systancia-cyberelements-10-rdiffweb-arkeeep-borg-sogo-testlink-xwiki-pangolin",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[NVD·긴급] 밤사이 크리티컬 23건(12-28 22:18~12-29 06:18 KST, 12개 배치 264건 중 9.0+) · Systancia CyberElements Gate/Cleanroom 10.0(CVE-2026-145722, '실제 악용됨') · rdiffweb·Arkeep·Borg Backup Server 9.9 · LuCI 방화벽 XSS 9.4 · TestLink·SOGo·XWiki 2건·Pangolin·PCLink·Little Backup Box·HCP 9.3",
+    "pocStatus": "poc",
+    "pocLabel": "NVD 2026-12-28 13:18~21:18 UTC 12개 배치 264건 중 CVSS 9.0+ 23건 · Systancia CVE-2026-145722는 CNA 'exploited in the wild'·CVSS 4.0 E:A, SOCRadar 공개 PoC 저장소 4건 · 나머지 22건은 GitHub 권고·수정 커밋 공개(공개 익스플로잇 코드는 미확인) · 23건 모두 CISA KEV 미등재 · 12:19 UTC 배치 3건은 최고 5.5점(누락 없음)",
+    "title": "[NVD·긴급] 크리티컬 23건…Systancia CyberElements 10.0 '실제 악용'·rdiffweb/Arkeep/Borg Backup Server 9.9·TestLink/SOGo/XWiki/Pangolin/PCLink 9.3",
+    "summary": "NVD가 12월 28일 13시 18분~21시 18분 UTC(12월 28일 22시 18분~12월 29일 06시 18분 KST) 12개 배치로 264건의 CVE를 공개했고, 이 중 CVSS 9.0 이상 크리티컬은 **23건**이다. 대부분 제조사·CNA가 공개한 GitHub 보안권고·수정 커밋이 함께 있어 패치가 곧바로 가능하다. (같은 시각 12시 19분 UTC 배치 3건은 최고 5.5점으로 크리티컬이 없어 누락 없음.)\n\n**CVSS 10.0 — Systancia CyberElements Gate(구 IPdiva) ≤8.9.1 · CyberElements Cleanroom ≤4.6.1 (CVE-2026-145722)** — 중재(mediation) 서버의 로컬 파일 포함(LFI, CWE-829)으로 원격·무인증 공격자가 `zope` 권한으로 명령을 실행할 수 있고, **CVE-2026-145723**과 연계하면 root 권한 임의 명령 실행이 된다. NVD·CNA(Orange Cyberdefense) 설명에 **'이 취약점은 실제 공격에 악용됐다(exploited in the wild)'**고 명시돼 있으며 CVSS 4.0 벡터에도 E:A(공격 성숙도)가 붙는다. SOCRadar는 공개 PoC 저장소 4건을 집계했고, 공격은 인증·사용자 상호작용·특수 설정 없이 인터넷에서 닿는 중재 서버로 가능하다. 수정 패치는 Systancia 고객 계정을 통해 제공된다. CISA KEV에는 아직 없다.\n\n**CVSS 9.9 — 백업 관리 제품 3건(인증된 일반 사용자 → 에이전트 호스트 명령 실행·타 사용자 백업 열람)** — ① **rdiffweb ≤7.2.2**(CVE-2026-160913, CVSS 3.1): `RdiffRepo.fstat()`의 심볼릭 링크 추적 결함으로 인증 사용자가 다른 사용자의 백업을 읽고, Maintainer 권한이면 복원·다운로드·이력·삭제 엔드포인트에 조작된 경로를 넣어 다른 사용자의 저장소·임의 서버 파일을 삭제할 수 있다. ② **Arkeep <0.6.0**(CVE-2026-161178): 비관리자 사용자가 백업 정책 `sources` 목록에 restic 옵션(`--password-command` 등)을 넣어 에이전트 호스트에서 셸 명령을 실행(서버와 모든 에이전트를 함께 업그레이드). ③ **Borg Backup Server <2.94.1**(CVE-2026-161180): `manage_plans` 권한이 있는 비관리자 사용자가 백업 계획 `advanced_options`·`directories`에 `--content-from-command`를 넣어 클라이언트에서 OS 명령을 실행한다.\n\n**CVSS 9.4 — OpenWrt LuCI `luci-app-firewall` ≤25.12.7 (CVE-2026-160829)** — DHCP 클라이언트 호스트 이름이 `rule_src_txt()`의 `data-tooltip`에 이스케이프 없이 들어가 저장형 XSS가 된다. 같은 인접 네트워크의 공격자가 악성 호스트 이름을 설정하면 Traffic Rules·Port Forwards 화면을 보는 관리자 세션에서 스크립트가 실행된다.\n\n**CVSS 9.3 — 웹·협업·백업 제품 14건** — ④ **TestLink ≤1.9.20**(CVE-2026-160967): 설치 후에도 남는 `install/installNewDB.php`로 무인증 PHP 코드 주입(CVE-2018-7466 불완전 수정). ⑤ **SOGo <5.12.13**(CVE-2026-160954): 세션 쿠키의 세션 키를 이스케이프하지 않아 무인증 SQL 인젝션으로 DB 조회·수정과 기존 사용자 인증이 가능. ⑥ **XWiki OpenID Connect 확장 <2.26.0**(CVE-2026-160938, 2.25.3은 부분 수정): ID 토큰 서명을 검증하지 않아 무인증 공격자가 관리자로 로그인한 뒤 서버 코드를 실행. ⑦ **XWiki Platform**(CVE-2026-160819): `WikiManager.CreateWiki` 페이지 조회 권한만 있으면 `wikiId` 파라미터로 서버 코드 실행(16.10.18·17.10.9·18.4.0-rc-1에서 수정). ⑧ **Pangolin 1.0.0-beta.9~<1.26.0**(CVE-2026-160887): `verifyResourceSession()`이 캐시 적중 시 토큰만으로 세션을 재사용해 다른 조직의 보호 자원에 5초 내 재사용 가능. ⑨ **PCLink <5.2.1**(CVE-2026-160873): `/ui/pairing` 무인증으로 자신의 페어링을 승인해 API 키를 받고 기본 매크로 권한으로 셸 명령 실행. ⑩ **Little Backup Box ≤1.0.0**(CVE-2026-160872): `scripts/cmd.php`의 `exec_command()`가 `PARAM2`를 `sh -c`로 실행해 www-data의 무암호 sudo로 root 명령 실행. ⑪ **Hitachi Vantara HCP MQE Search**(CVE-2026-160357): 인증 우회와 Apache Solr CoreAdmin 기능을 결합해 무인증으로 악성 파일을 배치·실행(제조사 실험실 재현). ⑫⑬ **Joomla TZ Portfolio+(≤2.7.5, CVE-2026-157923)·TZ Portfolio(4.0.0~5.0.1, CVE-2026-157948)**: Date 뷰 `char` 파라미터 무인증 SQL 인젝션(2.7.6·5.1.0 수정). ⑭ **HCL Digital Experience/Compose**(CVE-2026-140889): Web Content Manager 프레젠테이션 템플릿 저장형 XSS.\n\n**CVSS 9.2~9.0** — **Baihu Panel 1.8.2**(CVE-2026-160861, 9.2): `TravelProxyMiddleware` 무인증으로 자식 노드의 저장된 관리자 토큰을 이용. **phpxmlrpc <4.11.8**(CVE-2026-160850, 9.2): 악성 XML-RPC 서버가 메서드 시그니처 타입으로 PHP 코드 주입. **Authorizer 2.0.0-rc.1~<2.5.4**(CVE-2026-160897, 9.1): ResendOTP가 이메일·전화번호만으로 챌린지 세션을 발급해 TOTP·패스키·lock_mfa 우회. **WonderCMS <3.7.2**(CVE-2026-160826, 9.1): 로그인 시도 제한이 없어 비밀번호 무차별 대입. **dumbproxy <1.52.5**(CVE-2026-160890, 9.1)·**RouteDNS <1.0.6**(CVE-2026-160891, 9.1): TLS/DTLS 서버 인증서 검증 누락으로 중간자 공격. **HCL Digital Experience Compose**(CVE-2026-140888, 9.0): 암호화 통제 미흡으로 관리자 포함 사용자 사칭 가능.",
+    "pocDetail": "확인된 것: NVD 12-28 13:18~21:18 UTC 12개 배치 264건 중 23건, 각 CVE 권고·GitHub 보안권고·수정 커밋 공개(Systancia GHSA-HH8P-4J5F-2XF6·Orange Cyberdefense advisory 171, rdiffweb GitLab 6e0ac8d, Arkeep GHSA-75rg-4ppf-pq7g·b08fc47, Borg Backup Server GHSA-w6m3-j4cx-8m67·v2.94.1, LuCI a9da762, TestLink 5d67291, SOGo 868ecbe·SOGo-5.12.13, XWiki OIDC GHSA-89rh-j7g3-3hrm, XWiki 91ae16a, Pangolin GHSA-fhv5-xx8r-wxfg, PCLink 2a298cc·v5.2.1, Little Backup Box GHSA-xvxv-mqgx-55xq, Hitachi KB, Joomla templaza, HCL KB0136116, Baihu 6ecbd77, phpxmlrpc GHSA-fcqg-mxvm-h8v9, Authorizer GHSA-97j3-rmgg-rq56, WonderCMS GHSA-3ff8-68q8-x7hp, dumbproxy GHSA-678q-mq3q-jm96, RouteDNS GHSA-x65j-4fx6-g975) · Systancia CVE-2026-145722는 CNA 설명 'exploited in the wild'·CVSS 4.0 E:A, SOCRadar 공개 PoC 저장소 4건 집계 · 23건 모두 CISA KEV(2026.12.28판 1,870건) 미등재 · 나머지는 공개 익스플로잇 코드 확인 안 됨",
+    "action": "① Systancia CyberElements Gate·Cleanroom 운영 기관은 최우선으로 격리·패치(고객 계정 배포)하고 중재 서버의 인터넷 노출을 차단한 뒤 침해 흔적을 점검한다. ② Borg Backup Server 2.94.1, Arkeep 0.6.0(서버·에이전트 모두), rdiffweb 수정판, TestLink(설치 스크립트 삭제), SOGo 5.12.13, XWiki 16.10.18/17.10.9/18.4.0-rc-1(또는 CreateWiki 전용 페이지 삭제)·OIDC 2.26.0, Pangolin 1.26.0, PCLink 5.2.1, Little Backup Box 수정 커밋, HCP 패치, TZ Portfolio 2.7.6/5.1.0, Baihu 1.8.2, phpxmlrpc 4.11.8, Authorizer 2.5.4, WonderCMS 3.7.2, dumbproxy 1.52.5, RouteDNS 1.0.6으로 즉시 올린다. ③ OpenWrt LuCI는 최신 패키지로 올리고 관리자 화면을 신뢰할 수 없는 네트워크에서 열지 않는다. ④ 패치 전에는 백업 관리 제품의 일반 사용자 계정 권한을 최소화한다.",
+    "links": [
+      {
+        "label": "NVD — CVE-2026-145722 Systancia CyberElements Gate/Cleanroom LFI (CVSS 4.0 10.0, 실제 악용)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145722"
+      },
+      {
+        "label": "Orange Cyberdefense Advisory 171 — Systancia CyberElements",
+        "url": "https://advisories.orangecyberdefense.com/advisories/171"
+      },
+      {
+        "label": "Systancia — CyberElements Gate/Cleanroom 사전 인증 RCE·권한 상승 공지",
+        "url": "https://www.systancia.com/cstd-rce-pre-authentifiee-avec-elevation-de-privilege-pour-les-produits-cyberelements-gate-et-cyberelements-cleanroom/"
+      },
+      {
+        "label": "NVD — CVE-2026-160913 rdiffweb 링크 추적 (9.9)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160913"
+      },
+      {
+        "label": "NVD — CVE-2026-161178 Arkeep 명령 주입 (9.9, 0.6.0 수정)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161178"
+      },
+      {
+        "label": "NVD — CVE-2026-161180 Borg Backup Server 명령 주입 (9.9, 2.94.1 수정)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161180"
+      },
+      {
+        "label": "NVD — CVE-2026-160967 TestLink 무인증 PHP 코드 주입 (9.3)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160967"
+      },
+      {
+        "label": "NVD — CVE-2026-160954 SOGo 무인증 SQL 인젝션 (9.3, 5.12.13 수정)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160954"
+      },
+      {
+        "label": "NVD — CVE-2026-160938 XWiki OpenID Connect 서명 미검증 (9.3)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160938"
+      },
+      {
+        "label": "NVD — CVE-2026-160887 Pangolin 인증 우회 (9.3, 1.26.0 수정)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160887"
+      },
+      {
+        "label": "NVD — CVE-2026-160873 PCLink 무인증 페어링 승인 (9.3, 5.2.1 수정)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160873"
+      },
+      {
+        "label": "NVD — CVE-2026-160819 XWiki Platform 코드 실행 (9.3)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160819"
+      },
+      {
+        "label": "NVD — CVE-2026-160357 Hitachi Vantara HCP MQE Search (9.3)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160357"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-cisa-kev-adds-3-sonicwall-sma1000-movable-type-rocket-rte-web",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[CISA KEV] 12-28 3건 추가(1,867→1,870건) · SonicWall SMA1000 관리 API 인증 우회 CVE-2026-152654(9.8) · Six Apart Movable Type 코드 주입 CVE-2026-139968(9.3/9.8) · Rocket RTE Web 무인증 프록시 CVE-2026-155261(6.9/7.2) · 미 연방기관 패치 시한 12-31",
+    "pocStatus": "unknown",
+    "pocLabel": "CISA 'CISA Adds Three Known Exploited Vulnerabilities'(12-28)·KEV 2026.12.28판 1,870건(1,867→+3), dateAdded 2026-12-28·dueDate 2026-12-31 · SonicWall SNWLID-2026-0024(9.8)·Six Apart 12-22 공지·JPCERT-AT-2026-0042(9.3/9.8)·Rocket 12-16 권고(6.9/7.2) · CISA가 활성 악용 확인·공개 PoC 코드는 미확인 · EPSS 2.2%·2.0%·0.6%",
+    "title": "[CISA KEV] 익스플로잇 확인된 3건 추가…SonicWall SMA1000 인증 우회(9.8)·Movable Type RCE(9.3)·Rocket RTE Web 무인증 프록시",
+    "summary": "미 CISA가 12월 28일(현지 기준 오전, 카탈로그 2026.12.28판 18:50 UTC 공개) **활성 악용 근거**로 KEV 카탈로그에 3건을 추가해 1,867건에서 **1,870건**이 됐다. 세 건 모두 미 연방기관 패치 기한은 **2026년 12월 31일**이다. 모두 제조사 수정판은 이미 나와 있다.\n\n**① SonicWall SMA1000(6210·7210·8200v) 관리 콘솔 REST API 인증 우회 — CVE-2026-152654 (CVSS 9.8, CWE-288)** — 12.4.3-03670(platform-hotfix) 이하가 영향받고 **12.4.3-04052** 이상에서 수정된다(12.5.0-03082 이상, SMA 100 시리즈, SonicWall 방화벽 SSL-VPN은 제외). 관리 인터페이스에 닿는 원격·무인증 공격자가 장비 설정을 읽고 보안 관련 설정을 바꿀 수 있으며 SSH가 열려 있으면 OS 장악까지 가능하다. 제조사는 12월 17일 공지에서 의심 공격을 언급했지만 고객 침해는 미확인이었으나, CISA가 악용을 확인했다. 관리 포트 TCP 8443과 SSH 22를 신뢰된 관리망으로 제한하고, 관리망 밖에서 성공한 로그인 없는 API 호출·예상 못 한 설정 내보내기·SSH 허용 호스트/authorized_keys 변경·root SSH 로그인·신규 계정/작업을 점검해야 한다.\n\n**② Six Apart Movable Type·Advanced/Premium — CVE-2026-139968 (CNA CVSS 4.0 9.3·3.0 9.8)** — 관리 화면(`mt.cgi`)과 Data API(`mt-data-api.cgi`)가 내부적으로 쓰는 Listing Framework의 코드 주입으로 원격·무인증 공격자가 임의 Perl 코드를 실행할 수 있다. 영향은 9.3.2/9.0.12/8.8.8 이하 각 계열, 수정판은 **9.3.3·9.0.13·8.8.9**(12월 22일 배포, 클라우드판은 12-22 점검으로 수정). 같은 날 공개된 4건(CVE-2026-144980·150519·154040 포함) 중 CVE-2026-144980은 이미 악용이 관측됐다(JPCERT AT-2026-0042). 즉시 업그레이드가 어려우면 Data API 비활성화·`mt.cgi`/`mt-data-api.cgi` 접근 IP 제한을 적용한다.\n\n**③ Rocket Software Rocket Terminal Emulator Web Edition(RTE Web) 10.* — CVE-2026-155261 (CVSS 4.0 6.9·3.1 7.2, CWE-306·441)** — 무인증 공격자가 취약한 RTE Web을 프록시로 악용해 WebSocket으로 애플리케이션에서 닿는 임의 주소(내부망·호스트)에 TCP 연결을 맺고 내부망을 탐색할 수 있다. 영향 버전 10.0.0 이상 전체이며 **RTE Web과 Web Deployment Manager(WDM)를 10.3.1.5로 업데이트**하고, 제품에 저장된 메인프레임 비밀번호를 교체하도록 권고된다(12-16 이래 실제 공격에 사용 중).",
+    "pocDetail": "확인된 것: CISA 'CISA Adds Three Known Exploited Vulnerabilities to Catalog'(2026-12-28) · KEV 카탈로그 2026.12.28판 count 1,870(직전 1,867), dateAdded 2026-12-28, dueDate 2026-12-31, knownRansomwareCampaignUse Unknown · SonicWall PSIRT SNWLID-2026-0024(12-17, 9.8), Six Apart 12-22 공지·JPCERT-AT-2026-0042, Rocket 12-16 커뮤니티 권고 · 공개 PoC 코드 여부는 세 건 모두 확인되지 않으나 CISA가 활성 악용 확인 · EPSS(12-28): Movable Type 2.2%, SonicWall 2.0%, Rocket 0.6%",
+    "action": "① SonicWall SMA1000 12.4.3-03670 이하 운영 기관은 12.4.3-04052 이상으로 즉시 업그레이드하고 8443·22 포트 노출을 차단한 뒤 침해 지표(무로그인 성공 API 호출·새 SSH 키·root 로그인·신규 계정)를 확인한다. ② Movable Type은 9.3.3·9.0.13·8.8.9로 업그레이드하고, 불가하면 Data API를 끄고 mt.cgi·mt-data-api.cgi 접근을 제한한다. ③ Rocket RTE Web·WDM은 10.3.1.5로 올리고 저장된 메인프레임 비밀번호를 교체한다.",
+    "links": [
+      {
+        "label": "CISA — CISA Adds Three Known Exploited Vulnerabilities to Catalog (2026-12-28)",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "CISA KEV Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "SonicWall PSIRT — SMA 1000 Series Management API Authentication Bypass (SNWLID-2026-0024)",
+        "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+      },
+      {
+        "label": "SonicWall — Product Notice: SMA 1000 Series 12.4.3 Firmware affected by Vulnerability",
+        "url": "https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE"
+      },
+      {
+        "label": "Six Apart — Movable Type 9.3.3 / 9.0.13 / 8.8.9 Released (2026-12-22)",
+        "url": "https://www.movabletype.org/news/2026/12/mt-933-released.html"
+      },
+      {
+        "label": "JPCERT/CC — Alert Regarding Multiple Vulnerabilities in Movable Type (JPCERT-AT-2026-0042)",
+        "url": "https://www.jpcert.or.jp/english/at/2026/at260042.html"
+      },
+      {
+        "label": "Rocket Software — RTE Web and WDM Security Vulnerability (2026-12-16)",
+        "url": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-halopsa-halo2shell-active-exploitation-huntress-three-ips-followup",
+    "category": "incident",
+    "severity": "critical",
+    "severityLabel": "[후속·해외·긴급] HaloPSA Halo2Shell 실제 악용 관측(Huntress, 12-28 17:47 KST~) — 3개 IP·223회 익스플로잇 요청, 1개 조직 영향·차단 · CVE 여전히 없음 · 미패치 자체 운영 서버가 표적",
+    "pocStatus": "poc",
+    "pocLabel": "Huntress 블로그 Update #2(12-28 16:20 UTC, 08:47 UTC 관측) — 1개 조직·IP 3개·223회 요청·UA·탐지 패턴 · Huntress 지원 문서 12-28 21:42 UTC · BleepingComputer 12-28 19:59 UTC · 공개 PoC GitHub(12-27 20:35 UTC) · CVE 없음 · 수정판 2.250.115/2.264.9 · CISA KEV 미등재",
+    "title": "[후속·해외·긴급] HaloPSA 'Halo2Shell' 실제 공격 시작…Huntress 3개 IP에서 223회 요청 관측, 미패치 자체 운영 서버 1곳 영향",
+    "summary": "12월 28일 08시 47분 UTC(17시 47분 KST), MDR 업체 **Huntress**가 자사 텔레메트리에서 **HaloPSA 'Halo2Shell' 취약점의 실제 악용**을 관측했다(블로그 'Update #2' 16시 20분 UTC, 지원 문서 21시 42분 UTC 갱신). 영향받은 조직은 **1곳**이며, 해당 서버는 Halo가 같은 날 배포한 수정판(안정판 2.250.115·베타 2.264.9)을 아직 적용하지 않은 상태였다.\n\n**관측된 공격** — 공격자 IP 3개(`103.77.192[.]145`, `69.8.133[.]250`, `213.218.161[.]200`)가 합쳐 **223회 익스플로잇 요청**을 보냈다. User-Agent는 `Halo2Shell/1.0`, `Halo2Shell-probe/1.0`과 `python-requests/2.28.1`, `curl/7.88.1, Mozilla/5.0 (halo-fp)`였다. 공격 뒤 관리자 설정 페이지를 9차례 요청했지만 서버가 모두 거부했고, Huntress는 권한 상승 전에 차단했다. 프로세스 이력·파일·원격 연결에서 웹 서비스가 실행한 프로그램이나 페이로드 파일은 발견되지 않았다. 탐지 패턴으로 같은 IP에서 `POST /api/Tickets` 직후 수 초 내 `POST /api/Tickets?includeallwarnings=true`(서버 201 응답) 조합이 제시됐다.\n\n**상태** — Halo는 자체 호스팅 인스턴스 복구 뒤 익명·무인증 기능을 꺼 두고 있으며, 자체 운영 고객에게 **인스턴스를 오프라인으로 내고 수정판을 적용**하라고 권고했다(BleepingComputer 19:59 UTC 보도). CVE 번호·벤더 CVSS 점수는 여전히 없고, Halo가 확인한 추가 크리티컬 취약점은 모두 패치됐지만 남은 고위험군과 전체 영향 버전은 미공개다. RCA(원인 분석 보고서)는 7일 내 게시 예고. CISA KEV에는 없다.\n\n**확인 사항** — 자체 운영(테스트·UAT 인스턴스 포함) 고객은 업데이트 후에도 증거를 먼저 보존(IIS 로그·서버 파일·DB 백업)하고, `HALOPSA-OP-*` 등 알 수 없는 API 애플리케이션·예상치 못한 관리자 비밀번호 재설정·attachments 폴더 변경·`wkhtmltoimage`가 띄운 프로세스를 점검해야 한다. 엔드포인트 스캔만으로 부정될 수 없다.",
+    "pocDetail": "확인된 것: Huntress 블로그 'Public Halo2Shell Exploit…' Update #2(12-28 16:20 UTC, 08:47 UTC 관측·1개 조직·IP 3개·223회 요청·UA·탐지 패턴), Huntress 지원 문서 12-28 21:42 UTC, BleepingComputer 12-28 19:59 UTC('HaloPSA urges self-hosted users to go offline amid zero-day attacks') · 공개 PoC GitHub(12-27 20:35 UTC, Sean Bales) · CVE·벤더 CVSS 없음 · 수정판 Stable 2.250.115 / Beta 2.264.9 · Halo 호스팅 전 인스턴스 복구 완료 · CISA KEV 미등재",
+    "action": "① 자체 운영 HaloPSA는 IIS 로그·DB 백업을 먼저 보존한 뒤 2.250.115(안정판) 또는 2.264.9(베타) 이상으로 즉시 올린다(첫 패치 설치 고객도 재업데이트). ② 적용 전에는 서버를 오프라인으로 두거나 WAF로 `POST /api/tickets`·`POST /api/kbarticle/vote`의 `_importtype`(slack·extra_actions·sqllookup) 요청을 막는다. ③ `HALOPSA-OP-*` API 애플리케이션·관리자 비밀번호 재설정·attachments 폴더 변경·wkhtmltoimage 자식 프로세스와 IIS 로그의 위 탐지 패턴을 점검한다. ④ 자체 운영 HaloPSA를 쓰는 MSP·IT 파트너가 있다면 적용 여부를 확인한다.",
+    "links": [
+      {
+        "label": "Huntress — Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers (Update #2: 12-28 11:20 ET)",
+        "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+      },
+      {
+        "label": "Huntress Support — 2026 December Halo2Shell (HaloPSA) (12-28 21:42 갱신)",
+        "url": "https://support.huntress.io/hc/en-us/articles/59043025501715-2026-December-Halo2Shell-HaloPSA"
+      },
+      {
+        "label": "BleepingComputer — HaloPSA urges self-hosted users to go offline amid zero-day attacks (12-28 19:59 UTC)",
+        "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/"
+      },
+      {
+        "label": "Halo Service Solutions — Incident status page",
+        "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-ansible-galaxy-security-incident-lava-zero-day-dec7-credentials-sessions",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[해외·공급망] Ansible Galaxy 침해 공식 확인 — Lava '12-7 제로데이로 프로덕션 침해, 12-26 발견·Red Hat 통보' · 사이트 12-26부터 오프라인·자격증명 교체·전 세션 무효화 · 컬렉션 변조 여부 미공개",
+    "pocStatus": "na",
+    "pocLabel": "Ansible Forum 'Galaxy.ansible.com currently down'(12-26 게시·12-28 14:20 UTC 갱신) · Lava Security 12-28 보고(12-7 제로데이·12-26 발견·Red Hat 통보) · TNW 12-28 17:59 UTC · Corgea 12-28 · 19:30 UTC HTTP 503 · CVE 없음 · 컬렉션 변조 여부 미공개 · 아마존 키·관리자 자격증명은 미확인",
+    "title": "[해외·공급망] Ansible Galaxy 침해 확인…'12월 7일 제로데이로 프로덕션 뚫려', 컬렉션 변조 여부는 아직 미공개",
+    "summary": "Ansible 커뮤니티가 12월 28일 14시 20분 UTC 포럼 공지를 갱신해 **Ansible Community Galaxy(galaxy.ansible.com) 보안 사고**를 공식 확인했다. 12월 26일 16시 25분 UTC 유지보수로 처음 내려갔던 사이트는 아직 오프라인이며(12-28 19:30 UTC 기준 HTTP 503), 커뮤니티는 사이트를 내리고 **자격증명 교체와 모든 Galaxy 세션 무효화** 조치를 했다. 포렌식·복구·검증이 끝날 때까지 오프라인을 유지한다.\n\n**공격 시점·경로(보안업체 Lava)** — Lava Security는 공격자가 **미공개 제로데이**를 이용해 **12월 7일** Galaxy 프로덕션 인프라를 침해했다고 밝혔다. Lava가 12월 26일 침입을 발견해 같은 날 Red Hat Product Security에 신고했고 Red Hat이 확인했다. 기술 상세는 공개 협의 중이라 비공개이며 **CVE는 없다**. Lava는 공격 속도로 미뤄 AI 도구가 쓰였을 가능성을 언급했지만 근거는 제시하지 않았다. 보안 기자 브라이언 크렙스는 Lava를 인용해 공격자가 **아마존 클라우드 액세스 키와 플랫폼 관리자 자격증명**을 확보했다고 전했으나, TNW·Corgea가 확인한 Lava 원문에는 해당 내용이 없어 미확인으로 남는다.\n\n**핵심 불확실성** — 공격자가 **컬렉션·롤 코드를 변조했는지 아무도 밝히지 않았다.** Lava는 '신뢰된 컬렉션을 통한 악성 업데이트 배포 위험'을 언급했을 뿐 실제 사례는 확인하지 못했다고 했다. Red Hat의 유료 Ansible Automation Platform 상태는 정상으로 표시됐다.\n\n**조치** — 12월 7일 이후 Galaxy에서 받은 모든 컬렉션·롤(CI 빌드·실행 환경 빌드·내부 미러·캐시 포함)을 목록화해 12월 7일 이전 보관본이나 Galaxy 밖 출처와 비교하고, 설명할 수 없는 차이가 있으면 그 코드가 실행된 호스트와 자동화가 닿을 수 있는 자격증명(SSH 키·Ansible Vault 비밀번호·클라우드 자격증명·API 토큰)을 교체한다. 버전 번호 고정만으로는 안전하지 않다. 공식 사이트가 내려간 동안 비공식 Galaxy 미러를 쓰지 말 것을 권고한다.",
+    "pocDetail": "확인된 것: Ansible Community Forum 스레드 'Galaxy.ansible.com currently down'(12-26 16:25 UTC 게시, 12-28 14:20 UTC 갱신 — 보안 사고 확인·사이트 오프라인·자격증명 교체·전 세션 무효화·포렌식 진행), Lava Security 보고서(12-28, 12-7 제로데이·12-26 발견·Red Hat 통보), The Next Web 12-28 17:59 UTC, Corgea 12-28, 19:30 UTC 기준 site/API HTTP 503 · CVE 없음 · 컬렉션 변조 여부·영향 패키지 목록 미공개 · 아마존 키·관리자 자격증명은 크렙스 인용이며 Lava 원문 미확인",
+    "action": "① 12월 7일 이후 Galaxy에서 받은 Ansible 컬렉션·롤(CI 캐시·내부 미러 포함)을 목록화해 신뢰할 수 있는 이전 보관본·Git 릴리스 태그와 대조한다. ② 차이가 있으면 해당 호스트를 침해 의심으로 보고 자동화가 접근할 수 있는 SSH 키·Vault 비밀번호·클라우드 자격증명·API 토큰을 교체한다. ③ 복구 전까지 비공식 미러 대신 각 컬렉션의 Git 태그나 내부 보관본에서 설치한다. ④ Galaxy에 게시하는 조직은 복구 후 새 API 토큰을 발급하고 네임스페이스의 미승인 버전을 확인한다.",
+    "links": [
+      {
+        "label": "Ansible Forum — Galaxy.ansible.com currently down (12-26 게시, 12-28 14:20 UTC 갱신)",
+        "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041"
+      },
+      {
+        "label": "The Next Web — Ansible Galaxy was breached weeks ago, security firm Lava says (12-28 17:59 UTC)",
+        "url": "https://thenextweb.com/news/ansible-galaxy-breach-lava-security-red-hat-offline"
+      },
+      {
+        "label": "Corgea — Ansible Galaxy breached through a zero-day (12-28)",
+        "url": "https://corgea.com/research/ansible-galaxy-registry-breach-zero-day-december-2026"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-react2shell-litellm-master-key-million-dollar-virtual-key-lupovis",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[해외·AI 인프라] React2Shell(CVE-2025-55182)로 LiteLLM 마스터 키 탈취 — 100만 달러 예산의 가상 키 생성·AI 자격증명 탈취 시도 · Lupovis 분석, 53단계 페이로드",
+    "pocStatus": "na",
+    "pocLabel": "The Hacker News 12-28(Lupovis 분석) 인용 Technosports 12-28 21:11 UTC · hard.fyi 12-29 갱신 · CVE-2025-55182(React2Shell) 악용 · 100만 달러 가상 키(30일·모델 제한 없음)·53단계 페이로드·IP 172.86.86[.]97 · 실제 지출 미공개",
+    "title": "[해외·AI 인프라] React2Shell 공격자가 LiteLLM 마스터 키 훔쳐 '100만 달러' 가상 키 발급…AI 게이트웨이가 새 표적",
+    "summary": "The Hacker News가 12월 28일 보도한 Lupovis 연구에 따르면, 공격자가 **React2Shell(CVE-2025-55182)** 취약점을 이용해 터키 한 기업의 Next.js 프런트엔드를 뚫고 같은 Kubernetes 클러스터에서 돌던 **LiteLLM AI 게이트웨이**로 이동했다. 애플리케이션 환경변수에서 **LiteLLM 마스터 키**를 꺼낸 뒤, **100만 달러 예산**·30일 유효·모델 제한 없는 가상 키(virtual key)를 새로 만들었다. 실제 사용 금액은 공개되지 않았다.\n\n공격자는 DB 비밀번호로 `LiteLLM_CredentialsTable`을 읽어 저장된 AI 제공자 자격증명을 노렸고, LiteLLM의 저장 암호화는 평문 유출을 막았지만 애플리케이션이 읽을 수 있는 **Infisical 시크릿 매니저**로 우회를 시도했다. 실행된 페이로드는 53단계로 번호가 매겨져 있었고 출발 IP는 `172.86.86[.]97`이었다. Lupovis는 저장 암호화 자체는 유지됐지만 애플리케이션이 시크릿 매니저와 환경변수 양쪽에서 같은 키를 읽을 수 있었기 때문에 게이트웨이 암호화만으로는 오래 버티지 못했다고 지적했다.\n\n**실무 점검** — LiteLLM 사용 조직은 모르는 가상 키·비정상 예산·예상 밖 AI 사용량을 확인하고, 마스터 키와 제공자 API 키를 교체하며, Next.js/React 서버 컴포넌트를 포함한 공개 웹 계층에서 클러스터·시크릿 매니저로의 수평 이동을 점검해야 한다. 이번 사례는 공개 직후 공격이 시작된 React2Shell이 AI 게이트웨이·LLM 자격증명 탈취로 이어지는 새 경로를 보여준다.",
+    "pocDetail": "확인된 것: The Hacker News 12-28 보도(Lupovis 분석)를 인용한 Technosports 12-28 21:11 UTC 기사, hard.fyi 'React2Shell attacker steals a LiteLLM master key'(12-29 갱신) · CVE-2025-55182(React2Shell) 악용 · 마스터 키→100만 달러 예산 가상 키(30일·모델 제한 없음) · 53단계 페이로드 · IP 172.86.86[.]97 · 실제 지출·피해 규모 미공개",
+    "action": "① LiteLLM 관리자 콘솔에서 모르는 가상 키·비정상 예산·예상 밖 모델 사용을 점검하고 마스터 키·제공자 키를 교체한다. ② Next.js·React 서버 컴포넌트 자산을 최신 패치로 올리고(React2Shell), 컨테이너 환경변수에 마스터 키·DB 비밀번호를 평문으로 두지 않는다. ③ AI 게이트웨이에서 시크릿 매니저·클라우드 자격증명에 이르는 권한을 최소화한다.",
+    "links": [
+      {
+        "label": "Technosports — React2Shell Breach: LiteLLM Master Key, $1M Virtual Key (12-28 21:11 UTC, The Hacker News 인용)",
+        "url": "https://technosports.co.in/react2shell-litellm-master-key-million-dollar-virtual-key-december-2026/"
+      },
+      {
+        "label": "hard.fyi — React2Shell attacker steals a LiteLLM master key",
+        "url": "https://hard.fyi/live/litellm-master-key-theft-dec-2026/"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-bank-of-valletta-malta-data-breach-online-mobile-banking-suspended",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[해외·금융] 몰타 Bank of Valletta 데이터 유출 확인 — 12-27 의심 활동으로 인터넷·모바일 뱅킹 중단, 12-28 증권거래소 공시 · 피해 정보·고객 수 미공개, 무단 거래·잔액 변동 증거 없음",
+    "pocStatus": "na",
+    "pocLabel": "abijita 12-28 18:20 UTC(몰타 증권거래소 공시·The Malta Independent 인용) — 12-27 인터넷·모바일 뱅킹 중단, 12-28 고객 정보 유출 확인, 유형·규모 미공개, 무단 거래·잔액 변동 증거 없음 · 은행·규제당국 원문 미확인",
+    "title": "[해외·금융] 몰타 최대 은행 Bank of Valletta 침해 확인…인터넷·모바일 뱅킹 중단, 고객 정보 유출",
+    "summary": "몰타 주요 은행 **Bank of Valletta**가 12월 27일 의심스러운 활동을 탐지해 인터넷·모바일 뱅킹을 중단했고, 12월 28일 **몰타 증권거래소 공시**에서 일부 고객 정보가 유출됐음을 확인했다. 유출된 정보 유형과 영향 고객 수는 밝히지 않았으며, 관련 무단 거래나 계좌 잔액 변경의 증거는 없다고 밝혔다.\n\n이 은행은 지난달(2026년 11월)에도 사이버 공격으로 서비스 장애를 겪은 바 있다. 유럽권 은행에서 인터넷 뱅킹 중단과 고객 정보 유출이 동시에 확인된 최근 사례(JT Banka·Bank of Cyprus·Maybank Singapore 등)와 같은 흐름이다.\n\n**실무 관점** — 은행은 뱅킹 채널과 내부망을 분리한 상태에서 포렌식으로 침해 경로를 확정하고, 고객에게는 사칭 전화·문자에 주의하도록 안내해야 한다. 거래 모니터링과 비정상 로그인 탐지를 강화할 필요가 있다.",
+    "pocDetail": "확인된 것: abijita(12-28 18:20 UTC, 제목 12-29)가 Bank of Valletta 몰타 증권거래소 공시·The Malta Independent 보도를 인용 — 12-27 인터넷·모바일 뱅킹 중단, 12-28 고객 정보 일부 유출 확인, 유출 유형·규모 미공개, 무단 거래·잔액 변경 증거 없음 · 은행·규제당국 공고 원문은 미확인(매체 보도 기반)",
+    "action": "① 유럽·몰타 은행 거래 기업은 상대방 결제·이체 이상 여부를 점검하고, Bank of Valletta를 사칭한 피싱·전화에 주의한다. ② 은행 내부는 인터넷 뱅킹 복구 전 포렌식·악성코드 점검과 고객 통지 의무를 확인한다.",
+    "links": [
+      {
+        "label": "abijita — Bank of Valletta Data Breach Confirmed During Outage (12-28 18:20 UTC)",
+        "url": "https://www.abijita.com/bank-of-valletta-data-breach/"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-darrois-villey-paris-law-firm-durov-sarkozy-anubis-991gb-claim",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외·법률] 뒤로프·사르코지 변호사 사무소 Darrois Villey 사이버 공격 확인 — Anubis 랜섬웨어 991GB 탈취 주장·법원 문서 포함, 12-29 공개 예고 · 탈취 사실은 미확인",
+    "pocStatus": "na",
+    "pocLabel": "SecurityXP 12-28 20:41 UTC — 사무소 '사이버 공격 확인', Anubis '991GB·법원 문서 포함' 주장·12-29경 공개 위협 · 탈취 사실·규모·범인 미확인 · 원문 공지는 미확인",
+    "title": "[해외·법률] 텔레그램 뒤로프·사르코지 변호사 사무소 Darrois Villey 공격 확인…Anubis '991GB 탈취' 주장",
+    "summary": "파리 소재 대형 로펌 **Darrois Villey**가 사이버 공격을 받은 사실을 확인했다. 이 사무소는 텔레그램 창업자 파벨 뒤로프와 니콜라 사르코지 전 프랑스 대통령의 변호를 맡은 곳으로 알려져 있다.\n\n**Anubis** 랜섬웨어 조직은 991GB를 탈취했다고 주장하며 법원 문서(court files)가 포함됐다고 말하지만, 사무소가 공격 사실을 확인한 것과 데이터가 실제로 유출됐거나 Anubis 소행이라는 것은 별개다. Anubis는 12월 29일경 자료를 공개하겠다고 예고했다. 탈취 규모·내용·협상 여부는 확인되지 않았다.\n\n**추적 이유** — 고객 명단·소송 자료가 담긴 로펌 침해는 협박·사칭·민감 사건 정보 노출로 번질 수 있어 공개되면 후속 확인이 필요하다.",
+    "pocDetail": "확인된 것: SecurityXP(12-28 20:41 UTC) — Darrois Villey '사이버 공격 확인', Anubis '991GB·법원 문서 포함' 주장·12-29경 공개 위협 · 탈취 사실·규모·Anubis 소행 여부는 미확인 · 사무소·Anubis 공식 게시물은 미확인(보도 기반)",
+    "action": "① 프랑스 법률·자문 기관 거래 조직은 소속 사무소의 Anubis 공개 여부를 모니터링하고, 유출 의심 자료를 인용한 피싱·협박에 대비한다. ② 민감 소송 자료의 접근 통제·백업 격리를 점검한다.",
+    "links": [
+      {
+        "label": "SecurityXP — Durov and Sarkozy Law Firm Darrois Villey Confirms Cyberattack (12-28 20:41 UTC)",
+        "url": "https://securityxp.com/articles/durov-sarkozy-law-firm-darrois-villey-confirms-cyberattack/"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-wallonia-brussels-federation-cyber-incident-enseignement-be-education-portal",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외·공공] 벨기에 왈롱-브뤼셀 프랑스어권 공동체 사이버 사고 — 12-27부터 교육 포털 enseignement.be 등 서비스 장애 · 개인정보 유출 여부 미확인",
+    "pocStatus": "na",
+    "pocLabel": "hard.fyi(12-29 갱신, 12-27 이후) — enseignement.be 교육 포털 포함 공공 서비스 장애, 개인정보 유출 여부 미확인 · 공동체 공식 공지 미확인",
+    "title": "[해외·공공] 벨기에 왈롱-브뤼셀 공동체 사이버 공격…교육 포털 enseignement.be 포함 공공 서비스 장애",
+    "summary": "벨기에 **왈롱-브뤼셀 프랑스어권 공동체(Wallonia-Brussels Federation)**의 공공 서비스가 12월 27일부터 사이버 보안 사고로 장애를 겪고 있으며, **교육 포털(enseignement.be)**도 영향권에 있다. 당국은 개인정보가 유출됐는지 아직 확인하지 못했다. 학부모·학생·교직원은 공식 서비스 업데이트를 확인해야 한다.\n\n**실무 관점** — 유럽 공공·교육 기관 겨냥 공격이 연말에 이어지고 있다(크라쿠프 시청·애리조나대·스프링거 네이처 등). 교육기관은 포털 인증·SSO 설정과 최근 관리자 계정 활동을 점검할 필요가 있다.",
+    "pocDetail": "확인된 것: hard.fyi 'Cyber incident hits Wallonia-Brussels Federation services'(12-29 07:16 AEST경 갱신, 12-27 이후) — enseignement.be 교육 포털 포함 장애, 개인정보 유출 여부 미확인 · 공동체 공식 공지는 미확인(집계 사이트 기반)",
+    "action": "① 벨기에 프랑스어권 공동체 기관과 거래·협력하는 학교·기관은 공식 지침을 확인하고 자체 계정·권한을 점검한다. ② 의심 메일·링크를 통한 자격증명 탈취에 주의한다.",
+    "links": [
+      {
+        "label": "hard.fyi — Wallonia-Brussels Federation service disruption (Dec 2026)",
+        "url": "https://hard.fyi/live/wallonia-brussels-federation-service-disruption-dec-2026/"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-japan-mynaportal-breach-300000-digital-agency-services-offline-jan4",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[해외·공공] 日 디지털청 '마이나포털' 침해 최대 30만명 영향 · 2개 서비스 1월 4일 정기점검 후에도 재개 안 함 · 신청 기한 유연 운영 요청",
+    "pocStatus": "na",
+    "pocLabel": "일본 디지털청 보도자료 2026-12-28(digital.go.jp/press/20261228_01) · hard.fyi 12-29 05:01 갱신(최대 30만명·2개 서비스 1월 4일 정기점검 후에도 오프라인·기한 유연 운영 요청) · 유출 항목·원인은 원문 미확인",
+    "title": "[해외·공공] 日 마이나포털 침해 최대 30만명 영향…디지털청 \"1월 4일 이후에도 서비스 재개 안 함\"",
+    "summary": "일본 디지털청이 12월 28일 발표한 마이나포털(マイナポータル) 관련 침해 사고에서 **최대 약 30만 명**이 영향을 받을 수 있는 것으로 확인됐다. 디지털청은 영향받은 2개 서비스를 2027년 1월 4일 예정된 정기 점검 종료 후에도 **재개하지 않고 오프라인 상태를 유지**한다고 밝혔다.\n\n디지털청은 법령상 기한이 있는 신청에 대해 지자체·행정기관이 가능한 범위에서 **기한 연장·유연 처리를 허용**해 달라고 요청했다. 영향 범위와 원인의 세부 내용은 발표 원문에서 확인이 필요하다.\n\n**실무 관점** — 마이나포털 연계 행정 절차를 쓰는 곳은 1월 4일 이후 서비스 중단 계획을 업무에 반영해야 한다.",
+    "pocDetail": "확인된 것: 일본 디지털청 보도자료(2026-12-28, https://www.digital.go.jp/press/20261228_01), hard.fyi 'Japan's MyNaPortal breach may affect 300,000 people'(12-29 05:01 갱신·디지털청 확인) — 2개 서비스 1월 4일 정기점검 후에도 오프라인 유지, 행정기관에 기한 유연 운영 요청 · 개인정보 유출 항목·원인은 원문 미확인",
+    "action": "① 일본 마이나포털·연계 행정 서식을 쓰는 조직은 1월 4일 이후 중단 계획을 업무에 반영한다. ② 영향 가능 사용자에게는 디지털청·지자체 공지를 통한 안내와 사칭 연락 주의를 전달한다.",
+    "links": [
+      {
+        "label": "일본 디지털청 — 보도자료 (2026-12-28)",
+        "url": "https://www.digital.go.jp/press/20261228_01"
+      },
+      {
+        "label": "hard.fyi — Japan MyNaPortal data breach (Dec 2026)",
+        "url": "https://hard.fyi/live/japan-mynaportal-data-breach-dec-2026/"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-sompo-japan-survey-breach-27-57-million-records-scala-communications-8-companies",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[해외·보험] 日 손보재팬 최대 2,757만건 유출 가능 — 조사업체 스칼라커뮤니케이션스 8개사 합계 28,299,546건 · i-entry 오프라인·2027년 1월 초 독립 조사 예정 · 공개·악용 보고 없음",
+    "pocStatus": "na",
+    "pocLabel": "Scala Communications 공지(scala-com.jp/news/2026/12-2/) · hard.fyi 12-29 06:31 갱신 — 8개사 합계 28,299,546건·손보재팬 최대 27.57M, 공개·악용 보고 없음, i-entry 오프라인·1월 초 독립 조사 예정",
+    "title": "[해외·보험] 日 손보재팬 앙케트 유출 최대 2,757만건…조사업체 8개사 합계 2,830만건",
+    "summary": "일본 **스칼라커뮤니케이션스(Scala Communications)**가 앙케트·조사 업무 서비스에서 8개 영향 기업 합계 **28,299,546건**의 정보가 유출됐을 수 있다고 밝혔다. 여기에는 **손보재팬(Sompo Japan)**의 최대 **2,757만건**이 포함된다.\n\n현재까지 정보의 공개 유포나 악용 보고는 없으며, 서비스 'i-entry'는 **2027년 1월 초 시작 예정인 독립 기관 조사**가 끝날 때까지 오프라인을 유지한다. 같은 계열에서 포릿(Forit)·DTI SIM 관련 유출도 확인돼 약 50만건 규모로 보고됐다.\n\n**실무 관점** — 일본 보험·조사 대행사 경유 대량 유출이 연말에 잇따르고 있다(GSS·베네세·마이나포털 등). 위탁 조사·설문 데이터의 보관 기간과 접근 권한을 점검할 필요가 있다.",
+    "pocDetail": "확인된 것: Scala Communications 공지(scala-com.jp/news/2026/12-2/), hard.fyi 'Sompo Japan survey data breach'(12-29 06:31 갱신) — 8개사 합계 28,299,546건·손보재팬 최대 27.57M, 공개·악용 보고 없음, i-entry 오프라인·1월 초 독립 조사 예정 · 유출 항목·원인은 미확인",
+    "action": "① 일본 보험·조사 대행사와 거래하는 조직은 유출 통지를 확인하고, 해당 데이터를 인용한 사칭·피싱에 주의한다. ② 위탁 조사·설문 데이터의 보관 최소화·암호화·접근 통제를 재점검한다.",
+    "links": [
+      {
+        "label": "Scala Communications — ニュース (2026-12)",
+        "url": "https://scala-com.jp/news/2026/12-2/"
+      },
+      {
+        "label": "hard.fyi — Sompo Japan survey data breach (Dec 2026)",
+        "url": "https://hard.fyi/live/sompo-japan-survey-data-breach-dec-2026/"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-benesse-digital-services-suspended-breach-22690-membership-numbers",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외·교육] 日 베네세 디지털 서비스 침입으로 중단 — 회원번호 22,690건 노출로 정정 · 당초 보고 건수는 과대 집계",
+    "pocStatus": "na",
+    "pocLabel": "Benesse 공지(company.benesse.co.jp/notice/007.html) · hard.fyi 12-29 갱신 — 회원번호 22,690건·일부 건수 과대 집계 정정 · 침입 경로·추가 유출 항목 미확인",
+    "title": "[해외·교육] 日 베네세(Benesse) 침입으로 디지털 서비스 중단…회원번호 22,690건 노출",
+    "summary": "일본 교육·출판 기업 **베네세(Benesse)**가 침입 사고로 디지털 서비스를 중단했다. 12월 28일 정정 공지에서 접근이 허용된 범위는 **회원번호 22,690건**이었으며, 당초 보고된 건수 중 일부는 과대 집계였다고 설명했다.\n\n회원번호 외 개인정보의 추가 유출 여부와 서비스 재개 시점은 공지 원문에서 확인이 필요하다. 베네세 계열의 통신교육·디지털 교재 이용자는 공식 안내를 확인해야 한다.",
+    "pocDetail": "확인된 것: Benesse 공지(company.benesse.co.jp/notice/007.html), hard.fyi 'Benesse digital services suspended after a break-in'(12-29 갱신) — 회원번호 22,690건·일부 건수 과대 집계 정정 · 침입 경로·추가 유출 항목은 미확인",
+    "action": "① 베네세 디지털 서비스를 쓰는 사용자·기관은 공식 공지를 확인하고 재개 전까지 대체 자료를 준비한다. ② 베네세를 사칭한 안내·링크에 주의한다.",
+    "links": [
+      {
+        "label": "Benesse — お知らせ (2026)",
+        "url": "https://company.benesse.co.jp/notice/007.html"
+      },
+      {
+        "label": "hard.fyi — Benesse digital services breach (Dec 2026)",
+        "url": "https://hard.fyi/live/benesse-digital-services-breach-dec-2026/"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-japan-gss-file-sharing-breach-61000-records",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외·공공] 日 GSS(Government Solution Service) 파일공유 침해 — 7월 30일부터, 직원·정부기관 관계자 6.1만건 노출 가능 · 악용 미확인",
+    "pocStatus": "na",
+    "pocLabel": "hard.fyi(12-29 갱신, 2026-07-30부터) — 61,000건 노출 가능, 악용 미확인 · GSS·일본 정부 공지 원문 미확인",
+    "title": "[해외·공공] 日 정부 파일공유 업체 GSS 침해…6만1,000건 개인정보 노출 가능",
+    "summary": "일본 정부기관에 파일공유 서비스를 제공하는 **Government Solution Service(GSS)**의 침해로 직원과 정부기관에서 일하는 사람들의 개인정보 **약 6만1,000건**이 노출됐을 수 있다. hard.fyi는 침해가 **2026년 7월 30일**부터 이어진 것으로 기록하며, 현재까지 악용은 확인되지 않았다고 전한다.\n\n**실무 관점** — 일본 행정기관 협력사 정보가 장기간 노출된 사안으로, 관련 기관은 파일공유 권한·접근 로그를 재점검하고 해당 정보를 인용한 사칭 연락에 주의해야 한다.",
+    "pocDetail": "확인된 것: hard.fyi 'Japan GSS file sharing breach (since 30 Jul 2026)'(12-29 갱신) — 61,000건 노출 가능, 악용 미확인 · GSS·일본 정부 공지 원문은 미확인(집계 사이트 기반)",
+    "action": "① 일본 정부기관과 파일을 주고받는 조직은 GSS 공지를 확인하고 자격증명·권한을 점검한다. ② 예상치 못한 연락·문서 링크에 주의한다.",
+    "links": [
+      {
+        "label": "hard.fyi — Japan GSS file sharing breach (Jul 2026)",
+        "url": "https://hard.fyi/live/japan-gss-file-sharing-breach-jul-2026/"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-suez-france-water-customer-portal-tout-sur-mon-eau-disruption",
+    "category": "global",
+    "severity": "low",
+    "severityLabel": "[해외·공공] 프랑스 수에즈(SUEZ) 고객 포털 'Tout sur mon eau' 공격 장애 — 상수도 인프라 영향 없음, 고객 데이터 유출 여부 미확인",
+    "pocStatus": "na",
+    "pocLabel": "hard.fyi 12-29 07:16 갱신 · ToutMontpellier — Tout sur mon eau 웹·앱 공격, 수도 인프라 영향 없음, 고객 데이터 유출 여부 미공개 · 공격 유형·규모 미확인",
+    "title": "[해외·공공] 프랑스 SUEZ 수도 고객 포털·앱 공격으로 장애…수도 인프라는 정상",
+    "summary": "프랑스 상수도 기업 **SUEZ**가 고객 포털·앱 'Tout sur mon eau'의 사이버 공격으로 며칠간 장애를 겪었다. SUEZ는 ToutMontpellier에 공격이 웹사이트·앱에 국한됐고 **상수도 인프라는 영향받지 않았다**고 밝혔으며, 고객 데이터 유출 여부는 밝히지 않았다.\n\n고객들은 온라인으로 요금을 낼 수 없는 상태가 이어져 불편이 컸다. 유럽 공공·유틸리티 서비스 겨냥 공격의 연장선으로, OT/IT 분리와 고객 포털의 별도 격리가 유효했음을 보여주는 사례다.",
+    "pocDetail": "확인된 것: hard.fyi 'Cyberattack disrupts SUEZ water customer portals in France'(12-29 07:16 갱신), ToutMontpellier 보도 — Tout sur mon eau 웹·앱 공격, 수도 인프라 영향 없음, 고객 데이터 유출 여부 미공개 · 공격 유형·규모 미확인",
+    "action": "① 유틸리티 고객은 공식 채널 외 요금 납부·환불을 요구하는 연락에 주의한다. ② 유틸리티·제조 OT 보유 조직은 고객 포털과 OT·내부망 분리를 점검한다.",
+    "links": [
+      {
+        "label": "hard.fyi — SUEZ water customer portals (Dec 2026)",
+        "url": "https://hard.fyi/live/suez-water-customer-portals-dec-2026/"
+      },
+      {
+        "label": "ToutMontpellier — Cyberattaque contre SUEZ",
+        "url": "https://toutmontpellier.fr/news/cyberattaque-contre-suez-le-site-et-l-application-du-gestionnaire-de-l"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-leaked-cx-music-forum-breach-327296-accounts-permanently-closed",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외·포럼] 음악 포럼 Leaked.cx 전체 DB 유출 — 327,296개 계정·비공개 메시지, 포럼 영구 폐쇄 · 비밀번호 재사용자 주의",
+    "pocStatus": "na",
+    "pocLabel": "hard.fyi 12-29 갱신(12-26 이후) — 전체 DB 복사·327,296 계정·비공개 메시지·영구 폐쇄 · 사이트 공지 원문 미확인",
+    "title": "[해외·포럼] 해킹 포럼 Leaked.cx 데이터베이스 유출…327,296개 계정·비공개 메시지 노출, 영구 폐쇄",
+    "summary": "음악 포럼 **Leaked.cx**가 공격자에게 전체 데이터베이스를 복사당해 **327,296개 계정**과 비공개 메시지가 노출됐다. 포럼은 영구 폐쇄됐다.\n\n유출에는 과거 대화를 인용한 메시지도 포함돼 있어, 같은 비밀번호를 다른 서비스에서 쓰는 사용자는 즉시 변경해야 한다. 다크포럼(DarkForums)도 같은 날 자사 DB 분실을 확인하며 제3자 플러그인 제로데이를 원인으로 지목하고 사용자 비밀번호 재설정을 요구했다.",
+    "pocDetail": "확인된 것: hard.fyi 'Leaked.cx breach exposes 327,296 forum accounts'(12-29 갱신, 12-26 이후) — 전체 DB 복사·327,296 계정·비공개 메시지·영구 폐쇄 · 사이트 공지 원문 미확인",
+    "action": "① Leaked.cx 계정이 있거나 같은 비밀번호를 재사용한 사용자는 비밀번호를 변경하고 2단계 인증을 켠다. ② 과거 대화를 인용한 협박·스팸 메시지에 주의한다.",
+    "links": [
+      {
+        "label": "hard.fyi — Leaked.cx forum breach (Dec 2026)",
+        "url": "https://hard.fyi/live/leaked-cx-forum-breach-dec-2026/"
+      }
+    ],
+    "date": "2026-12-29"
+  }
+]
