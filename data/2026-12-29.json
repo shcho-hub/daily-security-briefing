@@ -1231,5 +1231,36 @@
       }
     ],
     "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-vulncheck-kev-langflow-cve-2026-115555-exploited-rce",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[NVD·긴급] VulnCheck KEV 신규 등재(12-29) — Langflow CVE-2026-115555 9.9 실제 악용 관측 · 인증된 사용자 임의 Python 모듈 가져오기로 서버 RCE · 1.0.0~1.13.0 영향, 1.13.1 수정 · CISA KEV 미등재",
+    "pocStatus": "exploited",
+    "pocLabel": "VulnCheck KEV 12-29 등재 — canary 센서에서 악용 시도 관측(상세 관측 데이터는 유료 피드, 랜섬웨어 사용 여부 미상) · IBM CVSS 3.1 9.9(AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H), CWE-94 · NVD상 CVE 공개 12-03, 수정 1.13.1(PyPI 11-04) · CISA KEV 미등재(12-28판, Langflow 다른 CVE 6건은 등재) · 공개 IoC 없음 · EPSS 1.11%",
+    "title": "[NVD·긴급] VulnCheck KEV에 Langflow CVE-2026-115555(9.9) 등재…인증 사용자 Python 모듈 가져오기로 서버 RCE, 1.13.1 수정·악용 관측",
+    "summary": "VulnCheck가 **12월 29일** 자사 KEV(악용 확인 취약점) 목록에 AI 워크플로 빌더 **IBM Langflow OSS**의 **CVE-2026-115555**를 추가했다. canary 센서에서 실제 악용 시도가 관측됐기 때문이며, 같은 날 CISA KEV에는 아직 등재되지 않았다(CISA KEV는 12월 28일 등재 3건에서 변동 없음).\n\n**취약점** — Langflow 1.0.0~1.13.0이 영향받는다. 임의의 Python 모듈을 가져오는(import) 과정에서 코드 생성 제어가 부적절해(CWE-94) **유효한 계정을 가진 원격 사용자가 서버에서 임의 코드를 실행**할 수 있다. IBM CVSS 3.1 **9.9**(AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H) — scope 변경으로 Langflow 프로세스가 접근할 수 있는 API 키·비밀까지 노출된다. 수정판은 **1.13.1**(PyPI 11월 4일 공개, IBM 공지는 11월 20일, CVE 공개 12월 3일)이며 현재 최신은 1.14.1이다. IBM은 별도 완화책을 제시하지 않는다.\n\n**'인증된' 공격의 실제 장벽** — Langflow는 오랫동안 방문자를 슈퍼유저로 자동 로그인시켰다. 공식 패키지는 기본값을 껐지만 기존 환경 파일에 `LANGFLOW_AUTO_LOGIN=true`가 남아 있으면 업그레이드해도 유지된다. 현재 릴리스는 `LANGFLOW_ENABLE_SIGNUP` 기본값이 true여서 누구나 가입을 신청할 수 있고(관리자 승인 대기), 팀이 프로토타이핑용으로 계정을 넓게 나눠주는 점도 위험을 키운다.\n\n**같은 1.13.1에 포함된 다른 취약점** — 샌드박스 우회(CVE-2026-115550, 9.9), 공개 플로 빌드의 무인증 코드 실행(CVE-2026-120068, 8.1) 등 29건이 함께 수정됐다.\n\n**악용 현황** — VulnCheck는 canary 네트워크 관측을 근거로 '악용됨'으로 등재했지만 원 관측 데이터는 유료 피드에 있고 랜섬웨어 사용 여부는 미상이다. 공개된 IoC는 없다. 수정판이 약 8주 전에 나왔는데도 CVE 공개 후 약 4주간 패치되지 않은 인스턴스가 표적이 됐다. EPSS는 1.11%다.",
+    "pocDetail": "확인된 것: VulnCheck KEV 12-29 추가 — CVE-2026-115555 Langflow, VulnCheck canary 기반 악용 기록(상세 비공개) · IBM CNA CVSS 3.1 9.9, CWE-94, Langflow OSS 1.0.0~1.13.0 영향, 수정 1.13.1(IBM advisory node 7297616) · NVD CVE 공개 12-03, 수정 1.13.1(PyPI 11-04) · CISA KEV 미등재(12-28판) · EPSS 1.11%(12-28) · 자동 로그인 기본값 변경 이력(LANGFLOW_AUTO_LOGIN=true 환경변수 잔존 위험), LANGFLOW_ENABLE_SIGNUP 기본 true · 1.13.1에 CVE-2026-115550(9.9 샌드박스 우회)·CVE-2026-120068(8.1) 등 29건 포함 · suriq.io 12-29 13:07 KST · The Hunter's Ledger nKEV 12-29 06:45 UTC.\n확인되지 않은 것: 악용 시도의 표적·규모, 랜섬웨어 연계, 공개 PoC·익스플로잇 코드, IoC.",
+    "action": "① Langflow를 1.13.1 이상(가능하면 1.14.1)으로 업그레이드하고, 업그레이드 전 DB·시크릿 키·업로드 파일을 백업한다. ② 환경 파일에 `LANGFLOW_AUTO_LOGIN=true`가 남아 있지 않은지 확인하고 끈다. ③ 불필요한 계정을 정리하고 가입 승인을 수동으로만 하며, 인터넷 노출 Langflow는 관리망·VPN 뒤로 옮긴다. ④ Langflow 프로세스가 접근할 수 있었던 API 키·비밀을 교체하고 비정상 프로세스·플로 실행 기록을 점검한다.",
+    "links": [
+      {
+        "label": "suriq.io — Langflow CVE-2026-115555: Exploited Authenticated RCE, Patch to 1.13.1 (12-29)",
+        "url": "https://suriq.io/blog/langflow-cve-2026-115555-exploited-authenticated-rce"
+      },
+      {
+        "label": "VulnCheck KEV — Known Exploited Vulnerabilities",
+        "url": "https://www.vulncheck.com/kev/"
+      },
+      {
+        "label": "NVD — CVE-2026-115555 (Langflow 코드 인젝션, 9.9)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115555"
+      },
+      {
+        "label": "IBM — Langflow OSS 보안 공지 (1.13.1)",
+        "url": "https://www.ibm.com/support/pages/node/7297616"
+      }
+    ],
+    "date": "2026-12-29"
   }
 ]
