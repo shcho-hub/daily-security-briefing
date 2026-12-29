@@ -1424,5 +1424,290 @@
       }
     ],
     "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-glowpick-crawl-additional-breach-83858-users-2021-2026",
+    "category": "incident",
+    "severity": "high",
+    "severityLabel": "[국내·뷰티] 글로우픽, 프로필 API 자동 수집으로 8만3,858명 추가 유출…2021년부터 이름·휴대폰·주소 전송, 5만203명 유출 가능성",
+    "pocStatus": "na",
+    "pocLabel": "글로우픽 공지 12-29 · 데일리시큐 12-29 20:25 · 12-27 22시경 유출 확인·12-28 개인정보위·KISA 신고 · 11-09 유출 사고(12-23 안내)와 별개 건 · 수집 주체 미확인 · 자동화 크롤링",
+    "title": "[국내·뷰티] 글로우픽, 크롤링으로 8만3,858명 개인정보 추가 유출…2021년부터 프로필 API가 이름·휴대폰·주소 전송",
+    "summary": "뷰티 정보 플랫폼 **글로우픽**이 **12월 29일** 공지사항을 통해 기존 해킹 사고와 별개로 **고객 8만 3,858명**의 개인정보가 추가로 유출됐다고 밝혔다. 유출이 확인되지 않은 **5만 203명**에 대해서는 유출 가능성도 함께 안내했다. 앞서 12월 23일 안내한 11월 9일 유출 사고를 조사하던 중 확인된 별도 건이다.\n\n**경위** — 고객 프로필 페이지와 관련 시스템(API)이 본인이 아닌 요청에도 **이름·휴대폰 번호·주소를 함께 전송**했고, 외부에서 이를 자동화된 방식으로 수집(크롤링)한 사실이 확인됐다. 해당 정보는 화면에는 표시되지 않았지만 전송 데이터에 포함돼 있었다. 회사는 **12월 17일** 이를 확인해 본인에게만 전송되도록 시스템을 수정했고, 접속기록 조사 끝에 **12월 27일 22시경** 유출 기간과 규모를 확인해 **12월 28일** 개인정보보호위원회와 KISA에 신고했다. 수집 주체는 아직 확인되지 않았다.\n\n**유출 시점·규모** — 2021년 12월 28일, 2024년 4월 1일~8월 12일, 2026년 6월 20일~12월 17일 기간에 걸쳐 있다. 유출 항목은 **이름, 휴대폰 번호, 주소, 닉네임, 나이, 출생연도, 성별, 피부 타입, 뷰티 프로필(일부)** 등이며, 일부 고객은 비공개로 설정한 뷰티 프로필(두피·모발 타입, 퍼스널 컬러)도 수집됐을 가능성이 있다.\n\n**주의** — 이름·휴대폰·주소·피부 타입이 포함돼 이벤트 당첨·경품 배송·맞춤 화장품 추천 등을 내세운 스미싱·보이스피싱이 가능하다고 당부했다. 링크·앱 설치 파일(APK)을 열지 말고, 글로우픽은 문자·전화로 비밀번호·인증번호·계좌·카드 정보를 요구하지 않는다고 강조했다.",
+    "pocDetail": "확인된 것: 글로우픽 공지사항 '외부 자동 수집(크롤링)에 따른 개인정보 유출 및 유출 가능성 안내 및 사과문'(2026-12-29, notice 1395) · 데일리시큐 12-29 20:25 KST 보도 · 유출 확인 고객 83,858명 + 유출 가능성 50,203명(자동 수집 프로그램이 프로필 페이지를 조회한 134,061명 중) · 유출 시점 2021-12-28, 2024-04-01~08-12, 2026-06-20~12-17 · 2026-12-17 시스템 수정, 12-27 22시경 규모 확인, 12-28 개인정보보호위원회·KISA 신고 · 유출 항목 이름·휴대폰·주소·닉네임·나이·출생연도·성별·피부 타입·뷰티 프로필(일부) · 11월 9일 유출 사고(12-23 안내)와 별개 · 수집 주체 미확인.\n확인되지 않은 것: 수집 주체·목적, 실제 2차 피해 사례, 유출 데이터의 유통 여부.",
+    "action": "① 글로우픽 계정 이용자는 이 사건과 무관하게 비밀번호를 바꾸고, 글로우픽을 사칭한 경품·배송·화장품 추천 문자는 링크를 누르지 말고 삭제한다. ② 이름·전화·주소가 이미 알려졌다고 보고 타 서비스의 비밀번호 재사용을 중단하며, '본인확인 이력'을 개인정보 포털(privacy.go.kr)에서 확인한다. ③ 유사 서비스 운영사는 프로필·API 응답에 화면에 표시하지 않는 개인정보가 섞여 나가지 않는지 점검하고, 자동화 요청에 대한 속도 제한·접근통제를 적용한다.",
+    "links": [
+      {
+        "label": "글로우픽 공지 — 외부 자동 수집(크롤링)에 따른 개인정보 유출 및 유출 가능성 안내 및 사과문 (12-29)",
+        "url": "https://www.glowpick.com/notices/1395"
+      },
+      {
+        "label": "데일리시큐 — 글로우픽, 기존 해킹과 별개로 8만3858명 개인정보 추가 유출…2021년부터 외부 수집 확인 (12-29 20:25)",
+        "url": "https://www.dailysecu.com/news/articleView.html?idxno=210590"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-neowiz-pmang-cloud-access-key-abuse-ci-di-leak",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "[국내·게임] 네오위즈 피망 클라우드 접근 키 악용…회원번호·CI·DI 유출, 탈퇴 계정 포함·규모 미공개",
+    "pocStatus": "na",
+    "pocLabel": "피망 공지 12-29 16:30 · 보안뉴스 12-29 18:04 · 12-10경 클라우드 접근 키로 외부 무단 접근, 저장소 파일 일부 전송 · 12-11 접근 키 차단·교체 · 개인정보위·KISA 신고 · 규모 미공개",
+    "title": "[국내·게임] 네오위즈 피망, 클라우드 접근 키 악용으로 회원 CI·DI 유출…탈퇴 계정 포함, 유출 규모 미공개",
+    "summary": "네오위즈가 운영하는 게임 포털 **피망**이 **12월 29일** 공지사항에서 외부의 무단 접근으로 이용자 개인정보가 유출된 사실을 확인했다고 밝혔다. **12월 10일경 클라우드 서비스 접근 키를 이용한 외부의 무단 접근**으로 클라우드 저장소에 보관된 파일 일부가 외부로 전송된 것이다. 구체적인 유출 규모와 피해 계정 수는 공지에 담기지 않았다.\n\n**유출 항목** — **회원번호, 온라인 본인확인 식별값인 연계정보(CI), 중복가입확인정보(DI, 미등록자 제외)** 다. 현재 이용 중인 계정뿐 아니라 과거 이용했거나 **탈퇴한 계정**의 정보일 수 있다. 이름·생년월일·휴대전화번호·이메일 주소·비밀번호·결제정보·주민등록번호는 유출되지 않았다고 회사는 밝혔다.\n\n**조치** — 회사는 **12월 11일** 클라우드 서비스 접근 키를 모두 차단하고 주요 접속 정보를 교체·폐기했으며, 개인정보보호위원회와 KISA에 신고했다. 연락처가 확인되지 않는 탈퇴 계정 이용자를 위해 유출 여부 조회 페이지를 열었고, 연락처가 확인된 대상에게는 이메일·문자로 개별 안내한다.\n\n**맥락** — 최근 국내에서 **클라우드 접근 키·인증정보 탈취**를 통한 유출이 잇따르는 가운데(카카오클라우드 12-24, 네이버클라우드 NKS 12-22 등) 게임사에서도 같은 유형의 사고가 확인됐다. CI·DI는 본인확인·계정 연계에 쓰이는 식별값으로 타 서비스의 추가 확인에 악용될 수 있다.",
+    "pocDetail": "확인된 것: 피망 공지사항 6328 '개인정보 유출 안내 및 사과의 말씀'(등록 2026-12-29 16:30) · 보안뉴스 12-29 18:04 KST 보도 · 2026-12-10경 클라우드 서비스 접근 키를 이용한 외부 무단 접근, 클라우드 저장소 파일 일부 외부 전송 · 유출 항목 회원번호·CI·DI(미등록자 제외), 탈퇴 계정 포함 가능 · 이름·생년월일·휴대전화·이메일·비밀번호·결제정보·주민등록번호 미유출 · 2026-12-11 접근 키 전부 차단·주요 접속 정보 교체·폐기 · 개인정보보호위원회·KISA 신고 · 유출 여부 조회 페이지 운영.\n확인되지 않은 것: 유출 규모·피해 계정 수, 접근 키 획득 경로, 유출 파일의 유통 여부, 2차 피해 사례.",
+    "action": "① 피망·네오위즈 계정의 비밀번호를 변경하고, 피망을 사칭한 문자·이메일의 링크를 누르지 않는다. ② CI·DI는 변경이 어려운 식별값이므로 본인확인 이력(privacy.go.kr)에서 본인이 하지 않은 인증이 없는지 확인한다. ③ 클라우드 접근 키를 코드·저장소에 두지 말고 유출 의심 시 즉시 회전하며 최소 권한·IP 제한을 적용한다.",
+    "links": [
+      {
+        "label": "피망 공지 — [안내] 개인정보 유출 안내 및 사과의 말씀 (12-29 16:30)",
+        "url": "https://www.pmang.com/notice/view/6328"
+      },
+      {
+        "label": "보안뉴스 — 네오위즈 피망, 클라우드 접근 키 악용으로 개인정보 유출 (12-29 18:04)",
+        "url": "https://www.boannews.com/news/articleView.html?idxno=148333"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-nvd-critical-5-magic-hyperlambda-manage-my-damn-life-multica-cbitstruct-redcell",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[NVD·긴급] 21:19 배치 크리티컬 5건 — Magic(Hyperlambda) 9.8·Manage My Damn Life 9.8·Multica Desktop 9.4·cbitstruct 9.2·REDCELL 9.0",
+    "pocStatus": "na",
+    "pocLabel": "NVD 게시 12-29 21:19 KST(12:19 UTC) · Magic 24.5.10·Manage My Damn Life 0.11.1·cbitstruct 1.2.2·REDCELL 0.23.0 수정(GitHub 권고·수정 커밋 공개) · Multica Desktop 0.19.0 이하 영향 · 공개 익스플로잇·실제 악용 관측 없음 · CISA KEV 미등재 · 같은 날 19:18·20:17 배치 최고 8.7·8.6으로 크리티컬 없음",
+    "title": "[NVD·긴급] 21:19 배치 크리티컬 5건…Magic Hyperlambda 샌드박스 9.8·Manage My Damn Life 비밀번호 재설정 9.8·Multica Desktop 9.4",
+    "summary": "NVD에 **12월 29일 21:19 KST(12:19 UTC)** 배치로 공개된 취약점 중 **CVSS 9.0 이상 크리티컬 5건**이다. 앞선 19:18·20:17 배치의 최고점은 8.7·8.6이라 크리티컬은 이 배치에만 있다. 다섯 건 모두 공개 PoC·실제 악용 관측·CISA KEV 등재는 없다.\n\n**① CVE-2026-161567 — Magic(Hyperlambda) 9.8** (CVSS 3.1, CWE-863 부적절한 권한 부여). Magic **24.5.10 미만**에서 Hyperlambda 화이트리스트 샌드박스의 `io.file.execute`·`execute-file` 슬롯이 고정(pinned) 권한을 요구하지 않는다. 무인증 공격자가 해당 권한을 주는 샌드박스 엔드포인트를 호출해 서버의 Hyperlambda 파일을 전체 신뢰로 실행하고, JWT 시크릿을 빼내 root 토큰을 위조할 수 있다. **24.5.10**에서 수정(GHSA-676g-993x-523x).\n\n**② CVE-2026-161571 — Manage My Damn Life 9.8** (CVSS 3.1, CWE-640 취약한 비밀번호 복구). **0.10.5~0.11.1 미만**의 `otpIsValid()`가 이메일로 보낸 코드가 아니라 저장된 제출 시도와 재설정 코드를 대조한다. 사용자명을 아는 무인증 공격자가 `/api/users/modifypassword`에 선택한 코드의 해시와 코드 자체를 제출해 **관리자를 포함한 모든 계정의 비밀번호를 재설정**할 수 있다. **0.11.1**에서 수정(GHSA-7xq3-376j-843r).\n\n**③ CVE-2026-161556 — Multica Desktop 9.4** (CVSS 4.0, CWE-942). **Multica Desktop 0.19.0 이하**의 `createRendererWebPreferences()`가 `file://` 렌더러 창에서 `webSecurity`를 꺼 버린다. 인증된 워크스페이스 게스트가 HTML 코드 블록이 든 댓글을 달면 피해자가 이슈를 열 때 CodeBlockIframe 미리보기에서 스크립트가 실행되고, `config.json`의 평문 개인 액세스 토큰을 탈취해 계정을 장악하고 피해자의 에이전트를 실행할 수 있다(VulnCheck 권고).\n\n**④ CVE-2026-161543 — cbitstruct 9.2** (CVSS 4.0, CWE-787). Python 라이브러리 **cbitstruct 1.2.2 미만**의 `unpack_from()`·`pack_into()`·`byteswap()` 경계 검사가 큰 값이나 음수 비트 오프셋을 제대로 검증하지 않아 정수 오버플로 또는 검사 우회로 **메모리 읽기·쓰기 또는 크래시**를 일으킬 수 있다. **1.2.2**에서 수정.\n\n**⑤ CVE-2026-161548 — REDCELL 9.0** (CVSS 4.0, CWE-1392 하드코딩된 자격증명). **REDCELL 0.23.0 미만**의 운영용 docker-compose.yml이 `POSTGRES_PASSWORD`를 덮어쓰지 않으면 PostgreSQL 비밀번호를 `redcell`로 둔다. 호스트 네트워크의 도구 컨테이너에서 DB에 로그인해 관리자 password_hash를 바꾸고, `/`를 `/src`에 마운트한 코드 세션을 만든 뒤 **호스트 Docker 소켓으로 root 권한 컨테이너**를 실행할 수 있다. **0.23.0**에서 수정.",
+    "pocDetail": "확인된 것: NVD 게시 2026-12-29 12:19 UTC(21:19 KST) 5건 · CVE-2026-161567 Magic 24.5.10 미만 CVSS 3.1 9.8 CWE-863(GHSA-676g-993x-523x, 수정 커밋 7ffb6fa·v24.5.10) · CVE-2026-161571 Manage My Damn Life 0.10.5~0.11.1 미만 CVSS 3.1 9.8 CWE-640(GHSA-7xq3-376j-843r, 수정 커밋 bcf081e·v0.11.1) · CVE-2026-161556 Multica Desktop 0.19.0 이하 CVSS 4.0 9.4 CWE-942(VulnCheck 권고) · CVE-2026-161543 cbitstruct 1.2.2 미만 CVSS 4.0 9.2 CWE-787(PR #31, 수정 커밋 2acc39d) · CVE-2026-161548 REDCELL 0.23.0 미만 CVSS 4.0 9.0 CWE-1392(v0.23.0) · 5건 모두 CISA KEV(2026.12.28판) 미등재 · 같은 날 10:18·11:17 UTC 배치 최고 8.7·8.6.\n확인되지 않은 것: 공개 익스플로잇·PoC 코드, 실제 악용 사례, 국내 설치·인터넷 노출 현황.",
+    "action": "① Magic(Hyperlambda)은 24.5.10 이상으로 올리고, 샌드박스 엔드포인트에 `io.file.execute` 등 미고정 권한을 부여하지 않았는지 확인한다. ② Manage My Damn Life는 0.11.1 이상으로 업데이트하고 관리자 계정 비밀번호를 재설정한다. ③ cbitstruct는 1.2.2 이상, REDCELL은 0.23.0 이상으로 올리고 REDCELL은 POSTGRES_PASSWORD를 반드시 명시하며 Docker 소켓 노출을 점검한다. ④ Multica Desktop은 신뢰할 수 없는 워크스페이스 댓글의 HTML 미리보기를 제한하고, 패치 전까지 외부 게스트 초대를 자제한다.",
+    "links": [
+      {
+        "label": "NVD — CVE-2026-161567 Magic Hyperlambda 샌드박스 권한 부여 오류 (9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161567"
+      },
+      {
+        "label": "NVD — CVE-2026-161571 Manage My Damn Life 취약한 비밀번호 복구 (9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161571"
+      },
+      {
+        "label": "NVD — CVE-2026-161556 Multica Desktop origin 검증 오류 (9.4)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161556"
+      },
+      {
+        "label": "NVD — CVE-2026-161543 cbitstruct 경계 검사 누락 OOB read/write (9.2)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161543"
+      },
+      {
+        "label": "NVD — CVE-2026-161548 REDCELL 기본 DB 자격증명 (9.0)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161548"
+      },
+      {
+        "label": "GitHub Security Advisory — Magic Hyperlambda 샌드박스 (GHSA-676g-993x-523x)",
+        "url": "https://github.com/polterguy/magic/security/advisories/GHSA-676g-993x-523x"
+      },
+      {
+        "label": "GitHub Security Advisory — Manage My Damn Life (GHSA-7xq3-376j-843r)",
+        "url": "https://github.com/intri-in/manage-my-damn-life-nextjs/security/advisories/GHSA-7xq3-376j-843r"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-bytedance-ui-tars-cve-2026-81735-cvss-10-vulncheck-kev-npm-unpatched",
+    "category": "vuln",
+    "severity": "critical",
+    "severityLabel": "[긴급·해외·AI] ByteDance UI-TARS CVE-2026-81735(CVSS 10.0) 실제 악용…MCP 서버 무인증 명령 실행, npm 3개 패키지 미패치",
+    "pocStatus": "exploited",
+    "pocLabel": "VulnCheck KEV(공개 추적상 12-26 등재, canary 관측) · CVE-2026-81735 CVSS 4.0·3.1 모두 10.0(CWE-306) · CVE 공개 08-27 · The Hacker News 12-29 16:50 KST·Pluto Security 12-28 · CISA KEV 미등재 · 수정은 소스에만(7-1 PR #1918), npm @latest는 여전히 취약 · 두 번째 버그 DNS 리바인딩 GHSA-h392-jwjc-v348(9.6) 미패치",
+    "title": "[긴급·해외·AI] ByteDance UI-TARS CVE-2026-81735(CVSS 10.0) 실제 악용…MCP 서버 무인증 명령 실행, npm 패키지 3종 미패치",
+    "summary": "바이트댄스의 오픈소스 AI 에이전트 **UI-TARS-desktop**에 포함된 MCP(Model Context Protocol) 서버에서 **CVE-2026-81735**(CVSS 4.0·3.1 모두 **10.0**, CWE-306 인증 누락)가 **실제 공격에 악용**되고 있다. VulnCheck가 이 취약점을 자사 KEV(악용 취약점) 목록에 올렸고(공개 추적상 **12월 26일** 등재, canary 센서 관측 기반), **CISA KEV에는 아직 없다**. Pluto Security가 12월 28일, The Hacker News가 12월 29일 보도했다.\n\n**원인** — `mcp-http-server` 1.2.4의 `startServer.ts`가 호스트를 지정하지 않으면 리슨 주소를 `'::'`(모든 인터페이스)로 잡고, 인증 미들웨어는 호출자가 넘길 때만 적용됐다. `@agent-infra/mcp-server-commands`·`@agent-infra/mcp-server-filesystem`은 호스트·포트만 넘겨 인증 없이 HTTP/SSE로 열린다. 명령 서버의 `run_command` 도구는 입력을 그대로 셸로 넘기므로, **네트워크상 도달 가능한 누구나 로그인 없이 서버를 띄운 사용자 권한으로 명령을 실행**할 수 있다(실험실에서 `id` 명령으로 root 실행 확인). 파일시스템 서버는 허용 폴더 내 파일 읽기·쓰기가 가능하다.\n\n**왜 아직 위험한가** — 수정은 7월 1일 GitHub 소스(PR #1918)에만 반영돼 기본값이 `127.0.0.1`로 바뀌었고 **npm 배포판은 2025년 이후 갱신되지 않았다**(mcp-http-server 1.2.4, commands/filesystem 1.2.29). 버전 번호도 같아 스캐너로 구별되지 않는다. 저장소는 11월 9일 아카이브(읽기 전용)됐다. CVE 공개(8월 27일)~12월 26일 사이 mcp-http-server는 8만 6,603회 내려받혔고, 최근 일주일 다운로드 3,469건 중 2,758건이 취약 버전이다.\n\n**두 번째 결함** — localhost만 듣는 서버도 Host 헤더를 검사하지 않아 **DNS 리바인딩**으로 명령이 실행된다(GHSA-h392-jwjc-v348, 9.6, 미패치). Chrome·최신 Firefox는 공개 웹사이트에서 이를 막지만 같은 사설망 페이지·악성 확장 프로그램은 우회한다.",
+    "pocDetail": "확인된 것: NVD CVE-2026-81735(공개 2026-08-27, CVSS 4.0 10.0·CVSS 3.1 10.0, CWE-306, 'Deferred') · The Hacker News 12-29 16:50 KST 'Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages' · Pluto Security 12-28 분석 'TARS Wars: UI-TARS CVE-2026-81735 Is Under Attack' · SecurityReview 12-29 18:26 KST·dailysecurityreview 12-29 20:20 KST 후속 · VulnCheck KEV 등재(공개 추적 12-26, canary 관측; VulnCheck 자체 확인, 등재일·트래픽 상세 비공개) · 취약 패키지 mcp-http-server 1.2.4, @agent-infra/mcp-server-commands 1.2.29, @agent-infra/mcp-server-filesystem 1.2.29 · 수정은 소스 PR #1918(2026-07-01)뿐, 저장소 2026-11-09 아카이브 · 두 번째 결함 GHSA-h392-jwjc-v348(DNS 리바인딩, 9.6, 미패치) · CISA KEV 미등재(12-28판) · Pluto 실험실에서 무인증 `run_command`로 root 실행 재현.\n확인되지 않은 것: 피해 조직·감염 규모, 실제 유출 데이터, VulnCheck 관측 상세, 공개된 IoC.",
+    "action": "① UI-TARS MCP 서버를 **stdio 모드로만** 쓰고 `--port`·`--host` 옵션을 제거하거나 해당 패키지를 삭제한다. ② HTTP가 꼭 필요하면 `--host 127.0.0.1`을 직접 지정하되, DNS 리바인딩·악성 확장에는 여전히 취약하므로 외부 네트워크에 한 번이라도 열려 있었다면 그 머신을 침해로 간주하고 점검한다. ③ npm의 취약 패키지가 쓰인 개발자 PC·빌드 서버의 셸 접근 기록과 비밀정보(API 키·토큰)를 확인하고 회전한다. ④ DNS 리바인딩을 막으려면 Host 헤더 검증을 자체 추가하거나 리버스 프록시에서 막는다.",
+    "links": [
+      {
+        "label": "The Hacker News — Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages (12-29 16:50 KST)",
+        "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+      },
+      {
+        "label": "Pluto Security — TARS Wars: UI-TARS CVE-2026-81735 Is Under Attack (12-28)",
+        "url": "https://pluto.security/blog/cvss-10-in-bytedance/"
+      },
+      {
+        "label": "NVD — CVE-2026-81735 (UI-TARS mcp-http-server 인증 누락, CVSS 10.0)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81735"
+      },
+      {
+        "label": "SecurityReview — VulnCheck lists ByteDance UI-TARS flaw as exploited (12-29 18:26 KST)",
+        "url": "https://securityreview.com/news/vulncheck-lists-bytedance-ui-tars-flaw-as-exploited-but-three-npm-packages-still"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-phoenix-contact-cyberattack-data-theft-it-offline-possible-ransomware",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[해외·산업] 독일 Phoenix Contact 사이버 공격…데이터 유출·IT 시스템 오프라인, '랜섬웨어 공격 준비 정황'",
+    "pocStatus": "na",
+    "pocLabel": "Phoenix Contact 12-28 공지 · SecurityWeek 12-29 17:22 KST · 12-26 공격 · 데이터 유출 확인, 암호화·몸값 요구 미확인 · 주간 장애 예상 · 배후 미확인 · PLCnext 등 제품 영향 미확인",
+    "title": "[해외·산업] 독일 Phoenix Contact 해킹…데이터 유출·IT 시스템 오프라인, '랜섬웨어 공격 준비 정황'",
+    "summary": "독일의 산업 자동화·전기 부품 대기업 **Phoenix Contact**(본사 Blomberg, 전 세계 직원 약 2만 1,000명)가 **12월 26일** 사이버 공격을 받아 **데이터가 유출되고 일부 IT 시스템을 오프라인**으로 전환했다고 **12월 28일** 공지했다. 회사는 \"현재까지의 조사 결과 공격 양상이 **랜섬웨어 공격 준비**를 시사한다\"고 밝혔지만, 파일 암호화나 몸값 요구가 있었는지는 확인하지 않았다.\n\n**피해 범위** — 회사는 데이터가 유출된 것은 확인했으나 어떤 정보인지 조사 중이며, **아직 핵심 비즈니스 데이터가 유출됐다는 증거는 없다**고 했다. 공격자의 침입 경로와 어느 사업 부문이 영향을 받았는지도 밝히지 않았다. PLCnext 컨트롤러 등 자사 산업 제품의 침해는 확인되지 않았고, 어느 랜섬웨어 조직도 현재 책임을 주장하지 않았다.\n\n**영향** — 외부 보안 전문가와 함께 조사·복구 중이며, 12월 28일이 포함된 주(週) 말까지 업무 제약이 이어질 것으로 예상했다. Phoenix Contact는 커넥터·산업용 전자·네트워크 장비·자동화 기술을 제조업·에너지 인프라 등에 공급하는 만큼 공급망 영향이 우려된다.",
+    "pocDetail": "확인된 것: Phoenix Contact 공지 'IT Security Incident at Phoenix Contact'(2026-12-28, 독일어·영어) · SecurityWeek 12-29 17:22 KST 'Industrial Automation Giant Phoenix Contact Hit by Cyberattack' · 12-26 공격 · 데이터 유출 확인, 일부 IT 시스템 오프라인 · '공격 양상이 랜섬웨어 공격 준비를 시사' · 핵심 비즈니스 데이터 유출 증거 없음 · 파일 암호화·몸값 요구 미확인 · 산업 제품(PLCnext 등) 침해 미확인 · 직원 약 21,000명(미국 1,000명 이상) · 주간 장애 예상 · 조직 미귀속.\n확인되지 않은 것: 유출 데이터 종류·규모, 개인정보 포함 여부, 침입 경로, 피해 서비스·주문·출하 영향, 랜섬웨어 조직.",
+    "action": "① Phoenix Contact 제품·소프트웨어·라이선스·기술지원을 이용하는 기관은 이번 주 서비스 지연을 전제로 유지보수·발주 일정을 조정한다. ② 회사 계정으로 Phoenix Contact 지원 포털·다운로드에 접속한 적이 있으면 비밀번호를 변경하고, 피싱(공급망 사칭) 메일에 주의한다. ③ 산업 자동화 공급망 기업은 자사 IT와 OT 경계의 접근 통제·백업·복구 절차를 재점검한다.",
+    "links": [
+      {
+        "label": "SecurityWeek — Industrial Automation Giant Phoenix Contact Hit by Cyberattack (12-29 17:22 KST)",
+        "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/"
+      },
+      {
+        "label": "Phoenix Contact — IT Security Incident at Phoenix Contact (12-28)",
+        "url": "https://www.phoenixcontact.com/en-us/events-and-news/news/it-security-incident-at-phoenix-contact"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-ansible-galaxy-red-hat-takes-offline-six-collections-tokens-followup",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[후속·해외·공급망] Ansible Galaxy, Red Hat이 사이트 오프라인·전체 세션 무효화…16분간 악성 컬렉션 업로드, GitHub OAuth 토큰·AWS 키 등 노출",
+    "pocStatus": "na",
+    "pocLabel": "BleepingComputer 12-29 21:28 KST · The Hacker News 12-29 12:17 KST · Ansible 커뮤니티 12-28 보안 공지 · StepSecurity 분석·Lava 발견(12-26) · 12-07 09:11~09:22 UTC 업로드 · 노출 로그: Galaxy API 토큰 31·GitHub 토큰 62·DB 비밀번호·AWS 키 쌍·GitHub OAuth 클라이언트 시크릿·Django 시크릿·Redis 비밀번호·관리자 해시 4 · 토큰 유출·악용 증거 없음",
+    "title": "[후속·해외·공급망] Ansible Galaxy, Red Hat이 서비스 오프라인…16분 만에 악성 컬렉션 6개 업로드, GitHub OAuth 토큰·AWS 키 노출",
+    "summary": "공개 Ansible 레지스트리 **Ansible Galaxy** 침해(오늘 #3·#17 기수록)의 후속으로, **Red Hat이 Galaxy를 오프라인으로 전환**하고 자격증명 회전·전체 Galaxy 세션 무효화 등 봉쇄 조치를 시행했다는 보안 공지가 **12월 28일** 나왔다. BleepingComputer 12월 29일 21:28 KST, The Hacker News 12월 29일 12:17 KST 보도.\n\n**공격 상세** — Lava Security가 12월 26일 침해를 발견해 Red Hat에 통보했고, 공격은 **12월 7일**로 거슬러 올라간다. StepSecurity 분석에 따르면 12월 7일 **09:11~09:22 UTC(약 16분)** 한 네임스페이스에서 `exfilpoc`·`exfilprobe`·`exfilprobe2~5` 같은 악성 컬렉션이 업로드됐다(공개 미러 기록 14개·Lava 지목 6개). Galaxy의 import worker가 업로드된 컬렉션의 Python 파일을 `ansible-doc`으로 처리할 때 이 코드가 Galaxy 서버에서 실행돼 **환경변수, AWS 키 파일, Kubernetes 서비스 토큰, 클라우드 메타데이터 자격증명, Galaxy 설정**을 수집했다. 마지막 업로드는 **Galaxy DB에 로그인해 사용자들의 GitHub OAuth 토큰과 관리자 비밀번호 해시**를 조회했다. 각 페이로드는 수집 결과를 import 오류 메시지에 적어 업로더에게 보이게 한 뒤 일부러 import를 실패시켰다.\n\n**노출 범위** — Lava는 로그에서 **Galaxy API 토큰 31개, GitHub 사용자 토큰 62개, 운영 DB 비밀번호, AWS 액세스 키 쌍, GitHub OAuth 앱 클라이언트 시크릿, Django 시크릿 키, Redis 비밀번호, 관리자 4명의 비밀번호 해시**가 노출됐다고 밝혔다. DB에는 사용자 계정 38,215개, API 토큰 6,686개, 연결된 GitHub 계정 20,432개가 있었다. 다만 지금까지 **토큰이 실제로 유출·악용됐다는 증거는 없다**.\n\n**권고** — 침해 사실을 조사 중인 Red Hat은 상세 범위를 아직 공개하지 않았다. 연구진은 **GitHub 계정으로 Galaxy에 로그인한 적이 있는 사용자는 이번 달에 아무것도 내려받지 않았어도 GitHub 설정에서 Galaxy 접근 권한을 취소**하라고 권고했다.",
+    "pocDetail": "확인된 것: BleepingComputer 12-29 21:28 KST 'Red Hat takes Ansible Galaxy offline following security breach' · The Hacker News 12-29 12:17 KST 'Hackers Breached Ansible Galaxy and Planted Code Targeting Users' GitHub OAuth Tokens' · Ansible 커뮤니티 12-28 보안 공지(오프라인·자격증명 회전·전체 세션 무효화·포렌식 진행) · Lava Security 발견 12-26·공격 12-07 · StepSecurity 분석(12-07 09:11~09:22 UTC 업로드, import worker가 ansible-doc으로 악성 코드 실행) · 노출 로그(API 토큰 31·GitHub 토큰 62·운영 DB 비밀번호·AWS 키 쌍·GitHub OAuth 클라이언트 시크릿·Django 시크릿 키·Redis 비밀번호·관리자 해시 4) · DB 집계(계정 38,215·API 토큰 6,686·GitHub 연결 20,432) · 토큰 유출·악용 증거 없음 · 12-29 현재 사이트 오프라인.\n확인되지 않은 것: 실제 탈취된 토큰·자격증명 사용 여부, Red Hat 공식 조사 최종 결과, GitHub 로그인 시 부여된 token scope, 전체 피해 컬렉션 수.",
+    "action": "① GitHub 계정으로 Ansible Galaxy에 로그인한 적이 있으면 GitHub Settings → Applications에서 Galaxy 접근 권한을 즉시 취소하고, 같은 기간 GitHub 계정의 보안 로그·OAuth 앱 권한을 점검한다. ② Galaxy에서 받은 컬렉션은 12월 7일 전후 업로드분을 재검증하고, 공급망이 확인되지 않은 컬렉션의 자동 실행을 중지한다. ③ Galaxy API 토큰·연동된 자격증명을 쓰는 CI/CD 파이프라인은 해당 토큰을 회전한다. ④ 자체 Red Hat 환경은 Red Hat 공지와 후속 업데이트를 추적한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — Red Hat takes Ansible Galaxy offline following security breach (12-29 21:28 KST)",
+        "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/"
+      },
+      {
+        "label": "The Hacker News — Hackers Breached Ansible Galaxy and Planted Code Targeting Users' GitHub OAuth Tokens (12-29 12:17 KST)",
+        "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-action-for-aids-singapore-16853-hiv-test-bookings-ransom-claim",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[해외·보건] 싱가포르 Action for AIDS, 익명 HIV 검사 예약 16,853건 유출 주장·몸값 요구…검사 결과·성이력 포함 주장",
+    "pocStatus": "na",
+    "pocLabel": "CNA 12-29 20:07 KST·Straits Times 19:48 KST · 12-27 저녁 다크웹 판매글(미화 2,000달러)·12-28 오후 몸값 이메일 · AfA 12-29 발표·경찰·MOH·CDA 신고 · 진위 미확인 · 유출은 '가능성' 단계",
+    "title": "[해외·보건] 싱가포르 Action for AIDS, 익명 HIV 검사 예약 16,853건 유출 판매글·몸값 요구…검사 결과·성이력 포함 주장",
+    "summary": "싱가포르 HIV 퇴치 단체 **Action for AIDS(AfA Singapore)** 가 **12월 29일** 익명 HIV 검사 서비스와 모바일 검사 서비스의 등록 시스템에서 고객 개인정보가 유출됐을 가능성을 알리고, 몸값을 요구하는 익명 이메일을 받았다고 밝혔다.\n\n**경위** — AfA는 **12월 28일 오후** 익명 이메일을 받았다. 발신자는 검사 등록 시스템에서 데이터를 무단 추출했을 수 있다고 주장하며, 돈을 내지 않으면 공개하겠다고 협박했다. 앞서 **12월 27일 저녁** 다크웹 포럼에는 판매자가 **16,853건의 익명 HIV 검사 예약 기록**을 **미화 2,000달러(약 2,600 싱가포르달러)** 에 팔겠다는 글을 올렸다. 기록은 2024년 7월 1일부터 2026년 12월 27일까지의 예약을 포함한다고 주장했다.\n\n**유출 주장 항목** — 이메일 주소, 전화번호, **검사 결과**, 성 이력, 성별, 연령대. 판매자는 검사 결과 16,765건 중 **123건이 양성**이라고 주장했다. Straits Times가 가장 먼저 보도했고, AfA는 **진위를 확인 중**이라고 밝혔다.\n\n**대응** — AfA는 IT 벤더에 통보하고 싱가포르 경찰·전염병관리청(CDA)·보건부(MOH)에 신고했으며, 조사와 무관하게 잠재적 영향을 받은 고객에게 통지를 시작한다고 했다. 개인정보와 기밀 보호가 최우선이라고 강조했다.",
+    "pocDetail": "확인된 것: Action for AIDS Singapore 12-29 성명(전무이사 Chronos Kwok) · CNA 12-29 20:07 KST(업데이트 20:28) · The Straits Times 12-29 19:48 KST('16,853건·미화 2,000달러·양성 123건'은 판매자 주장) · The Online Citizen·Mothership·DFIR Wire 12-29 보도 · 12-27 저녁 다크웹 판매글(2024-07-01~2026-12-27 예약, 이메일·전화·검사 결과·성 이력·성별·연령대 주장) · 12-28 오후 몸값 이메일 · AfA 12-29 발표, IT 벤더 통보·경찰·CDA·MOH 신고, 고객 통지 예정 · 과거 2019년 싱가포르에서 HIV 양성 판정 14,200명 정보 유출 사례.\n확인되지 않은 것: 실제 유출 여부·건수, 판매자·메일 발신자 신원(동일 인물 여부), 기록의 진위·양성 123건 진위, 실제 2차 피해.",
+    "action": "① AfA Singapore 익명 검사·모바일 검사를 이용한 적이 있으면 이메일·전화번호 공개 여부와 검사 관련 연락을 주의하고, 합법적 통지 외에 삭제·몸값·금전 요구에는 응하지 않는다. ② 보건·복지 단체는 익명 검사 등록 시스템의 접근 통제·로그·전송 암호화를 점검하고, 단순 번호·이메일 조회만으로 예약 데이터가 대량 조회되지 않도록 제한한다. ③ 민감 의료정보를 다루는 기관은 내부 조회·내보내기 권한을 최소화하고 익명성 설계가 실제로 지켜지는지 확인한다.",
+    "links": [
+      {
+        "label": "CNA — Action for AIDS Singapore receives ransom demand over alleged data breach (12-29 20:07 KST)",
+        "url": "https://www.channelnewsasia.com/singapore/action-aids-singapore-receives-ransom-demand-over-alleged-data-breach-6741216"
+      },
+      {
+        "label": "The Straits Times — Action for AIDS Singapore warns of data breach; test results, sexual history offered for sale online (12-29 19:48 KST)",
+        "url": "https://www.straitstimes.com/singapore/action-for-aids-singapore-warns-of-data-breach-test-results-sexual-history-offered-for-sale-online"
+      },
+      {
+        "label": "The Online Citizen — AfA Singapore probes alleged data breach (12-29)",
+        "url": "https://news.theonlinecitizen.com/2026/12/29/action-for-aids-singapore-probes-alleged-data-breach-after-ransom-email-claims-hiv-test-records-were-stolen"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-jeonbuk-9-public-institutions-kakaocloud-based-breach-followup",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "[후속·국내·클라우드] 카카오클라우드 기반 전북 공공기관 9곳 공통업무시스템 해킹…카카오클라우드 침해 확인보다 6일 앞서",
+    "pocStatus": "na",
+    "pocLabel": "데일리시큐 12-29 10:54 KST · 전북도 12-21 공개(연합 15:53·서울신문·전북도민일보) · 12-18 20:53 비인가 접근 인지 · 9개 출연기관 500여 명 사용 · 서버 20대·스토리지 4대 공격 정황 · 이메일·전화·아이디 유출 가능성 · KISA·행안부·개보위 신고",
+    "title": "[후속·국내·클라우드] 카카오클라우드 기반 전북 공공기관 9곳 업무시스템 해킹…카카오클라우드 침해 확인보다 6일 앞서",
+    "summary": "전북특별자치도 산하 **공공기관 9곳이 함께 쓰는 공통업무시스템**이 해킹당한 가운데, 해당 시스템이 **카카오클라우드 기반**이라는 사실이 **12월 29일** 데일리시큐 보도로 확인됐다. 전북도는 이 시스템에서 **12월 18일 오후 8시 53분경** 외부인의 비인가 접근 정황을 확인했다. 카카오엔터프라이즈가 자사 카카오클라우드 관리자 계정 탈취 정황을 확인한 **12월 24일보다 6일 앞선**다.\n\n**피해 정황** — 이 시스템은 도 산하 출연기관 9곳에서 **500여 명**이 예산·회계·인사·근태·전자문서·메신저 등에 이용한다. 전북도는 외부 공격자가 메신저 서버에 무단 접근해 서버 메모리와 DB 정보를 조회했고, 이 과정에서 **이메일 주소·전화번호·아이디** 등이 유출됐을 가능성과 **시스템 설정파일 변경** 사실도 확인했다. 서울신문은 카카오클라우드 서버 20대·스토리지 4대가 공격받은 정황이 있다고 보도했다.\n\n**대응** — 도는 사고 당일 네트워크·시스템을 분리·차단하고 증거자료를 확보한 뒤 관리자 비밀번호를 변경했다. 12월 19일에는 기획조정실장을 팀장으로 한 대응팀을 꾸려 **KISA·행정안전부·개인정보보호위원회에 신고**했고, 원인·침투 경로·유출 규모를 조사 중이다. 현재까지 개인정보 유출이 확인된 것은 아니지만 12월 21일부터 유출 관련 통지를 진행했다. 두 사고의 기술적 연관성은 아직 공개된 조사 결과로 확인되지 않았다.",
+    "pocDetail": "확인된 것: 데일리시큐 12-29 10:54 KST '[이슈 체크] 카카오클라우드 기반 전북 공공기관 9곳 업무시스템 해킹…카카오클라우드 침해 정황 확인보다 6일 앞서 발생' · 연합뉴스 12-21 15:53·서울신문 12-21 15:34·전북도민일보 12-21 16:51 · 12-18 20:53경 비인가 접근 인지 · 9개 출연기관 500여 명 · 카카오클라우드 기반 · 메신저 서버 무단 접근으로 메모리·DB 조회, 이메일·전화번호·아이디 유출 가능성, 설정파일 변경 · 서버 20대·스토리지 4대 공격 정황 · 12-19 대응팀 구성·KISA·행안부·개보위 신고 · 12-21 개인정보 유출 관련 통지 진행.\n확인되지 않은 것: 유출 확정 여부·규모, 카카오클라우드 침해 사고와의 기술적 연관성, 공격자 신원, 유출 데이터 유통.",
+    "action": "① 전북도 산하 9개 기관 직원은 상용 비밀번호를 변경하고, 기관을 사칭한 메일·메신저 링크를 주의한다. ② 클라우드 기반 공공기관은 메신저·업무 포털의 관리자 계정 2차 인증, 설정파일 무결성 모니터링, 메모리·DB 조회 권한 최소화를 적용한다. ③ 카카오클라우드·NKS 이용 기관은 관리자 계정과 액세스 키·시크릿 키를 회전하고 비정상 접근 로그를 점검한다.",
+    "links": [
+      {
+        "label": "데일리시큐 — [이슈 체크] 카카오클라우드 기반 전북 공공기관 9곳 업무시스템 해킹…카카오클라우드 침해 정황 확인보다 6일 앞서 발생 (12-29 10:54)",
+        "url": "https://www.dailysecu.com/news/articleView.html?idxno=210579"
+      },
+      {
+        "label": "연합뉴스 — 전북도 '공공기관 9곳 이용' 시스템 해킹…개인정보 유출 가능성 (12-21 15:53)",
+        "url": "https://www.yna.co.kr/view/AKR20261221125400055"
+      },
+      {
+        "label": "전북도민일보 — 전북자치도 산하 공공기관 9곳 업무시스템 해킹 (12-21 16:51)",
+        "url": "https://www.domin.co.kr/news/articleView.html?idxno=1579548"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-citrix-cem-apache-axis-cve-2026-90436-vector-scope-rebuild-followup",
+    "category": "global",
+    "severity": "high",
+    "severityLabel": "[후속·해외] Citrix CEM 침해는 Apache Axis 1.4 CVE-2026-90436 경유…고객 DB·백업 접근·새 서버 재구축, '암호화 값까지 전부 노출로 간주'",
+    "pocStatus": "exploited",
+    "pocLabel": "Citrix 12-28 공지 · SecurityWeek 12-29 19:50 KST · BleepingComputer 17:14 KST · CVE-2026-90436(Apache Axis 1.x 무인증 RCE, 11-06 공개·11-18 CISA KEV) · 12-24 침입 · XenMobile Server 패치 발행 · 공격자 미귀속",
+    "title": "[후속·해외] Citrix CEM 침해, Apache Axis 1.4 CVE-2026-90436 경유…고객 DB·백업 접근, 새 서버에 재구축",
+    "summary": "**Citrix Endpoint Management(CEM) 클라우드 서비스** 침해(오늘 #23 기수록)의 공식 조사 결과가 **12월 28일** 공개됐다. SecurityWeek 12월 29일 19:50 KST, BleepingComputer 17:14 KST 보도.\n\n**침입 경로** — 공격자는 **12월 24일** CEM 클라우드 서버 한 대를 **단종된 Apache Axis 1.x의 알려진 취약점 CVE-2026-90436**으로 장악한 뒤 **서비스 자격증명, 고객 데이터베이스, 백업 데이터**에 접근해 고객 데이터를 복사했다. 이 취약점은 11월 6일 공개돼 11월 18일 CISA KEV에 올랐고, 앞서 Atlassian Confluence Data Center와 N-able N-central 공격에도 악용됐다.\n\n**노출 정보** — 사용자 이름, 이메일 주소, 휴대전화 번호, **기기 상세 정보(위치 이력 포함)**, 디렉터리·게이트웨이 설정, 자격증명·토큰·인증서·키. Citrix는 \"영향받은 고객에 대해 서비스에 저장된 **모든 자격증명과 키를 암호화된 값까지 노출된 것으로 간주**한다\"며 모든 CEM 클라우드 고객에게 인증서·API 키·Active Directory·Microsoft Entra ID 자격증명·VPN·Wi-Fi 비밀번호 교체를 권고했다. 피해 고객 수는 미공개.\n\n**조치** — Citrix는 공격자 접근 권한을 취소하고 IP를 차단했으며, 영향을 받은 서버를 격리해 포렌식 조사 후 **새 서버에 CEM 클라우드 환경을 재구축**하고 자사 관리 비밀·인증서·키를 교체했다. 취약 구성요소를 제거하고 **온프레미스용 XenMobile Server 패치**도 발행했으며, XenMobile 자체가 이번 클라우드 침해에 연루됐다는 증거는 없다고 밝혔다. 공격자 귀속이나 Citrix·모회사(Cloud Software Group)의 다른 제품·서비스 침해 증거는 확인되지 않았다.",
+    "pocDetail": "확인된 것: Citrix 12-28 공지(12-24 침입, CVE-2026-90436로 CEM 서버 침해→서비스 자격증명·고객 DB·백업 접근, 고객 데이터 복사) · SecurityWeek 12-29 19:50 KST 'Citrix Cloud Service Hacked via Known Apache Vulnerability' · BleepingComputer 12-29 17:14 KST · CVE-2026-90436은 단종 Apache Axis 1.x 무인증 RCE, 11-06 공개·11-18 CISA KEV 등재, Atlassian Confluence DC·N-able N-central 공격에 악용 전력 · 노출 항목 이름·이메일·휴대전화·기기 상세(위치 이력)·디렉터리/게이트웨이 설정·자격증명·토큰·인증서·키 · '암호화 값 포함 모든 자격증명·키 노출로 간주' · 새 서버 재구축·Citrix 관리 비밀 회전·취약 구성요소 제거·XenMobile Server 패치 발행 · 공격자 미귀속·타 제품 침해 증거 없음.\n확인되지 않은 것: 피해 고객 수·국가·기관명, 탈취 데이터 악용 여부, 자기관리(self-hosted) 고객 영향.",
+    "action": "① CEM 클라우드 고객은 CEM에 설정한 API 키·액세스 토큰·인증서·AD/Entra ID 자격증명·VPN·Wi-Fi 비밀번호를 모두 교체하고 사용자에게 피싱 주의를 안내한다. ② 온프레미스 XenMobile Server 운영 기관은 Citrix 패치를 즉시 적용하고 인터넷 노출을 차단한 뒤 침해 흔적을 점검한다. ③ CVE-2026-90436(Apache Axis 1.x)을 쓰는 다른 시스템도 단종 구성요소 제거·패치 여부를 확인한다.",
+    "links": [
+      {
+        "label": "SecurityWeek — Citrix Cloud Service Hacked via Known Apache Vulnerability (12-29 19:50 KST)",
+        "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/"
+      },
+      {
+        "label": "BleepingComputer — Citrix discloses breach, urges customers to rotate credentials (12-29 17:14 KST)",
+        "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/"
+      },
+      {
+        "label": "The Hacker News — Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach (12-29 12:48 KST)",
+        "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-fss-first-threat-intel-sharing-platform-52-firms-pilot-dec30",
+    "category": "incident",
+    "severity": "medium",
+    "severityLabel": "[국내·금융보안] 금감원, 금융사 탐지 해킹정보 전 금융권 실시간 공유 플랫폼 12-30 시범 운영…대형 금융사 52곳 참여",
+    "pocStatus": "na",
+    "pocLabel": "금융당국 12-29 발표(연합 12:00) · 금융보안 통합관제시스템(FIRST) 고도화 · 12-30부터 3개월 시범 · 자산 10조·상시 1,000명 이상 49개사+전자금융업자 3개사 · 11월 '전 금융권 보안 체계 혁신방안' 후속",
+    "title": "[국내·금융보안] 금감원, 금융사 탐지 해킹정보 전 금융권 실시간 공유 플랫폼 12-30 시범 운영…52곳 참여",
+    "summary": "금융당국이 **금융보안 통합관제시스템(FIRST)** 을 고도화해 추가 구축한 **'위협정보 공유 플랫폼'** 을 **12월 30일부터 3개월간 시범 운영**한다고 **12월 29일** 밝혔다. AI를 악용한 해킹·정보 유출이 잇따르는 가운데 금융회사가 자체 탐지한 보안 위협 정보를 전 금융권에 실시간 공유해 공동 대응 체계를 강화하려는 취지다.\n\n**운영 방식** — 그동안 금융감독원이 통합관제시스템을 통해 금융보안원 등 전문기관의 위협 정보를 금융권에 전파해 왔는데, 앞으로는 개별 금융회사가 자체 탐지한 정보까지 플랫폼에서 실시간 공유한다. 공유 대상은 공격 유형·공격 대상·공격 시도 정보·대응 방안 등 고위험 위협 정보다.\n\n**참여 범위** — 해킹 공격 탐지부터 정보 제공까지 가능한 **대형 금융회사 52곳**부터 시범 운영한다. 총자산 10조 원 이상·상시 종업원 1,000명 이상 금융사 49개사와 전자금융거래 규모 상위 전자금융업자 3개사다. 내년 1분기까지 시범 운영한 뒤 정보 제공 회사를 단계적으로 확대한다.\n\n**배경** — 금감원은 \"보안 인력·예산이 부족한 중소형 금융회사도 위협 정보를 신속히 공유받아 AI 해킹 위협 등에 대응할 수 있게 된다\"며 \"금융권 전반의 보안 역량을 강화\"하겠다고 밝혔다. 이번 플랫폼 구축은 지난 11월 금융당국이 발표한 **'전(全) 금융권 보안 체계 혁신방안'** 의 후속 조치다.",
+    "pocDetail": "확인된 것: 금융당국 12-29 발표(연합뉴스 12-29 12:00 '금융사 한곳서 탐지한 해킹정보, 전 금융권 실시간 공유') · 금융보안 통합관제시스템(FIRST) 고도화해 위협정보 공유 플랫폼 추가 구축 · 12-30부터 3개월 시범 운영 · 대형 금융회사 52곳(자산 10조 원·상시 1,000명 이상 49개사 + 전자금융거래 규모 상위 전자금융업자 3개사) · 공유 항목 공격 유형·공격 대상·공격 시도 정보·대응 방안 · 내년 1분기 후 정보 제공 회사 단계적 확대 · 11월 '전 금융권 보안 체계 혁신방안' 후속.\n확인되지 않은 것: 플랫폼 기술 구조·보안 검증 결과, 시범 참여사 명단, 개인정보·영업비밀 처리 기준.",
+    "action": "① 금융권 CISO·보안 담당자는 12-30 시범 운영 시작에 맞춰 자사 탐지 정보의 공유 절차·담당자를 지정하고 이상징후 보고 기준을 점검한다. ② 중소형 금융회사는 플랫폼에서 받은 위협 정보를 탐지 규칙·차단 정책에 반영할 수 있는지 확인한다. ③ 공유 정보의 대외 전파·재공유 금지 등 내부 통제를 정한다.",
+    "links": [
+      {
+        "label": "연합뉴스 — 금융사 한곳서 탐지한 해킹정보, 전 금융권 실시간 공유 (12-29 12:00)",
+        "url": "https://www.yna.co.kr/view/AKR20261229083500002"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "id": "2026-12-29-hong-kong-matilda-war-memorial-hospital-patient-data-unauthorized-access",
+    "category": "global",
+    "severity": "medium",
+    "severityLabel": "[해외·보건] 홍콩 마틸다·워메모리얼 병원 홈페이지 개인정보 무단 접근…이름·신분증번호·전화번호, 12-27 확인",
+    "pocStatus": "na",
+    "pocLabel": "홍콩 보건부 12-29 발표(news.gov.hk 18:29 KST) · 12-27 무단 접근 확인·12-28 병원 신고 · 이름·홍콩 신분증번호·전화번호 · 환자·규제당국 통지 · 4주 내 상세 조사보고서 요구",
+    "title": "[해외·보건] 홍콩 마틸다·워메모리얼 병원, 홈페이지 개인정보 무단 접근…이름·신분증번호·전화번호",
+    "summary": "홍콩 보건부(Department of Health)는 **12월 29일** **마틸다·워메모리얼 병원(Matilda and War Memorial Hospital)** 이 전날 오후 보고한 인터넷 보안 사고를 조사하고 있다고 밝혔다. 병원 홈페이지의 개인정보에 **무단 접근**이 발생한 사건이다.\n\n**내용** — 병원 내부 검토 결과 **12월 27일** 이름, **홍콩 신분증번호**, 전화번호 등 개인정보가 무단 접근된 것으로 확인됐다. 병원은 관련 법 집행기관·규제당국과 영향받은 환자들에게 통지했다.\n\n**보건부 조치** — 보건부는 사안을 중대하게 보고 즉시 조사를 시작했다. 병원에 운영·임상 서비스에 지장이 없도록 적절한 조치를 취하고 **4주 이내 상세 조사 보고서**를 제출하라고 요구했다. 조사 결과에 따라 사립의료기관 조례(Private Healthcare Facilities Ordinance)나 사립병원 실무규정 위반 여부를 평가해 필요한 규제 조치를 취할 예정이다.",
+    "pocDetail": "확인된 것: 홍콩 보건부 12-29 성명(news.gov.hk 'Health dept eyes hospital data leak', 18:29 KST) · 마틸다·워메모리얼 병원이 12-28 오후 보고 · 내부 검토에서 12-27 이름·홍콩 신분증번호·전화번호 등 개인정보 무단 접근 확인 · 환자·법 집행기관·규제당국 통지 · 보건부 조사 착수, 4주 내 상세 보고서 요구 · 사립의료기관 조례·사립병원 실무규정 위반 여부 평가 예정.\n확인되지 않은 것: 피해 환자 수·유출 범위, 접근 경로·공격자, 실제 데이터 유출·유통 여부.",
+    "action": "① 마틸다·워메모리얼 병원을 이용한 적이 있으면 병원·보건부의 공식 안내를 확인하고, 신분증번호·전화번호를 이용한 사칭·스미싱에 주의한다. ② 의료기관은 홈페이지·환자 포털의 접근 통제와 개인정보 조회 로그를 점검하고, 신분증번호 등 고유식별정보 노출·조회 권한을 최소화한다.",
+    "links": [
+      {
+        "label": "news.gov.hk — Health dept eyes hospital data leak (12-29 18:29 KST)",
+        "url": "https://www.news.gov.hk/eng/2026/12/20261229/20261229_172937_639.html"
+      }
+    ],
+    "date": "2026-12-29"
   }
 ]
