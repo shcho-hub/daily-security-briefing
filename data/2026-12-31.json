@@ -1,0 +1,801 @@
+[
+  {
+    "id": "2026-12-31-nvd-critical-23-totolink-a3700r-mercury-mnvr816-robustel-m1200-fast-dds-langfuse-invoice-ninja",
+    "category": "vuln",
+    "severity": "critical",
+    "pocStatus": "poc",
+    "severityLabel": "[NVD·긴급] 밤사이 크리티컬 23건(12-30 22:18~12-31 06:19 KST, 9개 배치 204건 중 9.0+) · TOTOLINK A3700R·Mercury MNVR816 9.9(공개 PoC) · Robustel M1200 무인증 root 명령 주입 9.8 · Fast DDS 2건·openDCIM·UPC Ravada·Ycode·Youtube-dl-REST·Craftplan·Phraseanet 9.8 · Langfuse·Dograh 9.4 · Aralez 9.3 · Invoice Ninja 2FA 우회·RUGGEDCOM·Tenda AC6·HCL BigFix 9.1",
+    "pocLabel": "NVD 2026-12-30 13:18~21:19 UTC(12-30 22:18~12-31 06:19 KST) 9개 배치 204건 중 CVSS 9.0+ 23건(배치별 5·1·9·2·4·1·1) · TOTOLINK A3700R CVE-2026-162178·Mercury MNVR816 CVE-2026-162177·Tenda AC6 CVE-2026-162192는 NVD 설명에 '익스플로잇 공개' 명시(VulDB 467251·467252·467267, GitHub·HackMD) · 나머지는 GitHub 권고·수정판 공개(공개 익스플로잇 코드 미확인) · 23건 모두 CISA KEV(2026.12.30판 1,882건) 미등재",
+    "title": "[NVD·긴급] 크리티컬 23건…TOTOLINK A3700R·Mercury MNVR816 9.9 공개 PoC·Robustel M1200 무인증 root 명령 주입 9.8·Fast DDS 2건·Invoice Ninja 2FA 우회",
+    "summary": "NVD가 12월 30일 13시 18분~21시 19분 UTC(12월 30일 22시 18분~12월 31일 06시 19분 KST) 9개 배치로 **204건**의 CVE를 공개했고, 이 중 CVSS 9.0 이상 크리티컬은 **23건**이다(배치별 5·1·9·2·4·1·1). 전날 22시 회차가 12:19 UTC 배치까지 다뤘으므로 그 이후 밤사이 구간이 새로 확인된 범위다.\n\n**CVSS 9.9 — TOTOLINK A3700R 9.1.2u.6322_20220609 (CVE-2026-162178)** — `/www/cgi-bin/cstecgi.cgi`의 VPN Lease Parser `getVpnAccountCfg`에서 스택 기반 버퍼 오버플로. NVD 설명은 '익스플로잇이 공개돼 사용될 수 있다'고 적었다(VulDB·HackMD). **Mercury MNVR816 3.0.1.0.6 (CVE-2026-162177)** — `/usr/bin/dsd`의 timezone 인자 처리 스택 버퍼 오버플로로 역시 공개 익스플로잇이 명시됐고 제조사는 연락에 응답하지 않았다.\n\n**CVSS 9.8 — Robustel M1200 5.3.7 미만 (CVE-2026-71999)** — `/weblogin`이 인증 실패 시 검증하지 않은 사용자명을 셸 명령 치환 `$(...)`가 살아 있는 `/usr/bin/black_box` 호출에 넣어, 무인증 원격 공격자가 **root 권한으로 명령을 실행**한다(VulnCheck). **Fast DDS 2건** — CVE-2026-162631(9.8, 정적 엔드포인트 속성 파싱 스택 쓰기)과 CVE-2026-162644(9.3, DATA_FRAG 단편 처리 힙 OOB 쓰기)로 2.6.13·2.14.8·3.2.6·3.6.3에서 수정됐다.\n\n**CVSS 9.8 — 인프라·웹앱** — **openDCIM 20.01~26.02 미만**(CVE-2026-162566)은 `login_ldap.php`가 인증 모드와 무관하게 기본 LDAP_Debug_Password(`dcim`/`dcimadmin`)를 받아 SAML·OIDC 환경에서도 사이트 관리자 세션을 준다. **UPC Ravada**(CVE-2026-162564)는 `/login_openid`가 클라이언트가 보낸 OIDC 헤더를 검증 없이 신뢰하고 language 값을 Perl eval에 넣어 무인증 RCE(2.4.8 수정). **Ycode 1.45.11 미만**(CVE-2026-162585, 기본 designer 역할 부여), **Youtube-dl-REST**(CVE-2026-162577, `/y2b/subtitle` OS 명령 주입), **Craftplan 0.6.2 미만**(CVE-2026-162574, 회원가입 `role=admin`), **Phraseanet 4.1.20 이하**(CVE-2026-147485, 경로 순회→`www/api.php` 덮어쓰기 RCE, 4.1.21 수정)가 포함됐다.\n\n**워드프레스 플러그인 4건(9.3~9.8)** — AutomatorWP 6.1.7 이하(CVE-2026-159730, 개체 주입 9.8), Invoices for WooCommerce 3.2.1 이하(CVE-2026-160019, 개체 주입 9.8), Salon booking system 10.33.2 이하(CVE-2026-159755, 권한 상승 9.8), WP Mailster 1.9.2.0 이하(CVE-2026-159746, SQL 인젝션 9.3).\n\n**CVSS 9.4~9.1** — **Langfuse**(CVE-2026-160460, 9.4)는 데이터셋 편집 권한 사용자가 조작된 필드 매핑으로 워커에서 코드를 실행해 다른 프로젝트·조직 데이터에 접근할 수 있고(3.227.3·4.106.0 수정), **Dograh 1.56.0 미만**(CVE-2026-162579, 9.4)은 MinIO `voice-audio` 버킷이 익명 쓰기·삭제·목록을 허용한다. **Aralez 0.96.2 미만**(CVE-2026-162663, 9.3)은 ForwardAuth가 `X-Forwarded-Uri`를 인증 엔드포인트 경로로 설정해 경로 기반 인증 규칙을 우회한다. **dibi**(CVE-2026-160789, 9.2 SQL 인젝션), **Invoice Ninja 5.14.3 이하**(CVE-2026-82030, 9.1 — Google·Microsoft·Apple OAuth 로그인이 2FA 미검증), **지멘스 RUGGEDCOM V5.X V5.10.0 미만**(CVE-2026-68774, 9.1 — MD5·SHA1_RSA 등 약한 TLS 서명 알고리즘 수용 → MITM), **Tenda AC6**(CVE-2026-162192, 9.1 스택 버퍼 오버플로, 공개 익스플로잇), **HCL BigFix Server Automation**(CVE-2026-103161, 9.1 평문 전송)이 나왔다.\n\n**확인 한계** — 23건 모두 CISA KEV(2026.12.30판, 1,882건)에는 없다. TOTOLINK·Mercury·Tenda 외에는 공개 익스플로잇 코드가 확인되지 않았고 실제 악용 사례 보도도 없다.",
+    "pocDetail": "확인된 것: NVD API 2.0 조회(2026-12-30T12:45Z~22:00Z, totalResults 204, 12-30 13:18·14:21·15:18·16:19·17:18·18:19·19:18·20:19·21:18·21:19 UTC 배치) · CVSS 9.0+ 23건 각각의 NVD 레코드·참조 링크 · CVE-2026-162178·162177·162192 설명문의 'exploit is public/published' 문구 · CISA KEV 2026.12.30판(1,882건) 대조 23건 전부 미등재\n확인되지 않은 것: 실제 악용 사례, 대부분 항목의 공개 PoC 코드, 국내 도입 기관.",
+    "action": "① TOTOLINK A3700R·Mercury MNVR816·Tenda AC6 등 단종·지원 종료 공유기·NVR은 인터넷 노출을 끄거나 교체한다. ② Robustel M1200은 5.3.7 이상, Fast DDS는 2.6.13·2.14.8·3.2.6·3.6.3 이상, openDCIM 26.02·Ravada 2.4.8·Phraseanet 4.1.21·Craftplan 0.6.2·Ycode 1.45.11·Dograh 1.56.0·Aralez 0.96.2로 올린다. ③ WordPress 사이트는 AutomatorWP·Invoices for WooCommerce·Salon booking·WP Mailster를 즉시 업데이트한다. ④ Langfuse·Invoice Ninja 운영 기관은 최신 버전 적용과 OAuth 로그인 2FA 우회 여부 점검, RUGGEDCOM은 V5.10.0 이상으로 업그레이드한다.",
+    "links": [
+      {
+        "label": "NVD API 2.0 — 2026-12-30 12:45~22:00 UTC 공개 CVE 204건(9.0+ 23건)",
+        "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-30T12:45:00.000%2B00:00&pubEndDate=2026-12-30T22:00:00.000%2B00:00"
+      },
+      {
+        "label": "NVD — CVE-2026-162178 TOTOLINK A3700R 스택 버퍼 오버플로 (9.9, 공개 익스플로잇)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162178"
+      },
+      {
+        "label": "NVD — CVE-2026-162177 Mercury MNVR816 스택 버퍼 오버플로 (9.9, 공개 익스플로잇)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162177"
+      },
+      {
+        "label": "NVD — CVE-2026-71999 Robustel M1200 무인증 OS 명령 주입 (9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-71999"
+      },
+      {
+        "label": "NVD — CVE-2026-162566 openDCIM 인증 우회 (9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162566"
+      },
+      {
+        "label": "NVD — CVE-2026-162564 UPC Ravada 무인증 RCE (9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162564"
+      },
+      {
+        "label": "NVD — CVE-2026-160460 Langfuse 워커 코드 실행 (9.4)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160460"
+      },
+      {
+        "label": "NVD — CVE-2026-82030 Invoice Ninja OAuth 2FA 우회 (9.1)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82030"
+      },
+      {
+        "label": "NVD — CVE-2026-68774 지멘스 RUGGEDCOM 약한 TLS 서명 검증 (9.1)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-68774"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-cisa-kev-eight-trellix-hx-console-vmware-vcenter-papercut",
+    "category": "vuln",
+    "severity": "critical",
+    "pocStatus": "exploited",
+    "severityLabel": "[CISA KEV] 12-30 8건 추가(1,874→1,882건) · Trellix HX Console 3건 연계 체인(CVE-2026-13403 4.0 10.0·107101·107105, 무인증 RCE) · Broadcom VMware vCenter CVE-2026-149566 sendmail OS 명령 주입 · PaperCut NG/MF 4건(94182·160616·160618·160619) · 6건 2027-01-02·2건 2027-01-13 마감·전건 BOD 26-04 포렌식 트리아지",
+    "pocLabel": "CISA 'CISA Adds Eight Known Exploited Vulnerabilities to Catalog'(2026-12-30)·KEV 2026.12.30판 count 1,882(1,874→+8, dateReleased 2026-12-30T15:51Z) · dueDate: 2027-01-02 6건(Trellix 3·vCenter·PaperCut 94182·160619), 2027-01-13 2건(PaperCut 160616·160618) · Trellix CVE-2026-107101·107105·13403는 CVSS 4.0 10.0·9.2·9.2(TI Brief) · vCenter CVE-2026-149566 KISA #2703·VMSA-2026-0012(12-22) 기수록 7.2 · PaperCut 4건은 12-30 VulnCheck KEV 19건 기수록",
+    "title": "[CISA KEV] 12-30 8건 추가…Trellix HX Console 3건 연계 체인(최고 10.0)·VMware vCenter OS 명령 주입·PaperCut 4건 공식 등재",
+    "summary": "미 CISA가 12월 30일 **활성 악용 근거**로 KEV 카탈로그에 8건을 추가해 1,874건에서 **1,882건**이 됐다(카탈로그 2026.12.30판, 15:51 UTC 공개). 6건은 **2027년 1월 2일**, PaperCut 2건은 **1월 13일**이 미 연방기관 패치 기한이며, BOD 26-04에 따라 8건 모두 포렌식 트리아지 대상이다.\n\n**① Trellix HX Console 3건 — 연계 시 무인증 원격 명령 실행** — **CVE-2026-13403**(CVSS 4.0 10.0)은 인증 없는 PDF 생성 엔드포인트의 서버사이드 요청 위조로 서버 측 요청을 일으키고 임의 명령 실행까지 가능하다. **CVE-2026-107101**(9.2)은 Host 헤더 검증 오류로 인증을 우회하고, **CVE-2026-107105**(9.2)는 대체 경로로 권한 통제를 우회해 보안 콘텐츠 업데이트 디렉터리에 임의 파일을 올린다. 세 결함은 서로 연계될 수 있다(CISA 설명). 12-15 회차에서 공개된 Trellix HX Console(CVE-2026-13403, 10.0.5 이하) 3건이 이번에 KEV에 올랐다.\n\n**② Broadcom VMware vCenter — CVE-2026-149566 (OS 명령 주입)** — sendmail 워크플로에서 인증된 관리자 권한·네트워크 접근이 있으면 vCenter에서 임의 명령을 실행할 수 있다. 12-22 회차에서 KISA 보안공지 #2703·VMSA-2026-0012(7.2)로 다룬 항목이다.\n\n**③ PaperCut NG/MF 4건** — CVE-2026-94182(Release Station XML-RPC 취약 인증으로 토큰 획득), CVE-2026-160619(MF 역직렬화로 Application Server 권한 코드 실행), CVE-2026-160616(외부 API 접근 통제 미흡), CVE-2026-160618(MF 파일명·경로 제어). 전날 22시 회차에서 VulnCheck KEV로 7건을 다룬 PaperCut 묶음 중 4건이 CISA KEV로도 확인됐다. 수정판은 PaperCut NG/MF 26.0.8·25.0.15다.\n\n**확인 한계** — KEV 등재는 악용 확인을 뜻하며, 공격자·피해 기관·국내 도입 현황은 공개되지 않았다.",
+    "pocDetail": "확인된 것: CISA 보안 알림 'CISA Adds Eight Known Exploited Vulnerabilities to Catalog'(2026-12-30) · CISA KEV JSON(2026.12.30판, count 1,882, dateReleased 2026-12-30T15:51:05Z)의 dateAdded 2026-12-30 8행·dueDate · cveo.tech KEV 목록의 각 결함 설명 · SecurityWeek 12-30 기사(이번 주 7건 추가 정리) · The Hacker News 12-30 CISA KEV 4건 기사\n확인되지 않은 것: 실제 공격 캠페인·피해 규모, 국내 도입 기관, Trellix·VMware·PaperCut 수정 적용 현황.",
+    "action": "① Trellix HX Console은 최신 수정 버전으로 올리고 인터넷 노출을 차단한다. ② VMware vCenter는 VMSA-2026-0012 수정판으로 업데이트하고 관리자 계정·네트워크 접근을 최소화한다. ③ PaperCut NG/MF는 26.0.8·25.0.15 이상으로 업그레이드하고 인터넷 노출 서버의 침해 흔적을 점검한다. ④ KEV 등재 제품(위험도 높은 공개 자산)은 노출 조사와 자격증명 회전을 우선 시행한다.",
+    "links": [
+      {
+        "label": "CISA — CISA Adds Eight Known Exploited Vulnerabilities to Catalog (2026-12-30)",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "CISA KEV Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "cveo.tech — CISA KEV: 2026-12-30 추가 8건 상세",
+        "url": "https://cveo.tech/cve/kev"
+      },
+      {
+        "label": "SecurityWeek — CISA Urges Immediate Patching of Seven Exploited Vulnerabilities (12-30)",
+        "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/"
+      },
+      {
+        "label": "NVD — CVE-2026-13403 Trellix HX Console SSRF (10.0)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
+      },
+      {
+        "label": "NVD — CVE-2026-149566 Broadcom VMware vCenter OS 명령 주입",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-citrix-netscaler-cve-2026-19490-mass-exploitation-9337-endpoints-94-sessions",
+    "category": "vuln",
+    "severity": "critical",
+    "pocStatus": "exploited",
+    "severityLabel": "[긴급·해외] Citrix NetScaler CVE-2026-19490(CVSS 9.3) 대량 악용 — 69개국 9,337대 스캔·8초 만에 94대 세션 쿠키 탈취·98대 취약 판정(SOCRadar) · 러시아어 공격자 작업 디렉터리 공개 노출 · 루트 권한 시도 CVE-2026-88771(9.5) · 한국 취약 엔드포인트 다수 국가군에 포함",
+    "pocLabel": "The Hacker News 12-31 00:18 KST(12-30 15:18 UTC) · SOCRadar 분석(2026-12-24 활동, 06:45~07:03 UTC) · Previdian 센서 19개 IP·브라질·홍콩·파나마·러시아·미국에서 67회 시도 기록 · CVE-2026-19490 CVSS 9.3, Citrix가 2026년 8월 패치 · 익스플로잇 스크립트·로그·러시아어 보고서가 든 작업 디렉터리가 인터넷에 공개 · 악용 확인(CISA KEV 등재 여부는 확인되지 않음)",
+    "title": "[긴급·해외] Citrix NetScaler CVE-2026-19490 대량 악용…69개국 9,337대 표적, 8초 만에 94개 세션 탈취",
+    "summary": "SOCRadar가 12월 24일 활동을 분석한 결과, 공격자가 **69개국 9,337대의 Citrix NetScaler 엔드포인트**를 스캔해 2026년 8월 패치된 인증 우회 결함 **CVE-2026-19490**(CVSS 9.3)을 악용했고, 98대가 취약으로 판정돼 그중 **94대에서 8초 만에 유효 세션 쿠키**를 얻었다(The Hacker News, 12-30 15:18 UTC·12-31 00:18 KST).\n\n**공격 양상** — 오전 6시 45분 UTC 첫 스캔을 시작해 7시 3분까지 모든 표적을 여러 결함으로 점검하고 94대 세션을 가져간 뒤 **루트 페이로드 심기**를 시작해 러시아어로 된 완성 보고서를 저장했다. 공격자의 작업 디렉터리가 인터넷에 공개돼 스캔 결과·익스플로잇 스크립트·로그가 노출됐다. Previdian 센서에는 브라질·홍콩·파나마·러시아·미국 등 19개 IP에서 67회 시도가 기록됐다.\n\n**추가 시도** — 취약 엔드포인트는 독일·대만·홍콩·오스트리아·프랑스·스페인·스위스·**한국**·UAE 등에 다수 분산돼 있다. 일부 게이트웨이로 외부 웹사이트 접근을 시험했고 2대는 전달에 성공했으며, 로그인 없이 세션을 발급한 6대에서 **CVE-2026-88771**(9.5, 입력 검증 결함 → 임의 명령 실행)로 루트 권한을 얻으려다 실패했다.\n\n**조치** — NetScaler ADC·Gateway를 자체 운영하는 조직은 8월 보안 업데이트 적용 여부를 확인하고, 수상한 세션·계정·설정 변경을 점검한 뒤 관리자 자격증명과 세션을 회전한다.",
+    "pocDetail": "확인된 것: The Hacker News 2026-12-30 15:18 UTC 기사 · SOCRadar 분석(2026-12-24 스캔, 9,337대/69개국, 98대 취약, 94대 세션 쿠키, 06:45~07:03 UTC) · Previdian 센서 19개 IP·67회 시도 · 인터넷에 공개된 공격자 작업 디렉터리 · CVE-2026-19490 CVSS 9.3(2026년 8월 Citrix 패치)·CVE-2026-88771 CVSS 9.5\n확인되지 않은 것: 실제 침해 조직 수, 국내 피해 기관, CISA KEV 등재 여부, CVE-2026-19490의 공개 PoC.",
+    "action": "① NetScaler ADC·Gateway 펌웨어가 2026년 8월 수정 버전 이상인지 확인한다. ② 최근 세션·인증 로그에서 비정상 로그인, 신규 관리자·계정, 설정 내보내기 흔적을 점검한다. ③ 관리자 비밀번호·세션·토큰을 교체하고 인터넷 노출 관리 인터페이스를 제한한다. ④ 한국이 취약 엔드포인트 다수 국가군에 포함된 만큼 국내 NetScaler 운영 기관은 우선 점검이 필요하다.",
+    "links": [
+      {
+        "label": "The Hacker News — Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds (12-31 00:18 KST)",
+        "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+      },
+      {
+        "label": "HARD — Attackers exploit Citrix NetScaler login flaw CVE-2026-19490",
+        "url": "https://hard.fyi/live/citrix-netscaler-login-bypass-aug-2026/"
+      },
+      {
+        "label": "NVD — CVE-2026-19490 Citrix NetScaler 인증 우회 (9.3)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19490"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-nfs2root-cve-2026-99362-linux-nfs-server-unauth-root-ubuntu-usn",
+    "category": "vuln",
+    "severity": "critical",
+    "pocStatus": "poc",
+    "severityLabel": "[해외·리눅스] 'NFS2ROOT' CVE-2026-99362 — NFSv4.1/4.2 서버에 무인증 접근만으로 전체 장악(OpenSec 시연) · 우분투, 12-30 USN-9939-1 등 실시간·일반 커널 추가 수정(16.04~26.10) · 라즈베리파이·일부 AWS/KVM 22.04 커널은 미수정 · ASUSTOR ADM 4.3.4.RC31·5.1.5.RNU1 · 실제 공격 미확인",
+    "pocLabel": "HARD 12-31 07:38 KST(Sydney) 갱신 · OpenSec(CVE-2026-99362 공개, oss-sec) — NFSv4.1/4.2 서버 원격 무인증 전체 장악 시연 · Ubuntu USN-9939-1·USN-9940-1 등(12-30 실시간 커널 수정) · Red Hat·Debian·SUSE·CloudLinux·ASUSTOR 수정 공개 · 커널 5.10.275·5.15.226·6.1.193·6.6.163·6.12.117·6.18.61·7.3.2·7.4 수정 · 실제 악용 사례 미확인",
+    "title": "[해외·리눅스] 'NFS2ROOT' CVE-2026-99362…NFS 서버 무인증 장악, 우분투 12-30 추가 커널 수정·라즈베리파이 커널은 미수정",
+    "summary": "리눅스 **NFS 서버**(NFSv4.1·4.2)를 쓰는 서버·NAS를 무인증으로 장악할 수 있는 결함 **CVE-2026-99362**('NFS2ROOT')의 수정이 확산되고 있다. OpenSec 연구진은 취약한 시험 서버에 접근할 수 있는 공격자가 로그인 없이 **전체 제어**를 얻는 것을 시연했다(HARD, 12-31 07:38 KST 갱신). 실제 공격 사례는 아직 확인되지 않았다.\n\n**영향 범위** — 수정 전 NFSv4.1/4.2 서버로 쓰이는 광범위한 리눅스 커널(업스트림 3.16 이후). 공유에 접속만 하는 클라이언트는 영향받지 않는다. 우분투 표준 커널 16.04 LTS~26.10은 수정됐고, **12월 30일** 24.04·26.04·26.10 LTS 실시간·실시간 64k 커널의 추가 수정(USN-9939-1 등)이 나왔다(24.04 실시간 커널은 Ubuntu Pro 필요). 다만 우분투 22.04·24.04·26.04 **라즈베리파이 커널**과 22.04 표준 AWS·KVM 커널 등 일부 전문 커널은 아직 취약하다. Red Hat(RHEL 7~10·CoreOS), Debian, SUSE, CloudLinux도 수정했고 **ASUSTOR NAS는 ADM 4.3.4.RC31 이상·5.1.5.RNU1 이상**으로 올려야 한다.\n\n**조치** — NFS 서버를 운영하면 최신 커널 패키지로 업데이트·재부팅하고 NFS 접근을 신뢰 호스트로 제한한다. NFS를 쓰지 않는 NAS는 서비스를 끈다.",
+    "pocDetail": "확인된 것: HARD NFS2ROOT 페이지(CVE-2026-99362, 12-31 07:38 KST 갱신) · Ubuntu USN-9939-1·USN-9940-1·USN-9915-1 등 · Ubuntu CVE 페이지 · Red Hat Bugzilla 2576719·RHSA · Debian 보안 트래커 · SUSE CVE 페이지 · ASUSTOR 보안권고 · OpenSec 분석 글(oss-sec 2026/q4/915)\n확인되지 않은 것: 실제 공격·표적, 국내 NAS·서버 영향, 라즈베리파이 커널 수정 일정.",
+    "action": "① NFSv4.1/4.2 서버·NAS 커널을 배포판 수정 버전으로 올리고 재부팅한다(우분투 12-30 USN 포함). ② ASUSTOR NAS는 ADM 4.3.4.RC31·5.1.5.RNU1 이상으로 업데이트하거나 NFS를 끈다. ③ NFS 접근을 신뢰 내부 호스트로 제한하고 인터넷 노출을 차단한다. ④ 라즈베리파이·클라우드 커널은 수정 버전이 나올 때까지 NFS 노출을 최소화한다.",
+    "links": [
+      {
+        "label": "HARD — Linux NFS server flaw NFS2ROOT can give an attacker full control without a login (CVE-2026-99362)",
+        "url": "https://hard.fyi/live/linux-nfs-server-nfs2root-nov-2026/"
+      },
+      {
+        "label": "Ubuntu Security — USN-9939-1 (CVE-2026-99362)",
+        "url": "https://ubuntu.com/security/notices/USN-9939-1"
+      },
+      {
+        "label": "OpenSec — NFS2ROOT CVE-2026-99362",
+        "url": "https://opensec.in/blog/nfs2root-cve-2026-99362"
+      },
+      {
+        "label": "ASUSTOR — Security Advisory 85",
+        "url": "https://www.asustor.com/en/security/security_advisory_detail?id=85"
+      },
+      {
+        "label": "Debian Security Tracker — CVE-2026-99362",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2026-99362"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-noisytcp-cve-2026-99288-linux-pre-auth-crash-arista-ubuntu",
+    "category": "vuln",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·리눅스] 'NoisyTCP' CVE-2026-99288 — 로그인 없이 리눅스 서버 전체 다운(웹·SSH 포트 도달만으로) · 리눅스 7.4·7개 구분 고정, 우분투 12-30 실시간 커널 추가 수정 · Arista EOS 5개 분기 수정·Micro Edge는 미수정 · 악용 보도 없음",
+    "pocLabel": "HARD 12-31 07:38 KST 갱신 · Arista 보안권고 0229(EOS 4.33.12M·4.34.10M·4.35.8M·4.36.4M·4.37.1F 수정, VeloCloud Orchestrator 5.2.3.22) · Ubuntu USN-9939-1·USN-9940-1 등(12-30 실시간 커널 수정) · 커널 7.4 및 7개 이전 분기 수정 · StartOS 0.4.3-rc.6 수정 · Arista 고객망 공격 인지 없음 · CISA KEV 미등재",
+    "title": "[해외·리눅스] 'NoisyTCP' CVE-2026-99288…로그인 없이 리눅스 서버 다운, 아리스타 EOS·우분투 수정 나와",
+    "summary": "취약한 리눅스 서버의 **웹·SSH 서비스에 닿기만 하면** 로그인 없이 시스템 전체를 다운시킬 수 있는 **CVE-2026-99288**('NoisyTCP')의 수정이 확산되고 있다. 리눅스 7.4와 7개 이전 커널 분기가 수정됐고, **12월 30일** 우분투는 24.04·26.04·26.10 LTS 실시간 커널 업데이트를 냈다(USN-9939-1 등).\n\n**영향 범위** — 수정 전 리눅스 커널 4.4~7.4 미만, 우분투·StartOS 라즈베리파이, Arista 네트워크 장비(EOS·VeloCloud Edge/Gateway/Orchestrator·CloudVision 등). 우분투 **라즈베리파이 커널(22.04·24.04·26.04)**과 Arista **Micro Edge** 모든 버전은 아직 수정판이 없다. Arista는 EOS 5개 분기(4.33.12M·4.34.10M·4.35.8M·4.36.4M·4.37.1F)와 VeloCloud Orchestrator 5.2.3.22 수정, CloudVision·Converged Cloud Fabric·DANZ 장비용 우회책을 발표했다.\n\n**상태** — Arista는 자사 고객망 공격을 인지하지 못하고 있으며, 다른 곳에서의 악용 여부도 알려지지 않았다.",
+    "pocDetail": "확인된 것: HARD NoisyTCP 페이지(CVE-2026-99288, 12-31 07:38 KST 갱신) · Arista 보안권고 0229(수정 EOS·VeloCloud 버전) · Ubuntu USN-9939-1·USN-9940-1 등 · Start9Labs 릴리스 0.4.3-rc.6 · Red Hat·SUSE·Oracle·Debian 문서 · CISA KEV 미등재\n확인되지 않은 것: 실제 악용 사례, 공개 PoC, 국내 Arista 장비·서버 영향.",
+    "action": "① 리눅스 서버 관리자에게 최신 커널 적용·재부팅을 요청하고, 우분투 7.0 실시간 커널은 7.0.0-56.56.1(24.04·26.04)·7.3.0-23.23.1(26.10) 이상인지 확인한다. ② Arista EOS·VeloCloud 장비는 권고 0229의 수정 버전·우회책을 적용하고 Micro Edge는 노출을 제한한다. ③ 라즈베리파이 커널은 수정판이 나올 때까지 인터넷 노출을 줄인다.",
+    "links": [
+      {
+        "label": "HARD — NoisyTCP can crash an entire Linux server before login (CVE-2026-99288)",
+        "url": "https://hard.fyi/live/linux-noisytcp-server-crash-nov-2026/"
+      },
+      {
+        "label": "Arista — Security Advisory 0229 (CVE-2026-99288)",
+        "url": "https://www.arista.com/en/support/advisories-notices/security-advisory/25220-security-advisory-0229"
+      },
+      {
+        "label": "Ubuntu Security — USN-9939-1",
+        "url": "https://ubuntu.com/security/notices/USN-9939-1"
+      },
+      {
+        "label": "Ubuntu Security — CVE-2026-99288",
+        "url": "https://ubuntu.com/security/CVE-2026-99288"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-darksword-roll-call-2000-sites-p7-stealer-logo-c2-90-countries",
+    "category": "global",
+    "severity": "critical",
+    "pocStatus": "exploited",
+    "severityLabel": "[후속·해외·모바일·긴급] DarkSword, 미 Roll Call 광고 파일 등 전 세계 2,000여 웹사이트로 확산(ReconX) — 클릭 없이 방문만으로 연결, iOS 18.4~18.7.2 표적 · P7 스틸러, 나이키·페이스북·텔레그램 로고 이미지에 C2 숨겨 90여 개국 아이폰 수천 대 감염(iVerify) · 알리바바·텐센트 버킷은 여전히 온라인",
+    "pocLabel": "HARD 12-31 04:34 KST·ReconX(12-29 공개, 12-30 23:29 KST Roll Call 광고 파일에서 악성코드 사라진 것 확인, 전 세계 2,000여 사이트에서 DarkSword·Coruna 또는 연결 코드 보고) · The Hacker News 12-30 16:57 KST(iVerify P7 분석) · Apple iOS 27.3.1·18.7.13 수정 공지 · 실제 감염·피해 규모 미확인",
+    "title": "[후속·해외·모바일·긴급] DarkSword, 미 Roll Call 등 2,000여 웹사이트로 확산…P7 스틸러는 브랜드 로고 이미지에 C2 숨겨 90여 개국 감염",
+    "summary": "구버전 아이폰을 노리는 **DarkSword** 익스플로잇 체인이 인터넷 전반으로 번지고 있다. ReconX는 12월 29일 미국 의회 전문 매체 **Roll Call**의 사이트가 로드하는 광고 파일에 악성 코드가 있어 **페이지를 여는 것만으로** 독자의 브라우저가 DarkSword 관련 서버에 연결됐다고 밝혔다. 광고 클릭은 필요 없었고, Amazon 기록상 Roll Call이 쓰던 광고 파일이 교체된 흔적이 확인됐다. 다른 미국 사이트로 Applied Innovations·Blue Robotics도 지목됐다. ReconX는 12월 31일 01시경(호주 시각 기준) **전 세계 2,000여 웹사이트**에서 DarkSword·Coruna 또는 연결 코드를 확인했다고 보고했으며, Roll Call의 악성 코드는 12월 30일 23시 29분경 사라진 것을 재확인했다. 노출·감염 규모는 확인되지 않았다.\n\n**P7 스틸러 — 로고 이미지에 C2 숨김** — iVerify는 12월 말 현재 **90개 넘는 국가**의 아이폰 수천 대가 데이터 탈취 악성코드 **P7**에 감염됐다고 밝혔다. P7은 비밀번호·가상자산 지갑 데이터·위챗 메시지를 훔치며, 명령제어(C2) 서버 목록을 **나이키·페이스북·텔레그램 로고 이미지** 안에 숨겨 AWS·알리바바·텐센트의 25개 클라우드 버킷에 올려 두었다(로고가 채널·고객 계정별로 다르며 이미지만 바꾸면 C2 교체 가능). 감염 아이폰은 멕시코·프랑스·독일·가나·나이지리아·이집트·마다가스카르·스리랑카·베트남·필리핀 등에 분포한다. 각 로고는 같은 **DarkSword 파생 익스플로잇 키트**를 쓰는 채널을 나타낸다. Amazon이 AWS 버킷 6개를 비활성화했지만 알리바바·텐센트 버킷은 여전히 온라인이다.\n\n**조치** — 아이폰을 최신 버전(iOS 27.3.1 또는 구형 기기용 18.7.13 등)으로 즉시 업데이트하고, 구버전 iOS 18.4~18.7.2로 의심 사이트를 방문했다면 다른 신뢰 기기에서 주요 비밀번호를 바꾼다.",
+    "pocDetail": "확인된 것: ReconX 연구(12-29 Roll Call 광고 파일, 12-30 23:29 KST 코드 제거 확인, 2,000여 사이트) · Nextgov/FCW 12-30 · CyberSixt 12-30 · HARD Roll Call 페이지(12-31 04:34 KST 갱신) · The Hacker News 12-30 16:57 KST(iVerify P7) · Apple 보안 릴리스(iOS 27.3.1·18.7.13·18.7.7)\n확인되지 않은 것: 실제 감염 단말 수, 국내 웹사이트의 DarkSword 변조 여부, iOS 26.6 대상 공격(ReconX 미검증, iVerify 광범위 공격 미관측).",
+    "action": "① 아이폰은 설정 → 일반 → 소프트웨어 업데이트에서 최신 iOS(iOS 27.3.1 또는 iPhone XS·XR용 18.7.13)로 업데이트한다. ② iOS 18.4~18.7.2 기기로 뉴스·광고 페이지를 본 적이 있으면 다른 기기에서 주요 계정 비밀번호를 변경한다. ③ 웹사이트 운영자는 광고·서드파티 스크립트 변조 여부를 점검하고 서브리소스 무결성(SRI)을 적용한다. ④ 구버전 iOS 단말을 업무용으로 쓰지 않는다.",
+    "links": [
+      {
+        "label": "HARD — Roll Call ad script links readers to DarkSword iPhone attacks",
+        "url": "https://hard.fyi/live/roll-call-darksword-iphone-attacks-dec-2026/"
+      },
+      {
+        "label": "The Hacker News — Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos (12-30 16:57 KST)",
+        "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+      },
+      {
+        "label": "ReconX — DarkSword iPhone hack: how it works, which sites carry it",
+        "url": "https://reconx.io/research/darksword-iphone-hack-infected-websites"
+      },
+      {
+        "label": "Nextgov/FCW — Roll Call and other US websites infected with code linked to iPhone hacking tools (12-30)",
+        "url": "https://www.nextgov.com/cybersecurity/2026/12/roll-call-and-other-us-websites-infected-code-linked-iphone-hacking-tools-research-says/418019/"
+      },
+      {
+        "label": "Apple — Apple security releases",
+        "url": "https://support.apple.com/en-us/100100"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-rpg-stealer-macos-fake-chrome-update-ai-coding-credentials-jamf",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·모바일/맥] macOS 'RPG Stealer' — 크롬 업데이트 위장, 유효한 Apple Developer ID(DRASA STUDIO LTD) 서명 로더 · Claude Code·Codex·GitHub Copilot 자격증명까지 탈취 · HVNC 숨은 브라우저 세션 원격 조종 · Apple 개발자 ID 폐기",
+    "pocLabel": "The Hacker News 12-30 20:42 KST(11:42 UTC) · Jamf Threat Labs 분석 · 로더 서명 'DRASA STUDIO LTD (HFB2HC2T4J)'(12-07 유효, 11일 뒤 VirusTotal 첫 제출) · LaunchAgent로 Apple 서비스 위장 · Objective-C 에이전트(HVNC) · Apple이 책임 공개 후 개발자 ID 폐기 · 감염 규모 미공개",
+    "title": "[해외·맥] macOS 'RPG Stealer'…크롬 업데이트로 위장해 AI 코딩 도구 자격증명까지 탈취",
+    "summary": "Jamf Threat Labs가 구글 크롬 업데이트로 위장한 새 macOS 정보 탈취 악성코드 **RPG Stealer**를 공개했다(The Hacker News, 12-30 20:42 KST). 브라우저 비밀번호·가상자산 지갑 데이터는 물론 **Claude Code·Codex·GitHub Copilot 같은 AI 코딩 도구 자격증명**까지 훔친다.\n\n**전달 구조** — 2단계다. 1단계 로더는 **'DRASA STUDIO LTD'(HFB2HC2T4J)** 명의의 유효한 Apple Developer ID 서명을 갖고 있고, Apple 서비스를 흉내 낸 macOS LaunchAgent를 설치해 탐지를 피한다. 이 인증서는 12월 7일 발급돼 로더가 VirusTotal에 처음 제출된 날(11일 뒤)보다 11일 앞선다. 2단계는 Objective-C 에이전트로 광범위한 데이터 탈취와 숨겨진 브라우저 세션(HVNC)을 통한 원격 접근을 제공한다. Apple은 책임 있는 공개 후 개발자 ID를 폐기했다.\n\n**조치** — 공식 사이트 밖에서 크롬 업데이트·설치 파일을 받지 않고, 의심스러운 설치가 있었다면 LaunchAgent 목록과 AI 코딩 도구 로그인 토큰을 점검·교체한다.",
+    "pocDetail": "확인된 것: The Hacker News 2026-12-30 11:42 UTC 기사 · Jamf Threat Labs 분석 · Apple Developer ID 'DRASA STUDIO LTD (HFB2HC2T4J)' 서명·폐기 · LaunchAgent·Objective-C 에이전트·HVNC 기능 설명\n확인되지 않은 것: 감염 단말 수, 국내 피해, 배포 경로·캠페인 주체.",
+    "action": "① 맥 사용자는 macOS 보안 업데이트를 적용하고 크롬 업데이트는 공식 사이트·앱 내 자동 업데이트로만 받는다. ② 최근 의심스러운 설치가 있으면 LaunchAgent(~/Library/LaunchAgents·/Library/LaunchAgents)와 Claude Code·Codex·GitHub Copilot 로그인 토큰을 점검하고 교체한다. ③ 브라우저 저장 비밀번호와 지갑 시드를 의심되면 다른 기기에서 변경한다.",
+    "links": [
+      {
+        "label": "The Hacker News — New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions (12-30 20:42 KST)",
+        "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-synkloader-fake-it-support-unit42-azcopy-43gb-80-minutes",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·사고대응] 가짜 IT 지원 사칭 'SynkLoader' 캠페인 — 외부 채팅·음성 통화로 원격지원 도구·셸 실행 유도 · AzCopy로 80분 만에 43.8GB를 Azure 저장소로 유출 · Unit 42, 11-20~12-10 3개 조직 침해 확인",
+    "pocLabel": "BleepingComputer 12-30 19:26 KST(10:26 UTC) · Palo Alto Networks Unit 42 보고(11-20~12-10 관측, 한 조직 3회 침해·다른 2개 조직 C2 접촉) · 11-27·12-10 동일 AzCopy 명령 · 28개 파일·확장자(Outlook·Office·DB 백업·QuickBooks·AutoCAD) 선별 · 랜섬웨어 또는 네트워크 접근 브로커로 저~중 신뢰도 귀속 · 전체 피해 조직 수 미공개",
+    "title": "[해외·사고대응] 가짜 IT 지원 'SynkLoader'…AzCopy로 80분 만에 43.8GB 유출",
+    "summary": "Palo Alto Networks **Unit 42**가 가짜 IT 지원 캠페인에서 **SynkLoader** 변종으로 조직 내부 데이터를 대량 유출한 활동을 11월 20일~12월 10일 사이 관측했다(BleepingComputer, 12-30 19:26 KST). 공격자는 외부 채팅과 음성 통화로 직원에게 접근해 원격 지원 도구·악성 페이로드·셸 명령을 실행하도록 유도했다. 한 조직에서 3차례 침해가 확인됐고 다른 2개 조직 시스템은 공격자 스테이징 호스트·C2에 연결되거나 조회됐다.\n\n**유출 수법** — 11월 27일과 12월 10일 침해에서 마이크로소프트의 Azure 데이터 이동 도구 **AzCopy**로 동일한 명령이 실행됐다. 2019년 1월 1일 이후 수정된 파일 중 Outlook 사서함·오피스 문서·DB 백업·QuickBooks·AutoCAD 관련 28개 확장자에서 파일을 골라 약 **80분 동안 43.8GB**를 Azure 클라우드 저장소로 올렸다. Unit 42는 이 도구 묶음을 랜섬웨어 조직 또는 네트워크 접근 브로커로 저~중 신뢰도로 귀속했다.\n\n**조치** — 정상 서명 도구(AzCopy·원격지원 도구)의 대량 업로드와 외부 채팅·통화를 통한 원격지원 유도 자체를 탐지·차단 대상에 넣는다.",
+    "pocDetail": "확인된 것: BleepingComputer 2026-12-30 10:26 UTC 기사 · Unit 42 보고(11-20~12-10, 3개 조직 침해·2개 조직 C2 조회, 11-27·12-10 AzCopy 명령, 28개 확장자, 80분 43.8GB) · 저~중 신뢰도 귀속\n확인되지 않은 것: 전체 피해 조직 수, 국내 조직 영향, 캠페인 주체.",
+    "action": "① 직원에게 외부 채팅·전화로 접근해 원격 지원 도구·셸 실행을 요구하는 이른바 'IT 지원 사칭' 대응 절차를 재공지한다. ② AzCopy 등 정상 도구의 대용량 외부 업로드와 OAuth 토큰 사용을 모니터링·탐지 규칙에 넣는다. ③ 원격 지원 도구 실행을 허용 목록·승인제로 제한한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes (12-30 19:26 KST)",
+        "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/"
+      },
+      {
+        "label": "HARD — SynkLoader fake IT support",
+        "url": "https://hard.fyi/live/synkloader-fake-it-support-nov-2026/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-eztaxreturn-breach-2-6-million-ssn-w2-oregon-wisconsin",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·세금] 美 온라인 세금신고 ezTaxReturn, 약 260만 명 정보 유출 — 이름·SSN·W-2 임금·소득 내역 · 오리건·위스콘신주 공시(12-10 침해, 12-21 통지) · 회사 공개 성명·통지서 미확인",
+    "pocLabel": "SecurityWeek 12-30 16:23 KST(07:23 UTC) · 오리건·위스콘신주 당국 공시 확인 · 위스콘신 DATCP: 이름·사회보장번호·W-2 임금·소득·기타 세금 서류 · 침해 12-10, 대중 통지 12-21 · IRS 전자신고 승인 업체(1999~) · 범인 주장 조직 없음",
+    "title": "[해외·세금] 美 ezTaxReturn 260만 명 유출…이름·SSN·W-2 소득 내역 포함",
+    "summary": "미국 온라인 세금 신고 서비스 **ezTaxReturn**이 약 **260만 명** 고객 정보가 유출된 것으로 확인됐다(SecurityWeek, 12-30 16:23 KST — 오리건·위스콘신주 공시 확인). 위스콘신주 농업·무역·소비자보호부(DATCP)는 노출 정보에 고객 **이름, 사회보장번호(SSN), W-2의 임금·소득 내역, 기타 세금 서류**가 포함됐다고 밝혔다. 공시상 침해는 12월 10일 발생했고 대중 통지는 12월 21일로 기록돼 있다.\n\n기사 작성 시점에 ezTaxReturn의 공개 성명이나 고객 통지서 사본은 확인되지 않았고, 침해 경위·실제 데이터 반출 여부·배후 주장 조직도 알려지지 않았다. 세금 신고 서비스는 SSN과 소득 정보가 한데 모여 있어 **명의 도용과 허위 세금 환급 신고**에 악용되기 쉽다.\n\n**조치** — 이용자는 신용 조회 동결, IRS 신고 접수 확인, 의심스러운 환급·납세 사칭 연락 주의가 필요하다.",
+    "pocDetail": "확인된 것: SecurityWeek 2026-12-30 07:23 UTC 기사 · 오리건·위스콘신주 공시(위스콘신 DATCP: 이름·SSN·W-2 임금·소득, 12-10 침해, 12-21 통지)\n확인되지 않은 것: 회사 공식 성명·통지문, 침해 경로, 데이터 반출 여부, 범인 주장, 정확한 피해 인원(주 공시 기준 약 260만 명).",
+    "action": "① ezTaxReturn 이용자는 신용 조회 동결과 IRS 계정·신고 접수 내역을 확인한다. ② IRS·주정부·세무 대행사를 사칭한 환급·납세 연락에 주의하고 링크를 누르지 않는다. ③ 세무·회계 법인은 고객 SSN·W-2 문서 보관 정책과 외부 서비스 위탁 점검을 재확인한다.",
+    "links": [
+      {
+        "label": "SecurityWeek — ezTaxReturn Data Breach Impacts 2.6 Million People (12-30)",
+        "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-synnex-australia-gdap-426-m365-tenants-azure-key-vault-huntress",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·공급망·긴급] 호주 IT 유통사 Synnex Australia 기술지원 계정 침해 — 12-27 06:18~09:32 UTC에 426개 M365 테넌트서 Azure Resource Manager 토큰·20곳서 Key Vault 토큰 발급(Huntress) · GDAP 위임 접근 악용 · Synnex, 전 파트너 GDAP 제거·세션 폐기, 12-31 클라우드 포털 복구 목표",
+    "pocLabel": "Huntress 12-27 공지(12-30 갱신) · 426개 테넌트는 Huntress 보호 테넌트 기준(회사 확인 피해 수 아님) · 앱 ID 2개 시도는 전부 실패, 기술지원 계정 1개가 400여 테넌트서 ARM 토큰·20곳서 Key Vault 토큰 · 12-27 03:51~07:06 UTC 홍콩·일본·싱가포르·미국서 시도 · Synnex 12-29 파트너 공지(12-27 무단 접근·28일 식별) · Entra 감사로그서 신규 관리자·역할 변경 미발견 · 방법·전체 피해 테넌트 미공개",
+    "title": "[해외·공급망·긴급] Synnex Australia 위임 접근 악용…426개 M365 테넌트에서 Azure·키볼트 토큰 발급",
+    "summary": "호주 IT 유통사 **Synnex Australia**의 기술지원 계정 하나가 침해돼 파트너 고객의 Microsoft 365 테넌트로 위임 접근(GDAP)이 이뤄졌다. 보안업체 **Huntress**는 12월 27일 공지에서 Synnex 앱 ID 2개로 홍콩·일본·싱가포르·미국에서 로그인이 시도됐고(모두 실패), 같은 날 **06:18~09:32 UTC**에 기술지원 계정 하나가 Huntress가 보호하는 **426개 테넌트에서 Azure Resource Manager 토큰**, 그중 **20개 테넌트에서 Key Vault 토큰**을 얻었다고 밝혔다. 직전 30일 동안 이 계정은 하루 최대 3개 테넌트에서만 토큰을 요청했고 Key Vault는 한 번도 요청하지 않았다. 두 번째 기술지원 계정은 도쿄·홍콩에서 시도됐지만 조건부 접근 정책에 막혔다.\n\n**회사 발표** — Synnex Australia는 12월 29일 파트너 공지에서 12월 27일 무단 접근이 있었고 28일 식별했다고 확인했다. 침해 세션·계정을 폐기하고 모든 파트너에 대한 위임 관리자 권한(GDAP)을 제거했으며, 영향받은 리셀러에 직접 메일을 보내고 **12월 31일** 클라우드 포털 복구를 목표로 하고 있다. 로그인 탈취 경로, 전체 피해 테넌트 수, 정보 유출 여부는 밝히지 않았다. Huntress는 426개 테넌트의 Entra 감사 로그에서 새 관리자 계정·역할 변경·비밀번호 재설정을 발견하지 못했지만 Azure 내부에서 무엇이 열람·변경됐는지는 알 수 없다고 했다.\n\n**조치** — Synnex와 직접 거래하지 않았어도 다른 사업자가 라이선스를 대신 구매하면서 Synnex 관리자 접근이 생길 수 있다. M365 관리 센터의 파트너 관계를 직접 확인하고, 조건부 접근으로 Synnex Australia 테넌트 ID를 차단·위임 접근을 제거한 뒤 Azure IAM·Lighthouse와 12월 27일 05:45 UTC 이후 활동 로그·Key Vault 접근을 점검한다. Key Vault 토큰이 확인되면 저장된 비밀번호·키·인증서를 모두 교체한다.",
+    "pocDetail": "확인된 것: Huntress 지원 문서 '2026 - December - Synnex Vulnerability'(12-27 공지, 갱신) · Synnex Australia 12-29 파트너 공지(12-27 무단 접근·28일 식별, GDAP 제거, 12-31 복구 목표) · Security.io 12-30 정리 · Huntress 지표(테넌트 ID 28e03550-b9f0-4a7d-9d97-2ff4febb2f61, 앱 ID 2개, 52.147.33.x, Chrome/124 UA)\n확인되지 않은 것: 실제 비밀 열람·변경 여부, 전체 피해 테넌트 수, 공격 주체·접근 경로, 국내 파트너 영향.",
+    "action": "① Microsoft 365 관리 센터 → 파트너 관계에서 Synnex Australia 위임 접근을 제거하고 조건부 접근으로 해당 테넌트 ID를 차단한다. ② Azure 구독의 IAM(외부 주체)·Azure Lighthouse·12월 27일 05:45 UTC 이후 활동 로그와 Key Vault(SecretList/SecretGet)를 점검한다. ③ Key Vault 토큰이 확인되면 저장된 비밀·키·인증서를 회전한다. ④ 파트너 관계가 없다고 안심하지 말고 라이선스 구매 경로를 확인한다.",
+    "links": [
+      {
+        "label": "Huntress — 2026 - December - Synnex Vulnerability (지원 문서)",
+        "url": "https://support.huntress.io/hc/en-us/articles/59012511408787-2026-December-Synnex-Vulnerability"
+      },
+      {
+        "label": "Security.io — Synnex delegated access incident reaches customer Azure control planes (12-30)",
+        "url": "https://www.security.io/articles/2026/12/30/synnex-delegated-access-azure-tenants"
+      },
+      {
+        "label": "MSP Logic — Synnex Australia compromise: check M365 partner access (12-29)",
+        "url": "https://msplogic.com.au/security-news/synnex-australia-compromise-check-m365-partner-access/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-princess-cruises-phishing-real-booking-data-dkim-pass",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·피싱] 프린세스 크루즈 사칭 피싱 — 실제 예약 정보(실명·예약번호·승선일·객실·금액) 담아 12-27 시작 · princesscruises.com 도메인에서 SPF·DKIM·DMARC 통과해 발송 · 결제정보 갱신 유도(princesscruises-booking[.]com, 현재 내려감)",
+    "pocLabel": "BleepingComputer 12-31 01:31 KST(12-30 11:31 EST) · 발신 airfamilyassistance@princesscruises.com · 제목 'Payment incomplete: update payment method for booking' · 헤더상 princesscruises.com DKIM 유효·SPF/DKIM/DMARC 통과 · 회사 확인·조사 중, 예약 데이터·메일 인프라 확보 경로 미답변 · 4월 약 600만 명 침해와 연관 불명",
+    "title": "[해외·피싱] 프린세스 크루즈 사칭 피싱…실제 예약 정보 담아 회사 도메인으로 DKIM 통과 발송",
+    "summary": "프린세스 크루즈 고객을 겨냥한 피싱 캠페인이 12월 27일 시작돼 크루즈 예약이 취소될 수 있다며 결제 정보 갱신을 요구하고 있다(BleepingComputer, 12-31 01:31 KST). 피싱 메일에 고객 **실명, 예약 참조번호, 승선 날짜, 객실 번호, 인원수, 크루즈 요금**까지 실제 예약 정보가 담겨 있어 진짜처럼 보인다. 한 고객은 피싱 메일 금액이 2주 전 변경한 예약 변경까지 반영돼 있었다고 전했다.\n\n**발송 경로** — 메일은 `airfamilyassistance@princesscruises.com`에서 'Payment incomplete: update payment method for booking' 제목으로 왔다. BleepingComputer가 확인한 헤더상 **princesscruises.com 도메인에서 발송돼 SPF·DKIM·DMARC 검사를 모두 통과**했고 유효한 DKIM 서명도 갖고 있었다. 공격자가 프린세스 크루즈를 대신해 메일을 보낼 수 있는 메일 인프라에 접근했을 가능성을 시사한다. 'Update Payment Method' 버튼은 크루즈사 사이트를 흉내 낸 `princesscruises-booking[.]com`으로 연결돼 신용카드 정보를 빼가며, 해당 사이트는 현재 내려갔다.\n\n**회사 대응** — 프린세스 크루즈는 캠페인을 인지해 조사 중이라며 \"당사는 즉시 결제를 요구하는 전화·이메일·문자를 보내지 않으며 납입정보를 요청하는 링크를 보내지 않는다\"고 밝혔다. 예약 데이터와 인증된 메일 인프라를 어떻게 확보했는지, 4월 약 600만 명에게 영향을 준 침해와 관련이 있는지는 답하지 않았다.",
+    "pocDetail": "확인된 것: BleepingComputer 2026-12-30 11:31 EST 기사 · 메일 헤더(princesscruises.com 발송, SPF/DKIM/DMARC 통과, 유효 DKIM 서명) · 발신 주소·제목·피싱 도메인 · 고객 다수 제보(Reddit) · 회사 확인·조사 중\n확인되지 않은 것: 예약 데이터·메일 인프라 침해 경로, 노출 고객 수, 4월 침해와의 연관성, 국내 이용 고객 영향.",
+    "action": "① 크루즈 예약 관련 결제 갱신 요구 메일의 링크를 누르지 말고 공식 앱·홈페이지·예약 확인 번호로 직접 확인한다. ② 크루즈·항공 등 예약 정보를 인용한 피싱이 늘고 있어 실명·예약번호가 맞아도 금융정보를 입력하지 않는다. ③ 회사는 발송 메일 인프라의 DKIM 키·발송 계정과 예약 데이터 접근 권한을 점검한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — Princess Cruises phishing emails use real customer booking data (12-31 01:31 KST)",
+        "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/"
+      },
+      {
+        "label": "HARD — Princess Cruises fake payment emails",
+        "url": "https://hard.fyi/live/princess-cruises-fake-payment-emails-dec-2026/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-xchanging-italy-breach-30-financial-firms-reuters",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·금융·공급망] 이탈리아 금융권 IT 위탁사 Xchanging Italy 침해 — 약 30개 금융사 영향(로이터) · 9-30~10-02 문서교환 시스템서 고객 파일 복사 · Saxo SIM·Eurizon·도이체방크 이탈리아 · 이름·납세번호·생년월일·주소·신분증 정보",
+    "pocLabel": "Reuters 12-30(예루살렘포스트 게재) · HARD 12-31 08:35 KST 갱신 · Saxo SIM 12-21 고객 공지 · Eurizon 12-28 고객 통지 · 이탈리아 개인정보감독기구 조사 확인(회사 수 미확인) · 12-21 기준 Saxo 유출 데이터 게시·부정사용 증거 없음 · 피해 인원 미공개",
+    "title": "[해외·금융·공급망] 이탈리아 Xchanging Italy 침해…약 30개 금융사 영향",
+    "summary": "이탈리아 금융회사들이 공동으로 이용하는 IT 업체 **Xchanging Italy**의 문서 교환 시스템에서 무단 복사로 고객 개인정보가 유출돼 약 **30개 금융사**가 영향을 받은 것으로 로이터가 12월 30일 보도했다. 피해 범위에는 **도이체방크 이탈리아 법인, 인테사 산파올로의 자산운용사 Eurizon, Saxo SIM** 등이 포함된다.\n\n**경위** — 침입 기간은 9월 30일~10월 2일이며, 복사된 파일에 일부 현·전 고객의 **이름, 이탈리아 납세자 식별번호, 생년월일, 거주지 주소, 신분증 정보**가 포함됐을 수 있다. Eurizon은 뮤추얼펀드 보유 정보가 유출됐다고 별도로 고객에 통지했다. Saxo SIM은 고객 계좌와 로그인 정보는 직접 영향이 없다고 밝혔고 12월 21일 기준으로 유출 데이터가 게시되거나 부정 사용된 증거는 발견되지 않았다. 이탈리아 개인정보감독기구는 조사를 확인했지만 회사 수는 확인하지 않았으며, 총 피해 인원은 아직 알려지지 않았다.\n\n**조치** — 금융사 공지를 확인하고, 투자 정보를 인용한 자금·개인정보 요구는 기존 명세서의 번호로 직접 확인한다.",
+    "pocDetail": "확인된 것: Reuters 보도(12-30, 예루살렘포스트 게재) · Saxo SIM 고객 공지(12-21) · Eurizon 고객 통지(12-28 보도) · 이탈리아 개인정보감독기구 조사 확인 · HARD 12-31 08:35 KST 갱신\n확인되지 않은 것: 총 피해 인원·회사별 규모, 침입 주체, 데이터 게시·부정사용 여부.",
+    "action": "① 해당 금융사(Saxo SIM·Eurizon·도이체방크 이탈리아 등) 고객은 공지를 확인하고 의심 연락을 기존 명세서 번호로 검증한다. ② 금융사는 문서교환·위탁 업체 접근 권한을 최소화하고 다운로드·복사 감사를 강화한다. ③ 납세번호·신분증을 인용한 사칭에 주의한다.",
+    "links": [
+      {
+        "label": "Reuters via The Jerusalem Post — Cyberattack on IT provider affects dozens of Italian financial firms (12-30)",
+        "url": "https://www.jpost.com/international/article-919869"
+      },
+      {
+        "label": "HARD — Xchanging Italy breach reportedly hits some 30 finance firms",
+        "url": "https://hard.fyi/live/xchanging-italy-financial-data-breach-sep-2026/"
+      },
+      {
+        "label": "Saxo SIM — 고객 개인정보 유출 공지 (12-21)",
+        "url": "https://www.home.saxo/it-it/legal/privacy-policy/notices"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-vail-resorts-breach-8-95-million-email-addresses-hibp-inception",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·레저] 美 Vail Resorts(에픽 패스) 침해 — HIBP 8,945,406개 이메일 주소 확인(Inception 갈취 데이터 게시) · 일부 에픽패스 구매내역·부분 카드정보·직원 급여 정보 · 회사는 12월 초 침해 확인·수습",
+    "pocLabel": "Have I Been Pwned 12-30 등재(8,945,406건) · DataBreach.com 12-28 잠정 720만 · Inception 익스토션 그룹 12-02 '270GB 탈취' 주장·데이터 게시 · Vail 12-16 사내 메일로 침해 확인·연방 수사기관 신고 · HARD 12-31 03:48 KST 갱신",
+    "title": "[해외·레저] 美 Vail Resorts 침해…HIBP 895만 개 이메일 주소 확인",
+    "summary": "미국 스키장·리조트 운영사 **Vail Resorts**(에픽 패스) 침해 데이터에서 **8,945,406개**의 고유 이메일 주소가 확인됐다고 Have I Been Pwned이 12월 30일 등재했다. DataBreach.com의 이전 추정치(약 720만)보다 늘어난 수치다(HARD, 12-31 03:48 KST 갱신).\n\nVail Resorts는 침입자가 회사 시스템 일부에 접근한 사실을 확인하고 수습·연방 수사기관 신고 후 정상 운영 중이라고 밝혔다. 익스토션 그룹 **Inception**이 12월 2일 270GB 탈취를 주장한 뒤 데이터를 게시했다. 기록은 사람에 따라 **이름, 연락처, 생년월일, 설문 답변, 에픽 패스 구매 내역, 부분 신용카드 정보**를 포함하며 직원 기록에는 직책·급여율도 있었다. 실제 피해 인원과 노출 전체 범위는 확인되지 않았고, 정보가 사칭·사기에 쓰이는지는 알려지지 않았다.\n\n**조치** — Vail·에픽 패스에 쓴 이메일을 HIBP에서 확인하고, 예약·환불·급여 관련 연락은 공식 사이트로 직접 확인한다.",
+    "pocDetail": "확인된 것: Have I Been Pwned 'Vail Resorts' 등재(2026-12-30, 8,945,406건) · DataBreach.com 12-28 약 720만 · Inception 12-02 270GB 주장 · Vail 사내 메일(12-16 보도) · SnowBrains·POWDER 보도\n확인되지 않은 것: 실제 영향 인원, 데이터 오용 여부, 회사 확인 범위.",
+    "action": "① Vail·에픽 패스에 사용한 이메일을 haveibeenpwned.com에서 확인한다. ② 예약·환불·급여를 사칭한 연락은 공식 홈페이지·고객센터로 직접 확인하고 카드 명세서를 점검한다. ③ 직원은 급여·세금 사칭 피싱에 주의한다.",
+    "links": [
+      {
+        "label": "HARD — Vail Resorts breach exposes 8.95 million email addresses",
+        "url": "https://hard.fyi/live/vail-resorts-data-breach-dec-2026/"
+      },
+      {
+        "label": "Have I Been Pwned — Vail Resorts breach",
+        "url": "https://haveibeenpwned.com/Breach/Vail"
+      },
+      {
+        "label": "SnowBrains — Vail Resorts Confirms Hackers Got Into Its Systems",
+        "url": "https://snowbrains.com/vail-resorts-data-breach/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-bittensor-tao-230000-theft-12m-risc-zero-recovered",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·가상자산] Bittensor(TAO) 계정 5개서 약 230,000 TAO 탈취(약 1,236만 달러 추정) · 계정 보안키 변경 기능 악용·서드파티 RISC Zero 결함 지목(12-15 수정) · 창립자 91,000 TAO 회수·네트워크 거래 중단·재개 연기",
+    "pocLabel": "Unchained 12-30 · 블록체인 추적기 Lookonchain 약 229,000~230,000 TAO(이더 환산 약 1,236만 달러) · Bittensor 공동창립자 Jacob Steeves: 5개 계정 영향, RISC Zero zkVM 3.1.0 이하 결함(GHSA-2hwm-f3w3-mqh4, 12-15 수정) 지목 · 91,000 TAO 회수·손실 보상 약속 · 12-30 거래 중단, 재개 재차 연기 · RootData·Crypto Times 보도",
+    "title": "[해외·가상자산] Bittensor(TAO) 23만 개 탈취…약 1,236만 달러, 네트워크 거래 중단",
+    "summary": "블록체인 추적기 Lookonchain에 따르면 공격자가 **Bittensor** 계정 5개를 장악해 약 **230,000 TAO**(이더 환산 약 **1,236만 달러** 추정)를 빼냈다(Unchained, 12-30). 공동창립자 Jacob Steeves는 계정 보안키를 바꾸는 기능이 악용됐으며 서드파티 소프트웨어 **RISC Zero**의 결함(zkVM 3.1.0 이하, 12월 15일 수정)이 원인으로 보인다고 말했다.\n\n**대응** — Steeves는 결함을 패치하고 **91,000 TAO를 회수**했으며, 회수하지 못한 손실은 향후 몇 주간 TAO로 상환하겠다고 약속했다. Bittensor는 12월 30일 거래를 중단했고 예정된 네트워크 재개를 다시 연기했으며, 완전한 상환·복구는 아직 확인되지 않았다.\n\n**조치** — Bittensor 지갑 보유자는 잔액·최근 이체를 점검하고, 미승인 이체가 있으면 inquiry@bittensor.com으로 연락한다.",
+    "pocDetail": "확인된 것: Unchained 12-30 기사 · Lookonchain 약 229,000~230,000 TAO 추적 · Bittensor 공동창립자 Jacob Steeves 발언(RISC Zero 결함·패치·91,000 TAO 회수·보상 약속) · RISC Zero 보안권고 GHSA-2hwm-f3w3-mqh4(12-15) · RootData 재개 연기 보도\n확인되지 않은 것: 전체 손실 상환·네트워크 복구, 공격 주체, 국내 거래소 상장 영향.",
+    "action": "① Bittensor(TAO) 지갑 잔액·최근 이체를 확인하고 미승인 이체가 있으면 inquiry@bittensor.com으로 신고한다. ② 네트워크 재개 전까지 TAO 입출금·예치를 자제하고 거래소 공지를 확인한다. ③ 계정 보안키·복구 키 관련 기능을 쓰는 서드파티 도구의 최신 버전 여부를 점검한다.",
+    "links": [
+      {
+        "label": "Unchained — Bittensor Hit for About 230,000 TAO, Co-Founder Jacob Steeves Says (12-30)",
+        "url": "https://unchainedcrypto.com/suspected-exploit-prompts-bittensor-to-halt-its-blockchain/"
+      },
+      {
+        "label": "HARD — Bittensor co-founder says 91,000 TAO recovered after theft",
+        "url": "https://hard.fyi/live/bittensor-tao-account-theft-dec-2026/"
+      },
+      {
+        "label": "RISC Zero — Forged receipts in zkVM 3.1.0 and earlier (GHSA-2hwm-f3w3-mqh4)",
+        "url": "https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-bitcoin-tax-customer-backup-breach-cloud-access-keys",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·가상자산] 가상자산 세금 서비스 Bitcoin.Tax 침해 — 탈취된 클라우드 접근키로 12-14~25 고객 DB 백업 접근 · 전체 DB 유출 가정 · 이름·주소·비밀번호 해시·2FA 정보·거래내역·부분 카드정보·거래소 API 키 · Coinbase 토큰 폐기·전체 로그아웃",
+    "pocLabel": "Bitcoin.Tax 보안 공지(12-29) · The Defiant 12-30 보도 · HARD 12-31 04:34 KST 갱신 · 12-14~25 클라우드 저장소 백업 접근 · 거래소 연결은 읽기 전용이라 자금 이동 불가라고 주장 · 클라우드 키 비활성화·Coinbase 토큰 무효화·이메일 인증 도입",
+    "title": "[해외·가상자산] Bitcoin.Tax 침해…고객 DB 백업 유출 가정, 비밀번호·2FA·거래소 API 키 교체 권고",
+    "summary": "가상자산 세금 신고 서비스 **Bitcoin.Tax**가 공격자가 **탈취된 클라우드 접근 키**로 12월 14일~25일 고객 데이터베이스 백업에 접근했다고 12월 29일 공개했다(HARD, 12-31 04:34 KST 갱신·The Defiant 12-30). 어떤 파일이 복사됐는지 확인할 수 없어 회사는 **전체 데이터베이스가 유출된 것으로 가정**하라고 권고했다.\n\n**노출 가능 정보** — 이름, 이메일·우편 주소, 비밀번호 해시, 2단계 인증(2FA) 정보, 거래 이력, 부분 카드 정보, 거래소 API 키. 회사는 거래소 연결이 읽기 전용이라 자금을 옮길 수 없다고 밝혔다.\n\n**조치** — 탈취된 클라우드 키를 비활성화하고 모든 Coinbase 접근 토큰을 무효화했으며 전체 사용자를 로그아웃시키고 브라우저 이메일 인증을 도입했다. 조사는 진행 중이며 데이터 오용 여부는 알려지지 않았다. 회사는 범인들이 거래 이력을 이용해 사기를 개인화할 수 있다고 경고했다.\n\n**권고** — Bitcoin.Tax 비밀번호를 바꾸고(재사용 계정 포함), 2FA를 껐다 다시 켜며, 연결된 거래소 API 키를 폐기하고 Coinbase 연결을 해제한다.",
+    "pocDetail": "확인된 것: Bitcoin.Tax 보안 공지(12-29) · The Defiant 12-30 보도 · HARD 12-31 04:34 KST 갱신 · 침해 기간 12-14~25 · 노출 가능 정보 목록 · Coinbase 토큰 무효화·전체 로그아웃\n확인되지 않은 것: 실제 복사 파일·피해 고객 수, 데이터 오용 여부, 국내 이용자 영향.",
+    "action": "① Bitcoin.Tax 비밀번호를 변경하고 다른 서비스와 재사용한 곳도 함께 바꾼다. ② Bitcoin.Tax 2FA를 해제 후 재설정하고, 연결된 거래소 API 키를 폐기·재발급한다. ③ Coinbase 연결을 해제하고 거래소·은행 거래내역에서 미승인 활동을 확인한다. ④ 거래 이력을 인용한 사칭에 주의한다.",
+    "links": [
+      {
+        "label": "Bitcoin.Tax — Customer security incident (12-29)",
+        "url": "https://bitcoin.tax/security-incident"
+      },
+      {
+        "label": "The Defiant — Bitcoin.Tax Discloses Breach of Customer Data Backups (12-30)",
+        "url": "https://thedefiant.io/news/hacks/bitcoin-tax-discloses-breach-of-customer-data-backups"
+      },
+      {
+        "label": "HARD — Bitcoin.Tax says attackers accessed customer backups",
+        "url": "https://hard.fyi/live/bitcoin-tax-customer-backup-breach-dec-2026/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-brasil-bitcoin-6-7-million-theft-15-blockchains",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·가상자산] 브라질 거래소 Brasil Bitcoin 침해 — 온라인 지갑서 약 670만 달러 탈취 추정(Scam Sniffer·DeFiLlama) · 15개 블록체인서 의심 이체, 공격 중 신규 입금도 계속 빼냄 · 거래소 접근 일시 중단",
+    "pocLabel": "HARD 12-31 05:20 KST 갱신 · Scam Sniffer 초기 400만 달러→DeFiLlama 670만 달러 추정 · Bitquery 손실 약 60%가 공격 시작 후 입금분 · SlowMist 비트코인·이더 약 183만 달러 별도 표시 · Exame 보도로 거래소 침해·접근 중단 확인 · 고객 손실 여부·재개 일정 미확인",
+    "title": "[해외·가상자산] Brasil Bitcoin 약 670만 달러 탈취…거래소 접근 중단",
+    "summary": "브라질 가상자산 거래소 **Brasil Bitcoin**이 12월 29일 온라인 지갑 관련 보안 사고를 확인하고 플랫폼 접근을 일시 중단했다. 보안 추적기 **Scam Sniffer**는 15개 블록체인에 걸친 의심 이체 규모를 400만 달러 이상에서 **670만 달러**로 상향했고, DeFiLlama는 공격자가 새로 들어오는 입금까지 계속 빼냈다고 전했다(HARD, 12-31 05:20 KST 갱신).\n\n블록체인 조사업체 Bitquery는 손실의 약 **60%**가 공격 시작 이후 입금된 자금이라고 추정했다. SlowMist는 비트코인·이더에서 약 183만 달러 규모 이체를 별도로 표시했다. 거래소는 업계 파트너·당국과 자금 추적 중이라고 밝혔으나 탈취액, 고객 손실 여부, 개인정보 노출, 재개 일정은 확인되지 않았다.\n\n**조치** — 거래소가 입금 안전을 확인할 때까지 추가 입금을 보류하고 공식 공지를 확인한다.",
+    "pocDetail": "확인된 것: HARD 12-31 05:20 KST 갱신 · Scam Sniffer(15개 블록체인, 400만→670만 달러) · DeFiLlama · Bitquery(약 60% 신규 입금분) · SlowMist(약 183만 달러) · Exame(거래소 침해 확인·접근 중단)\n확인되지 않은 것: 확정 탈취액, 고객 손실 여부, 재개 일정, 공격 주체.",
+    "action": "① Brasil Bitcoin이 입금 안전을 확인할 때까지 추가 입금·거래를 보류한다. ② 거래소 공식 공지를 확인하고 재개 시 잔액·출금 내역을 점검한다. ③ 의심 거래가 있으면 공식 고객센터로 신고하고 거래 영수증을 보관한다.",
+    "links": [
+      {
+        "label": "HARD — Brasil Bitcoin faces suspected theft of over US$4m",
+        "url": "https://hard.fyi/live/brasil-bitcoin-suspected-theft-dec-2026/"
+      },
+      {
+        "label": "Cointelegraph — Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
+        "url": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack"
+      },
+      {
+        "label": "Exame — Brasil Bitcoin sofre ataque hacker estimado em R$ 227 milhões",
+        "url": "https://exame.com/future-of-money/brasil-bitcoin-sofre-ataque-hacker-estimado-em-r-227-milhoes/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-rhode-island-courts-cyberattack-hearings-suspended-jan4",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·공공] 로드아일랜드주 법원 사이버 공격 — 12-27 웹사이트·이메일·전자제출·사건열람 장애 · 대법원·상급·가정·지방·산재 법원 2027-01-04 정기 심리 중단, 교통재판소는 개정 · 주경찰·FBI 수사",
+    "pocLabel": "Rhode Island Current 12-28 · Hacked.com 12-29 · New England Signal 12-28 · HARD 12-31 07:39 KST 갱신 · Executive Order 2026-12(1월 4일 5개 법원 정기 일정 중단, 긴급 사건·교통재판소 개정) · 법원 결제 수단 영향 없음 · 개인정보 접근 여부 미확인",
+    "title": "[해외·공공] 로드아일랜드주 법원 해킹…내년 1월 4일 정기 심리 중단",
+    "summary": "미국 로드아일랜드주 사법부가 12월 27일 **사이버 공격**을 탐지해 웹사이트, 이메일, 전자 제출(e-filing), 사건 기록 공개 열람이 장애를 겪었다(HARD, 12-31 07:39 KST 갱신). 대법원·상급법원·가정법원·지방법원·산업재해보상법원은 **2027년 1월 4일** 정기 심리를 중단한다. 법원 청사는 개방하고 교통재판소(Traffic Tribunal)는 예정대로 개정하며 긴급 사안은 심리한다. 공격 전에 발령된 별도 명령으로 1월 5일은 주정부 인사 취임식으로 전체 일정이 중단된다.\n\n사법부는 법원 결제 수단은 영향받지 않았다고 밝혔다. 공격자가 개인정보·법원 기록에 접근했는지는 아직 알 수 없으며 주경찰과 FBI가 수사 중이다. 사법부는 12월 31일 추가 업데이트를 예고했다.\n\n**조치** — 로드아일랜드 법원 출석·제출 기한이 있으면 법원 사무실·변호사에게 직접 확인하고 기한이 자동 연장된다고 가정하지 않는다.",
+    "pocDetail": "확인된 것: Rhode Island Current 12-28 · Hacked.com 12-29 · New England Signal 12-28 · Executive Order 2026-12(1월 4일 일정 중단) · HARD 12-31 07:39 KST 갱신\n확인되지 않은 것: 공격 주체·수법, 개인정보·기록 접근 여부, 복구 일정.",
+    "action": "① 해당 법원 출석·제출 기한이 있으면 사무실·변호사에게 전화로 확인한다. ② 긴급 사안·교통재판소 일정은 별도 확인한다. ③ 주정부는 침해 범위 조사 전까지 제출 서류에 불필요한 개인정보를 최소화한다.",
+    "links": [
+      {
+        "label": "HARD — Rhode Island courts suspend most hearings after cyberattack",
+        "url": "https://hard.fyi/live/rhode-island-courts-cyberattack-dec-2026/"
+      },
+      {
+        "label": "Rhode Island Current — RI courts website, emails down due to cyberattack (12-28)",
+        "url": "https://rhodeislandcurrent.com/2026/12/28/ri-courts-website-emails-down-due-to-cyberattack/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-singapore-police-eddies-sonar-breach-200-people",
+    "category": "global",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[해외·공공] 싱가포르 경찰 e서비스 2개(EDDIES 운전기록·SONAR 의심거래 신고) 공급사 설정 오류로 200여 명 개인정보 노출 · EDDIES는 10-05부터, SONAR는 12-25~26 · 이름·신분증번호·생년월일·운전면허·운전기록·이메일·회사 주소 · 경찰 12-26 탐지·수정",
+    "pocLabel": "AsiaOne·The Straits Times·연합조보 12-30 보도 · HARD 12-31 07:39 KST 갱신 · 싱가포르 경찰 공급사 구성 오류 · EDDIES 10-05 시작, SONAR 12-25~26 · 12-26 대량 요청 탐지 · 경찰 온라인 서비스 정상·타 서비스 영향 없음",
+    "title": "[해외·공공] 싱가포르 경찰 e서비스 2개서 200여 명 정보 노출…공급사 설정 오류",
+    "summary": "싱가포르 경찰(SPF)이 공급사의 **설정 오류**로 온라인 서비스 2개에서 외부인이 **200여 명**의 개인정보에 접근했다고 12월 30일 밝혔다(Straits Times·AsiaOne). 운전기록 서비스 **EDDIES**는 10월 5일부터, 의심거래 보고 플랫폼 **SONAR**는 12월 25~26일 접근이 있었다. 노출 정보는 이름, 신분증번호, 생년월일, 운전면허·운전기록, 이메일 주소, 회사 주소 등이다.\n\n경찰은 12월 26일 비정상적으로 많은 요청을 탐지해 차단하고 설정 오류를 수정했다고 밝혔다. 경찰 온라인 서비스는 모두 정상 운영 중이며 다른 서비스는 영향받지 않았다. 조사가 진행 중이고 정보 악용 여부는 확인되지 않았다. 경찰은 영향을 받은 사람에게 이메일·문자로 연락할 예정이다.",
+    "pocDetail": "확인된 것: AsiaOne·The Straits Times·Lianhe Zaobao 12-30 보도 · 싱가포르 경찰 발표(공급사 구성 오류, 200여 명, 12-26 탐지, EDDIES 10-05·SONAR 12-25~26) · SPF·CSA 공동 권고(12-27)\n확인되지 않은 것: 피해 정확한 인원, 정보 악용 여부, 공급사명.",
+    "action": "① 싱가포르 경찰을 사칭한 이메일·문자를 받으면 신분증번호·운전기록을 인용해도 링크를 누르지 말고 1799(ScamShield) 등 공식 번호로 확인한다. ② 해당 서비스 이용자는 경찰 통지를 확인한다.",
+    "links": [
+      {
+        "label": "The Straits Times — Personal data of more than 200 people compromised in police e-services breach (12-30)",
+        "url": "https://www.straitstimes.com/singapore/personal-data-of-more-than-200-people-compromised-in-police-e-services-breach"
+      },
+      {
+        "label": "AsiaOne — Personal data of over 200 people compromised in cyberattack on 2 police e-services (12-30)",
+        "url": "https://www.asiaone.com/singapore/police-data-breach-eservices-eddies-sonar"
+      },
+      {
+        "label": "HARD — Singapore police breach exposes over 200 people's details",
+        "url": "https://hard.fyi/live/singapore-police-data-breach-oct-2026/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-jio-payments-bank-supplier-epikindifi-36m-rupee-fraud",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·금융] 인도 Jio Payments Bank 대리점망 공급사 시스템 침해 주장 — 17분간 111건·3,630만 루피(약 36.3m) 무단 이체 보도 · Jio Financial 12-30 공급사 사고 확인·32분 내 차단·CERT-In·RBI 통보 · 경찰 6.8m 동결",
+    "pocLabel": "Jio Financial Services 12-30 NSE 공시 · Free Press Journal 12-25(111건·3.63 crore·17분) · Amar Ujala(110건, 약 680만 루피 동결) · Mint 12-29(공급사 EpikInDiFi Software and Solutions 지목) · HARD 12-31 04:33 KST 갱신 · Jio는 탈취액 미확인·소재 영향 없다고 발표",
+    "title": "[해외·금융] 인도 Jio Payments Bank 공급사 침해…17분간 3,630만 루피 무단 이체 보도",
+    "summary": "인도 **Jio Payments Bank**의 대리점 거래망을 관리하는 공급사 시스템이 침해돼 12월 19일 **17분 동안 110~111건, 약 3,630만 루피(약 440만 달러)**가 무단 이체됐다는 보도가 나왔다. Jio Financial Services는 12월 30일 공급사 시스템 사고를 확인하고 **탐지 32분 내 차단**, 조사·조치 완료, CERT-In·인도 중앙은행(RBI) 통보를 밝혔다. Mint는 경찰 고소장에 공급사로 **EpikInDiFi Software and Solutions**가 지목됐다고 보도했다.\n\n나비 뭄바이 사이버 경찰은 12월 24일 사건을 접수해 약 680만 루피를 동결한 것으로 보도됐다. Jio Financial은 보도된 탈취액을 확인하지 않았고 사업에 중대한 영향이 없다고 밝혔다. 일반 고객의 자금 손실·개인정보 노출 여부는 아직 불명확하다(HARD, 12-31 04:33 KST 갱신).",
+    "pocDetail": "확인된 것: Jio Financial Services NSE 공시(12-30) · Mint 12-29 · Free Press Journal 12-25 · Amar Ujala 12-26 · HARD 12-31 04:33 KST 갱신\n확인되지 않은 것: 탈취액 확정, 고객 피해·개인정보 노출, 공격 주체.",
+    "action": "① Jio Payments Bank 대리점·고객은 12월 19일 거래 내역을 대조하고 미확인 이체가 있으면 은행(1800 890 7070)·인도 사이버 범죄 신고(1930)에 신고한다. ② 금융사는 대리점망 등 위탁·공급사 시스템의 접근 권한·인증을 점검한다.",
+    "links": [
+      {
+        "label": "Jio Financial Services — NSE 공시 (12-30)",
+        "url": "https://nsearchives.nseindia.in/corporate/JIOFINANCIAL_30122026113239_JFSL.pdf"
+      },
+      {
+        "label": "Free Press Journal — Navi Mumbai Cyber Fraud: Hackers siphon off ₹3.63 crore from Jio Payments Bank in 17 minutes (12-25)",
+        "url": "https://www.freepressjournal.in/mumbai/navi-mumbai-cyber-fraud-hackers-allegedly-siphon-off-363-crore-from-jio-payments-bank-through-111-transactions-in-17-minutes"
+      },
+      {
+        "label": "HARD — Jio Payments Bank reportedly loses ₹36.3m in supplier hack",
+        "url": "https://hard.fyi/live/jio-payments-bank-supplier-breach-dec-2026/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-freakhosting-enhance-flaw-customer-database-copied",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·호스팅] FreakHosting, Enhance 호스팅 소프트웨어 결함 악용으로 고객 DB 전체 복사 — 비밀번호 해시·2단계 인증 설정·암호화된 호스팅 로그인 · 지원 티켓 1,100여 건 열람·일부 백업·게임서버 DB 복사 · 12-26~27 침입",
+    "pocLabel": "FreakHosting 보안 공지(12-27) · DataBreaches.net 12-27 · Hacked.com 12-28 · LowEndTalk 12-27 · HARD 12-31 04:33 KST 갱신 · Enhance 결함 사용, 12-27 한 가상서버 호스트 재접근 · 영국 개인정보규제기관·경찰 신고 · 고객 수·데이터 공개 여부 미확인",
+    "title": "[해외·호스팅] FreakHosting 고객 DB 전체 유출…Enhance 결함 악용",
+    "summary": "호스팅 업체 **FreakHosting**이 12월 26~27일 **Enhance** 호스팅 소프트웨어의 결함을 악용한 침입자가 **고객 데이터베이스 전체**를 복사했다고 12월 27일 공지했다(HARD, 12-31 04:33 KST 갱신). 탈취 정보에는 현·전 고객의 연락처·청구 정보, 비밀번호 해시, 2단계 인증 설정, **암호화된 호스팅 로그인**(노출로 취급 권고), 제공된 경우 세금·디스코드 ID, 서비스 알림 구독자 연락처가 포함됐다.\n\n침입자는 **지원 티켓 1,100여 건**을 열람하고 일부 웹사이트·사서함 백업과 게임 서버 데이터베이스도 복사했다. 회사는 12월 27일 침입자가 한 가상서버 호스트에 다시 접근한 것을 확인하고 악성 소프트웨어를 제거, Enhance 보안 업데이트를 설치하고 모든 고객 포털 세션을 종료했다. 영국 개인정보규제기관과 경찰에 신고했으며 데이터 공개·오용 여부는 확인되지 않았다.\n\n**조치** — FreakHosting 비밀번호를 고유하게 변경하고 2단계 인증을 껐다 다시 켜며, 지원 티켓으로 공유한 액세스 키·비밀번호를 교체한다.",
+    "pocDetail": "확인된 것: FreakHosting 보안 공지(12-27) · DataBreaches.net 12-27 · Hacked.com 12-28 · HARD 12-31 04:33 KST 갱신 · Enhance 결함·재접근·티켓 1,100여 건\n확인되지 않은 것: 고객 수, 데이터 게시·오용 여부, 침입 주체.",
+    "action": "① FreakHosting 고객은 비밀번호를 고유하게 변경하고 2단계 인증을 재설정한다. ② 지원 티켓으로 공유했던 서버·호스팅 액세스 키를 교체하고 서버 내 미확인 계정·파일을 점검한다. ③ 이메일·호스팅 비밀번호를 재사용한 곳도 함께 변경한다.",
+    "links": [
+      {
+        "label": "FreakHosting — Security Incident décembre 2026 (공지)",
+        "url": "https://freakhosting.com/blog/security-incident-december-2026/"
+      },
+      {
+        "label": "DataBreaches.net — FreakHosting LTD security breach: entire customer database copied (12-27)",
+        "url": "https://databreaches.net/2026/12/27/freakhosting-ltd-security-breach-entire-customer-database-copied/"
+      },
+      {
+        "label": "HARD — FreakHosting says its entire customer database was copied",
+        "url": "https://hard.fyi/live/freakhosting-customer-database-breach-dec-2026/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-efteling-theme-park-visitor-staff-contact-breach",
+    "category": "global",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[해외·레저] 네덜란드 테마파크 Efteling 침해 — 12-21 발견, 티켓 구매자·직원·비즈니스 초청객 연락처(이름·주소·전화·이메일) 복사 · 비밀번호·결제정보는 무관 · 12-30 공개·규제기관 신고",
+    "pocLabel": "Efteling 공지(12-30) · Omroep Brabant 12-30 · CyberSIXT 12-30 · HARD 12-31 01:22 KST 갱신 · 12-21 침입 발견·차단 · 피해 인원 미공개 · 데이터 오용 증거 없음",
+    "title": "[해외·레저] 네덜란드 Efteling 테마파크 침해…방문객·직원 연락처 유출",
+    "summary": "네덜란드 테마파크 **Efteling**이 12월 21일 침입자가 시스템에서 개인정보를 복사한 것을 발견하고 12월 30일 공개했다(HARD, 12-31 01:22 KST 갱신). 영향 대상은 티켓 구매자, 직원, 비즈니스 행사 초청객이며 사람에 따라 **이름, 이니셜, 우편 주소, 전화번호, 이메일 주소**가 포함됐다.\n\n공원 측은 비밀번호·결제 정보, 최근 주문·예약 정보는 영향받지 않았다고 밝혔다. 침입 접근을 차단하고 보안을 강화했으며 영향을 받은 사람에게 이메일을 보냈다. 침입 경위와 피해 인원은 조사 중이고 12월 30일 기준 정보 오용 증거는 발견되지 않았지만, 범인들이 연락처를 이용해 전화·문자를 그럴듯하게 만들 수 있다고 경고했다. 네덜란드 개인정보감독기관에 신고했다.",
+    "pocDetail": "확인된 것: Efteling 공지(12-30) · Omroep Brabant 12-30 · CyberSIXT 12-30 · HARD 12-31 01:22 KST 갱신 · 12-21 발견\n확인되지 않은 것: 피해 인원, 침입 수법·주체, 데이터 오용 여부, 국내 이용자 영향.",
+    "action": "① Efteling을 사칭한 예약·환불·결제 연락은 공원 공식 홈페이지·채널로 직접 확인한다. ② 주소·이름을 아는 발신자라도 개인정보·결제정보를 요구하면 응하지 않는다.",
+    "links": [
+      {
+        "label": "Efteling — Belangrijke informatie over een data-incident (12-30)",
+        "url": "https://www.efteling.com/nl/pers/belangrijke-informatie-over-een-data-incident/"
+      },
+      {
+        "label": "Omroep Brabant — Hackers slaan toe bij de Efteling (12-30)",
+        "url": "https://www.omroepbrabant.nl/nieuws/6041507/hackers-slaan-toe-bij-de-efteling-pretpark-waarschuwt-voor-oplichters"
+      },
+      {
+        "label": "HARD — Efteling breach exposes visitor and staff contact details",
+        "url": "https://hard.fyi/live/efteling-visitor-staff-breach-dec-2026/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-remus-stealer-fake-google-sheets-extension-gmail-1118-pcs",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·악성코드] Remus Stealer 확산 — 12-21~28 1,118대 감염(전주 21대) · 가짜 Google Sheets 크롬 확장(0.5.4) 설치해 로그인된 Gmail 최대 10개 계정의 최근 안 읽은 메일 읽음 · Gmail 취약점은 아님",
+    "pocLabel": "Hudson Rock 주간 인포스틸러 보고(12-21~28, 1,118대 vs 전주 21대) · Gen Threat Labs·Invoke RE 분석(가짜 Google Sheets 확장 0.5.4, Gmail 로그인 세션 이용) · 확장이 설치된 감염 비율·메일 유출 규모 미확인 · HARD 12-31 06:52 KST 갱신",
+    "title": "[해외·악성코드] Remus Stealer 1,118대 감염…가짜 Google Sheets 확장으로 Gmail 읽어",
+    "summary": "윈도우 악성코드 **Remus Stealer**가 12월 21~28일 **1,118대**에서 보고돼 전주(21대)보다 크게 늘었다(Hudson Rock, HARD 12-31 06:52 KST 갱신). 이 악성코드는 크롬에 **가짜 Google Sheets 확장**을 설치해 로그인된 **최대 10개 Gmail 계정**의 최근 안 읽은 메일을 읽을 수 있다. 발신자, 제목, 본문, 계정 주소를 수집하며 개인·업무 사서함 모두 노출될 수 있다.\n\n연구진은 Gmail 자체의 보안 결함 증거는 발견하지 못했다. 비밀번호를 바꾸고 로그아웃하면 확장의 메일 읽기는 멈추지만, 감염된 컴퓨터로 다시 로그인하면 접근이 복원될 수 있어 **악성코드 제거가 필수**다. 1,118대 중 확장이 설치된 비율, 현재 크롬에서도 동작하는지, 피해 규모는 확인되지 않았다.\n\n**조치** — 크롬 확장 관리에서 'Google Sheets' 이름의 'Unpacked' 등 낯선 확장을 확인하고, 의심되면 다른 신뢰 기기에서 Google 비밀번호 변경·보안 활동 확인·해당 기기 로그아웃 후 제거·악성코드 검사를 한다.",
+    "pocDetail": "확인된 것: Hudson Rock 주간 인포스틸러 보고(12-21~28, 1,118대·전주 21대) · Gen Threat Labs·Invoke RE 분석(가짜 Google Sheets 확장 0.5.4) · HARD 12-31 06:52 KST 갱신\n확인되지 않은 것: 확장 설치 비율, 메일 유출 규모, 국내 감염, 현재 크롬 버전에서의 동작 여부.",
+    "action": "① 크롬 확장 관리에서 낯선 Google Sheets(Unpacked) 확장을 확인·제거한다. ② 의심되면 다른 기기에서 Google 비밀번호를 변경하고 최근 보안 활동 확인·의심 기기 로그아웃을 한다. ③ 최신 백신 검사를 실행하고 게임 치트·크랙 등 출처 불명 파일을 받지 않는다.",
+    "links": [
+      {
+        "label": "Hudson Rock — Infostealers Weekly Report 2026-12-21~2026-12-28",
+        "url": "https://www.hudsonrock.com/weekly-infostealer-reports/infostealers-weekly-report-2026-12-21-2026-12-28"
+      },
+      {
+        "label": "Gen Digital — Remus Stealer email interception analysis",
+        "url": "https://www.gendigital.com/blog/insights/research/remus-stealer-email-interception-analysis"
+      },
+      {
+        "label": "HARD — Remus Stealer malware linked to Gmail theft through a fake Google Sheets extension",
+        "url": "https://hard.fyi/live/remus-stealer-gmail-chrome-nov-2026/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-fake-android-vpn-dirty-frag-cve-2026-43284-kaspersky",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "poc",
+    "severityLabel": "[해외·모바일] Kaspersky '가짜 안드로이드 VPN' APK, Dirty Frag CVE-2026-43284 악용 — 설치 시 무승인 기기 장악·화면 덮어 로그인 탈취·문자·카메라·마이크·지갑 개인키 탈취 가능 · 구글 2026-11-05 보안 패치로 수정",
+    "pocLabel": "Kaspersky 12-30 발표 · Google Android 2026-11 보안 게시판(CVE-2026-43284, High) · ESET 12-17 GhostBroker 분석에서도 CVE-2026-43284(Dirty Frag) 언급(2026-11-05 패치 수정) · 확인된 손실 규모 미공개 · 앱 이름 비공개 · HARD 12-31 상황 페이지",
+    "title": "[해외·모바일] 가짜 안드로이드 VPN, 'Dirty Frag' CVE-2026-43284 악용…설치하면 기기 장악",
+    "summary": "Kaspersky는 12월 30일 공격자들이 VPN을 찾는 사용자를 속여 가짜 다운로드 페이지에서 **악성 안드로이드 APK**를 설치하게 하고, 구글의 11월 보안 패치 이전 기기에서 **CVE-2026-43284**('Dirty Frag', 커널 로컬 권한 상승)를 이용해 **기기 전체 제어**를 얻는다고 밝혔다.\n\n**공격자 기능** — 사용자 승인 없이 접근성·화면 제어를 켜고 다른 앱 위에 가짜 로그인 화면을 덮어 비밀번호를 탈취할 수 있으며, 문자 메시지 열람, 화면 감시, 카메라·마이크 켜기, **가상자산 지갑 개인키 탈취**가 가능하다고 Kaspersky는 설명했다. 구글은 2026년 11월 5일자 보안 패치에서 이 결함을 수정했다. 오픈소스 익스플로잇 프로파일을 내장한 안드로이드 악성코드 **GhostBroker**(ESET, 12-17)도 같은 CVE-2026-43284를 사용한다.\n\n**조치** — 설정 → 휴대전화 정보 → Android 버전에서 보안 업데이트 날짜가 **2026년 11월 5일 이후**인지 확인하고 최신으로 업데이트한다. 의심 VPN 앱은 삭제하고, 지갑 키가 탈취됐을 수 있으면 다른 신뢰 기기에서 새 지갑을 만들어 자산을 옮긴다. VPN 앱은 Google Play에서만 설치한다.",
+    "pocDetail": "확인된 것: Kaspersky 발표(12-30) · Google Android 2026-11-01 보안 게시판(CVE-2026-43284) · ESET GhostBroker 분석(12-17, CVE-2026-43284 언급) · hard.fyi 상황 페이지(12-31)\n확인되지 않은 것: 감염 기기 수·금전 피해, 악성 앱 이름, 국내 유포 여부, 공개 PoC 세부.",
+    "action": "① 안드로이드 보안 업데이트 날짜가 2026-11-05 이상인지 확인하고 최신으로 업데이트한다. ② 다운로드 페이지에서 받은 VPN 앱은 삭제하고 Play Protect 검사를 켠다. ③ 지갑 개인키가 의심되면 신뢰 기기에서 새 지갑으로 자산을 이동한다. ④ VPN·금융 앱은 Google Play 공식 경로로만 설치한다.",
+    "links": [
+      {
+        "label": "Kaspersky — Kaspersky finds a backdoor in a fake VPN app for Android (12-30)",
+        "url": "https://www.kaspersky.com/about/press-releases/kaspersky-finds-a-backdoor-in-a-fake-vpn-app-for-android"
+      },
+      {
+        "label": "HARD — The fake VPN that can take over an Android phone (CVE-2026-43284)",
+        "url": "https://hard.fyi/situations/2026-12-31-fake-android-vpn/"
+      },
+      {
+        "label": "Android Security Bulletin — 2026-11-01 (CVE-2026-43284)",
+        "url": "https://source.android.com/docs/security/bulletin/2026/2026-11-01"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-letuin-edu-breach-member-name-id-phone-kisa-pipc",
+    "category": "incident",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[국내·교육] 이공계 취업교육 플랫폼 '렛유인' 해킹 — 12-28 09시경 무단 접근, 회원관리 기능 접근통제 미흡으로 11시경 회원 명단(이름·아이디·휴대전화번호) 유출 · 12-29 KISA·개인정보위 신고, 12-30 공지 · 추가 항목·피해 규모 조사 중",
+    "pocLabel": "렛유인에듀 공지(2026-12-30 18:41 게시, letuin.com notice 164) · 데일리시큐 12-31 04:55 KST · LeakDex·hacking-tracker 정리 · 악성 파일 격리·인증정보 변경·접속 기록 확보 · 비밀번호 유출 여부 미확인",
+    "title": "[국내·교육] 이공계 취업교육 '렛유인' 해킹…회원 이름·아이디·휴대전화번호 유출",
+    "summary": "이공계 취업교육 플랫폼 **렛유인(Letuin)**이 12월 28일 오전 9시경 홈페이지에 대한 외부의 불법 접근을 받아 같은 날 오전 11시경 **회원 명단(이름·아이디·휴대전화번호)**이 외부로 유출됐다고 12월 30일 공지했다(데일리시큐 12-31 04:55 KST·회사 공지). 원인은 일부 **회원정보 관리 기능의 접근통제 미흡**이다.\n\n**회사 조치** — 불법 접근 경로 차단과 취약점 보완, 악성 파일 격리, 관리자 시스템 접근 제한, 로그인 인증키·서버·DB 인증정보 변경, 접속 기록·증거 확보를 했고 12월 29일 KISA와 개인정보보호위원회에 신고했다. 이메일 주소 등 추가 유출 여부와 피해 규모는 조사 중이며 비밀번호의 실제 유출 여부는 확인되지 않았다.\n\n렛유인은 2026년 7월 기준 단국대·서강대·이화여대·부산대·경희대·대구가톨릭대·동국대·한양대 ERICA 등 8개 대학 학생회와 제휴가 있었다. 대학 제휴 회원의 피해 규모는 확인되지 않았고 대학 자체 정보시스템이 침해됐다는 근거는 없다.\n\n**조치** — 렛유인 비밀번호를 변경하고 동일 비밀번호를 쓰는 다른 서비스도 바꾼다. 취업·채용기업·대학을 사칭한 연락에 주의한다.",
+    "pocDetail": "확인된 것: 렛유인에듀 공지(2026-12-30 18:41) · 데일리시큐 12-31 04:55 KST · LeakDex·hacking-tracker 정리(12-28 09~11시, 항목 이름·아이디·휴대전화번호, 12-29 KISA·PIPC 신고)\n확인되지 않은 것: 피해 규모, 이메일 등 추가 항목, 비밀번호 유출 여부, 침입 경로·취약점 유형, 공격 주체.",
+    "action": "① 렛유인 비밀번호를 변경하고 같은 비밀번호를 쓰는 다른 서비스도 바꾼다. ② 이름·전화번호를 인용한 취업·채용 사칭 문자·전화에 주의하고 출처 불명 링크를 누르지 않는다. ③ 제휴 대학 학생회는 회원 대상 안내가 필요할 수 있다.",
+    "links": [
+      {
+        "label": "렛유인 — [중요] 개인정보 유출 사실 안내 및 사과의 말씀 (2026.12.30)",
+        "url": "https://www.letuin.com/support/Notice/view?no=164"
+      },
+      {
+        "label": "데일리시큐 — 이공계 취업교육 플랫폼 '렛유인' 해킹…회원관리 기능 접근통제 미흡으로 개인정보 유출 (12-31 04:55 KST)",
+        "url": "https://www.dailysecu.com/"
+      },
+      {
+        "label": "LeakDex — 렛유인 2026.12",
+        "url": "https://leakdex.co.kr/incident/bfe0d51e-6c34-494f-b6c7-baff7f4f7982/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-hongik-university-sso-2fa-mandatory-jan1",
+    "category": "incident",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[후속·국내·교육] 홍익대, 대학 연쇄 해킹 여파로 통합로그인(SSO) 2차 인증 전면 의무화 — 2027-01-01 시행 · 마이홍익·클래스넷 등 전체 · 학생·교원·직원 모두(헤이영 OTP·앱 푸시·이메일, 졸업·퇴직자는 SMS) · 12-30 공지",
+    "pocLabel": "홍익대학교 공지(2026-12-30, 정보전산원) · 데일리시큐 12-31 05:06 KST · 시행일 2027-01-01, 적용 범위 마이홍익·클래스넷 등 로그인 연계 서비스 전체 · 예방적 보안 강화(해킹·유출 발표 아님)",
+    "title": "[후속·국내·교육] 홍익대, 통합로그인 2차 인증 전면 의무화…2027년 1월 1일 시행",
+    "summary": "국내 대학을 대상으로 한 해킹·개인정보 유출이 잇따르자 **홍익대학교**가 학생·교원·직원 전체를 대상으로 **통합로그인(SSO) 2차 인증을 2027년 1월 1일부터 전면 의무화**한다고 12월 30일 공지했다(데일리시큐 12-31 05:06 KST).\n\n**인증 수단** — 재직·재학 중인 교직원·학생은 헤이영캠퍼스 앱의 **홍익OTP** 또는 **앱 푸시 인증**, 전체 이용자는 등록된 외부 이메일 인증(교내 메일 불가), 졸업·수료생·퇴직자는 휴대전화 SMS(본인인증+PASS)를 사용한다. 적용 범위는 마이홍익·클래스넷 등 로그인 연계 서비스 전체다.\n\n학교는 랜섬웨어 감염·계정 탈취 등 사이버 공격 위험 증가를 배경으로 예방적 차원의 조치라고 설명했다(특정 해킹·개인정보 유출 발표는 아님). 연세대·경희대 등 대학 침해가 이어진 뒤 교육부가 12월 25일 전국 약 380개 대학에 해외 IP 접속 제한을 권고했고, 여러 대학이 2차 인증·외부 접속 차단을 도입하고 있다.\n\n**조치** — 홍익대 구성원은 시행 전 헤이영캠퍼스 앱 설치·로그인, 외부 이메일·휴대전화 번호 최신화를 해 둔다.",
+    "pocDetail": "확인된 것: 홍익대학교 공지(2026-12-30, 정보전산원, 시행 2027-01-01) · 데일리시큐 12-31 05:06 KST · Toldrop 요약 · 11-28 데일리시큐 대학 2차 인증 도입 보도(참고)\n확인되지 않은 것: 대학 침해 사고와 홍익대의 직접 연관성(학교는 예방 조치라고 설명), 적용 후 불편·예외 신청 절차.",
+    "action": "① 홍익대 구성원은 헤이영캠퍼스 앱을 설치·로그인해 OTP/푸시 알림을 준비하고, 외부 이메일·휴대전화 번호를 최신화한다. ② 다른 대학도 SSO 2차 인증·외부 접속 제한을 점검한다. ③ 해외 IP 접속 제한과 함께 계정 탈취 모니터링을 강화한다.",
+    "links": [
+      {
+        "label": "홍익대학교 — 통합로그인(SSO) 2차인증 의무화 시행 안내 및 협조 요청 (2026-12-30)",
+        "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?articleNo=162308&mode=view&noCat=29"
+      },
+      {
+        "label": "데일리시큐 — 대학 연쇄 해킹에 홍익대, 통합로그인 이중인증 전면 의무화 (12-31 05:06 KST)",
+        "url": "https://www.dailysecu.com/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-pipc-73-companies-corrective-action-98-1-percent-skt-usim-encryption",
+    "category": "incident",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[보완·국내·정책] 개인정보위, 상반기 시정조치 108건 중 106건(98.1%) 이행 — 73개 기업·기관 대상 · SK텔레콤 평문 유심 인증키(Ki·Opc) 전체 암호화·투썸 휴대폰번호 없는 키오스크 등 6개 사례 · SKT ISMS-P 범위 확대·맹호 공표명령은 미이행 점검 중",
+    "pocLabel": "개인정보보호위원회 12-30 발표(제25회 전체회의 12-23 보고) · 전자신문·이데일리·빅데이터뉴스 12-30 · 데일리시큐 12-31 05:37 KST · 안전조치 의무 38.9%·취급자 관리 19.4%·위수탁 16.7%·파기 9.3% · 이행강제금 도입 추진 발표",
+    "title": "[보완·국내·정책] 개인정보위 시정조치 이행률 98.1%…SK텔레콤 유심 인증키 암호화 완료",
+    "summary": "개인정보보호위원회가 올해 상반기 시정조치 처분 대상 중 **73개 기업·기관의 108건**을 점검한 결과 **106건(98.1%)이 이행 완료**됐다고 12월 30일 밝혔다(12월 23일 제25회 전체회의 보고). 유형별로는 안전조치 의무 위반이 38.9%로 가장 많고 취급자 관리·감독(19.4%), 개인정보 위·수탁(16.7%), 파기(9.3%)가 뒤를 이었다.\n\n**대표 개선 사례 6건** — SK텔레콤은 평문으로 저장해 오던 **유심 인증키(Ki·Opc)**를 유심 정보 보유 장비 전체에서 안전한 암호화 알고리즘으로 암호화했다(2025년 해킹으로 가입자 2,324만여 명의 유심 인증키 등 25종 정보 유출). 투썸플레이스는 휴대전화 번호를 입력하지 않아도 키오스크로 주문할 수 있게 했고, 듀오정보는 법적 근거 없이 수집한 주민등록번호를 파기했다.\n\n**미이행 2건** — SK텔레콤의 ISMS-P 인증 범위 확대 개선권고(2027년 1분기 목표)와 사이트 폐쇄로 공표명령을 이행하지 않은 맹호다. 개인정보위는 공표명령 미이행 시 과태료 규정이 없어 **이행강제금 도입**을 추진한다고 설명했다.",
+    "pocDetail": "확인된 것: 개인정보보호위원회 12-30 발표 · 전자신문 12-30 11:16 · 이데일리 12-30 10:00 · 메가경제·빅데이터뉴스 12-30 · 데일리시큐 12-31 05:37 KST\n확인되지 않은 것: 개별 기업 시정조치 세부 내역, 나머지 2건의 최종 처리 시점.",
+    "action": "① 기업·기관은 안전조치 의무(접근통제·암호화·파기)와 위·수탁 관리가 시정조치의 대부분을 차지했음을 감안해 평문 저장 키·인증정보를 점검한다. ② 위탁 업체 접근 권한과 보유기간 만료 데이터 자동 파기를 확인한다. ③ 유심 인증키·고유식별정보는 암호화 저장 여부를 재점검한다.",
+    "links": [
+      {
+        "label": "전자신문 — 개인정보위, 상반기 시정조치 98.1% 이행 확인 (12-30)",
+        "url": "https://www.etnews.com/20261230000207"
+      },
+      {
+        "label": "이데일리 — 개인정보위 \"상반기 시정조치 98% 이행…2건은 점검 중\" (12-30)",
+        "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02919206645683768"
+      },
+      {
+        "label": "메가경제 — SKT 유심키 암호화·투썸 휴대폰 번호 없는 키오스크 (12-30)",
+        "url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065578077509028"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-pipc-disaster-victim-family-privacy-guideline",
+    "category": "incident",
+    "severity": "low",
+    "pocStatus": "na",
+    "severityLabel": "[보완·국내·정책] 개인정보위, '재난 상황 시 사망자·유족 등 정보 보호 및 이용 안내서' 발간 — 사망자 정보는 현행법 적용 제외이나 존엄·유족 사생활 보호 기준 마련 · 언론 얼굴 가림·음성 변조, 명단 비공개 개별확인, 장례용 지인 연락처 제공 기준(12·29 제주항공 참사 해석례 반영)",
+    "pocLabel": "개인정보보호위원회 보도자료(2026-12-30 10시) · 안내서 최종본 게시 · 연합뉴스 12-30 10:00 · 데일리시큐 12-31 05:36 KST · 의견수렴 12-14~23(안) 후 발간",
+    "title": "[보완·국내·정책] 개인정보위, 재난 사망자·유족 정보 처리기준 안내서 발간",
+    "summary": "개인정보보호위원회가 재난사고 수습·취재 과정에서 사망자의 존엄과 유족의 사생활을 보호하기 위한 **'재난 상황 시 사망자·유족 등 정보의 보호 및 이용 안내서'**를 12월 30일 발간했다(연합뉴스·개인정보위 보도자료).\n\n현행 개인정보 보호법은 살아 있는 개인 정보만 규율해 사망자 정보는 원칙적으로 법 적용 대상에서 제외되지만, 유족·제3자의 개인정보·사생활과 밀접하게 연결돼 있어 기준이 필요하다는 취지다.\n\n**주요 내용** — ① 언론은 재난 현장 사진·영상 공개 시 보도 공익성과 영향을 고려해 **얼굴 가림·음성 변조**로 식별 가능성을 낮추고, 유족 인터뷰 시 목적·촬영 녹음 여부를 설명하며 중단 요청을 존중해야 한다. ② 재난관리기관은 사망자 명단을 불특정 다수에게 공개하기보다 유족이 개별 확인하도록 최소 정보만 제공한다. ③ 사망자 휴대전화 훼손 등으로 부고 전달이 어려우면 유족 요청에 따라 플랫폼 사업자가 **전화번호만** 제공할 수 있고, 유족은 장례 종료 후 지체없이 파기한다(12·29 제주항공 참사 당시 법령 해석례 반영). ④ 경찰·국과수는 사망자 지문·DNA를 동의 없이 처리할 수 있으나 유족 것은 동의를 받아야 한다.",
+    "pocDetail": "확인된 것: 개인정보보호위원회 보도자료(2026-12-30, BS074·nttId 12775) · 안내서 최종본 게시 · 연합뉴스 12-30 10:00 · 데일리시큐 12-31 05:36 KST · 의견수렴 공고(12-14~23)\n확인되지 않은 것: 법적 구속력(안내서·권고 성격), 후속 입법 여부.",
+    "action": "① 언론·재난관리기관·플랫폼 사업자는 사망자·유족 정보 처리 시 안내서 기준(얼굴 가림, 명단 개별 제공, 전화번호만 제공·파기)을 확인한다. ② 유족 지원 창구는 장례용 지인 연락처 제공 요건·파기 절차를 안내한다.",
+    "links": [
+      {
+        "label": "개인정보보호위원회 — 재난 상황에서 사망자, 유족·제3자 정보의 안전한 처리기준 제시 (12-30)",
+        "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12775"
+      },
+      {
+        "label": "연합뉴스 — 재난 사망자·유족 정보 어떻게 보호하나…개보위, 안내서 발간 (12-30)",
+        "url": "https://www.yna.co.kr/view/AKR20261230031900530"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-moel-12-affiliates-emergency-privacy-inspection",
+    "category": "incident",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[보완·국내·정책] 고용노동부·산하기관 12곳, 2027년 1~2월 '개인정보 긴급대응 추진체계' 가동 — 노출 시스템·계정별 접근권한·수탁업체 접근통제 집중점검 · 4년간 산하기관 유출 43만5,289명·올해 17건(NCS 8만839명 포함) · 12-28 대책회의",
+    "pocLabel": "고용노동부 보도자료(2026-12-28) · 연합뉴스·뉴시스 12-28 · 데일리시큐 12-31 05:22 KST · 이종배 의원실 자료(2023~2026-12-21 유출 42건·43만5,289명, 올해 17건) · 권창준 차관 주재 12개 산하기관 기관장 회의",
+    "title": "[보완·국내·정책] 고용노동부·산하기관 12곳, 내년 1~2월 개인정보 긴급점검",
+    "summary": "고용노동부가 최근 잇따른 해킹·개인정보 유출에 대응해 **12개 산하기관**과 함께 **2027년 1월~2월 두 달간 '개인정보 긴급대응 추진체계'**를 운영한다고 밝혔다(12월 28일 권창준 차관 주재 대책회의, 데일리시큐 12-31 05:22 KST).\n\n인터넷에 노출된 정보시스템, 계정별 접근 권한, 개인정보 처리 수탁업체의 접근통제 실태를 집중 점검한다. 권 차관은 기관장이 개인정보 관리 전반을 직접 챙기고, 업무에 꼭 필요한 정보만 수집·보유하며, 방치된 계정·과도한 권한·내부자 유출 통제·암호화를 점검하고 사고 시 신고·통지 초동대응을 철저히 하라고 주문했다.\n\n**배경** — 국회 제출 자료에 따르면 2023년~2026년 12월 21일 노동부 소속·산하기관 개인정보 유출 사고는 42건, 유출 인원 합계 **43만5,289명**이다. 올해만 17건으로 전년(9건)보다 88.9% 늘었고, 12월 18일 한국산업인력공단 NCS·직무능력은행 누리집 해킹으로 8만839명의 정보가 유출됐다.",
+    "pocDetail": "확인된 것: 고용노동부 보도자료(2026-12-28) · 연합뉴스·뉴시스 12-28 · 파이낸셜뉴스 12-28 · 데일리시큐 12-31 05:22 KST · 이종배 의원실 자료\n확인되지 않은 것: 12개 산하기관별 점검 결과·일정, 추가 유출 규모.",
+    "action": "① 공공기관·산하기관은 인터넷 노출 시스템 목록, 계정 권한, 수탁업체 접근통제를 우선 점검한다. ② 미사용 계정 정리·MFA·접근기록 점검과 유출 시 신고·통지 절차를 정비한다. ③ 개인정보 처리 위탁 계약의 접근 범위·기간을 재확인한다.",
+    "links": [
+      {
+        "label": "고용노동부 — (참고) 고용노동부, '정보보호 긴급대응 대책회의' 개최 (2026-12-28)",
+        "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20482"
+      },
+      {
+        "label": "연합뉴스 — 노동부, 개인정보 유출에 산하기관 대책회의…두 달간 긴급대응 (12-28)",
+        "url": "https://www.yna.co.kr/view/AKR20261228100700530"
+      },
+      {
+        "label": "뉴시스 — 노동부, 개인정보 보호 긴급대응…산하기관 시스템 점검 (12-28)",
+        "url": "https://www.newsis.com/view/NISX20261228_0003925958"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-bc-card-external-intrusion-attempt-financial-580-inspection-deadline",
+    "category": "incident",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[보완·국내·금융] BC카드 영상수어상담 시스템 외부 침입 시도 확인(12-25) — 선제 중단·고객정보 유출 없음·당국 미보고 · 카드업계 연쇄 해킹에 긴장 · 금융당국, 금융사 등 580여 곳 외부 접점 전수점검 12-31 마감",
+    "pocLabel": "이투데이(12-30 17:33 수정) · BC카드 홈페이지 공지(12-29) · BC카드 설명(12-25 외부 침입 시도 탐지·서비스 중단, 유출 없음, 침해사고 보고 대상 아님) · 금융당국 580여 곳 전수점검 12-31 마감 · 파이낸셜뉴스 12-30(케이뱅크 카드번호 유출)",
+    "title": "[보완·국내·금융] BC카드도 외부 침입 시도…금융권 580여 곳 전수점검 31일 마감",
+    "summary": "**BC카드**가 12월 25일 영상수어상담 시스템에 대한 **외부 침입 시도**를 확인해 12월 29일 서비스 일시 중단을 공지했다(이투데이 12-30 17:33). BC카드는 외부 침입 시도를 선제적으로 파악해 25일 서비스를 중단했고 **고객정보 유출은 없었다**고 밝혔다. 해당 시스템은 외부 업체에 위탁하지 않고 BC카드가 외부 솔루션을 도입해 자체 운영하며, 비정상 접근은 탐지했으나 특정 취약점 공격인지는 파악되지 않았다. 실제 피해가 없어 침해사고 보고 대상에 해당하지 않는다고 판단해 금융당국에 별도 보고하지 않았다.\n\n**배경** — 최근 카드업계에서 가맹점 조회·결제·정산 시스템(현대카드 가맹점 적립률 조회, 한국신용카드결제), 고객상담 시스템(BC카드), 카드번호 유출(신한카드·케이뱅크)이 잇따랐다. 금융당국은 지난달부터 금융회사 등 **580여 곳**을 대상으로 고객 홈페이지뿐 아니라 직원 관리·내부 업무·제휴업무 등 외부 접근 가능한 모든 업무 영역의 전수점검을 진행하고 있으며 **12월 31일** 마무리할 계획이다.",
+    "pocDetail": "확인된 것: 이투데이 12-30 17:33 수정 기사 · BC카드 홈페이지 공지(12-29, 영상수어상담 일시 중단) · BC카드 설명(12-25 침입 시도, 유출 없음) · 금융당국 전수점검 580여 곳·12-31 마감\n확인되지 않은 것: 침입 시도 주체·경로, 영상수어상담 재개 일정, 전수점검 결과.",
+    "action": "① 카드사·전자금융업자는 부가서비스·상담 시스템 등 외부 접점 전체의 비정상 접근 모니터링을 강화한다. ② 고객은 카드사 사칭 재발급·본인확인 링크를 누르지 말고 앱·고객센터에서 확인한다. ③ 12-31 마감 전수점검 결과와 미흡 지점은 신속히 시정한다.",
+    "links": [
+      {
+        "label": "이투데이 — 카드업계 잇단 해킹 위협⋯BC카드도 외부 침입 시도 확인 [종합] (12-30 17:33)",
+        "url": "https://www.etoday.co.kr/news/view/2666857"
+      },
+      {
+        "label": "파이낸셜뉴스 — 케이뱅크, VAN사 해킹으로 고객 카드번호 유출 (12-30)",
+        "url": "https://www.fnnews.com/news/202612301621026399"
+      }
+    ],
+    "date": "2026-12-31"
+  }
+]
