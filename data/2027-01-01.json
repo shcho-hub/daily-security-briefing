@@ -1,0 +1,250 @@
+[
+  {
+    "id": "2027-01-01-nvd-critical-12-tenda-ac15-guaardvark-stormkit-monai-label-craft-cms-imagemagick-webui-comfyui-login",
+    "category": "vuln",
+    "severity": "critical",
+    "pocStatus": "poc",
+    "severityLabel": "[NVD·긴급] 밤사이 크리티컬 12건(12-31 13:17~21:18 UTC, 11개 배치 237건 중 9.0+) · Tenda AC15 9.9·D-Link DIR-868L 9.1 공개 익스플로잇 명시 · Guaardvark 2건(9.8)·Stormkit 2건(9.8) 무인증 → RCE/배포 탈취 · MONAI Label 9.8·Craft CMS GraphQL SQLi 9.8·imagemagick-webui 9.8(IWT 기본 비밀키)·SadernT SQLi 9.8 · ComfyUI-Login 9.4·JoomVideos 9.0",
+    "pocLabel": "NVD 2026-12-31 13:17~21:18 UTC(12-31 22:17~01-01 06:18 KST) 11개 배치 237건 중 CVSS 9.0+ 12건(배치별 1·1·1·1·1) · CVE-2026-162950 Tenda AC15·CVE-2026-162952 D-Link DIR-868L은 NVD 설명에 '익스플로잇 공개' 명시(VulDB 467996·467998, GitHub PoC 저장소) · 나머지는 GitHub 보안권고·수정판 공개(공개 익스플로잇 코드 미확인) · 12건 모두 CISA KEV(2026.12.31판 1,883건) 미등재",
+    "title": "[NVD·긴급] 크리티컬 12건…Tenda AC15 9.9·Guaardvark·Stormkit 무인증 RCE 9.8·Craft CMS GraphQL SQLi·imagemagick-webui 기본 키·ComfyUI-Login 9.4",
+    "summary": "NVD가 12월 31일 13시 17분~21시 18분 UTC(12월 31일 22시 17분~2027년 1월 1일 06시 18분 KST) 11개 배치로 **237건**의 CVE를 공개했고, 이 중 CVSS 9.0 이상 크리티컬은 **12건**이다(배치별 54·52·9·16·1·6·13·5·40·33·8건). 직전 22시 회차가 12:18 UTC 배치까지 다뤘으므로 그 이후 구간이 새로 확인된 범위다.\n\n**CVSS 9.9 — Tenda AC15 15.03.05.19 (CVE-2026-162950)** — `/goform/WifiExtraSet`의 `fromSetWirelessRepeat`가 `wpapsk_crypto` 인자를 처리하다 버퍼 오버플로가 난다(CWE-120, CVSS 3.1 AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H). NVD 설명은 '익스플로잇이 공개돼 공격에 쓰일 수 있다'고 적었다(VulDB 467996, GitHub tj-0102/lot-lg-vulnerability).\n\n**CVSS 9.8 — 무인증 접근·RCE 묶음** — **Guaardvark <3.6.0 (CVE-2026-163464)**는 `auth_guard.py` 보호 목록에서 빠진 `POST /api/swarm/launch`로 인증 없이 코딩 에이전트 무리(swarm)에 계획을 제출해 권한 확인을 끈 상태로 **Guaardvark 사용자 권한 RCE**가 가능하다. **Guaardvark <3.7.0 (CVE-2026-163465)**은 `/api/plugins`가 보호 접두어에서 빠져 무인증으로 플러그인을 설치·중지하고 `service_url`을 바꿔 채팅·렌더 요청을 공격자 서버로 돌릴 수 있다(둘 다 GHSA-r8wc-h9f9-7fj8, 3.6.0·3.7.0 수정). **Stormkit <2026.09.29.1 (CVE-2026-163473)**은 `GET /admin/git/github/callback`이 익명 방문자에게도 발급되는 JWT state 토큰만 검증해, 공격자가 자기 GitHub App으로 manifest 흐름을 마쳐 **GitHub 자격증명을 덮어쓰고 로그인·저장소 접근·웹훅 빌드를 탈취**한다. **Stormkit <2026.09.28.1 (CVE-2026-163474)**은 서명되지 않은 Git 웹훅을 받아 배포를 트리거하고, 저장소 이름을 아는 공격자가 공격자 저장소를 가리키는 PR 페이로드를 보내 환경변수·Git 토큰이 노출된 빌드 스크립트를 실행하게 한다(GHSA-jm56-phmm-663q·GHSA-pv6p-wfvx-gcqx). **MONAI Label 0.1.0~0.8.8 (CVE-2026-163527)**은 서버가 모든 인터페이스에 바인딩되고 `MONAI_LABEL_AUTH_ENABLE` 기본값이 false여서 무인증으로 연구·영상·라벨을 읽고 고치거나 관리 API를 호출할 수 있다(0.8.9 수정, GHSA-vjqw-f979-f6j3).\n\n**CVSS 9.8 — 웹앱·SQLi** — **Craft CMS 5.12.8·6.0.0-beta.6 (CVE-2026-163604)**은 GraphQL `relatedToEntries` 등 인자와 그 안의 필드 인자를 검증하지 않고 eager-loading 처리기로 넘겨 `andWhere()`에 원시 SQL을 넣거나 `attachBehaviors()`에 임의 객체 설정을 전달할 수 있다(GHSA-846q-854f-jh7g, CNA 평가·Awaiting Analysis). **imagemagick-webui <1.1.10 (CVE-2026-163630)**은 공개된 기본 `jwt_secret`로 임의 사용자 ID의 HS256 로그인 토큰을 위조해 `REQUIRE_LOGIN`이 켜져 있어도 이미지를 읽고 고치고 지울 수 있다(1.1.10 수정, GHSA-jxq5-gjj5-mrrg). **eanygo SadernT 4.2.27.25 이하 (CVE-2026-163672)**는 SQL 인젝션이다(이스라엘 CNA 평가).\n\n**CVSS 9.4~9.0** — **ComfyUI-Login <1.0.1 (CVE-2026-163495, 9.4)**은 `check_login_status`가 `.js`·`.css`·`.css.map`·`.ico`로 끝나는 경로의 로그인 검사를 건너뛰어, `/userdata/{파일}`로 저장된 워크플로·`comfy.settings.json`을 읽고 덮어쓰고 지울 수 있다. **D-Link DIR-868L 2.03b01·2.05WWB02 (CVE-2026-162952, 9.1)**는 HNAP1 `/etc/events/SENDMAIL.php`의 `SetSysEmailSettings`가 `SMTPServerAddress`를 OS 명령으로 실행한다(공개 익스플로잇 명시, VulDB 467998). **Joomla JoomVideos 1.0.0~6.2.0 (CVE-2026-160909, 9.0)**는 업로드·가져오기·임베드 코드에서 회원 권한·파일 형식·할당량 검사를 우회한다(6.2.1 수정).\n\n이 중 Tenda AC15·D-Link DIR-868L 두 건은 공개 익스플로잇이 확인됐고, 나머지는 제조사·프로젝트 권고와 수정판이 공개됐다. 12건 모두 CISA KEV(12월 31일판 1,883건)에는 아직 오르지 않았다.",
+    "pocDetail": "확인된 것: NVD API 2.0 조회 — 2026-12-31 13:17~21:18 UTC 11개 배치 237건, CVSS 9.0+ 12건: CVE-2026-162950(Tenda AC15, 9.9, 공개 익스플로잇 명시)·CVE-2026-163464·163465(Guaardvark, 9.8, CWE-306, GHSA-r8wc-h9f9-7fj8)·CVE-2026-163473·163474(Stormkit, 9.8, CWE-306)·CVE-2026-163527(MONAI Label, 9.8, CWE-1188)·CVE-2026-163604(Craft CMS, 9.8, CWE-89, Awaiting Analysis)·CVE-2026-163630(imagemagick-webui, 9.8, CWE-1392)·CVE-2026-163672(eanygo SadernT, 9.8, CWE-89)·CVE-2026-163495(ComfyUI-Login, 9.4, CWE-288)·CVE-2026-162952(D-Link DIR-868L, 9.1, 공개 익스플로잇 명시)·CVE-2026-160909(JoomVideos, 9.0, CVSS 4.0) · CISA KEV 2026.12.31판 1,883건과 대조 12건 모두 미등재.\n확인되지 않은 것: Tenda·D-Link 외 10건의 공개 익스플로잇 코드와 실제 악용 사례, Craft CMS·SadernT의 수정 버전·NVD 주관 분석(CVSS가 CNA Secondary), 국내 설치·영향 기관.",
+    "action": "① Guaardvark·Stormkit·MONAI Label·ComfyUI-Login·imagemagick-webui를 쓰는 팀은 각각 3.6.0·3.7.0 / 2026.09.29.1·2026.09.28.1 / 0.8.9 / 1.0.1 / 1.1.10 이상으로 올리고, 외부 노출 여부를 먼저 확인한다. ② Stormkit는 GitHub App 자격증명·웹훅 시크릿을 교체하고 최근 빌드·저장소 접근 기록을 점검한다. ③ Craft CMS는 GitHub 권고(GHSA-846q-854f-jh7g)의 수정 버전을 적용하고 GraphQL 엔드포인트를 익명에 열어 두지 않는다. ④ 노후 Tenda AC15·D-Link DIR-868L은 인터넷에서 관리 화면을 내리거나 교체한다(공개 PoC 존재). ⑤ 이미지·AI 도구(ComfyUI·imagemagick-webui·MONAI)는 기본 비밀값·인증 설정을 확인하고 외부 노출 포트를 닫는다.",
+    "links": [
+      {
+        "label": "NVD API 2.0 — 2026-12-31 13:17~21:18 UTC 공개분 (237건)",
+        "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-31T12:50:00.000Z&pubEndDate=2026-12-31T22:20:00.000Z"
+      },
+      {
+        "label": "NVD — CVE-2026-162950 Tenda AC15 버퍼 오버플로 (9.9, 공개 익스플로잇)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162950"
+      },
+      {
+        "label": "GitHub — tj-0102/lot-lg-vulnerability Tenda AC15 fromSetWirelessRepeat (PoC)",
+        "url": "https://github.com/tj-0102/lot-lg-vulnerability/blob/main/Tenda/AC15/V15.03.05.19/fromSetWirelessRepeat.md"
+      },
+      {
+        "label": "VulDB — CVE-2026-162950 (467996)",
+        "url": "https://vuldb.com/vuln/467996"
+      },
+      {
+        "label": "GitHub Security Advisory — Guaardvark GHSA-r8wc-h9f9-7fj8 (CVE-2026-163464·163465)",
+        "url": "https://github.com/guaardvark/guaardvark/security/advisories/GHSA-r8wc-h9f9-7fj8"
+      },
+      {
+        "label": "GitHub Security Advisory — Stormkit GHSA-jm56-phmm-663q (CVE-2026-163473)",
+        "url": "https://github.com/stormkit-io/stormkit-io/security/advisories/GHSA-jm56-phmm-663q"
+      },
+      {
+        "label": "GitHub Security Advisory — Stormkit GHSA-pv6p-wfvx-gcqx (CVE-2026-163474)",
+        "url": "https://github.com/stormkit-io/stormkit-io/security/advisories/GHSA-pv6p-wfvx-gcqx"
+      },
+      {
+        "label": "GitHub Security Advisory — MONAI Label GHSA-vjqw-f979-f6j3 (CVE-2026-163527)",
+        "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-vjqw-f979-f6j3"
+      },
+      {
+        "label": "NVD — CVE-2026-163604 Craft CMS RelationArgumentHandler GraphQL SQLi (9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163604"
+      },
+      {
+        "label": "GitHub Security Advisory — Craft CMS GHSA-846q-854f-jh7g",
+        "url": "https://github.com/craftcms/cms/security/advisories/GHSA-846q-854f-jh7g"
+      },
+      {
+        "label": "GitHub Security Advisory — imagemagick-webui GHSA-jxq5-gjj5-mrrg (CVE-2026-163630)",
+        "url": "https://github.com/PrzemekSkw/imagemagick-webui/security/advisories/GHSA-jxq5-gjj5-mrrg"
+      },
+      {
+        "label": "NVD — CVE-2026-163672 eanygo SadernT SQL 인젝션 (9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163672"
+      },
+      {
+        "label": "VulnCheck — ComfyUI-Login <1.0.1 정적 파일 확장자 인증 우회 (CVE-2026-163495, 9.4)",
+        "url": "https://www.vulncheck.com/advisories/comfyui-login-before-1.0.1-authentication-bypass-via-static-file-suffix"
+      },
+      {
+        "label": "NVD — CVE-2026-162952 D-Link DIR-868L HNAP1 OS 명령 주입 (9.1, 공개 익스플로잇)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162952"
+      },
+      {
+        "label": "GitHub — 3028184062/dlink-dir868l-sendmail-cmdinj (PoC)",
+        "url": "https://github.com/3028184062/dlink-dir868l-sendmail-cmdinj"
+      },
+      {
+        "label": "mysites.guru — JoomVideos 6.2.1 보안 릴리스 (CVE-2026-160909, 9.0)",
+        "url": "https://mysites.guru/blog/joomvideos-6-2-1-security-release/"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-cisa-kev-halopsa-halo2shell-cve-2026-160777-added-1883-due-jan3",
+    "category": "vuln",
+    "severity": "critical",
+    "pocStatus": "exploited",
+    "severityLabel": "[CISA KEV] 12-31 HaloPSA 'Halo2Shell' CVE-2026-160777 등재(1,882→1,883건) · /api/Tickets 무인증 → 신뢰된 티켓 가져오기 기능으로 SQL 실행·관리자 API 앱 생성·관리자 비밀번호 재설정·티켓 삭제 · 조치 기한 2027-01-03 · BOD 26-04 포렌식 트리아지 대상",
+    "pocLabel": "CISA KEV 카탈로그 2026.12.31판(1,883건, dateReleased 12-31 16:00 UTC) — CVE-2026-160777 Halo Service Solutions HaloPSA, dateAdded 2026-12-31, dueDate 2027-01-03, CWE-288, knownRansomwareCampaignUse Unknown, forensicTriage Yes · Halo 상태페이지 사고 공지(63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306)·usehalo.com 'Checking for a Halo2Shell exploit' · 대시보드 12-31 13시 회차 Halo2Shell 기수록(CVE-2026-160777 CVSS v4 9.3·160778 9.2, Huntress 3개 IP 실제 악용)",
+    "title": "[CISA KEV] HaloPSA 'Halo2Shell' CVE-2026-160777 공식 등재…무인증 SQL로 관리자 API 앱 생성, 2027-01-03까지 조치",
+    "summary": "미국 CISA가 **12월 31일** Halo Service Solutions의 **HaloPSA** 취약점 **CVE-2026-160777**('Halo2Shell')을 알려진 악용 취약점(KEV) 목록에 올렸다. 카탈로그는 **1,882건에서 1,883건**으로 늘었고(2026.12.31판), **조치 기한은 2027년 1월 3일**이다. 이 취약점은 대시보드 12월 31일 13시 회차에 이미 정리한 Halo2Shell(CVSS v4 9.3, Huntress가 3개 IP에서 실제 악용 확인)의 공식 등재다.\n\n**CISA 설명** — HaloPSA의 `/api/Tickets` 엔드포인트에서 경로·채널을 달리한 **인증 우회(CWE-288)**가 일어난다. 인증 없이 **신뢰된 티켓 가져오기(import) 기능**에 접근해 공격자가 조작한 SQL을 **HaloPSA 데이터베이스 로그인 권한으로 실행**할 수 있고, 이어서 **관리자 API 애플리케이션을 만들고 관리자 비밀번호를 재설정하고 티켓을 삭제**할 수 있다.\n\n**요구 조치** — 제조사 지침에 따른 완화 조치를 적용하고, **BOD 26-04**(위험 기반 보안 업데이트 우선순위)와 **포렌식 트리아지 요구사항**을 따라야 한다. 클라우드 서비스는 BOD 26-04 지침을 따르고, 완화책이 없으면 사용을 중단하라는 조건이다. 랜섬웨어 악용 여부는 'Unknown'으로 기재됐다.\n\nHaloPSA는 MSP·IT 서비스 조직이 많이 쓰는 헬프데스크·티켓 시스템으로, 관리자 권한 탈취로 이어질 수 있어 노출된 인스턴스는 즉시 점검·패치가 필요하다.",
+    "pocDetail": "확인된 것: CISA KEV JSON(카탈로그 버전 2026.12.31, count 1,883, dateReleased 2026-12-31T16:00Z) — CVE-2026-160777, vendorProject Halo Service Solutions, product HaloPSA, vulnerabilityName 'HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability', dateAdded 2026-12-31, dueDate 2027-01-03, CWE-288, knownRansomwareCampaignUse Unknown, forensicTriage Yes, requiredAction(BOD 26-04·포렌식 트리아지) · KEV notes: Halo 상태페이지 사고 공지·usehalo.com 'Checking for a Halo2Shell exploit'·NVD CVE-2026-160777 · 기존 대시보드 12-31 회차의 Halo2Shell 항목(CVE-2026-160777·160778, 12-28~29 공개, Huntress 실제 악용 관측).\n확인되지 않은 것: KEV 등재 이후 국내외 피해 기관·테넌트 수, 랜섬웨어 연계 여부, HaloPSA 클라우드와 온프레미스 각각의 영향 범위, CISA의 추가 기술 세부 정보.",
+    "action": "① HaloPSA(클라우드·온프레미스)를 쓰는 조직은 제조사 공지와 usehalo.com의 Halo2Shell 점검 안내를 따라 패치·완화 조치를 즉시 적용하고, 최신 버전인지 확인한다. ② `/api/Tickets` 등 익명 접근이 가능한지 외부에서 점검하고 불필요한 노출을 막는다. ③ 관리자 API 애플리케이션·관리자 계정에 평소 없던 항목이 없는지, 최근 티켓 삭제·비밀번호 변경 기록이 있는지 확인하고 의심되면 관리자 자격증명과 API 앱을 교체한다. ④ 1월 3일 기한 전에 조치 결과를 기록하고, 포렌식 트리아지 요구사항에 따라 로그를 보존한다.",
+    "links": [
+      {
+        "label": "CISA — Known Exploited Vulnerabilities Catalog (JSON, 2026.12.31판 1,883건)",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      },
+      {
+        "label": "CISA — Known Exploited Vulnerabilities Catalog (조회 페이지)",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "label": "Halo Service Solutions — 상태페이지 Halo2Shell 사고 공지",
+        "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"
+      },
+      {
+        "label": "Halo — Checking for a Halo2Shell exploit",
+        "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit"
+      },
+      {
+        "label": "NVD — CVE-2026-160777 HaloPSA 인증 우회",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-zerotier-legacy-central-zero-day-breach-controller-keys-recreate-networks",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·공급망·긴급] ZeroTier 침해 — Legacy Central 제로데이 의심 취약점으로 12-18~22 내부망·DB·일부 결제 데이터·코드 저장소 접근 가능성 · 호스팅 컨트롤러 키 접근 가능성, 네트워크 설정 변조 우려 · 고객에 네트워크 재생성·장치 이전·MFA 재등록 권고",
+    "pocLabel": "The Hacker News 2026-12-31(Ravie Lakshmanan) · ZeroTier 상태페이지 공지(status.zerotier.com/posts/details/PEAUZTB) · 침해 기간 2026-12-18~22 · 취약점 성격·CVE 미공개 · 영향 사용자 수 미공개",
+    "title": "[해외·공급망·긴급] ZeroTier, Legacy Central 제로데이 의심 취약점으로 침해…\"네트워크 재생성·MFA 재등록하라\"",
+    "summary": "가상 네트워킹 서비스 **ZeroTier**가 자사 시스템이 침해됐음을 공개하고 고객에게 **네트워크를 새로 만들고 모든 장치를 옮기고 MFA를 다시 등록**하라고 권고했다(The Hacker News 12월 31일).\n\n**무슨 일이 있었나** — ZeroTier는 **Legacy Central** 플랫폼의 **제로데이로 의심되는 취약점**을 이용한 무단 접근이 **2026년 12월 18일~22일** 발생했다고 밝혔다. 공격 대상은 내부 네트워크와 데이터베이스, **제한적인 결제 데이터**, 그리고 **코드 저장소**였을 가능성이 있다. 회사는 즉시 **모든 자격증명과 보안 키를 교체**하고 취약점을 패치했으며 새 서버를 배포하고 모니터링을 강화했다. 취약점의 성격은 공개하지 않았다.\n\n**핵심 위험** — 조사 과정에서 공격자가 **ZeroTier가 호스팅하는 컨트롤러 키**에 접근했을 가능성이 확인됐다. 이 키가 있으면 사용자 **네트워크 설정을 변경**해 **승인하지 않은 장치를 사용자 네트워크에 추가**할 수 있다. 회사는 \"키가 실제로 접근됐는지 확인할 수 없고 그런 정황도 없다\"고 했지만 모니터링 중이다.\n\n**영향 없음** — 호스팅 루트 서버, 자체 호스팅 컨트롤러, ZeroTier One 소프트웨어·프로토콜, ZeroTier Quantum, ZeroTier 네트워크를 통과하는 암호화 트래픽은 영향받지 않았다고 밝혔다.\n\n**고객 조치** — ① ZeroTier 네트워크를 새로 만들어 모든 장치를 이전 ② 현재 MFA 설정을 초기화하고 다시 등록 ③ 계정의 예상치 못한 활동과 낯선 장치·관리자·네트워크 설정을 감사. ZeroTier는 데이터가 영향을 받았을 수 있는 고객에게 직접 연락 중이라며 피해 규모는 밝히지 않았다.",
+    "pocDetail": "확인된 것: The Hacker News 12-31(Ravie Lakshmanan) — Legacy Central 제로데이 의심 취약점, 12-18~22 침해, 내부 네트워크·데이터베이스·제한적 결제 데이터·코드 저장소 접근 가능성, 자격증명·보안 키 전면 교체, 패치·새 서버·모니터링 강화, 취약점 성격 미공개, 호스팅 컨트롤러 키 접근 가능성(확인 불가·정황 없음), 무영향 제품 목록, 네트워크 재생성·장치 이전·MFA 재등록·계정 감사 권고, 영향 고객 직접 연락, 피해 사용자 수 미공개 · ZeroTier 상태페이지 세부 공지(status.zerotier.com/posts/details/PEAUZTB).\n확인되지 않은 것: 취약점의 기술적 성격·CVE 번호, 실제 컨트롤러 키 탈취·악용 여부, 침해 사용자·조직 수, 공격자 신원, 국내 기업·기관의 ZeroTier 사용 현황.",
+    "action": "① ZeroTier로 사내망·서버 접속을 구성한 조직은 공지대로 네트워크를 새로 만들고 장치를 이전하며 MFA를 재등록한다. ② 최근 며칠간 네트워크에 승인하지 않은 장치·관리자·규칙 변경이 없는지 감사하고, 의심 스러우면 컨트롤러 키·API 토큰을 교체한다. ③ 이전 컨트롤러 키로 발급된 토큰·자동화 스크립트도 함께 교체하고, ZeroTier 관리 포털 접근 IP를 제한한다. ④ 외부 노출 서비스의 자격증명을 재사용한 곳이 있으면 함께 변경한다.",
+    "links": [
+      {
+        "label": "The Hacker News — ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks (12-31)",
+        "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+      },
+      {
+        "label": "ZeroTier Status — Incident details (PEAUZTB)",
+        "url": "https://status.zerotier.com/posts/details/PEAUZTB"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-virginia-state-of-emergency-ai-cyberattacks-12m-national-guard-fifth-state",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·공공] 버지니아주 AI 기반 사이버공격 확산으로 비상사태 선포(12-31, 45일) — 최대 1,200만 달러 긴급예산·주 방위군 동원 · 실업 시스템·사회복지(CommonHelp·VCMS)·야생동물 서비스 위탁사 공격 · 메릴랜드·미주리·캔자스·와이오밍에 이어 이번 달 5번째 주",
+    "pocLabel": "BleepingComputer 12-31 15:56(현지, Lawrence Abrams) · 버지니아 주지사실 보도자료(12-31)·행정명령 EO-27 PDF · Cloudflare REACT IR 신고 12-01 이후 3,000% 증가 · ARTEX·Cairn AI 에이전트 프레임워크 · FBI 11월 ARTEX 경고",
+    "title": "[해외·공공] 버지니아주, AI 사이버공격 확산에 비상사태 선포…1,200만 달러·주 방위군 동원, 이번 달 5번째 주",
+    "summary": "미국 **버지니아주** 애비게일 스팬버거 주지사가 **12월 31일** AI가 부추기는 사이버 위협 확산과 주 기관을 겨냥한 연이은 공격에 대응해 **비상사태를 선포**했다(BleepingComputer).\n\n**무엇을 하게 되나** — 비상 선포로 최대 **1,200만 달러**의 긴급 예산을 쓸 수 있고 **버지니아 주 방위군**이 주 전체 사이버보안 작전을 지원하도록 동원된다. 기간은 **45일**이며, 주 기관은 통상 조달 절차를 건너뛰고 보안 서비스·기술을 신속히 도입하고 일부 규정을 면제받으며 다른 주에 긴급 지원을 요청할 수 있다. 또 모든 주 기관이 사이버 사고·위협을 주 사이버센터에 보고해야 한다. 주지사는 \"AI 에이전트가 필수 서비스를 교란하려는 상황에서 신속한 자원 배치와 정부 간 조율을 보장하는 조치\"라고 설명했다.\n\n**어떤 공격이 있었나** — 최근 몇 주 사이 ▲실업 시스템 공격 ▲**4개 주 기관과 외부 위탁사 8개 시스템**을 겨냥한 .NET 관련 공격 ▲**12월 24~25일** 버지니아 사회복지부(VDSS)의 **CommonHelp**와 **Virginia Case Management System** 침해 ▲야생동물부 'Go Outdoors Virginia' 사이트를 호스팅하는 제3자 위탁사 **Brandt Information Services** 공격이 있었다. 행정명령은 AI가 공격 속도·규모·효과를 높여 기존 대응 역량이 부족해졌다고 적었다.\n\n**배경** — 버지니아는 이번 달 **메릴랜드·미주리·캔자스·와이오밍**에 이어 비상사태를 선포한 **최소 5번째 주**다. AI 기반 침투 테스트 프레임워크 **ARTEX**와 **Cairn**의 등장으로 자동화 공격이 전 세계적으로 급증했다. FBI는 11월 ARTEX가 전 세계 공격에 쓰인다고 경고하며 일부 침입은 최초 표적에서 **권한 획득까지 3시간이 안 걸렸다**고 밝혔고, 이번 달에는 방어 자동화를 촉구했다. Cloudflare의 REACT 사고대응팀은 12월 1일 이후 **사고대응 요청이 3,000% 증가**했다고 밝혔다.",
+    "pocDetail": "확인된 것: BleepingComputer 12-31 15:56(현지, Lawrence Abrams) — 스팬버거 주지사 비상사태 선포, 최대 1,200만 달러, 주 방위군 동원, 45일, 조달 절차 우회·규정 면제·타 주 지원 요청, 주 사이버센터 보고 의무, 실업 시스템·4개 기관·외부 위탁사 8개 시스템 .NET 공격, 12-24~25 VDSS CommonHelp·VCMS, Brandt Information Services의 Go Outdoors Virginia 호스팅, AI가 공격 속도·규모 확대, 이번 달 5번째 주(메릴랜드·미주리·캔자스·와이오밍), ARTEX·Cairn, FBI 11월 ARTEX 경고·3시간 내 권한 획득, Cloudflare REACT 12-01 이후 IR 호출 3,000% 증가 · 버지니아 주지사실 보도자료·EO-27 PDF.\n확인되지 않은 것: 확정된 피해 주민 수·유출 데이터, 공격자 신원, .NET 관련 공격의 구체 취약점, 연방 차원의 추가 조치.",
+    "action": "① 미국에 거주자·사업장·자회사가 있는 국내 기업은 주 정부 서비스(실업·복지·허가) 중단에 대비해 대체 제출·확인 절차를 확인한다. ② 공공기관을 사칭한 AI 생성 피싱·전화에 대비해 주민·직원 교육과 발신 도메인 검증을 강화한다. ③ 자체 노출 자산은 AI 에이전트 공격(빠른 정찰→익스플로잇)을 전제로 외부 노출 포트 축소·패치 자동화·비정상 접근 알림을 점검한다. ④ 미국 주정부와 거래하는 위탁사는 사고 보고·연락 체계를 미리 확인한다.",
+    "links": [
+      {
+        "label": "BleepingComputer — Virginia declares state of emergency over escalating AI cyberattacks (12-31)",
+        "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/"
+      },
+      {
+        "label": "Office of the Governor of Virginia — 보도자료 (12-31)",
+        "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html"
+      },
+      {
+        "label": "Virginia — Executive Order 27: Declaration of a State of Emergency Due to Escalating Cyber Threats (PDF)",
+        "url": "https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf"
+      },
+      {
+        "label": "Cloudflare — Defending against AI-powered cyber attacks",
+        "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-france-france-titres-ants-outage-id-passport-licence-data-breach-claim",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·공공] 프랑스 신분증·여권·운전면허 발급 '프랑스 티트르'(ANTS) 사이트 사이버공격으로 전면 중단(12-31 현지) — 내무부 '온라인 서비스 개인정보 침해 정황' · 해커 '운전면허 1억2,040만행·신분증·여권 스캔 7만 건 탈취' 주장(미확인) · 르코르뉘 총리 '전례 없는 사이버공격 물결'",
+    "pocLabel": "연합뉴스 2027-01-01 03:38 KST(파리, 김정은 특파원)·AFP·르피가로 · 프랑스 내무부 12-31 발표 · FrenchBreaches 해커 주장(공식 미확인) · 4월에도 약 1,200만 명 데이터 유출 사고",
+    "title": "[해외·공공] 프랑스 신분증·여권·운전면허 발급 사이트 '프랑스 티트르' 사이버공격으로 중단…해커 '1억2,040만 행 탈취' 주장",
+    "summary": "프랑스에서 **신분증·여권·운전면허증** 등 증명서 발급을 담당하는 공공 웹사이트 **'프랑스 티트르'(France Titres, 구 ANTS)**가 사이버공격으로 **12월 31일(현지시간)** 운영이 중단됐다(연합뉴스·AFP·르피가로).\n\n**당국 발표** — 프랑스 내무부는 이날 \"오전 늦게 데이터 침해가 확인됐으며, 프랑스 티트르 온라인 서비스의 개인 정보가 침해된 것으로 보인다\"며 \"예방적 조치로 보안 작업에 필요한 기간 동안 웹사이트가 제공하는 모든 서비스를 이용할 수 없다\"고 밝혔다.\n\n**해커 주장(미확인)** — 사이버공격 경보 사이트 **프렌치브리치스(FrenchBreaches)**에 따르면 한 해커는 \"운전면허 관리 시스템에서 **1억 2,040만 행**의 데이터를 훔쳤다\"고 주장했고 \"신분증과 여권 스캔본 **7만 건**을 보유하고 있다\"고도 했다. 당국은 주장의 진위와 피해 규모를 확인 중이다.\n\n**배경** — 이 사이트는 지난 4월에도 공격을 받아 약 **1,200만 명**의 데이터가 유출됐다. 최근 몇 주 사이 프랑스에서는 유통업체 르클레르·프낙 다르티·모노프리, 기자증 발급기관 CCIJP, 하원 공식 사이트와 총선 정보 사이트까지 잇따라 공격을 받았다. **세바스티앵 르코르뉘** 총리는 전날 \"프랑스가 규모와 강도에서 **전례 없는 사이버공격의 물결**에 직면해 있다\"며 \"AI로 공격의 산업화가 가능해져 방어 역량이 혹독하게 시험받고 있다\"고 경고했다.",
+    "pocDetail": "확인된 것: 연합뉴스 2027-01-01 03:38 KST(파리, 김정은 특파원, AFP·르피가로 인용) — 프랑스 내무부 12-31 '오전 늦게 데이터 침해 확인, 온라인 서비스 개인정보 침해 정황, 예방적 조치로 전면 중단' · FrenchBreaches 해커 주장 '운전면허 관리 시스템 1억 2,040만 행, 신분증·여권 스캔본 7만 건'(공식 미확인) · 4월 약 1,200만 명 데이터 유출 전력 · 르클레르·프낙 다르티·모노프리·CCIJP·하원·총선 정보 사이트 피해 · 르코르뉘 총리 '전례 없는 사이버공격 물결, AI가 공격 산업화' 발언.\n확인되지 않은 것: 실제 유출 규모·항목, 해커 주장의 진위, 공격자·침입 경로, CNIL·ANSSI 신고 및 수사 진행 상황, 서비스 복구 시점.",
+    "action": "① 프랑스에 거주·체류하거나 프랑스 티트르(ANTS)에서 신분증·여권·운전면허를 신청한 사람은 공식 채널의 복구 공지 전까지 대체 절차를 확인하고, 해당 기관을 사칭한 문자·전화·이메일에 응하지 않는다. ② 유출이 확인되면 여권·신분증 스캔본을 이용한 본인인증 사칭과 계정 개설에 대비해 신용·계좌 모니터링과 2단계 인증을 강화한다. ③ 유사 신분증·면허 발급 시스템을 운영하는 공공기관은 외부 노출 관리자·신청 조회 API의 접근통제와 대량 조회 탐지를 점검한다. ④ 해외 공공 서비스 장애에 대비해 비상 연락·대체 제출 절차를 확인한다.",
+    "links": [
+      {
+        "label": "연합뉴스 — 프랑스 신분증 발급 사이트도 사이버 공격 받아 (2027-01-01 03:38 KST)",
+        "url": "https://www.yna.co.kr/view/AKR20270101004800081"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-iverify-report-uri-ios27-d0wnp0ur-attack-tool-tested-real-visitors-update-27-3-1",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·모바일·긴급] iVerify·Report URI, iOS 27 겨냥 공격 도구 'd0wnp0ur'가 실제 웹 방문자 대상 시험된 정황 포착(12-31 보고서) — 12-29 숨은 프레임으로 약 11시간 방문자 반응 관찰 · 가상 iPhone(iOS 27.0.1) 시험 21회 중 3회 시스템 파일 전송 성공 · 실제 방문자 성공 증거는 없음 · iOS 27.3.1 이상 업데이트 권고",
+    "pocLabel": "iVerify·Report URI 공동 분석 보고서 12-31 공개 · 토큰포스트 속보 2027-01-01 04:20 KST · iVerify 기술 보고서 12-31(가상 iPhone iOS 27.0.1, 무해한 시스템 파일 탈취 시험 21회 중 3회 성공) · 실제 방문자 기기 침해 성공 정황 미확인",
+    "title": "[해외·모바일] iOS 27 겨냥 공격 도구 'd0wnp0ur', 실제 웹 방문자 상대로 시험 정황…iVerify \"27.3.1 이상으로 업데이트\"",
+    "summary": "모바일 보안업체 **iVerify**와 웹 보안업체 **Report URI**가 **12월 31일** 공개한 공동 분석 보고서에서 **iOS 27 기기**를 겨냥한 공격 도구 **'d0wnp0ur'**가 실제 웹사이트 방문자를 대상으로 시험된 정황을 포착했다고 밝혔다(토큰포스트 속보).\n\n**무엇을 봤나** — 두 업체에 따르면 **12월 29일** 공격자들이 웹페이지 안에 **숨겨진 프레임**으로 시험 페이지를 띄워 **거의 11시간** 동안 방문자 기기의 반응을 살폈다.\n\n**실험실 결과** — iVerify는 같은 날 기술 분석 보고서에서 **가상 아이폰(iOS 27.0.1)**으로 무해한 시스템 파일을 읽어 공격자 서버로 전송하는 시험을 **21차례 수행해 3차례 성공**했다고 밝혔다. 다만 **실제 방문자 기기에서 시험이 성공한 정황은 확인하지 못했다**고 했다.\n\n**권고** — iVerify는 iOS 27 기기를 **27.3.1 이상**으로 업데이트하라고 권고했다.\n\n이번 사례는 최근 iOS 27의 새 통신 기능과 관련해 제기된 방어 우회 우려(12월 30일 회차의 MS 디펜더 웹 보호 우회 항목)와 함께, 공격자가 실제 방문자를 상대로 공격 도구를 시험·배포하는 단계로 넘어갔을 가능성을 보여준다.",
+    "pocDetail": "확인된 것: 토큰포스트 속보 2027-01-01 04:20 KST — iVerify·Report URI 공동 분석 보고서 12-31 공개, iOS 27 겨냥 공격 도구 'd0wnp0ur', 12-29 숨겨진 프레임으로 약 11시간 방문자 기기 반응 관찰, iVerify 기술 보고서 12-31(가상 iPhone iOS 27.0.1, 무해한 시스템 파일을 읽어 공격자 서버로 전송하는 시험 21회 중 3회 성공, 실제 방문자 기기 성공 정황 없음, iOS 27.3.1 이상 업데이트 권고).\n확인되지 않은 것: iVerify 원문 보고서의 기술 세부(취약점 번호·악용 경로), 실제 피해 기기·방문자 수, 공격자 신원, 국내 사용자 영향.",
+    "action": "① iPhone을 iOS 27.3.1 이상으로 즉시 업데이트한다. ② iOS 27 사용 중이면서 구버전(27.3.1 미만)인 기기·임직원 단말을 목록화해 업데이트를 독려한다. ③ 알 수 없는 링크·광고 페이지 방문을 줄이고, 모바일 브라우저·콘텐츠 차단 정책으로 미분류 도메인을 제한한다. ④ 고위험 사용자(임원·보안·재무)는 공격 도구 시험 정황이 공개된 만큼 단말 이상 징후 모니터링을 강화한다.",
+    "links": [
+      {
+        "label": "토큰포스트 — 애플 iOS 27 공격 코드, 실제 웹 방문자 대상 시험 포착 (2027-01-01 04:20 KST)",
+        "url": "https://www.tokenpost.kr/news/breaking/463277"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-financial-580-inspection-submissions-completed-industry-backlash-firewall",
+    "category": "incident",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[후속·국내·금융] 금감원, 12-31 은행·보험·증권 등 580여곳 전수점검 결과 제출받아 — 대표이사 서명 제출 · 외부 접속 예외 없이 방화벽 경유 요구에 금융권 반발 · 미조치분은 이사회 승인 후 원칙적으로 6월 말까지 보완 · 2027년부터 현장점검",
+    "pocLabel": "국민일보 '금융뒷담' 2027-01-01 00:46(박성영 기자) · 금감원 12-31 580여곳 제출 마감(12-31 22시 회차 기수록) · 9월 말 이후 한 달여간 금융사 37곳 개인정보 47만3,000건 유출 · 금감원 설명회 11-16, 보완 시한 11-30",
+    "title": "[후속·국내·금융] 금감원 전수점검 580여곳 제출 마감…\"외부 접속도 예외 없이 방화벽\" 요구에 금융권 반발",
+    "summary": "금융감독원이 **12월 31일** 은행·보험사·증권사 등 **580여 곳**으로부터 자체 보안점검 결과를 제출받았다(국민일보 2027년 1월 1일 00:46). 대표이사 서명을 받아 제출하도록 한 전수점검이다.\n\n**왜 했나** — 지난 9월 말 이후 한 달여 동안 금융사 **37곳**에서 개인정보 **47만 3,000건**이 유출되자, 외부에서 인터넷으로 접속할 수 있는 시스템을 전수 파악해 취약점을 점검하도록 했다.\n\n**논란** — 가장 문제가 된 요구는 **외부 접속 시 예외 없이 방화벽을 거치도록** 한 것이다. 직원이 자택 등 외부에서 업무 시스템에 접속할 때도 예외 없이 적용하라는 것이다. 금감원은 **11월 16일** 설명회를 열고 **11월 30일**까지 관련 보안 체계를 보완하라 요구했으며, 이행하지 않으면 신용정보업감독규정 등을 위반할 소지가 있다고 안내했다. 시스템 구축·보완에 주어진 시간은 약 **2주**에 불과했다. 연말까지 끝내지 못한 사항은 이사회에 보고해 별도 승인을 받아야 하고, 승인을 받더라도 **원칙적으로 2027년 6월 말까지** 보완을 마쳐야 한다.\n\n**앞으로** — 금감원은 **2027년부터 현장점검**에 나서 제출 내용이 사실과 다르면 검사 대상에 올릴 방침이다. 금융권에서는 기술적으로 단기간에 구현하기 어려운 과제라는 불만과 함께 \"사고가 터지면 금감원이 책임을 돌릴 수 있는 구조\"라는 지적이 나온다.",
+    "pocDetail": "확인된 것: 국민일보 2027-01-01 00:46(박성영 기자) — 금감원 12-31 580여곳 제출 마감, 외부 인터넷 접속 가능 시스템 전수 파악·취약점 점검, 대표이사 서명 제출, 9월 말 이후 한 달여간 금융사 37곳 개인정보 47만 3,000건 유출, 외부 접속 예외 없는 방화벽 요구, 11-16 설명회·11-30 보완 시한, 미이행 시 신용정보업감독규정 위반 소지, 약 2주 기간, 미조치분 이사회 보고·승인 후 원칙적으로 6월 말까지 보완, 2027년부터 현장점검·허위 제출 시 검사 대상 · 기존 대시보드 12-31 수록분(580여 곳 12-31 마감).\n확인되지 않은 것: 금감원의 공식 점검 결과 발표·위반 사례 적발 수, 이사회 승인으로 유예된 기관 수, 방화벽 요구 외 다른 쟁점 항목.",
+    "action": "① 금융사 보안·전산 담당자는 미조치 항목을 정리해 이사회 승인 절차를 2027년 6월 말 전에 완료하고 증빙을 남긴다. ② 재택·외부 접속 경로를 전수 목록화해 방화벽·제로트러스트 접근 통제를 거치도록 설계를 점검한다. ③ 대표이사 서명 제출 내용과 실제 자산·조치 상태가 일치하는지 2027년 현장점검 전에 자체 검증한다. ④ 외부 접점(수어상담·설문·부가 서비스 등)을 포함해 인터넷 노출 자산을 재확인한다.",
+    "links": [
+      {
+        "label": "국민일보 — [금융뒷담] 금감원 보안 전수점검에 금융권 '부글' (2027-01-01 00:46)",
+        "url": "https://www.kmib.co.kr/article/20261231501659"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-followup-riss-keris-dailysecu-21-items-disability-guardian-certification-valid-lookup",
+    "category": "incident",
+    "severity": "low",
+    "pocStatus": "na",
+    "severityLabel": "[보완·국내·교육] RISS 해킹 후속 보도(데일리시큐 12-31 09:00) — 유출 21개 항목에 장애인 등록 여부·어린이 회원 보호자 이름/이메일 포함 확인 · 개인정보보호 인증 유효기간(2026-06-01~2027-05-31) 중 사고 · 2025 공공기관 보호수준 평가 A등급 · 12-30 유출 여부 조회 서비스 공지",
+    "pocLabel": "데일리시큐 2026-12-31 09:00(길민권 기자) · KERIS 12-29 통지문·12-30 유출 여부 조회 안내 · 개인정보 포털 RISS 개인정보파일 가입정보 558,842건(등록 규모, 실제 유출 인원 아님) · 대시보드 12-29 수록분(RISS 해킹 1차)",
+    "title": "[보완·국내·교육] RISS 유출 21개 항목 확인…장애인 등록 여부·어린이 보호자 정보 포함, 인증 유효기간 중 사고",
+    "summary": "한국교육학술정보원(KERIS)의 학술연구정보서비스 **RISS** 해킹(대시보드 12월 29일 회차 수록)에 대해 데일리시큐가 **12월 31일 09:00** 후속 보도를 내며, 유출 항목과 인증·평가 이력의 세부 내용을 정리했다.\n\n**유출 항목 21개** — 회원정보 18개 항목(이름, 영문 이름, 아이디, 일방향 암호화된 비밀번호, 주소, 휴대전화번호, 이메일, 생년월일, 직업 구분, 소속기관 연락처 등)과 소셜 로그인 정보 3개 항목(이름, 아이디, 이메일)이다. **장애인 등록 여부(민감정보)**, **어린이 회원의 보호자 이름·이메일 주소**도 유출 항목에 포함됐다. 개인별 유출 항목은 다를 수 있다.\n\n**규모** — 정부 개인정보 포털의 RISS 가입정보 등록 규모는 **558,842건**이지만 이는 개인정보파일 등록 정보주체 수로, 실제 유출 인원과 다르다. 정확한 피해 규모는 아직 공개되지 않았다.\n\n**인증·평가 이력** — KERIS는 개인정보보호위원회의 **2025년도 공공기관 개인정보 보호수준 평가에서 A등급**을 받았고, RISS의 별도 개인정보보호 인증 유효기간은 **2026년 6월 1일~2027년 5월 31일**로 사고 당시 유효했다(ISMS-P와는 별개 제도).\n\n**조치** — KERIS는 공격자 IP 차단, 악성코드 제거, 업로드 경로 차단을 완료하고 24시간 모니터링 중이며, **12월 30일** 이용자가 직접 확인할 수 있는 **개인정보 유출 여부 조회 서비스**를 공지했다.",
+    "pocDetail": "확인된 것: 데일리시큐 12-31 09:00(길민권) — 유출 항목 21개(회원정보 18·소셜 로그인 3), 장애인 등록 여부·어린이 회원 보호자 이름/이메일 포함, 개인정보 포털 등록 가입정보 558,842건(실제 유출 인원 아님), 2025 공공기관 개인정보 보호수준 평가 A등급, 인증 유효기간 2026-06-01~2027-05-31(ISMS-P 아님), 12-30 유출 여부 조회 서비스 공지, IP 차단·악성코드 제거·업로드 경로 차단·24시간 모니터링 · 대시보드 12-29 RISS 항목과 동일 사고의 후속.\n확인되지 않은 것: 실제 유출 인원·규모, 유출 데이터 악용·유통 정황, 개인정보보호위원회 조사 결과, 인증·평가 기관의 후속 조치.",
+    "action": "① RISS 이용자는 12-30 공지된 본인 인증 기반 유출 여부 조회로 자신의 해당 항목을 확인하고, RISS 및 동일 비밀번호를 쓰는 사이트의 비밀번호를 변경한다. ② 장애인 등록 여부·보호자 연락처가 유출됐을 수 있어 복지·교육기관을 사칭한 전화·문자·메일에 주의한다. ③ 공공기관·교육기관은 인증 획득 이후의 상시 보안 점검(웹 취약점·업로드 경로·웹 셸 탐지)이 유지되는지 재점검한다.",
+    "links": [
+      {
+        "label": "데일리시큐 — 개인정보보호 인증 받은 RISS도 해킹…공공기관 개인정보 보호수준 평가 실효성 주목 (12-31 09:00)",
+        "url": "https://www.dailysecu.com/news/articleView.html?idxno=210626"
+      },
+      {
+        "label": "RISS — 한국교육학술정보원 학술연구정보서비스",
+        "url": "https://www.riss.kr/"
+      }
+    ],
+    "date": "2027-01-01"
+  }
+]
