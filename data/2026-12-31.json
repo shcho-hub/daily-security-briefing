@@ -1297,5 +1297,187 @@
       }
     ],
     "date": "2026-12-30"
+  },
+  {
+    "id": "2026-12-31-nvd-critical-6-upsat-ecss-kroki-mikopbx-ilias-opensid-cyberpanel-casdoor",
+    "category": "vuln",
+    "severity": "critical",
+    "pocStatus": "poc",
+    "severityLabel": "[NVD·긴급] 오후 크리티컬 6건(12-31 13:18~15:18 KST, 3개 배치 24건 중 9.0+) · Libre Space upsat-ecss-services 10.0(공개 PoC) · Kroki Server <0.37.1 9.8 무인증 RCE · MikoPBX 9.8 무인증 dialplan 주입→root·저장형 XSS 9.4 · ILIAS SQLi 9.3 · OpenSID Playwright 무인증 9.2 · CyberPanel 8.8·Casdoor 8.7",
+    "pocLabel": "NVD 2026-12-31 04:18·05:19·06:18 UTC(13:18·14:19·15:18 KST) 3개 배치 24건 중 CVSS 9.0+ 6건(배치별 3·2·1) · upsat-ecss-services·vgmstream·mem0 등 일부는 NVD 설명에 '공개 익스플로잇(exploit disclosed/made available)' 명시 · Kroki·MikoPBX·ILIAS·Casdoor는 제조사 GitHub 권고·수정판 공개 · 6건 모두 CISA KEV(2026.12.30판 1,882건) 미등재",
+    "title": "[NVD·긴급] 크리티컬 6건…Libre Space upsat-ecss-services 10.0 공개 PoC·Kroki Server 9.8 무인증 RCE·MikoPBX 9.8 무인증 root·ILIAS SQLi 9.3",
+    "summary": "NVD가 12월 31일 04시 18분·05시 19분·06시 18분 UTC(13시 18분·14시 19분·15시 18분 KST) 3개 배치로 **24건**의 CVE를 공개했고, 이 중 CVSS 9.0 이상 크리티컬은 **6건**이다(배치별 3·2·1). 직전 13시 회차가 03:18 UTC 배치까지 다뤘으므로 그 이후 구간이 새로 확인된 범위다.\n\n**CVSS 10.0(3.1 기준, 4.0 9.3) — Libre Space Foundation upsat-ecss-services (CVE-2026-162635)** — ADCS Power Control Telecommand Handler의 `power_control_api`(`platform/adcs/power_ctrl.c`) 스택 기반 버퍼 오버플로. NVD 설명은 '익스플로잇이 공개돼 사용될 수 있다'고 적었고 PoC 문서가 GitHub(Axelioc/CVE)에 올라 있다. 롤링 릴리스 제품이라 영향·수정 버전은 명시되지 않았고 제조사는 연락에 응답하지 않았다.\n\n**CVSS 9.8 — Kroki Server 0.37.1 미만 (CVE-2026-162920)** — 기본 TikZ 렌더링 엔드포인트(POST /tikz/svg)에 **인증 없이 원격 명령 실행**. Kroki가 최상위 DVI 파일에서만 PostScript 특수문자를 제거하는데, 공격자가 조작한 TeX 문서가 가상 폰트 파일을 만들어 dvisvgm이 이를 중첩 DVI 조각으로 다시 읽어 Ghostscript 핸들러를 거쳐 OS 명령이 실행된다. 기본 공식 이미지·보안 모드에서도 재현 가능하며 0.37.1이 수정판이다.\n\n**CVSS 9.8(4.0 9.3) — MikoPBX 2026.12.32 미만, 2건** — ① **CVE-2026-162911**: SIP 트렁크로 들어오는 발신자 번호에 `)`·`:` 문자를 넣어 ExecIf()·`$[...]` 식을 주입, MixMonitor 애플리케이션을 추가해 **무인증으로 root 명령 실행**(2021.1.54 등 구버전 영향). ② **CVE-2026-162910(4.0 9.4)**: SIP 익스텐션 계정 권한의 공격자가 기기 User-Agent 헤더에 스크립트를 넣는 저장형 XSS로, 관리자 화면 열람 시 `system:executeBashCommand` 등 REST API 호출 가능. 수정판은 2026.12.32.\n\n**CVSS 9.3 — ILIAS SQL 인젝션 (CVE-2026-52351)** — 9.20·10.8·11.1 미만(8 계열도 영향). MyStaff 목록의 정렬 파라미터(`myst_lu_table_nav` 등)가 비어 있을 때만 `sortable_fields` 허용목록 검사가 적용되는 허점을 이용해 ORDER BY 절에 값을 주입, usr_data·usr_session의 비밀번호 해시와 활성 세션 ID를 읽어 관리자 세션 탈취까지 가능하고 주입값이 세션에 저장돼 후속 요청에서도 실행된다.\n\n**CVSS 9.2 — OpenSID 2607.0.1 미만 (CVE-2026-162918)** — PlaywrightController 테스트 지원 엔드포인트(`/playwright/artisan`·`/playwright/query`·`/playwright/select`·`/playwright/user`)가 인증 없이 열려 있고 ENVIRONMENT가 development/testing이면 접근 가능(Docker 배포가 CI_ENV=development). 임의 Artisan 명령과 SQL 실행으로 앱 키·비밀번호 해시·SMTP 자격증명 유출 및 db:wipe 같은 파괴 명령까지 가능하다.\n\n**8점대 주요 항목** — CyberPanel 3.0.9 미만 OS 명령 주입 2건(CVE-2027-21410·CVE-2027-21409, 8.8, reseller·사이트 소유자 권한으로 root), Casdoor 3.128.0 미만 SVG 업로드+XSS로 관리자 권한 상승(CVE-2026-52352, 8.7), rsyslog imdtls DoS(CVE-2026-154266, 7.5), PoDoFo·ruby json·rustypaste 등.",
+    "pocDetail": "확인된 것: NVD 04:18·05:19·06:18 UTC 3개 배치 24건 중 CVSS 9.0+ 6건. CVE-2026-162635(NVD 설명에 공개 익스플로잇 명시, GitHub PoC 문서), CVE-2026-162920(GHSA-h3hf-44rq-5jfq·0.37.1), CVE-2026-162911·162910(GHSA-985j-8p6c-989x·GHSA-98c7-3q58-9w54·2026.12.32), CVE-2026-52351(10.8·11.1·9.20 릴리스·Turing Point 권고), CVE-2026-162918(2607.0.1). 6건 모두 CISA KEV 미등재.\n확인되지 않은 것: Kroki·MikoPBX·ILIAS·OpenSID의 공개 익스플로잇 코드(권고·수정판만 확인), 실제 악용 보고.",
+    "action": "① kroki·MikoPBX·ILIAS·OpenSID·CyberPanel·Casdoor 운영 조직은 각 수정판(0.37.1·2026.12.32·9.20/10.8/11.1·2607.0.1·3.0.9·3.128.0)으로 즉시 업그레이드하고, Kroki·OpenSID는 외부 노출 여부를 먼저 확인해 불필요하면 차단한다. ② MikoPBX는 수정 전까지 SIP 트렁크 발신자 번호 필터링과 관리자 페이지 접근 제한을 적용한다. ③ upsat-ecss-services는 롤링 릴리스로 패치 버전이 없어 해당 텔레커맨드 핸들러의 원격 접근을 통제하고 최신 커밋 적용 여부를 제조사와 확인한다.",
+    "links": [
+      {
+        "label": "NVD — CVE-2026-162635 Libre Space upsat-ecss-services 스택 버퍼 오버플로 (3.1 10.0·4.0 9.3, 공개 익스플로잇)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162635"
+      },
+      {
+        "label": "NVD — CVE-2026-162920 Kroki Server 0.37.1 미만 무인증 RCE (9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162920"
+      },
+      {
+        "label": "GitHub Advisory — Kroki GHSA-h3hf-44rq-5jfq",
+        "url": "https://github.com/yuzutech/kroki/security/advisories/GHSA-h3hf-44rq-5jfq"
+      },
+      {
+        "label": "NVD — CVE-2026-162911 MikoPBX 무인증 dialplan 주입 (9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162911"
+      },
+      {
+        "label": "NVD — CVE-2026-162910 MikoPBX 저장형 XSS (9.4)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162910"
+      },
+      {
+        "label": "NVD — CVE-2026-52351 ILIAS SQL 인젝션 (9.3)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52351"
+      },
+      {
+        "label": "NVD — CVE-2026-162918 OpenSID PlaywrightController 무인증 (9.2)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162918"
+      },
+      {
+        "label": "NVD — CVE-2027-21410 CyberPanel OS 명령 주입 (8.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2027-21410"
+      },
+      {
+        "label": "NVD — CVE-2026-52352 Casdoor SVG 업로드 XSS (8.7)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52352"
+      },
+      {
+        "label": "NVD API 2.0 — 2026-12-31 03:50~07:00 UTC 공개 CVE 24건",
+        "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-31T03:50:00.000%2B00:00&pubEndDate=2026-12-31T07:00:00.000%2B00:00"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-toss-securities-payroll-list-997-public-survey-9-days-18-hours",
+    "category": "incident",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[보완·국내·금융] 토스증권 지급명단 997명 이름·일부 가린 계좌번호 유출 — 외부 공개 설문에 내부 명단 조회 기능 잘못 연결 · 12-17 첫 비정상 조회→12-27 02:10 차단(9일 18시간 51분) · 12-29 공지, 최초 인지 시각은 미공개 · 금융위 580곳 전수점검 시한(12-31) 2주 전 발생",
+    "pocLabel": "알파경제 12-31 08:20(네이트·캐시피드 전재) · 토스증권 12-29 홈페이지 공지 · 금융위 10-04 긴급 점검회의·11-05 전수점검 계획 — 12-31 10시·13시 회차 미수록 보완",
+    "title": "[보완·국내·금융] 토스증권 급여·거래처 지급명단 997명 유출…외부 공개 설문에 내부 명단 조회 연결, 9일 넘게 노출",
+    "summary": "토스증권이 급여·거래처 대금 정산용으로 관리하던 **지급명단 997명(임직원 등)의 이름과 일부를 가린 계좌번호**가 외부에 노출됐다고 12월 29일 공지했다(알파경제 12-31 08:20 보도). 사내 업무용 시스템에서 관리하던 자료가 **외부에 공개한 설문 페이지의 명단 조회 기능에 잘못 연결**되면서 외부에서도 조회할 수 있게 됐다.\n\n**경과** — 첫 비정상 접근·조회는 12월 17일 오전 7시 19분에 있었고, 26일 오후 7시 50분부터는 외부 IP에서 반복 조회가 이어졌으며, 토스증권은 이튿날(27일) 오전 2시 10분에야 접근을 차단했다. 토스증권이 밝힌 첫 비정상 조회부터 차단까지는 **9일 18시간 51분**이다. 회사는 공지에 비정상 조회·차단 시각은 분 단위로 적었지만 **최초 인지 시각은 밝히지 않았고**, 관계기관 조사 중이라며 상세 답변을 유보했다.\n\n**범위** — 회사는 외부의 불법 접근으로 정보가 유출됐다며 주식 매매·고객 계좌 관리 시스템이 침해된 정황은 없다고 밝혔다. 다른 공개 설문에 내부 데이터가 연결된 사례는 없었고, 관계기관 신고와 대상자 개별 안내를 진행 중이다.\n\n**배경** — 금융위원회는 10월 4일 전 금융권에 외부 접근 원칙 차단·조회 정보 최소화를 주문하고 11월 5일 금융회사 등 약 **580곳의 외부 접점 전수점검**(최종 시한 12월 31일)을 발표했는데, 이번 노출은 그 시한을 2주 앞두고 일어났다. 올해 10월 이후 개인정보 유출이 확인된 증권사는 대신·한양·미래에셋·삼성·NH투자·현대차·교보에 이어 토스증권까지 **8곳**이 됐다.",
+    "pocDetail": "확인된 것: 알파경제 12-31 보도와 토스증권 12-29 공지 기준 — 997명 이름·일부 마스킹 계좌번호, 외부 공개 설문 조회 기능 오연결, 12-17 07:19 첫 비정상 조회·12-26 19:50 이후 반복 조회·12-27 02:10 차단, 매매·계좌 시스템 침해 징후 없음, 관계기관 신고·대상자 안내.\n확인되지 않은 것: 최초 인지 시각, 정확한 유출 건수(사람 수), 공격 주체, 해당 설문이 전수점검 목록에 있었는지 여부.",
+    "action": "① 토스증권 계정을 쓰는 이용자는 회사 안내를 확인하고 토스증권·토스를 사칭한 계좌·송금 관련 연락에 주의한다. ② 금융회사·증권사는 외부 공개 설문·폼처럼 업무 편의로 만든 외부 접점에 내부 DB 조회 권한이 연결돼 있지 않은지 점검하고, 설문 응답 페이지의 비로그인 조회 범위를 최소화한다.",
+    "links": [
+      {
+        "label": "알파경제(캐시피드) — 토스증권, 당국 '전수점검' 주문에도…설문에 연결된 지급명단 9일 넘겨 막았다 (12-31 02:33Z)",
+        "url": "https://www.cashfeed.co.kr/posts/16620058"
+      },
+      {
+        "label": "알파경제(네이트 전재) — 12-31 08:20",
+        "url": "https://news.nate.com/view/20261231n04285"
+      },
+      {
+        "label": "시그워치 — 우리은행, 해킹 12시간 전 탐지하고도 털렸다…금융권 580곳 점검 기한 12-31 (12-31)",
+        "url": "https://datasignal.kr/news/news-20261230-12-40-442f7e8a"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-followup-yonsei-university-president-apology-systems-halt-jan1-4",
+    "category": "incident",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[후속·국내·교육] 연세대 윤동섭 총장 사과문(12-31 14:45) — 12-24 사이버 공격으로 학생·교직원·졸업생 일부 정보 유출 · 2027-01-01 00시~01-04 08시 주요 시스템 운영 중단 · 교육부 사이버안전센터·개인정보위·KISA·경찰 협력",
+    "pocLabel": "베리타스 12-31 14:45 KST · 연세대 총장 명의 사과문 12-31 · 12-30 22시 회차 '연세대 OBSOFT Data Leaked' 항목 이후 새 공식 입장",
+    "title": "[후속·국내·교육] 연세대 총장 '깊이 사과'…1월 1일 0시~4일 8시 주요 시스템 운영 중단, 원인·피해 범위 조사",
+    "summary": "연세대학교 윤동섭 총장이 12월 31일 사과문을 내고 \"지난 12월 24일 발생한 사이버 공격으로 학생과 교직원, 졸업생 등 일부 구성원의 개인정보가 유출된 데 대해 …깊이 사과드린다\"고 밝혔다(베리타스 12-31 14:45).\n\n**조치** — 대학은 보안 전문기관 전문가와 교직원이 대응 중이며 교육부 사이버안전센터·개인정보보호위원회·한국인터넷진흥원(KISA)·경찰청과 협력하고 있다고 설명했다. 추가 피해 예방과 안전한 복구 환경 확보를 위해 **주요 시스템 일부를 2027년 1월 1일 0시부터 1월 4일 오전 8시까지 운영 중단**한다. 연휴 기간 외부 전문기관 대응 여건과 보안 점검 필요성을 고려한 선제적 정보보호 조치라며, 성적 확인·정정기간 등 학사 일정에는 차질이 없도록 하겠다고 했다.\n\n**입장** — 총장은 사고 원인과 피해 범위를 철저히 조사하고 정보보호·대응 체계를 근본적으로 개선하겠다며, 확인된 사실과 조사 중인 사항을 구분해 신속·투명하게 공개하겠다고 밝혔다. 다만 이번 사과문에서도 공격 주체나 유출 규모는 명시되지 않았다.",
+    "pocDetail": "확인된 것: 연세대 총장 명의 사과문(12-31) — 12-24 공격, 학생·교직원·졸업생 일부 개인정보 유출, 1/1 0시~1/4 8시 주요 시스템 중단, 교육부 사이버안전센터·개인정보위·KISA·경찰청 협력, 원인·피해 범위 조사.\n확인되지 않은 것: 유출 항목·인원의 공식 확정치, 공격 주체, OBSOFT 'Data Leaked' 유출 사이트 주장(420GB·360만 건)과의 관련성, 중단 대상 시스템 목록.",
+    "action": "① 연세대 구성원은 1월 1~4일 시스템 중단 안내를 확인하고, 개인별 유출 항목 조회 결과에 따라 주민등록번호 노출 시 명의도용 방지 서비스 가입을 검토한다. ② 학교·장학금·병무청을 사칭한 문자·메일과 계좌번호를 언급하는 연락에 응하지 않고, 포털 비밀번호를 다른 서비스와 다르게 바꾼다. ③ 다른 대학·기관은 비슷한 사고 뒤 학사 시스템 전체를 점검하고 외부 노출 자산을 다시 확인한다.",
+    "links": [
+      {
+        "label": "베리타스 — 연세대, 사이버 공격에 개인정보 유출…윤동섭 총장 \"깊이 사과\" (12-31 14:45)",
+        "url": "https://veritas.kr/news/39865"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-indonesia-dukcapil-ransomware-sorry-nemesiss-514-regions-restored",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·공공] 인도네시아 주민등록(Dukcapil) 서버 랜섬웨어 'Sorry' — 12-24 지자체 13곳·데이터센터 지원 서버 공격, NemesIIS CVE-2026-142748 악용 정황 · 전국 연결 일시 차단 후 12-30 18:18 WIB 38개 주·514개 시군 100% 복구 · 초기 분석 데이터 유출 징후 없음",
+    "pocLabel": "Kompas 12-31 13:32 WIB(15:32 KST)·Katadata 12-31 · Ditjen Dukcapil·BSSN 발표 12-30 · 쿠타이티무르 CSIRT의 NemesIIS(CVE-2026-142748) 악용 언급 인용",
+    "title": "[해외·공공] 인도네시아 주민등록 서버 랜섬웨어 'Sorry'…NemesIIS CVE-2026-142748 악용 정황, 514개 지역 100% 복구",
+    "summary": "인도네시아 내무부 인구·주민등록총국(**Ditjen Dukcapil**)이 지난 12월 24일 랜섬웨어 공격을 탐지하고 전국 지자체 연결을 일시 차단했다가, **12월 30일 18시 18분 WIB(20:18 KST)에 38개 주·514개 시·군의 행정 서비스가 100% 정상화**됐다고 밝혔다(Kompas 12-31, Katadata 12-31).\n\n**공격 범위·방식** — CSIRT 발표에 따르면 지자체 Dukcapil 13곳의 **구형 서버**와 데이터센터 내 지원 서버 일부가 감염됐다. 감염 파일에 `.sorry` 확장자가 붙는 랜섬웨어 **'Sorry'(Sorry Worm)** 로 확인됐다고 Dukcapil 총국장 테구 세탸부디가 12월 31일 밝혔다. 쿠타이티무르 지방정부 CSIRT 등은 **NemesIIS(CVE-2026-142748)** 취약점을 패치하지 않은 IIS(Windows) 서버를 노린 정황을 언급했다 — 이 취약점은 12월 8일 공개된 이후 인증 없이 IIS ASP.NET 요청만으로 코드가 실행되고, 12월 15~24일 사이 73개 IP에서 1,791건의 공격 시도가 기록됐다.\n\n**피해·복구** — BSSN 대변인은 데이터가 암호화돼 잠긴 상태라 현재까지는 **유출 징후가 없다**고 설명했고, Ditjen Dukcapil도 초기 분석에서 데이터 유출 징후는 없다고 밝혔다. 복구는 12월 27일부터 단계적으로 진행돼 28일 82.5%(423/514개 지역)를 거쳐 30일 완료됐으며, 전자주민증 6,700여 건이 발급됐다. 외부 기관의 주민데이터 이용(복지·휴대폰 가입·전자서명 등)은 중단되지 않았다. 공격 동기와 공격 주체는 아직 확인되지 않았고 포렌식이 진행 중이다.",
+    "pocDetail": "확인된 것: Ditjen Dukcapil·BSSN — 12-24 탐지, 지자체 Dukcapil 13곳 구형 서버·데이터센터 지원 서버 감염, 랜섬웨어 'Sorry'(.sorry 확장자), 전국 연결 차단, 12-30 18:18 WIB 514/514 지역 100% 복구, 초기 분석상 유출 징후 없음. 쿠타이티무르 CSIRT — NemesIIS(CVE-2026-142748) 공격 시도 1,791건(12-15~24, 73개 IP) 기록.\n확인되지 않은 것: NemesIIS가 실제 초기 침투 경로인지(Ditjen Dukcapil 공식 확인 없음), 공격 주체·동기, 몸값 요구액, 백업 무결성.",
+    "action": "① 공공기관·지자체는 NemesIIS(CVE-2026-142748) 등 공개된 IIS 취약점을 즉시 패치하고, 외부 노출된 구형 서버·지원 서버를 점검한다. ② 주민등록·신분 데이터를 다루는 시스템은 네트워크 분리와 오프라인 백업을 확인하고, 공격 시 전국 연결 차단처럼 확산을 끊는 절차를 사전에 정해 둔다.",
+    "links": [
+      {
+        "label": "Kompas — Kemendagri: Ransomware Penyerang Server Dukcapil Berjenis Sorry (12-31 13:32 WIB)",
+        "url": "https://nasional.kompas.com/read/2026/12/31/13321831/kemendagri-ransomware-penyerang-server-dukcapil-berjenis-sorry"
+      },
+      {
+        "label": "Katadata — Kronologi Dukcapil Diserang Ransomware Sorry, Hacker Tak Perlu Password (12-31)",
+        "url": "https://katadata.co.id/digital/teknologi/6b359c46b3978/kronologi-dukcapil-diserang-ransomware-sorry-hacker-tak-perlu-password"
+      },
+      {
+        "label": "Katadata — Layanan Dukcapil di 514 Daerah Kini Pulih 100% (12-31)",
+        "url": "https://katadata.co.id/digital/teknologi/6b35b14b80b20/sempat-lumpuh-akibat-ransomware-layanan-dukcapil-di-514-daerah-kini-pulih-100"
+      },
+      {
+        "label": "DFIR Wire — Ransomware Hits Indonesia's Dukcapil Civil Registry Servers (12-31)",
+        "url": "https://dfirwire.com/articles/ransomware-hits-indonesia-s-dukcapil-civil-registry-servers"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-citrix-endpoint-management-cloud-breach-cve-2026-90436-credential-rotation",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[보완·해외·공급망] Citrix Endpoint Management 클라우드 침해 — 12-24 Apache Axis 1.4 CVE-2026-90436(KEV 11-18 등재) 악용, 고객 DB·백업·자격증명 복사 · 모든 CEM 고객에 AD·Entra ID·LDAP 비번, Wi-Fi·VPN 비번, API 키, APNs 인증서, Apple DEP/VPP 토큰 교체 권고",
+    "pocLabel": "Cloud Software Group 12-29 공지 · GovInfoSecurity·CyberScoop 12-29 · CSA 리서치 노트 12-30 · Belgian CCB·ThaiCERT 12-30 · 12-30 22시·12-31 회차 미수록 보완",
+    "title": "[보완·해외·공급망] Citrix Endpoint Management 클라우드 침해…Android 관리 평면의 자격증명·인증서 전면 교체 권고",
+    "summary": "Citrix(Cloud Software Group)가 12월 29일 공지로 **Citrix Endpoint Management(CEM, 구 XenMobile) 클라우드 서비스**가 침해됐다고 밝혔다. 12월 24일 공격자가 CEM 서버가 쓰는 2006년 제작·유지보수 중단된 Apache Axis 1.4의 취약점 **CVE-2026-90436**(11월 6일 공개, 11월 18일 CISA KEV 등재, 무인증 SOAP fault 처리)을 악용해 한 서버를 장악하고, 그 서버에서 **서비스 자격증명·고객 데이터베이스·백업 데이터**까지 접근했다.\n\n**노출 가능 데이터** — 일부 클라우드 고객이 CEM에 저장한 사용자 이름, 이메일 주소, 휴대전화 번호, 기기 정보(위치 이력 포함), 디렉터리·게이트웨이 설정, **서비스에 설정한 자격증명·토큰·인증서·키**다. Citrix는 영향을 받은 고객이 저장한 모든 자격증명과 키를 **암호화된 값까지 포함해 노출된 것으로 간주**하라고 안내했다.\n\n**권고 조치** — Citrix가 직접 통보하지 않은 CEM 클라우드 고객도 전면 교체해야 한다: Active Directory·Microsoft Entra ID·LDAP 서비스 계정 비밀번호 재설정, 기기 정책의 Wi-Fi·VPN 비밀번호 변경, API 키·액세스 토큰 회전, APNs 인증서 갱신, Apple DEP·VPP 토큰 교체, 12월 24일 이후 계정·기기 활동 점검, 구성원 피싱 경고 및 법정 통지 의무 검토.\n\n**회사 조치** — 공격자 접근 차단·관련 IP 차단, 포렌식용 서버 보존, 모든 CEM 클라우드 고객 서버를 새로 구축, Citrix가 관리하는 키·인증서 교체 및 취약 컴포넌트 제거. 다른 Citrix·Cloud Software Group 제품 접근 증거는 없으며 위협 행위자 귀속도 하지 않았다. 온프레미스 XenMobile Server는 별도 패치로 조치됐고 이번 데이터 유출과 무관하다. 침해 고객 수와 탐지 시각은 공개되지 않았다.",
+    "pocDetail": "확인된 것: Cloud Software Group 12-29 공지 — 12-24 CVE-2026-90436(Apache Axis 1.4) 악용, CEM 클라우드 프로덕션 환경 침해, 일부 고객 데이터베이스·백업·자격증명 복사, Citrix 관리 시크릿 교체·영향 고객 통보, 서버 전면 재구축, 다른 제품 접근 증거 없음. CVE는 11-18 CISA KEV 등재.\n확인되지 않은 것: 침해 고객 수, 탐지 시각, 자격증명 실제 악용 여부, 공격자.",
+    "action": "① Citrix Endpoint Management 클라우드를 쓰는 조직은 통보 여부와 무관하게 AD/Entra ID/LDAP 계정, Wi-Fi·VPN 비밀번호, API 키·토큰, APNs 인증서, Apple DEP·VPP 토큰을 즉시 교체하고 12월 24일 이후 기기·계정 활동을 점검한다. ② 온프레미스 XenMobile Server는 최신 패치를 적용하고, Apache Axis 1.x 같은 유지보수 중단 컴포넌트가 남아 있는지 자산 목록에서 확인한다.",
+    "links": [
+      {
+        "label": "GovInfoSecurity — Citrix Details Christmas Eve Breach, Urges Secrets Rotation (12-29)",
+        "url": "https://www.govinfosecurity.com/citrix-details-christmas-eve-breach-urges-secrets-rotation-a-33838"
+      },
+      {
+        "label": "CyberScoop — Citrix confirms Endpoint Management cloud breach and customer data theft (12-29)",
+        "url": "https://cyberscoop.com/citrix-endpoint-management-cloud-breach-cve-2026-90436-apache-axis/"
+      },
+      {
+        "label": "Cloud Security Alliance — Citrix CEM Cloud Breach: The MDM Control Plane as Credential Vault (12-30)",
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-citrix-cem-cloud-breach-mdm-credential-rot/"
+      },
+      {
+        "label": "CCB Belgium — Alert: Citrix Endpoint Management Cloud Breach, Rotate Credentials Now (12-30)",
+        "url": "https://ccb.belgium.be/advisories/alert-citrix-endpoint-management-cloud-breach-rotate-credentials-now-patch-xenmobile"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "id": "2026-12-31-most-2027-ciso-board-report-listed-companies-2900-disclosure",
+    "category": "incident",
+    "severity": "low",
+    "pocStatus": "na",
+    "severityLabel": "[국내·정책] 과기정통부 '2027년부터 이렇게 달라집니다' — 중견기업 CISO 임원 지정·이사회 보고·보안성 검토·정보보호위원회 의무화 · ISMS 강화인증 대상 확대 · 상장사 약 2,900곳 정보보호 공시 의무 · 이용자 통지 의무 강화",
+    "pocLabel": "머니투데이 12-31 10:00(12:29 수정) · 과학기술정보통신부 '2027년부터 이렇게 달라집니다' 책자 12-31",
+    "title": "[국내·정책] 2027년부터 기업 CISO 권한 강화…상장사 2,900곳 정보보호 공시·중견기업 CISO 이사회 보고 의무",
+    "summary": "과학기술정보통신부가 12월 31일 '2027년부터 이렇게 달라집니다' 책자에서 내년부터 시행되는 기업 정보보호 의무 강화 내용을 발표했다(머니투데이 12-31).\n\n**CISO·지배구조** — 중견기업은 **CISO(최고정보보호책임자)를 임원으로 지정**해야 하고, CISO는 정보보호에 필요한 인력·예산 편성 등 주요사항을 이사회에 보고해야 한다. 기업이 정보통신 시스템을 도입·변경할 때 CISO의 보안성 검토를 받아야 하고 **정보보호위원회 설치·운영** 의무도 생긴다.\n\n**ISMS 강화인증** — 전년도 매출 1조 원 이상 주요 정보통신서비스 제공자·집적정보통신시설 사업자, 매출 3조 원 이상 정보통신서비스 제공자, 최근 3년 내 민관합동조사단 조사나 반복 침해사고로 과징금을 받은 사업자가 대상으로 명시됐다.\n\n**공시·통지** — 전체 상장사 약 **2,900곳**에 정보보호 공시 의무가 부과된다(소기업 상장사 160여 곳 제외). 정보보호 수준, 사고 이력, 정보보호 조직·인력·예산 등을 공개해야 하며, 침해사고에 대한 이용자 통지 의무도 강화된다.",
+    "pocDetail": "확인된 것: 과기정통부 12-31 책자·머니투데이 보도 — 중견기업 CISO 임원 지정·이사회 보고·보안성 검토·정보보호위원회, ISMS 강화인증 대상 기준, 상장사 2,900곳 정보보호 공시, 이용자 통지 의무 강화.\n확인되지 않은 것: 시행일·계도기간, 과태료·과징금 세부, 중견기업·소기업 상장사 구체 범위.",
+    "action": "① 상장사·중견기업 정보보호 담당자는 2027년 시행 전에 CISO의 이사회 보고 체계, 정보보호위원회 구성, 정보보호 공시 항목(조직·인력·예산·사고 이력)을 미리 정비한다. ② 침해사고 이용자 통지 의무 강화에 맞춰 통지 대상·문구·시점 절차를 점검한다.",
+    "links": [
+      {
+        "label": "머니투데이 — 기업 CISO 권한 강화된다…상장사 2900곳 정보보호 공시해야 (12-31 10:00, 12:29 수정)",
+        "url": "https://www.mt.co.kr/tech/2026/12/31/2026122818000546102"
+      }
+    ],
+    "date": "2026-12-31"
   }
 ]
