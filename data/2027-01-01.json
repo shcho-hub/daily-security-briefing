@@ -382,5 +382,262 @@
       }
     ],
     "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-nvd-critical-3-dolibarr-cve-2026-163740-opengrc-cve-2026-163741-wgdashboard-cve-2026-163768",
+    "category": "vuln",
+    "severity": "critical",
+    "pocStatus": "na",
+    "severityLabel": "[NVD·긴급] 01-01 10:17·12:17 KST 2개 배치 71건(유효 57·반려 14) 중 크리티컬 3건 · Dolibarr ERP CRM 8.0.0~24.0.4 LDAP 빈 비밀번호 인증 우회 CVE-2026-163740 9.8(4.0 9.3) · OpenGRC <1.1.0 벤더 포털 무인증 비밀번호 덮어쓰기 CVE-2026-163741 9.3(3.1 9.1) · WGDashboard 4.3.0~4.3.4 6자리 재설정 토큰 무제한 대입 CVE-2026-163768 9.3(3.1 9.1)",
+    "pocLabel": "NVD API 2.0 2027-01-01 01:00~04:10 UTC(10:00~13:10 KST) 조회 71건 — 01:17 UTC 배치 14건 전부 반려, 03:17 UTC 배치 57건 전부 유효(Received 53·Deferred 4) · CVSS 9.0+ 3건, 8.x 6건 · 세 건 모두 공개 익스플로잇·PoC 코드 미확인, CISA KEV(1,883건, 2026.12.31판) 미등재 · VulnCheck 어드바이저리와 GitHub 수정 커밋·보안권고·릴리스 공개",
+    "title": "[NVD·긴급] 크리티컬 3건…Dolibarr LDAP 빈 비밀번호 인증 우회 9.8·OpenGRC 벤더 포털 계정 탈취 9.3·WGDashboard 토큰 무차별 대입 9.3",
+    "summary": "NVD가 2027년 1월 1일 01시 17분·03시 17분 UTC(10:17·12:17 KST) 두 배치로 71건을 공개했다. 01:17 UTC 배치 14건은 모두 '사용되지 않은 CVE' 사유로 반려됐고, 03:17 UTC 배치 57건은 모두 유효(Received 53·Deferred 4)다. 이 중 CVSS 9.0 이상 크리티컬은 3건이다.\n\n**CVSS 9.8 — Dolibarr ERP CRM 8.0.0~24.0.4 (CVE-2026-163740, LDAP 빈 비밀번호 인증 우회)** — `check_user_password_ldap()`가 빈 비밀번호를 통과시켜, 빈 비밀번호 바인드를 인증 성공으로 처리하는 LDAP 디렉터리(Active Directory 기본 설정 등)에서 로그인 이름만 알면 **무인증으로 해당 사용자(관리자 포함) 세션을 열 수 있다**(CWE-287, CVSS 3.1 9.8·4.0 9.3). `openid_connect`가 로그인 방식에 함께 있을 때 `main.inc.php`의 기존 빈 비밀번호 검사가 건너뛰어지고, 웹 로그인 외에 WebDAV 파일 서버(`dav/fileserver.php`), SOAP 경로도 이 함수를 거친다. 수정 PR #44939(커밋 `5d83bee`, 12월 29일 병합)는 바인드 전에 빈 비밀번호를 거부한다. NVD·VulnCheck는 영향 범위를 24.0.4까지로 적었고 PR 본문은 24.0.5와 develop도 영향으로 적어 **수정 릴리스 버전은 아직 명시되지 않았다**(NVD 상태 Deferred).\n\n**CVSS 9.3 — OpenGRC <1.1.0 (CVE-2026-163741, 벤더 포털 설문 접근 페이지 무인증)** — 벤더 포털 설문 접근 페이지의 `setPassword()` 동작에 인증이 없어, 설문 ID를 알거나 추측할 수 있는 공격자가 **벤더 사용자 비밀번호를 덮어써 계정을 탈취**하거나 새 계정을 등록한 뒤 해당 벤더의 설문·응답·문서를 읽고 고칠 수 있다(CWE-306, CVSS 4.0 9.3·3.1 9.1). 1.1.0에서 수정(GHSA-7ww2-x6x4-x7rw, 커밋 `34a9696`).\n\n**CVSS 9.3 — WGDashboard 4.3.0~4.3.4 (CVE-2026-163768, 재설정 토큰 대입)** — 클라이언트 이메일을 아는 공격자가 비밀번호 재설정을 요청한 뒤 `/client/api/resetPassword`에 **6자리 토큰을 무제한으로 대입**해 클라이언트 계정을 탈취하고 비밀번호·TOTP 시크릿을 재설정해 **WireGuard 개인키를 읽을 수 있다**(CWE-307, CVSS 4.0 9.3·3.1 9.1). 4.3.5에서 수정(GHSA-6r42-rh28-558x, 커밋 `0a9f37c`).\n\n**참고** — 같은 구간 8.x로 SModelS 3.3.0 이하 eval 인젝션(8.5), RDoc 8.7, Needle 8.7, fastavro 8.7, php-http/message 8.2 등이 있다. 세 크리티컬 모두 공개 익스플로잇 코드는 확인되지 않았고 CISA KEV(1,883건)에는 올라 있지 않다.",
+    "pocDetail": "확인된 것: NVD API 2.0 조회(2027-01-01T01:00Z~04:10Z) 71건 — 01:17 UTC 배치 14건 전부 Rejected, 03:17 UTC 배치 57건 전부 유효(Received 53·Deferred 4). CVSS 9.0+: CVE-2026-163740(Dolibarr ERP CRM 8.0.0~24.0.4, `htdocs/core/login/functions_ldap.php` `check_user_password_ldap()`, CWE-287, CVSS 3.1 9.8·4.0 9.3, 참조 PR #44939·커밋 5d83bee60d62730b0ebcf5897d996ffe096af1da·함수 원문 링크 3건, VulnCheck 어드바이저리, NVD Deferred) · CVE-2026-163741(OpenGRC <1.1.0, 벤더 포털 설문 접근 `setPassword()`, CWE-306, CVSS 4.0 9.3·3.1 9.1, 수정 1.1.0·GHSA-7ww2-x6x4-x7rw·커밋 34a9696a1d8fbb6012027fa7df7ecbbd6b5f2c51, VulnCheck) · CVE-2026-163768(WGDashboard 4.3.0~4.3.4, `/client/api/resetPassword` 6자리 토큰 무제한 시도, CWE-307, CVSS 4.0 9.3·3.1 9.1, 수정 4.3.5·GHSA-6r42-rh28-558x·커밋 0a9f37cd2eee67af9440370a0525e48c23501656, VulnCheck). 8.x 6건: CVE-2026-163738 8.5(SModelS eval 인젝션), 163743 8.7(RDoc 경로 순회), 163744 8.7(Needle), 163746 8.2(Needle), 163755 8.2(php-http/message), 163770 8.7(fastavro). VulnCheck 어드바이저리 게시일 2027-01-01. CISA KEV 1,883건(2026.12.31판) 변동 없음.\n확인되지 않은 것: 세 건의 공개 익스플로잇·PoC 코드와 실제 악용 정황, Dolibarr 수정 릴리스 버전 및 배포 시점, 국내 영향 사이트.",
+    "action": "① Dolibarr는 LDAP(Active Directory) 로그인을 쓰는 인스턴스에서 1차로 `openid_connect`와 LDAP 병행 로그인을 끄고, 빈 비밀번호 바인드를 허용하지 않도록 LDAP 서버 설정을 확인한 뒤 수정 커밋·릴리스가 나오면 즉시 적용한다. ② OpenGRC는 1.1.0 이상으로 올리고 벤더 포털 설문 링크·설문 ID 노출 여부를 점검한다. ③ WGDashboard는 4.3.5 이상으로 올리고, 노출된 인스턴스는 클라이언트 비밀번호·TOTP와 WireGuard 키 교체를 검토한다. ④ 세 제품 모두 인터넷 관리 화면 노출을 최소화하고 접근 로그에서 비정상 로그인·재설정 요청을 확인한다.",
+    "links": [
+      {
+        "label": "NVD API 2.0 — 2027-01-01 01:00~04:10 UTC 공개분 (71건, 유효 57건)",
+        "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2027-01-01T01:00:00.000Z&pubEndDate=2027-01-01T04:10:00.000Z"
+      },
+      {
+        "label": "NVD — CVE-2026-163740 Dolibarr ERP CRM LDAP 빈 비밀번호 인증 우회 (9.8/9.3)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163740"
+      },
+      {
+        "label": "NVD — CVE-2026-163741 OpenGRC 벤더 포털 설문 접근 계정 탈취 (9.3/9.1)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163741"
+      },
+      {
+        "label": "NVD — CVE-2026-163768 WGDashboard 재설정 토큰 대입 (9.3/9.1)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163768"
+      },
+      {
+        "label": "VulnCheck — CVE-2026-163740 Dolibarr ERP CRM Authentication Bypass via LDAP Empty Password",
+        "url": "https://www.vulncheck.com/advisories/CVE-2026-163740"
+      },
+      {
+        "label": "VulnCheck — CVE-2026-163741 OpenGRC Account Takeover via Unauthenticated Survey Access Page",
+        "url": "https://www.vulncheck.com/advisories/CVE-2026-163741"
+      },
+      {
+        "label": "VulnCheck — CVE-2026-163768 WGDashboard Account Takeover via Brute-Forceable Password Reset Token",
+        "url": "https://www.vulncheck.com/advisories/CVE-2026-163768"
+      },
+      {
+        "label": "GitHub — Dolibarr/dolibarr PR #44939 (빈 LDAP 비밀번호 거부 수정, 2026-12-29 병합)",
+        "url": "https://github.com/Dolibarr/dolibarr/pull/44939"
+      },
+      {
+        "label": "GitHub — Dolibarr/dolibarr 수정 커밋 5d83bee",
+        "url": "https://github.com/Dolibarr/dolibarr/commit/5d83bee60d62730b0ebcf5897d996ffe096af1da"
+      },
+      {
+        "label": "GitHub — OpenGRC 보안 권고 GHSA-7ww2-x6x4-x7rw",
+        "url": "https://github.com/LeeMangold/OpenGRC/security/advisories/GHSA-7ww2-x6x4-x7rw"
+      },
+      {
+        "label": "GitHub — OpenGRC v1.1.0 릴리스 (수정 버전)",
+        "url": "https://github.com/LeeMangold/OpenGRC/releases/tag/v1.1.0"
+      },
+      {
+        "label": "GitHub — OpenGRC 수정 커밋 34a9696",
+        "url": "https://github.com/LeeMangold/OpenGRC/commit/34a9696a1d8fbb6012027fa7df7ecbbd6b5f2c51"
+      },
+      {
+        "label": "GitHub — WGDashboard 보안 권고 GHSA-6r42-rh28-558x",
+        "url": "https://github.com/WGDashboard/WGDashboard/security/advisories/GHSA-6r42-rh28-558x"
+      },
+      {
+        "label": "GitHub — WGDashboard v4.3.5 릴리스 (수정 버전)",
+        "url": "https://github.com/WGDashboard/WGDashboard/releases/tag/v4.3.5"
+      },
+      {
+        "label": "GitHub — WGDashboard 수정 커밋 0a9f37c",
+        "url": "https://github.com/WGDashboard/WGDashboard/commit/0a9f37cd2eee67af9440370a0525e48c23501656"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-seoul-national-university-google-mail-breach-sbc-technology-maintenance-vendor",
+    "category": "incident",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[국내·교육·공급망] 서울대 구글 메일 이용자 개인정보 유출…유지보수 업체 에쓰비씨테크놀러지 침해 · 12-30 15:11 유출, 이름·이메일주소·소속·학생·교직원 구분 4개 항목(비밀번호 미유출) · 12-31 13:33 긴급 공지·개보위·KISA·교육부 신고 · 유출 인원·경로 미공개",
+    "pocLabel": "서울대 공지 '서울대학교 구글 메일 이용자 개인정보 유출 사실 및 2차 피해 예방 안내'(2026-12-31 13:33, 데일리시큐 확보) · 연합뉴스 01-01 11:20 · 데일리시큐 01-01 11:22 · 뉴스1/동아일보 11:23 · 국민일보 11:48 · 조선비즈 11:48 · 서울신문 11:51 — 당일 10시 회차 미수록",
+    "title": "[국내·교육·공급망] 서울대 구글 메일 이용자 개인정보 유출…유지보수 업체 에쓰비씨테크놀러지 침해, 12-31 긴급 공지",
+    "summary": "서울대학교가 **12월 31일 오후 1시 33분** 학내 포털에 '서울대학교 구글 메일 이용자 개인정보 유출 사실 및 2차 피해 예방 안내'를 긴급 공지했다. 이메일 서비스(구글 연동) 유지보수 사업자인 **㈜에쓰비씨테크놀러지**의 침해사고로 서울대 구글 메일을 쓰는 구성원의 개인정보가 유출됐다(연합뉴스·데일리시큐·서울신문 1월 1일).\n\n**유출 시점·항목** — 유출은 **2026년 12월 30일 오후 3시 11분**에 발생했다. 유출 항목은 **이름, 이메일 주소, 소속, 학생·교직원 구분** 4개며 비밀번호·이메일 본문·첨부파일은 유출 항목에 없다. 서울신문은 유지보수 업체의 **관리 연동 정보를 악용**한 외부 공격자가 서울대 구글 워크스페이스 관리 시스템에 무단 접근해 **전체 사용자 목록이 담긴 파일이 유출**된 것으로 파악된다고 보도했다. 구체적 피해 규모(인원)와 침투 경로는 공지에 없다. 구글 자체 시스템이 뚫린 것이 아니라 서울대가 이용하는 외부 사업자의 침해라는 점이 강조된다.\n\n**서울대 조치·안내** — 사고 인지 직후 유지보수 업체의 **연동 권한을 회수**하고 공격자 IP와 유출 경로를 차단했으며, 유지보수 사업자 시스템 보안점검·보안 강화와 구글 서비스 모니터링을 진행 중이다. 개인정보보호위원회·한국인터넷진흥원(KISA)·교육부에 신고했다. 구성원에게 구글 계정 **2단계 인증 설정**과 교수·학회 사무국·금융기관 등 사칭 이메일(연구자료 제출·긴급 송금 요구 등) 주의를 당부했고, 피해 시 법원 손해배상·법정손해배상 청구나 개인정보분쟁조정위원회 분쟁조정 신청 절차도 안내했다.\n\n**배경** — 서울대는 지난해 11월 20일 중앙도서관 홈페이지 해킹으로 이용자 정보가 유출된 데 이어 한 달여 만에 다시 사고가 났고, 12월 31일에는 학부대학이 학사지도교수가 자유전공학부 학생들의 이름·학번·전공 선택 내역·휴학 사유를 외부 사이트에 공개(2025년 1월 24일~2026년 12월 17일 약 23개월 노출)했다고 알렸으며, 텝스(TEPS) 홈페이지에서도 회원 정보가 유출된 바 있다. 연세대·경희대 등 대학가 해킹이 잇따라 교육부는 12월 25일 전국 380여 개 대학에 해외 IP를 통한 시스템 접속 제한을 권고했다. 데일리시큐는 에쓰비씨테크놀러지의 다른 고객사(대학·기관) 피해 여부도 확인해야 한다고 짚었다.",
+    "pocDetail": "확인된 것: 서울대 공지(2026-12-31 13:33, 데일리시큐 확보) — 유출 발생 2026-12-30 15:11, 유출 항목 이름·이메일주소·소속·학생·교직원 구분, 비밀번호·이메일 본문·첨부파일 미포함, 사과 및 긴급 보안조치(공격자 IP·유출 경로 차단, 유지보수 사업자 시스템 보안점검·강화, 구글 서비스 모니터링), 개보위·KISA·교육부 신고, 2단계 인증 권고, 사칭 메일 주의, 피해 구제 절차 안내 · 연합뉴스 01-01 11:20(유출 시점·항목, 비밀번호 미유출, 서울대 정보화본부 입장) · 서울신문 01-01 11:51(유지보수 업체 관리 연동 정보 악용→구글 워크스페이스 관리 시스템 무단 접근·전체 사용자 목록 파일 유출, 텝스·자유전공학부 사고) · 뉴스1/동아일보 01-01 11:23 · 국민일보 01-01 11:48 · 조선비즈 01-01 11:48 · 데일리시큐 01-01 11:22(대학 IT 공급망 침해, 타 고객사 피해 여부 확인 대상).\n확인되지 않은 것: 유출 인원, 공격자·침투 경로, 에쓰비씨테크놀러지의 침해 규모와 다른 고객사 피해 여부, 11월 중앙도서관·텝스 사고와의 연관성.",
+    "action": "① 서울대 구성원은 구글 계정 2단계 인증을 켜고, '이메일 계정 점검·비밀번호 변경·학사행정·연구비 지급·장학금 신청' 등을 사칭한 링크·첨부파일은 공식 포털에서 확인하기 전에는 열지 않는다. ② 대학·기관은 구글 워크스페이스 등 외부 서비스 유지보수 사업자 계정의 권한을 최소화하고, 관리 연동 키·OAuth 권한과 관리 감사로그를 점검한다. ③ 유사 유지보수 업체를 이용하는 기관은 같은 방식의 연동 정보 악용 여부를 확인한다.",
+    "links": [
+      {
+        "label": "연합뉴스 — 서울대 구글 메일 이용자 개인정보 유출…대학가 해킹 '비상' (2027-01-01 11:20)",
+        "url": "https://www.yna.co.kr/view/AKR20270101035300004"
+      },
+      {
+        "label": "데일리시큐 — 서울대 구글 메일 이용자 개인정보 유출…유지보수 업체 에쓰비씨테크놀러지 해킹 여파 (01-01 11:22)",
+        "url": "https://www.dailysecu.com/news/articleView.html?idxno=210646"
+      },
+      {
+        "label": "서울신문 — 서울대 이번엔 이메일 정보 유출…대학가 잇단 해킹 비상(종합) (01-01 11:51)",
+        "url": "https://www.seoul.co.kr/news/society/2027/01/01/20270101500077"
+      },
+      {
+        "label": "뉴스1/동아일보 — 서울대 메일 유지보수 업체 해킹…이름·소속 등 개인정보 유출 (01-01 11:23)",
+        "url": "https://www.donga.com/news/Society/article/all/20270101/135301925/1"
+      },
+      {
+        "label": "국민일보 — 서울대 구글 메일 이용자 개인정보 유출⋯메일 관리 업체 해킹 (01-01 11:48)",
+        "url": "https://www.kmib.co.kr/article/20270101500165"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-kisa-hacking-diagnosis-tool-8-dll-9-devserver-cloud-credentials-scenarios",
+    "category": "incident",
+    "severity": "low",
+    "pocStatus": "na",
+    "severityLabel": "[보완·국내·정책] KISA, 해킹진단도구 활용 방안 #8·#9 공개(12-30 보호나라) — ① 윈도우 서버 DLL 로딩 구조·AppCertDlls·인쇄 포트 모니터/처리기 악용한 지속성 확보 ② 개발·배포 서버 평문 AWS 키·GitHub PAT → 백도어·systemd 조작으로 운영 웹 서버 침투 · 실제 기업 사고 아닌 시나리오 보고서(데일리시큐 09:48·09:55 보도)",
+    "pocLabel": "KISA 보호나라 '해킹진단도구 활용 방안 #8'(nttId 73348)·'#9'(nttId 73349) 2026-12-30 게시 · 데일리시큐 01-01 09:48(DLL)·09:55(인증정보) 보도 · 시큐브리프 01-01 12:16 심층 정리 · 보고서·기사 본문 확인: 특정 기업 유출 사고가 아닌 시나리오",
+    "title": "[보완·국내·정책] KISA '해킹진단도구 #8·#9' 공개…윈도우 DLL 로딩 악용·개발서버 평문 AWS 키/GitHub PAT 탈취 시나리오",
+    "summary": "한국인터넷진흥원(KISA) 디지털위협대응본부 위협분석단 포렌식분석1팀이 12월 30일 보호나라에 **'해킹진단도구 활용 방안 #8'과 '#9'** 보고서를 올렸고, 데일리시큐가 1월 1일 09:48·09:55 각각 보도했다. 두 보고서 모두 **실제 기업 환경을 본떠 구성한 침해사고 시나리오**로, 특정 기업에서 실제 정보유출이 발생했다는 발표가 아니다(시큐브리프도 기사 제목이 확산 사고처럼 읽힐 수 있다며 시나리오임을 확인해 정리했다).\n\n**#8 업무 서버의 DLL 로딩 구조 악용(윈도우 서버 2025)** — 외부에 유출된 **유지보수 계정**으로 원격 접속해 정상 관리 작업처럼 위장한 뒤, PowerShell로 후킹·원격제어 백도어·정보수집용 악성 DLL 3종을 내려받고 메모리 보호 기능과 Safe DLL Search Mode를 끈다. 이어 **AppCertDlls**(앱 실행 시 DLL 로딩), 인쇄 **포트 모니터**(백도어)와 **인쇄 처리기**(정보수집), **Run 키**에 악성 DLL·명령을 등록해 지속성과 자료 유출을 시도한다. 점검할 7가지 흔적은 PowerShell 외부 파일 다운로드, 메모리 보호·DLL 검색 순서 보호 비활성화, AppCertDlls·포트 모니터·인쇄 처리기의 비인가 DLL 등록, 의심스러운 자동 실행 설정이다.\n\n**#9 개발·배포 서버의 클라우드 인증정보 노출(리눅스 2대)** — 유출된 배포 관리 계정으로 SSH 접속한 공격자가 설정 파일의 **평문 AWS 액세스 키와 GitHub 개인용 액세스 토큰(PAT)**을 읽어 비공개 저장소의 소스·배포 설정을 가져간다. `wget`·`chmod` 같은 정상 명령으로 백도어를 받아 실행하고, 배포 설정에서 찾은 **SSH 인증정보**로 운영 웹 서버에 넘어가 **systemd 서비스 등록**과 로그 설정 변조 후 자료 전송을 시도한다. 탐지 룰 7개([CLD] 01 AWS 키 평문, 02 GitHub PAT 평문, [EVT] 11 wget, 23 의심 chmod, 05 자료 전송, 14 자동 실행 등록, 21 로그 파이프라인 변조)가 제시됐다. 시큐브리프는 결과 등급이 모두 '주의'로 나온 점, `.bash_history` 기반 탐지의 한계, AWS 키·PAT·SSH 키를 함께 교체해야 하는 점을 짚었다.",
+    "pocDetail": "확인된 것: KISA 보호나라 '해킹진단도구 활용 방안 #8: 업무 서버의 DLL 로딩 구조 악용을 통한 악성코드 실행 및 지속성 확보'(2026-12-30, nttId 73348) · '#9: 개발·배포 서버의 클라우드 인증정보 노출 및 후속 악성 행위 탐지'(2026-12-30, nttId 73349) · 데일리시큐 01-01 09:48·09:55(시나리오 명시, 7가지 흔적·탐지 항목) · 시큐브리프 01-01 12:16(#9 탐지 룰 이름·지원 OS 목록·'주의' 등급·한계, #8·#9 모두 시나리오).\n확인되지 않은 것: 이 경로로 침해된 실제 국내 기업·기관 수와 피해 규모(보고서에 없음).",
+    "action": "① 윈도우 업무 서버는 유지보수 계정을 최소 권한·MFA·허용 IP로 좁히고, AppCertDlls·프린터 포트 모니터·인쇄 처리기·Run 키의 DLL/명령 등록과 Safe DLL Search Mode 설정을 점검한다. ② 개발·배포 서버의 `~/.aws/credentials`, `~/.git-credentials`, 환경변수·배포 스크립트에 평문 AWS 키·GitHub PAT·SSH 키가 남아 있는지 찾아 주인 없는 것부터 폐기·회전하고, CloudTrail·GitHub 감사 로그에서 키 사용 이력을 확인한다. ③ 장기 키를 IAM 역할·OIDC 임시 자격증명으로 바꾸고, KISA 해킹진단도구를 미리 신청해 개발·배포 서버와 운영 서버를 함께 진단한다.",
+    "links": [
+      {
+        "label": "KISA 보호나라 — 해킹진단도구 활용 방안 #8: 업무 서버의 DLL 로딩 구조 악용을 통한 악성코드 실행 및 지속성 확보 (2026-12-30)",
+        "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000127&menuNo=205021&nttId=73348"
+      },
+      {
+        "label": "KISA 보호나라 — 해킹진단도구 활용 방안 #9: 개발·배포 서버의 클라우드 인증정보 노출 및 후속 악성 행위 탐지 (2026-12-30)",
+        "url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000127&menuNo=205021&nttId=73349"
+      },
+      {
+        "label": "데일리시큐 — 정상적인 윈도우 기능 악용해 업무 서버 장악…KISA, DLL 기반 해킹 공격 대응 방안 공개 (01-01 09:48)",
+        "url": "https://www.dailysecu.com/news/articleView.html?idxno=210644"
+      },
+      {
+        "label": "데일리시큐 — 개발·배포 서버 해킹이 클라우드와 운영 서버 침해로 확산…KISA, 인증정보 탈취 공격 대응 방안 공개 (01-01 09:55)",
+        "url": "https://www.dailysecu.com/news/articleView.html?idxno=210645"
+      },
+      {
+        "label": "시큐브리프 — 개발 서버에 남은 AWS 키·GitHub PAT, 어떻게 찾고 바꾸나…KISA 해킹진단도구 #9 (01-01 12:16)",
+        "url": "https://secubrief.com/news/2027-01-01-kisa-hacking-diagnosis-kit-devserver-cloud-credential-deep-dive/"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-nis-2026-government-security-evaluation-financial-prosecution-poor-mosit-good",
+    "category": "incident",
+    "severity": "low",
+    "pocStatus": "na",
+    "severityLabel": "[국내·정책] 국정원 '2026년도 정부 보안업무 평가' 공개(12-31) — 금융위·검찰(폐지) '미흡', 과기정통부 '미흡'→'양호' 두 단계 상승 · 우수 12·양호 26·보통 9·미흡 2, 양호 이상 77.6%(전년 52.1%)",
+    "pocLabel": "국정원 2026-12-31 공개 '2026년도 정부 보안업무 평가' 최종 등급 · ZDNet Korea 01-01 10:36 보도 — 당일 10시 회차 미수록",
+    "title": "[국내·정책] 국정원 2026 정부 보안업무 평가…금융위·검찰 '미흡', 과기정통부 '양호'로 두 단계 상승",
+    "summary": "국가정보원이 12월 31일 공개한 **'2026년도 정부 보안업무 평가'** 최종 등급에서 49개 중앙행정기관 가운데 **'우수' 12곳, '양호' 26곳, '보통' 9곳, '미흡' 2곳**으로 나타났다(ZDNet Korea 1월 1일 10:36). 전년(우수 7·양호 18·보통 21·미흡 2)보다 **'양호' 이상 비율이 52.1%에서 77.6%로 25.5%포인트 올랐다**.\n\n**하락** — 금융위원회가 보통에서 **미흡**으로 내려가 2024년 양호 → 2025년 보통 → 2026년 미흡으로 2년 연속 하락했다. 검찰(폐지 표기)도 보통에서 미흡으로 돌아갔다. 병무청은 우수→양호, 해양수산부·국무조정실·원자력안전위원회는 양호→보통으로 내려갔다.\n\n**상승** — 정보보호 주무부처인 **과학기술정보통신부가 2025년 '미흡'에서 '양호'로 두 단계 올랐다**. 외교부는 미흡→보통, 산림청은 보통→우수(개청 후 처음)로 올랐고, 새만금개발청·보건복지부·고용노동부·해양경찰청·경찰청이 양호→우수로 올라섰다. 우주항공청은 첫 평가에서 보통을 받았다.\n\n**평가 방식** — 국정원이 중앙행정기관의 보안업무 수행체계·인원·문서·시설보안을 36개 지표로 서면 평가하고 민간평가단과 합동 현장 실사를 거친다. 100점 만점에 85점 이상 우수, 70점 이상 양호, 50점 이상 보통, 50점 미만 미흡이다. 국정원은 기관별 점수와 등급 변동 배경은 밝히지 않았다.",
+    "pocDetail": "확인된 것: 국정원 2026-12-31 공개 '2026년도 정부 보안업무 평가' 등급 — 우수 12·양호 26·보통 9·미흡 2(금융위, 검찰(폐지)), 양호 이상 49곳 중 38곳(77.6%, 전년 48곳 중 25곳 52.1%), 우수 12곳(방위사업청·농촌진흥청·조달청·지식재산처·국가데이터처·성평등가족부·새만금개발청·보건복지부·고용노동부·해양경찰청·경찰청·산림청), 과기정통부 미흡→양호, 금융위 2024 양호→2025 보통→2026 미흡, 검찰청 2026-10-02 폐지, 36개 지표·85/70/50점 기준 · ZDNet Korea 01-01 10:36.\n확인되지 않은 것: 기관별 점수, 등급 상승·하락 배경, 미흡 기관의 구체적 결함 내용.",
+    "action": "① 기관 보안 담당자는 자기 기관 등급과 무관하게 문서·인원·시설·사이버 보안 점검 지표를 재확인하고, 미흡·보통 기관은 다음 평가 전 개선 계획을 세운다. ② 금융위·검찰처럼 연속 하락한 기관은 보안 인력·문서관리 실태를 우선 점검한다. ③ 평가가 '우수'라도 실제 침해 대응(신고·통지·복구) 훈련은 별도로 유지한다.",
+    "links": [
+      {
+        "label": "ZDNet Korea — 금융위·검찰 사이버보안 최하 등급…과기정통부 양호로 두 단계 상승 (01-01 10:36)",
+        "url": "https://zdnet.co.kr/view/?no=20270101103638"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-followup-yonsei-obsoft-leak-site-data-leaked-claim-420gb-3-6m-records",
+    "category": "incident",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[후속·국내·교육] OBSOFT 유출 사이트 연세대 항목 '자료 공개(Data Leaked)'로 전환(01-01 09시 관찰) · 주장 420.86GB·360만 9,505건 이상, 협상 예고 시각 12-30 18:00과 일치 · 학교·당국 미확인, 1/1 00:00~1/4 08:00 시스템 중단 진행",
+    "pocLabel": "Ransomware.live 피해 기록 화면(CyberTissue 01-01 09:05 수신)·CyberTissue 노트 01-01 09:35 갱신 · 보안뉴스 12-28 OBSOFT 주장 보도 · 연세대 공지 12-31 · 12-27 통합로그인·2차 인증 안내 — 학교의 유출 규모·공격 주체 확인 없음",
+    "title": "[후속·국내·교육] OBSOFT 유출 사이트 연세대 항목 'Data Leaked'로 전환…\"420.86GB·360만 건\" 주장, 학교 미확인",
+    "summary": "랜섬웨어 조직 **OBSOFT(옵소프트)**의 유출 사이트에서 연세대 항목이 2026년 12월 30일 18시(한국 시각)를 표시하며 **표본 공개에서 '자료 공개(Data Leaked)' 상태로 바뀐 것**이 1월 1일 오전 9시경 추적 사이트(Ransomware.live)와 CyberTissue에서 관찰됐다. OBSOFT는 앞서 12월 30일 오후 6시까지 협상하지 않으면 모두 공개하겠다고 예고했고, 표시된 공개 시각이 그 예고 시각과 같다.\n\n**주장 규모(미확인)** — 420.86GB, 360만 9,505건 이상으로 표시되지만 **연세대나 당국이 확인한 수치가 아니다**. 실제로 내려받을 수 있는지, 내용·규모가 맞는지도 확인되지 않았고, 연세대는 공격 주체를 밝히지 않았다. 이 주장이 12월 24일 침해사고와 직접 관련됐는지도 파악되지 않았다.\n\n**연세대 현황** — 12월 24일 10시 51분~13시 6분 외부인이 대표 홈페이지와 연세포털에 불법 접근해 주민등록번호·이름·학번·연락처·주소·사진·교직원 계좌번호·병역 정보 등이 유출됐다. 총장은 12월 31일 사과했고, 대학은 **2027년 1월 1일 0시~1월 4일 오전 8시 주요 정보시스템 운영을 중단**한다(대표홈페이지·연세메일·LearnUs·VPN·교내 네트워크만 제한 운영). 12월 27일부터 통합로그인에 2차 인증을 적용하고 비밀번호 1회 변경을 의무화했다. 신촌 캠퍼스와 별개로 **미래캠퍼스(원주)**도 12월 29일 별도 침해로 주민등록번호·학번 등이 유출돼 같은 기간 시스템을 중단한다(대시보드 01-01 10시 항목).",
+    "pocDetail": "확인된 것: Ransomware.live 피해 기록 화면(2027-01-01 09:05 KST 수신, CyberTissue 게재) — 연세대 게재가 'Data Leaked'로 표시, 용량 420.86GB, 12-30 18:00 표시, 12-29에는 표본 공개 상태 · CyberTissue 노트(2027-01-01 09:35 갱신) — 360만 9,505건 이상 주장, 학교 미확인, 협상 여부 미공개 · 보안뉴스 12-28(OBSOFT 주장·30일 18시 예고) · 연세대 공지(12-24 유출, 12-27 2차 인증·비밀번호 변경, 12-31 시스템 중단) · tv조선 12-31(24일 10:51~13:06 침입, 유출 항목).\n확인되지 않은 것: 자료 실제 다운로드 가능 여부·내용·규모, 연세대와 OBSOFT의 협상 여부, 유출 인원과 공격 주체(학교·경찰·KISA 확인 없음), 미래캠퍼스 사고와의 연관성.",
+    "action": "① 연세대 구성원은 1월 4일 08시 이후 연세포털에서 비밀번호를 새로 바꾸고(다른 사이트와 겹치지 않게) 2차 인증·패스키를 등록하며, 유출 항목에 주민등록번호·계좌번호가 포함돼 있어 금융기관 사칭 전화·문자에 주의한다. ② 1월 4일까지 학사포털 등이 중단되므로 성적 확인·정정과 증명서 발급 일정을 확인한다. ③ 'OBSOFT 유출 자료' 링크·토렌트 등은 악성코드·2차 사기에 악용될 수 있어 열지 말고, 학교공지와 경찰·KISA 안내만 따른다.",
+    "links": [
+      {
+        "label": "CyberTissue — 연세대 개인정보 유출과 OBSOFT 랜섬웨어 게재 주장 (01-01 09:35 갱신)",
+        "url": "https://cybertissue.ai/2027/01/01/yonsei-breach/"
+      },
+      {
+        "label": "보안뉴스 — OBSOFT 연세대 자료 확보 주장·30일 18시 공개 예고 (2026-12-28)",
+        "url": "https://www.boannews.com/news/articleView.html?idxno=148267"
+      },
+      {
+        "label": "연세대 — 개인정보 유출 사실 안내 및 관련 공지 (2026-12-31)",
+        "url": "https://www.yonsei.ac.kr/bbs/sc/58/945117/artclView.do"
+      },
+      {
+        "label": "TV조선 — 연세대 두 달 만에 또 해킹…윤동섭 총장 사과, 새해 나흘간 주요 시스템 중단 (12-31)",
+        "url": "https://news.tvchosun.com/site/data/html_dir/2026/12/31/2026123190161.html"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-forgejo-cve-2026-159194-cvss-99-exploited-pull-request-target-workflow-secrets",
+    "category": "vuln",
+    "severity": "critical",
+    "pocStatus": "exploited",
+    "severityLabel": "[보완·해외·공급망] Forgejo CVE-2026-159194 CVSS 9.9 실제 악용 — PR base를 특수 Git ref로 만들어 pull_request_target 워크플로 실행·저장소 시크릿 접근 · 영향 <15.0.15·16.x~17.0.4, 수정 15.0.15·17.0.5 · Codeberg 12-22 악용 확인·Actions 중단, CERT-FR '12-24부터 악용' · CISA KEV 미등재",
+    "pocLabel": "CVE.org 레코드(2026-12-24 공개) · CCB 벨기에 권고(12-24) · CERT-FR CERTFR-2026-AVI-1754(12-28) · Codeberg/Forgejo 성명(12-22) · The Hacker News ThreatsDay(01-01 11:03) 재보도 — 대시보드 미수록분 보완",
+    "title": "[보완·해외·공급망] Forgejo CVE-2026-159194 9.9 실제 악용…PR base 조작으로 pull_request_target 워크플로 실행해 저장소 시크릿 탈취",
+    "summary": "자체 호스팅 Git 포지 **Forgejo**의 치명적 취약점 **CVE-2026-159194**(CVSS 3.1 9.9, CWE-843)가 **2026년 12월 실제 악용**된 정황이 확인됐다. 12월 24일 CVE.org 레코드와 벨기에 CCB 권고, 28일 프랑스 CERT-FR 권고로 공개됐고, The Hacker News의 1월 1일 ThreatsDay 모음에서 다시 다뤄졌다. 대시보드에는 아직 없던 사안으로 보완해 수록한다.\n\n**취약점** — Forgejo는 **풀 리퀘스트의 base에 브랜치가 아닌 의도치 않은 Git ref를 지정**할 수 있었다. 공격자는 낮은 권한으로 PR을 만들어 **`pull_request_target` 이벤트로 자신이 공급한 워크플로를 저장소 시크릿에 접근 가능한 상태로 실행**할 수 있다. `pull_request_target`은 base 브랜치의 워크플로 파일을 쓰도록 설계돼 있었으나, base 자체를 조작할 수 있어 그 전제가 깨진다. 수정 버전은 base를 저장소의 명명된 브랜치로 제한한다.\n\n**악용·영향** — Codeberg는 12월 22일 Forgejo 프로젝트 저장소에 무단 커밋이 올라온 뒤 **Forgejo 기여자가 Codeberg의 Forgejo 조직을 대상으로 익스플로잇을 사용**했다고 밝혔고(다른 조직·사용자 영향은 없다고 함), Forgejo는 미패치 취약점을 공지하며 Actions 비활성화를 권고했다. Codeberg는 조치로 Actions를 중단했다. CERT-FR은 12월 24일부터 악용이 보고됐다고 적었다(신뢰도 'qualified', Forgejo 발표 인용). CISA KEV(1,883건)에는 아직 올라 있지 않다.\n\n**수정 버전** — 영향은 15.0.15 미만, 16.x~17.0.4이며 **15.0.15와 17.0.5**에서 수정됐다(2026-12-23). 16.x 계열은 지원이 끝나 17.0.5로 올려야 한다. Forgejo는 패치 후 Actions를 다시 켤 수 있다고 안내했다.",
+    "pocDetail": "확인된 것: CVE.org CVE-2026-159194 레코드(2026-12-24, CVSS 3.1 9.9 AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:L, CWE-843, 'as exploited in the wild in December 2026', 영향 <15.0.15·16.0.0~17.0.4, 참조 release-notes 15.0.15·17.0.5, Forgejo Mastodon·Codeberg 게시) · CCB 벨기에 권고(12-24) · CERT-FR CERTFR-2026-AVI-1754(12-28, '12-24부터 악용') · Codeberg 성명(12-22, Forgejo 기여자 익스플로잇 사용·타 조직 무영향·Actions 중단) · The Hacker News ThreatsDay(01-01 11:03) · securityonline(12-24) · fosspost(12-24, 12-22 무단 커밋 메시지 'hi! if you read this, your forgejo instance was compromised :3').\n확인되지 않은 것: 다른 Forgejo 인스턴스의 피해·악용 규모, 시크릿이 실제로 읽혔는지 여부, CISA KEV 등재 여부(1,883건 그대로).",
+    "action": "① Forgejo를 15.0.15 또는 17.0.5 이상으로 즉시 올린다(16.x는 17.0.5로). ② 패치 전까지 Actions를 끄고, 패치 후에도 신뢰하지 않는 사용자가 있는 저장소·조직에서는 시크릿(배포 토큰·키)을 회전한다. ③ 저장소 감사로그에서 12월 이후 비정상 PR base ref·워크플로 실행·시크릿 접근 기록을 확인한다.",
+    "links": [
+      {
+        "label": "CVE.org — CVE-2026-159194 Forgejo pull_request_target 워크플로 실행 (CVSS 9.9)",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-159194"
+      },
+      {
+        "label": "CCB 벨기에 — Warning: Critical Vulnerability in Forgejo Exploited in the Wild (12-24)",
+        "url": "https://ccb.belgium.be/advisories/warning-critical-vulnerability-forgejo-exploited-wild-patch-immediately"
+      },
+      {
+        "label": "Forgejo 릴리스 노트 17.0.5 (수정 버전)",
+        "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md"
+      },
+      {
+        "label": "Forgejo 릴리스 노트 15.0.15 (수정 버전)",
+        "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.15.md"
+      },
+      {
+        "label": "The Hacker News — ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories (01-01 11:03 KST)",
+        "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+      },
+      {
+        "label": "SecurityOnline — Forgejo Zero-Day CVE-2026-159194 Exploited in the Wild (12-24)",
+        "url": "https://securityonline.info/forgejo-zero-day-cve-2026-159194-exploited/"
+      },
+      {
+        "label": "CIRCL Vulnerability-Lookup — CVE-2026-159194 (악용 정보·EPSS)",
+        "url": "https://cve.circl.lu/vuln/cve-2026-159194"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-thn-threatsday-openssh-10-7-ai-bug-discovery-instruction-rotsquatting-rbi-pqc-2029",
+    "category": "global",
+    "severity": "low",
+    "pocStatus": "na",
+    "severityLabel": "[해외·주간] THN ThreatsDay 20선(01-01 11:03) — OpenSSH 10.7 '전례 없는 대량 수정'·AI 취약점 발굴 대응, AI 에이전트 지시문 '로츠스쿼팅'(AGENTS.md·CLAUDE.md), 印 RBI 2029년 PQC 전환 로드맵, BoringSSL CVE-2026-114015 재현 도구 공개, AI 운영 랜섬웨어 OMPLocker",
+    "pocLabel": "The Hacker News 'ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories' 2027-01-01 02:03 UTC(11:03 KST) — 이번 주 20건 모음. Bittensor·Vail Resorts·Zoho·Anthropic 등은 12-31 대시보드 기수록",
+    "title": "[해외·주간] THN ThreatsDay…OpenSSH 10.7 대량 수정·'지시문 로츠스쿼팅'·인도 RBI 2029 PQC 로드맵·AI 운영 랜섬웨어 OMPLocker",
+    "summary": "The Hacker News가 1월 1일 02시 3분 UTC(11:03 KST) **'ThreatsDay' 주간 모음 20건**을 게재했다. 앞서 12월 31일 대시보드에 실린 Bittensor·Vail Resorts·Zoho·Anthropic 등을 빼고, 새로 눈에 띄는 항목은 다음과 같다.\n\n**OpenSSH 10.7 — '전례 없는 수정량'** — OpenSSH가 10.7을 릴리스했다. 10.6에서 10.7까지 2.5개월간 2025년 한 해 전체보다 많은 변경이 들어갔으며 보안 영향이 있는 수정도 포함된다. 커뮤니티 보고와 **Anthropic의 오픈소스 스캐너** 등 AI 지원 취약점 발굴이 배경이고, 프로젝트는 AI가 찾은 버그를 공격자도 찾을 수 있다고 보고 더 잦은 릴리스를 예고했다. 동시에 유한체·타원곡선 암호의 불확실성에 대응해 **양자내성암호(PQC)로의 전환을 서두르고 취약한 고전 알고리즘부터 폐기를 가속**한다.\n\n**'지시문 로츠스쿼팅(instruction rotsquatting)'** — Bloom Security가 공개한 AI 에이전트 공급망 공격 벡터다. `AGENTS.md`·`CLAUDE.md` 같은 에이전트 지시문 파일이 '상시 명령'으로 모든 세션에서 실행되는데, 그 안의 이름(패키지·도구)은 아무도 확인하지 않아 사라진 이름이나 존재한 적 없는 이름을 누군가 선점(로츠스쿼팅)할 수 있다. 별 50개 이상 공개 저장소 858,951곳에서 지시문 파일 158,301개(54,279개 저장소)를 찾았고, **141개 저장소가 지금 누구나 등록할 수 있는 이름 171개를 참조**하고 있었다.\n\n**인도 중앙은행(RBI) PQC 로드맵** — Q-SAFE 위원회가 은행·결제·핀테크를 대상으로 **2029년 12월까지 단계적 PQC 전환**과 **2027년 12월 31일까지 핵심 시스템의 암호 자산 목록(CBOM) 작성**을 담은 21개 권고안을 제시했다.\n\n**기타** — Apple이 12월 21일 수정한 BoringSSL 인증서 검증 결함 **CVE-2026-114015**을 재현하는 Go 도구 'CVE-2026-114015 Capture' 공개(네트워크 경로 공격자가 미패치 애플 기기 HTTPS를 복호화 가능), 포르투갈어 팝업 캠페인이 악성 브라우저 확장으로 금융 데이터 탈취, Palo Alto Unit 42의 RMM 악용·신규 RAT 'Digger' 분석, 인도 정부기술(GovTech) 공급사 대상 AI 에이전트가 운영한 것으로 평가되는 랜섬웨어 **OMPLocker**(11월 11~17일, Apache Superset 기본 자격증명으로 초기 침입), 그리고 옛 소식인 ShinyHunters FBI 침해 10만 명 규모 언급 등이 포함됐다.",
+    "pocDetail": "확인된 것: The Hacker News ThreatsDay 2027-01-01 02:03 UTC 기사 — OpenSSH 10.7(10.6→10.7 2.5개월간 2025년 전체보다 많은 변경, Anthropic OSS 스캐너 언급, PQC 우선·고전 알고리즘 폐기 가속) · Bloom Security 'instruction rotsquatting'(별 50+ 공개 저장소 858,951곳, 지시문 파일 158,301개·54,279개 저장소, 141개 저장소가 등록 가능한 이름 171개 참조) · RBI Q-SAFE 21개 권고(2029년 12월 PQC 전환, 2027-12-31까지 CBOM) · CVE-2026-114015 Capture 도구(BoringSSL, Apple 12-21 업데이트) · OMPLocker(AI 에이전트 운영 평가, 2026-11-11~17, Apache Superset 기본 자격증명) · Unit 42 RMM 악용·Digger RAT · 포르투갈어 팝업 캠페인.\n확인되지 않은 것: OpenSSH 10.7 개별 보안 수정의 CVE 목록·심각도, instruction rotsquatting 실제 악용 사례, OMPLocker 피해 규모·배후.",
+    "action": "① OpenSSH를 10.7로 업데이트하고 배포판 패치 일정을 확인한다. ② AI 코딩 에이전트를 쓰는 개발팀은 `AGENTS.md`·`CLAUDE.md` 등 지시문 파일의 참조 이름이 실제 존재하는지 확인하고, 지시문 파일 변경을 코드리뷰 대상에 넣는다. ③ 금융·핀테크는 PQC 전환 일정과 암호 자산 목록(CBOM) 작성 계획을 점검하고, Apple 기기는 12월 21일 이후 업데이트를 적용한다.",
+    "links": [
+      {
+        "label": "The Hacker News — ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories (01-01 11:03 KST)",
+        "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+      }
+    ],
+    "date": "2027-01-01"
   }
 ]
