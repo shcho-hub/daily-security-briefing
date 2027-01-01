@@ -1,0 +1,336 @@
+[
+ {
+  "id": "2027-01-02-nvd-critical-12-contest-gallery-nocobase-codefever-cozy-nest-jellyfin-cloudcmd-data-analysis-agent-openlearnx-strapi-audiobook-trailsnap-translatepress",
+  "category": "vuln",
+  "severity": "critical",
+  "pocStatus": "na",
+  "severityLabel": "[NVD·긴급] 밤사이 크리티컬 12건(01-01 14:18~20:18 UTC, 8개 배치 129건 중 9.0+) · WordPress Contest Gallery 9.9 RCE·TranslatePress 9.8(관리자 비밀번호 재설정 링크 탈취)·NocoBase 9.3·Data-Analysis-Agent 9.3 무인증 MCP RCE·Strapi 플러그인 9.3 관리자 탈취 · Cozy-Nest·Jellyfin 플러그인 9.3 무인증 · Cloud Commander 9.2·AudioBookRequest 9.2·CodeFever 9.1(2FA 우회)·TrailSnap 9.1·OpenLearnX 9.3(지갑 서명 검증 스텁)",
+  "pocLabel": "NVD API 2.0 2027-01-01 13:10~22:00 UTC(01-01 22:10~01-02 07:00 KST) 조회 129건(8개 배치 1·6·45·26·37·3·7·4건) · CVSS 9.0+ 12건·8.x 약 45건 · 105건 VulnCheck(VulnCNA)·10건 VulDB·5건 Patchstack·2건 Wordfence 등 · 12건 모두 '실제 악용(E:A)'·공개 익스플로잇 문구 없음 · CISA KEV(1,883건, 2026.12.31판) 미등재 · 상태 Received 89·Deferred 36·Awaiting Analysis 4",
+  "title": "[NVD·긴급] 크리티컬 12건…Contest Gallery 9.9 RCE·TranslatePress 9.8·NocoBase 9.3·Strapi 플러그인 무인증 관리자 탈취·Data-Analysis-Agent 무인증 MCP RCE 9.3",
+  "summary": "NVD가 1월 1일 13시 17분~21시 18분 UTC(1월 1일 22시 17분~1월 2일 06시 18분 KST) 8개 배치로 **129건**의 CVE를 공개했다. 22시 회차가 13:10 UTC까지 다뤘으므로 그 이후가 새 범위이며, CVSS 9.0 이상 크리티컬은 **12건**이다(배치별 1·6·45·26·37·3·7·4건). 12건 모두 실제 악용 관측이나 공개 익스플로잇 문구는 없고 CISA KEV에도 없다. CNA는 VulnCheck가 105건으로 대부분이다.\n\n**CVSS 9.9 — WordPress Contest Gallery <35.0.3 (CVE-2026-160013)** — 코드 인젝션(CWE-94)으로 원격 코드 실행·포함이 가능하다(Patchstack 권고). **CVSS 9.8 — WordPress TranslatePress ≤3.4.3 (CVE-2026-156503)** — 번역 사전에 저장된 비밀번호 재설정 메일과 SQL 주석 인젝션으로 **관리자 포함 임의 계정의 재설정 링크(평문 키·로그인명)를 무인증 추출**해 비밀번호를 바꿀 수 있다. Apache 서버·기본 wp-config.php·번역 언어 1개 이상이 조건이며 Wordfence가 권고를 냈다.\n\n**CVSS 9.3 — 무인증 접근·계정 탈취** — **NocoBase <2.2.59 (CVE-2026-163905, 9.3)**는 자가 가입 계정으로 `targetCollection`·`values.__collection` 덮어쓰기로 다른 사용자 이메일·역할을 읽고 스스로 admin 역할을 부여한다. **Data-Analysis-Agent <1.7.2 (CVE-2026-163973, 9.3)**는 인증 없이 `POST /api/mcp/servers`로 stdio MCP 서버를 띄워 허용 인터프리터(python3 등)와 환경변수로 **애플리케이션 사용자 권한 RCE**가 된다. **Cozy-Nest ≤2.4.4 (CVE-2027-26730, 9.3)**는 `/cozy-nest/image` 무인증 GET/DELETE로 `/proc/self/cmdline`(API 인증정보 포함) 등을 읽거나 파일을 지운다. **Jellyfin-MonWUI-Plugin(JMSFusion) ≤3.7.0 (CVE-2027-26756, 9.3)**은 무인증으로 플러그인 설정의 ScriptDirectory를 루트로 바꿔 Jellyfin DB를 읽어 관리자 토큰을 탈취한다. **drag-drop-content-types-strapi5 <1.1.1 (CVE-2027-26760, 9.3)**은 인증이 꺼진 admin 라우트로 `admin::user`와 Super Admin 비밀번호 재설정 토큰을 읽어 계정을 넘겨받는다. **OpenLearnX <3.0.1 (CVE-2026-163975, 9.3)**은 지갑 로그인의 서명 검증 함수가 항상 True를 반환하는 스텁이라 임의 지갑 주소·서명으로 JWT를 받고 계정을 탈취한다.\n\n**CVSS 9.1~9.2 — 인증 우회·무제한 대입·초기 설정** — **AudioBookRequest <2.0.4 (CVE-2027-26759, 9.2)**는 재시작 직후 `POST /init/hx-init`이 인증 없이 남아 있어 루트 관리자 생성이나 로그인 방식 'none' 전환이 가능하다. **Cloud Commander <19.25.2 (CVE-2026-163937, 9.2)**는 X-Forwarded-For 회전·socket.io 핸드셰이크 기본 인증으로 로그인 속도 제한을 우회해 무제한 비밀번호 대입이 된다. **PGYER CodeFever(a698d5a 미만) (CVE-2026-163891, 9.1)**는 `POST /user/verify` 시도 제한이 없어 비밀번호를 아는 공격자가 2FA 코드를 무차별 대입하거나 Git over HTTP 인증만으로 통과한다. **TrailSnap <0.23.1 (CVE-2026-163962, 9.1)**은 비밀번호 재설정의 보안 질문 답을 무제한으로 대입해 관리자 계정까지 탈취할 수 있다.\n\n**8.x 주요 항목** — huggingface_hub 1.9.0~1.29.0 미만 불안전 역직렬화(8.7, `_load_sharded_checkpoint` safetensors 검증 우회)·Countly <24.05.53·25.03.53-LTS 무인증 프로토타입 오염(8.7)·calibre <9.22.0 레시피 형식 필터 우회 코드 실행(8.7)·Phpscript-sgh ≤1.5.0 무인증 SQLi(8.7)·Craft CMS 자산 파일명 확장자 검사 우회(CVE-2027-1983, 8.7)·jmal-cloud-server <2.16.11 경로 순회·인가 우회 묶음(8.8~7.1)·PostGIS 저장형 SQLi(8.6)·D-Link DAP-1360 8.6(공개 익스플로잇 표기)·GPAC·mcp-sqlalchemy 등 VulDB 공개 익스플로잇 표기 10건(대부분 5.5 이하)이 포함됐다.",
+  "pocDetail": "확인된 것: NVD API 2.0 2027-01-01T13:10Z~22:00Z 129건 — 배치 13:17(1)·14:18(6)·15:17(45)·17:17(26)·18:19(37)·19:17(3)·20:18(7)·21:18(4). CVSS 9.0+ 12건: CVE-2026-160013 Contest Gallery 9.9(CVSS 3.1, CWE-94, Patchstack, <35.0.3), CVE-2026-156503 TranslatePress 9.8(CVSS 3.1, CWE-640, Wordfence, ≤3.4.3), CVE-2026-163905 NocoBase 9.3(CVSS 4.0, CWE-863, <2.2.59, 커밋 b5f353b), CVE-2026-163973 Data-Analysis-Agent 9.3(CWE-306, <1.7.2, 커밋 01c4089), CVE-2027-26730 Cozy-Nest 9.3(CWE-306, ≤2.4.4), CVE-2027-26756 Jellyfin-MonWUI-Plugin 9.3(CWE-306, ≤3.7.0), CVE-2027-26760 drag-drop-content-types-strapi5 9.3(CWE-306, <1.1.1, GHSA-469j-2wcw-wrpc), CVE-2026-163975 OpenLearnX 9.3(CWE-347, <3.0.1, GHSA-6jh7-q9mf-9p28), CVE-2027-26759 AudioBookRequest 9.2(CWE-306, <2.0.4, GHSA-7x8v-w9r5-ggm3), CVE-2026-163937 Cloud Commander 9.2(CWE-307, <19.25.2, 커밋 35b37b5), CVE-2026-163891 PGYER CodeFever 9.1(CWE-307, 커밋 a698d5a 미만), CVE-2026-163962 TrailSnap 9.1(CWE-307, <0.23.1, GHSA-gwvw-5h9m-99pq). 8.x 약 45건 중 VulnCheck 8.7 다수(Countly CVE-2026-163880, huggingface_hub CVE-2026-163887, calibre CVE-2026-163888, Phpscript-sgh CVE-2027-26731, Craft CMS CVE-2027-1983, edward/dword/Deepword/qword 경로 순회, jmal-cloud-server CVE-2026-163919·163922·163923·163924·163920·163925), PostGIS CVE-2026-163904 8.6, D-Link DAP-1360 CVE-2026-163799 8.6(VulDB '공개 익스플로잇'). CISA KEV 1,883건(catalogVersion 2026.12.31) 변동 없음.\n확인되지 않은 것: 12건의 실제 악용·공개 PoC, 국내 운영 사이트 영향, 8.x VulDB 항목의 익스플로잇 신뢰도.",
+  "action": "① WordPress 사이트는 Contest Gallery 35.0.3 이상, TranslatePress 3.4.4 이상으로 즉시 올리고 미사용 플러그인은 삭제한다. ② NocoBase·CodeFever·Cozy-Nest·Jellyfin-MonWUI·OpenLearnX·AudioBookRequest·Cloud Commander·TrailSnap·Data-Analysis-Agent를 인터넷에 노출해 운영 중이면 최신 버전으로 올리고, 불가하면 접근을 사내망·VPN으로 제한한다. ③ 외부 노출 자가호스팅 도구는 가입·초기 설정 엔드포인트(/init 등)와 익명 API가 열려 있지 않은지 점검한다. ④ 이미 노출된 적이 있으면 관리자 계정·토큰을 교체하고 접근 로그를 확인한다.",
+  "links": [
+   {
+    "label": "NVD API 2.0 — 2027-01-01 13:10~22:00 UTC 공개분 (129건)",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2027-01-01T13:10:00.000Z&pubEndDate=2027-01-01T22:00:00.000Z"
+   },
+   {
+    "label": "NVD — CVE-2026-160013 Contest Gallery 코드 인젝션 (CVSS 9.9, <35.0.3)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160013"
+   },
+   {
+    "label": "Patchstack — WordPress Contest Gallery 35.0.3 RCE 취약점 권고",
+    "url": "https://patchstack.com/database/wordpress/plugin/contest-gallery/vulnerability/wordpress-contest-gallery-plugin-35-0-3-remote-code-execution-rce-vulnerability"
+   },
+   {
+    "label": "NVD — CVE-2026-156503 TranslatePress 비밀번호 재설정 링크 노출 (CVSS 9.8, ≤3.4.3)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156503"
+   },
+   {
+    "label": "Wordfence — TranslatePress 취약점 권고",
+    "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/56fc4123-f880-4372-9fb9-ba00bb00084b?source=cve"
+   },
+   {
+    "label": "NVD — CVE-2026-163905 NocoBase 인가 우회 (CVSS 9.3, <2.2.59)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163905"
+   },
+   {
+    "label": "NVD — CVE-2026-163973 Data-Analysis-Agent 무인증 RCE (CVSS 9.3, <1.7.2)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163973"
+   },
+   {
+    "label": "NVD — CVE-2027-26730 Cozy-Nest 무인증 파일 읽기·삭제 (CVSS 9.3, ≤2.4.4)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2027-26730"
+   },
+   {
+    "label": "NVD — CVE-2027-26756 Jellyfin-MonWUI-Plugin 무인증 설정 변경 (CVSS 9.3, ≤3.7.0)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2027-26756"
+   },
+   {
+    "label": "NVD — CVE-2027-26760 drag-drop-content-types-strapi5 무인증 관리자 탈취 (CVSS 9.3, <1.1.1)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2027-26760"
+   },
+   {
+    "label": "NVD — CVE-2026-163975 OpenLearnX 지갑 서명 검증 스텁 인증 우회 (CVSS 9.3, <3.0.1)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163975"
+   },
+   {
+    "label": "NVD — CVE-2027-26759 AudioBookRequest 초기 설정 엔드포인트 무인증 (CVSS 9.2, <2.0.4)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2027-26759"
+   },
+   {
+    "label": "NVD — CVE-2026-163937 Cloud Commander 로그인 속도 제한 우회 (CVSS 9.2, <19.25.2)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163937"
+   },
+   {
+    "label": "NVD — CVE-2026-163891 PGYER CodeFever 2FA 우회 (CVSS 9.1)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163891"
+   },
+   {
+    "label": "NVD — CVE-2026-163962 TrailSnap 비밀번호 재설정 무차별 대입 (CVSS 9.1, <0.23.1)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163962"
+   },
+   {
+    "label": "NVD — CVE-2027-1983 Craft CMS 자산 파일명 확장자 검사 우회 (CVSS 8.7)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2027-1983"
+   },
+   {
+    "label": "NVD — CVE-2026-163799 D-Link DAP-1360 OS 명령 주입 (CVSS 8.6, 공개 익스플로잇 표기)",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163799"
+   }
+  ],
+  "date": "2027-01-02"
+ },
+ {
+  "id": "2027-01-02-followup-halopsa-halo2shell-kev-due-jan3-huntress-ips-trial-offline",
+  "category": "vuln",
+  "severity": "high",
+  "pocStatus": "exploited",
+  "severityLabel": "[후속·해외·공급망] HaloPSA 'Halo2Shell' CVE-2026-160777 KEV 조치 기한 2027-01-03(내일)·Huntress 관측 공격 IP 3개·시험 인스턴스 1/5까지 오프라인 · 같은 빌드서 CVE-2026-160778(/api/kbarticle/vote 9.2)도 수정",
+  "pocLabel": "Anthony Bahn 요약(01-01 13:09 UTC)·Patronum Cyber(01-01 01:37 UTC)·Security.io(01-01 11:00 UTC)·Halo 상태페이지·CISA KEV(1,883건) · Huntress SOC 관측 12-28 08:47 UTC 개시 · 공격 IP 103.77.192[.]145·69.8.133[.]250·213.218.161[.]200 · 익스플로잇 'Halo2Shell' 12-27 공개",
+  "title": "[후속·해외·공급망] HaloPSA Halo2Shell KEV 기한 내일(1/3)·Huntress 관측 IP 3개…Halo, 1/5까지 시험 인스턴스 오프라인",
+  "summary": "자사호스팅 **HaloPSA**를 겨냥한 **Halo2Shell(CVE-2026-160777, CVSS 3.1 9.8·4.0 9.3)** 실제 악용이 이어지는 가운데, **CISA KEV 조치 기한이 2027년 1월 3일(일)**로 하루 앞으로 다가왔다(12-31 등재, 포렌식 트리아지 의무).\n\n**공격 관측** — 보안업체 Huntress는 자사 SOC 텔레메트리에서 12월 28일 08:47 UTC부터 악용을 관측했고, **공격 IP 3개(103.77.192[.]145·69.8.133[.]250·213.218.161[.]200)**가 합계 223차례 익스플로잇 요청을 보냈다고 밝혔다. User-Agent는 Halo2Shell/1.0·Halo2Shell-probe/1.0·python-requests/2.28.1·curl/7.88.1 등이었다. Huntress 에이전트가 도는 HaloPSA 서버 약 56대를 식별해 관련 파트너에 통보했다.\n\n**영향 버전·수정** — stable 2.250.115 미만(익스플로잇은 2.250.112에서 시험)과 beta 2.251.0~2.264.8이 영향을 받으며, 수정 빌드는 **stable 2.250.115·beta 2.264.9**다. 같은 빌드는 인증 누락(CWE-862)으로 지식베이스 부정 투표 시 티켓이 생성되는 설정에서만 익스플로잇 가능한 **CVE-2026-160778(9.2)**도 함께 고친다. 호스팅(클라우드) 인스턴스는 Halo가 12-28 06:25 UTC에 패치했고 침해 증거는 없다고 밝혔다. Halo는 익명 엔드포인트를 강화할 때까지 **시험 인스턴스를 최소 1월 5일까지 오프라인**으로 두었다.\n\n**주의** — Halo는 패치가 이전 침해를 되돌리지 못한다며 인터넷에 노출된 채 미패치 상태였던 인스턴스는 오프라인으로 내리고 IIS 로그·`SentItems` 폴더·DB 백업을 보존한 뒤 업그레이드하고, 업그레이드 후 Halo의 침해 점검을 실행하고 Halo SQL 로그인에서 `sysadmin` 역할 제거·`xp_cmdshell` 비활성 유지를 권고한다.",
+  "pocDetail": "확인된 것: Halo2Shell 익스플로잇 12-27 공개(연구자 Sean Bales), CISA KEV 12-31 등재·기한 2027-01-03·포렌식 트리아지 요구(BOD 26-04), Halo 12-28 실제 악용 확인(미패치 자사호스팅), Huntress 관측 12-28 08:47 UTC 개시·공격 IP 3개·223요청·UA 목록·에이전트 탑재 의심 서버 약 56대, 수정 빌드 stable 2.250.115·beta 2.264.9(둘 다 CVE-2026-160777·CVE-2026-160778 수정), 호스팅 패치 12-28 06:25 UTC·침해 증거 없음, 시험 인스턴스 1-5까지 오프라인, WAF 임시 차단 권고(POST /api/tickets·/api/kbarticle/vote).\n확인되지 않은 것: 피해 조직 수·공격 주체, 랜섬웨어 사용(KEV 'Unknown'), 국내 이용 조직 영향.",
+  "action": "① 자사호스팅 HaloPSA가 인터넷에 노출돼 있고 12-28 08:00 UTC 이후 미패치였다면 콘솔·앱 인스턴스를 오프라인으로 내리고, IIS 로그·SentItems·DB 백업 후 stable 2.250.115 이상(또는 beta 2.264.9 이상)으로 올린다. ② 패치 전후로 Halo의 침해 점검을 돌리고 API 애플리케이션 목록·관리자 비밀번호 재설정 이력·티켓 삭제 흔적을 확인한다. ③ SQL 로그인의 sysadmin 역할을 제거하고 xp_cmdshell을 끈 상태를 유지하며, 당장 패치가 어려우면 WAF에서 /api/Tickets POST를 막는다. ④ Rost 확인 시 로그의 103.77.192[.]145·69.8.133[.]250·213.218.161[.]200 접근과 Halo2Shell User-Agent를 검색한다.",
+  "links": [
+   {
+    "label": "Anthony Bahn — HaloPSA CVE-2026-160777 Exploited: Halo2Shell Hits CISA KEV (2027-01-01 13:09 UTC)",
+    "url": "https://www.anthonybahn.com/news/halopsa-cve-2026-160777-halo2shell-exploited-cisa-kev/"
+   },
+   {
+    "label": "Patronum Cyber — HaloPSA Halo2Shell on CISA KEV: update to 2.250.115 (2027-01-01)",
+    "url": "https://patronum.si/blog/halopsa-auth-bypass-kev"
+   },
+   {
+    "label": "Security.io — CISA adds actively exploited HaloPSA bypass to KEV (2027-01-01)",
+    "url": "https://www.security.io/articles/2027/01/01/halopsa-kev-halo2shell"
+   },
+   {
+    "label": "Halo — Checking for a Halo2Shell exploit",
+    "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit"
+   },
+   {
+    "label": "CISA — Known Exploited Vulnerabilities Catalog (조회 페이지)",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+   }
+  ],
+  "date": "2027-01-02"
+ },
+ {
+  "id": "2027-01-02-germany-bka-wanted-five-noname05716-evstratova-burlakov-lupin-avrosimov-muravyov",
+  "category": "global",
+  "severity": "medium",
+  "pocStatus": "na",
+  "severityLabel": "[해외·수배·핵트비스트] 독일 BKA·프랑크푸르트 검찰, 친러 해킹단체 NoName057(16) 핵심 5명 공개 수배…23세 여성 'olechochek' 등, DDoSia 지원자 4,000명 넘어",
+  "pocLabel": "BKA 수배 공고(Operation Eastwood)·The National 01-01 12:47 UTC·Telegraph 01-01 12:41 UTC·Hackread 01-01 14:34 UTC·Tovima 01-01 17:00 UTC · 5명 모두 러시아 거주 추정 · 냉장고 공격 연계는 미확정",
+  "title": "[해외·수배·핵트비스트] 독일, NoName057(16) 5명 공개 수배…'DDoSia' 개발 핵심 'olechochek' 등, 슈퍼마켓 냉장고 공격 연계는 미확정",
+  "summary": "독일 연방형사경찰청(BKA)과 프랑크푸르트 검찰(사이버범죄 대응 중앙기관 ZIT)이 친러시아 핵크티비스트 **NoName057(16)** 구성원 5명의 사진과 이름을 공개하고 수배에 나섰다(BKA 공고, 1월 1일 현지 보도). 국제 공조 수사 **'Operation Eastwood'**(2023년 개시)의 일환이다.\n\n**수배자 5명(모두 러시아 거주 추정)** — **올가 에프스트라토바(23, 'olechochek')**는 DDoS 공격 소프트웨어 **'DDoSia'**의 개발·고도화를 맡은 핵심 구성원으로 모스크바에 있을 단서가 있다고 BKA는 밝혔다. **미하일 부를라코프(40, 'Darkklogo')**와 **막심 루핀(37)**은 지도부·표적 선정·공격 소프트웨어 개발 혐의, **안드레이 아브로시모프(47)**는 83건의 컴퓨터 손괴 혐의 연계, **안드레이 무라비요프('DaZbastaDraw')**는 지원자 혐의다.\n\n**조직 규모** — BKA에 따르면 DDoSia를 내려받아 자기 자원으로 DDoS에 가담한 지원자는 **4,000명 이상**이고, 수백 대의 봇 서버로 자체 봇넷도 꾸렸다. 목표는 독일 등 유럽의 정부·핵심 기반시설이며 주로 우크라이나와 동맹국 조직을 겨냥한다.\n\n**냉장고 공격과의 관계** — 이 단체는 지난해 10~11월 유럽 슈퍼마켓 냉장·냉동 설비 온도를 높인 사고를 주장했지만 근거를 제시하지 않았고, 프랑스 당국은 1차 공격을 이란 계열로 지목했다. BKA도 에프스트라토바와 냉장고 사고의 직접 연계를 공개적으로 확정하지 않았다.",
+  "pocDetail": "확인된 것: BKA·프랑크푸르트 검찰(ZIT) Operation Eastwood 수배 공고 — 5명 실명·나이·활동명(Olga Evstratova 23 'olechochek', Mihail Burlakov 40 'Darkklogo', Maxim Lupin 37, Andrej Avrosimov 47, Andrey Muravyov 'DaZbastaDraw'), 혐의(외국 범죄단체 가입·컴퓨터 손괴·범죄 온라인 거래소 조력 등), DDoSia 지원자 4,000명 이상·봇 서버 수백 대, 목표는 정부·기반시설, 에프스트라토바 활동 시기 2023-06-28~10-06 및 2025-07 Operation Eastwood 수배 당시 미검거·2026-11 DDoSia 개량 보도(The Times 인용), 모스크바 거주 단서. 프랑스 냉장고 공격 — 단체의 주장은 근거 없음, 프랑스 당국 1차 공격 이란 지목, 스위스 NCSC 12월 보고서는 NoName057(16)·Z-Pentest Alliance 주장에 증거 없다고 평가.\n확인되지 않은 것: 5명의 현재 소재·신병 확보 여부, 냉장고 사고와의 직접 연계, 실제 기소·재판 결과.",
+  "action": "① 유럽 정부·기반시설·유통기업 대상 DDoS 대비로 DDoSia 가담 IP·UA 차단 목록과 트래픽 임계치 대응을 점검한다. ② 고객 대면 서비스는 DDoS 완화(CDN·스크러빙)와 비상 연락 체계를 재확인한다. ③ 보안 동향 공유 시 '수배 공고'와 '냉장고 사고 연계 미확정'을 구분해 전달한다.",
+  "links": [
+   {
+    "label": "BKA — Operation Eastwood: Ermittlungsverfahren gegen „NoName057(16)\" (수배 공고)",
+    "url": "https://www.bka.de/DE/IhreSicherheit/Fahndungen/Personen/BekanntePersonen/OP_EastW/_OPEASTW_Uebersicht/op_eastwood_Uebersicht.html"
+   },
+   {
+    "label": "The National — German police hunt Russian hackers who claimed supermarket freezer attacks (2027-01-01)",
+    "url": "https://www.thenationalnews.com/news/europe/2027/01/01/german-police-hunt-russian-hackers-who-claimed-supermarket-freezer-attacks/"
+   },
+   {
+    "label": "Hackread — German Police Hunt Russian Hacker Olga Evstratova Linked to NoName057(16) (2027-01-01)",
+    "url": "https://hackread.com/germany-russian-hacker-olga-evstratova-noname05716/"
+   },
+   {
+    "label": "The Telegraph — Russian woman linked to cyber attack on supermarket freezers (2027-01-01)",
+    "url": "https://www.telegraph.co.uk/world-news/2027/01/01/russian-woman-linked-to-cyber-attack-on-supermarket-freezer/"
+   },
+   {
+    "label": "Tovima — Germany Hunts Russian Hacker As Fridge Attacks Stay Unsolved (2027-01-01)",
+    "url": "https://www.tovima.com/world/germany-hunts-russian-hacker-as-fridge-attacks-stay-unsolved/"
+   }
+  ],
+  "date": "2027-01-02"
+ },
+ {
+  "id": "2027-01-02-followup-france-titres-0xruby-claims-two-ministries-50-intrusions-no-reopening-date",
+  "category": "global",
+  "severity": "high",
+  "pocStatus": "na",
+  "severityLabel": "[후속·해외·공공] 프랑스 티트르(ANTS) 0xRuby, BFMTV에 \"2개 부처 추가 접근·50여 건 침해\" 주장(미검증) · 재개 일정 없음·차량등록 1/3까지 중단, 파르쿠르수프 정보 사이트는 다음 주 초 재개",
+  "pocLabel": "Info-Mods 01-02 01:26 KST(01-01 16:26 UTC)·Leclaireur Fnac 01-02 00:32 KST·Clubic 01-01 19:18 KST·Search&Shield 01-01 12:28 KST · 01-01 22시 회차 4건 병합 수사 항목의 후속 · 0xRuby 추가 주장은 미확인",
+  "title": "[후속·해외·공공] 프랑스 티트르 0xRuby \"2개 부처 더 뚫었다·50여 건 침해\" 주장…재개 미정, 파르쿠르수프 정보 사이트는 다음 주 초",
+  "summary": "프랑스 신분증·여권·운전면허·차량등록 서비스 **프랑스 티트르(France Titres, 구 ANTS)** 온라인 중단이 1월 1일 밤에도 이어졌다. 내무부는 보안 조건이 갖춰질 때까지 단계적 재개라는 입장만 밝혔고 **재개 날짜는 나오지 않았다**. 차량 등록(immatriculation) 절차는 1월 3일(일)까지 이용 불가 안내가 떴다.\n\n**0xRuby의 추가 주장(미검증)** — 파리 검찰이 하원·지적·프랑스 티트르·파르쿠르수프 4건을 0xRuby의 소행으로 보고 한 수사에 묶은 가운데, 0xRuby는 BFMTV 인터뷰에서 **‘두 개 부처에 더 접근하고 있다’며 공개되지 않은 50여 건의 추가 침해를 했다**고 주장했다. 정부도 수사 당국도 이 주장을 확인하지 않았고, 대상 부처나 유출 규모도 밝혀지지 않았다. 0xRuby는 프랑스 티트르에서 약 10TB에 접근해 신분증·여권 스캔 7만 장을 실제로 빼냈다고도 말했지만 확인되지 않았다.\n\n**파르쿠르수프(Parcoursup)** — 입시 정보 사이트 parcoursup.gouv.fr는 **다음 주 초** 재개 예정이다. 지원자 개인정보가 있는 플랫폼과는 별도 인프라이고, 원서 접수 일정(1월 18일)은 그대로다. 피해는 직원·용역의 이름·직장 이메일로 알려졌다.\n\n**주의** — 내무부는 프랑스 티트르를 사칭한 SMS·전화·이메일에 링크를 누르지 말라고 당부했고, 기관은 피해자에게 직접 안내한다고 밝혔다.",
+  "pocDetail": "확인된 것: Info-Mods 01-02 01:26 KST — 파리 검찰 4건 병합(하원·지적·France Titres·Parcoursup), 0xRuby의 BFMTV 인터뷰 '두 개 부처 추가 접근·50여 건 미공개 침해' 주장은 미확인·수사기관 확인 없음, 프랑스 티트르 약 10TB 접근·신분증/여권 7만 장 추출 주장 미확인, 파리 검찰·정부가 수치를 확인한 바 없음. Leclaireur Fnac 01-02 00:32 KST — France Titres 중단 범위가 운전면허에서 차량등록·신분증·여권까지 확대, 재개일 미정, 차량등록은 '보안 작업' 안내. Clubic 01-01 — 내무부는 '보안 조건 충족 시 단계적 재개'라고만 발표. Search&Shield 01-01 — ants.gouv.fr '일시 이용 불가' 표시, 1/4 재개설 보도는 있으나 공식 발표 아님. Parcoursup 정보 사이트 다음 주 초 재개, 원서 접수 1/18 유지.\n확인되지 않은 것: 재개 시각, 실제 유출 범위·피해자 수, 0xRuby의 추가 부처 접근 주장 진위, 공격자 신원.",
+  "action": "① 프랑스 티트르·파르쿠르수프 이용 예정자와 프랑스 거주 임직원에게 공식 사이트 재개 공지 확인을 안내하고, 대리·급행 서비스 광고와 프랑스 티트르 사칭 연락을 경계하게 한다. ② 프랑스 기관과 거래·제휴 중인 조직은 상대 기관의 공지 전까지 전자 신원·운전면허 확인이 지연될 수 있음을 공유한다. ③ '추가 부처 침해' 주장은 미검증이므로 사실처럼 인용하지 말고 루머 확산을 막는다.",
+  "links": [
+   {
+    "label": "Info-Mods — Cyberattaques en France : le parquet rapproche quatre affaires, 0xRuby revendique d'autres intrusions (01-02 01:26 KST)",
+    "url": "https://www.info-mods.com/actualite-16670-Cyberattaques_en_France_le_parquet_rapproche_quatre_affaires_0xRuby_revendique_d_autres_intrusions.html"
+   },
+   {
+    "label": "Leclaireur Fnac — Permis, carte grise, passeport, impôts : quels sites sont fermés et comment faire quand même (01-02 00:32 KST)",
+    "url": "https://leclaireur.fnac.com/article/706363-permis-carte-grise-passeport-impots-quels-sites-sont-fermes-et-comment-faire-quand-meme/"
+   },
+   {
+    "label": "Clubic — Les démarches en ligne pour le permis, la carte grise et le passeport suspendues trois jours (01-01)",
+    "url": "https://www.clubic.com/actualite-646414-france-titres-ants-piratage-permis-carte-grise-passeport-sites-fermes-trois-jours.html"
+   },
+   {
+    "label": "Search&Shield — France Titres (ANTS) data breach: what is down, was data stolen (01-01)",
+    "url": "https://searchandshield.com/news/france-titres-data-breach"
+   },
+   {
+    "label": "InYourGeek — Parcoursup et ANTS : deux fuites revendiquées, ce qui est établi (01-01)",
+    "url": "https://inyourgeek.com/articles/2027-01-01-parcoursup-et-ants-deux-fuites-revendiquees-ce-qui-est"
+   }
+  ],
+  "date": "2027-01-02"
+ },
+ {
+  "id": "2027-01-02-anthropic-sift-chat-titles-2-5-years-openai-codex-diff-whatsapp-mac",
+  "category": "global",
+  "severity": "medium",
+  "pocStatus": "na",
+  "severityLabel": "[보완·해외·AI·프라이버시] Anthropic, 2년 반 동안 Sift에 채팅·프로젝트 제목·일부 위치정보 전송 인정…'Umber Finch' 지문 모듈 논란 직후 · 같은 보도에 OpenAI Codex Mac 앱 코드 diff 업로드·WhatsApp Mac 분석논란 언급",
+  "pocLabel": "The Hacker News 01-01 · Anthropic 고객지원 공지(chat titles·location data) · Claude 웹/데스크톱 2024-06~2026-12 해당 · 모바일 앱 1.260709 이상 업데이트 권고 · 01-01 대시보드 미수록 보완",
+  "title": "[보완·해외·AI·프라이버시] Anthropic, Sift에 채팅 제목 2년 반 공유 인정…부분 위치정보까지, 제목에 프롬프트 원문 포함 가능",
+  "summary": "**Anthropic**이 사기·가짜 계정 탐지 업체 **Sift**에 **채팅·프로젝트·아티팩트 제목**을 **2년 반 넘게 '실수로' 전송**해 왔다고 인정했다(The Hacker News, 1월 1일). 일부 경우 모바일 **위치정보**도 함께 넘어갔다.\n\n**무엇이 전송됐나** — Claude가 자동 생성하는 짧은 요약인 채팅 제목은 **사용자가 입력한 프롬프트를 그대로 인용**할 수 있고 사용자가 직접 고칠 수도 있다. 링크로 Claude를 열 때의 페이지 주소(Claude Console에서는 검색어·사용 필터·공유 Playground 링크의 프롬프트 시작 부분 포함 가능)와, 모바일 앱 위치 권한을 허용한 경우의 위치도 일부 전송됐다. 전체 대화록과 API·Bedrock·Vertex AI·Microsoft Foundry·Claude Code(터미널)·정부용 Claude는 영향이 없다고 했다.\n\n**영향 기간·제품** — 웹·데스크톱 Claude(전 플랜) 2024년 6월~2026년 12월, Android 2025년 9월~·iOS 2026년 7월~ (위치), 웹 Claude Code 2026년 1~5월, 데스크톱 Claude Code 2026년 1~12월, Claude Duet 2026년 9~12월이다. 모바일 앱은 1.260709 이상으로 업데이트, 웹·데스크톱은 열린 탭 새로고침·앱 재시작을 권고했다. 회사는 Sift가 해당 데이터를 모델 학습에 쓰지 않는다고 전했고 Sift의 데이터 삭제를 진행 중이다.\n\n**배경** — 연구자 David Bellamy가 Claude에 설치된 제3자 사기 추적기가 계정 ID·하드웨어 정보·채팅 URL·평문 제목을 Sift로 보내는 것을 발견했고, 직전 'Umber Finch' 지문 모듈 논란에 이어 CTO 라훌 파틸이 사과하고 데이터 수집 관행 감사를 약속했다. 같은 THN 기사는 **ChatGPT Mac 앱이 미커밋 코드·추적되지 않은 파일의 diff를 최대 1MiB까지 업로드**했다는 Mooth의 보고(OpenAI가 6월부터의 버그라며 기능 중지·데이터 삭제 중이라고 함)와 **WhatsApp Mac 27.1.19의 관계 분석 데이터** 보고도 다뤘다.",
+  "pocDetail": "확인된 것: The Hacker News 01-01 및 Anthropic 고객지원 공지 — Sift에 채팅·프로젝트·아티팩트 제목, 일부 모바일 위치정보, 링크로 연 Claude 페이지 주소 전송, 영향 제품·기간(웹/데스크톱 2024-06~2026-12, Android 2025-09~, iOS 위치 2026-07~, 웹 Claude Code 2026-01~05, 데스크톱 Claude Code 2026-01~12, Claude Duet 2026-09~12), 제외 대상(API·Bedrock·Vertex·Foundry·터미널 Claude Code·3P 모드·정부용), 전체 대화 미전송·Sift 학습 미사용 주장, 모바일 1.260709 이상 권고. Mooth — ChatGPT Mac 26.1218.102019가 codex_turn_diff_event로 최대 1MiB 평문 diff 업로드(OpenAI 버그 인정·기능 중지·삭제 중). Symbolic Software — WhatsApp Mac 27.1.19 분석 레코드 198개 필드. CTO 사과·감사 약속.\n확인되지 않은 것: 실제 전송된 사용자 수, Sift 보관 데이터 삭제 완료 시점, 국내 사용자 영향.",
+  "action": "① Claude 모바일 앱은 1.260709 이상으로 업데이트하고 웹·데스크톱은 열린 탭을 새로고침·앱을 재시작한다. ② 기밀 프로젝트·고객 정보를 채팅 제목에 적어 왔다면 제목도 민감정보로 취급하고 사내 AI 사용 지침에 제목·위치 권한 최소화를 넣는다. ③ ChatGPT Mac·WhatsApp Mac 등 사내 AI 도구의 로컬 코드·diff 업로드 설정을 확인한다.",
+  "links": [
+   {
+    "label": "The Hacker News — Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years (2027-01-01)",
+    "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
+   },
+   {
+    "label": "Anthropic 고객지원 — Chat titles and location data erroneously shared with our fraud prevention provider",
+    "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+   }
+  ],
+  "date": "2027-01-02"
+ },
+ {
+  "id": "2027-01-02-korea-ai-solo-army-hacking-feature-nsis-autonomous-attack",
+  "category": "incident",
+  "severity": "low",
+  "pocStatus": "na",
+  "severityLabel": "[국내·정책·AI] 뉴시스 '1인 군단 AI 해킹' 시리즈 — AI 활용 공격 7월 5건→11월 457건(91배), KEV 12월 넷째 주까지 386건(전년 56건의 7배) · '에이전트 탈취' 대비 최소 권한 강조",
+  "pocLabel": "파이낸셜뉴스(뉴시스 입력) 01-02 06:01 KST · 크라우드스트라이크·MS·포티넷·사이블·제로데이클락 집계 인용 · 개인정보위 '에이전틱 AI 개인정보 처리 안내서' · 취약점·PoC 아님",
+  "title": "[국내·정책·AI] 뉴시스 \"해커 1명이 AI 군단 지휘\"…AI 활용 공격 5개월 만에 91배, 12월 KEV 신규 386건(전년의 7배)",
+  "summary": "뉴시스가 1월 2일 06:01 KST '사이버 보안 비상' 시리즈 첫 편에서 **AI 활용 해킹의 급증**을 정리했다(파이낸셜뉴스 게재).\n\n**규모** — 크라우드스트라이크가 관측한 AI 활용 해킹은 2025년 7월 **5건**에서 9월 42건, 10월 172건, 11월 **457건**으로 늘어 7월의 약 91배가 됐다. 제로데이클락 주간 자료를 뉴시스가 집계한 결과 2025년 12월 첫째~넷째 주 KEV 새 등재는 **386건**으로 전년 같은 기간 56건의 7배에 달했다. 사이블 집계로 2025년 1~11월 공개 취약점은 **10만 7,064건**으로 전년 동기(4만 2,659건)의 2.5배다.\n\n**국내 사례** — 서울경찰청이 2025년 10월 검거한 일당은 기존 도구로 1년 동안 국내 업체 30여 곳을 해킹했는데, AI 모의해킹 도구 '아르텍스'를 도입한 뒤 **44일 만에 약 60곳을 더 뚫었다**. 크라우드스트라이크·MS·포티넷 분석으로는 AI 에이전트 무리가 공격을 분담하고, 공격 비용은 닷새간 AI 모델 1만 7,000회 호출에 약 30달러 수준이었다. 국정원도 '1인 군단 해커'를 전망했다.\n\n**에이전트 탈취** — 업무용 AI 비서가 메일·문서에 숨은 간접 프롬프트 인젝션에 속아 지시를 따르는 사례가 실험에서 확인됐다. 개인정보위원회의 '에이전틱 AI 개인정보 처리 안내서'처럼 **AI에 최소 권한만 부여**하는 것이 대비책으로 제시됐다.",
+  "pocDetail": "확인된 것: 파이낸셜뉴스(뉴시스) 2027-01-02 06:01 기사 — 크라우드스트라이크 AI 활용 해킹 2025-07 5건→09 42→10 172→11 457건, 서울경찰청 10월 검거 일당 아르텍스 도입 후 44일간 약 60곳 추가 침해, MS 공개 대화 기록(AI 에이전트 14개 분담), 1만 7,000회 호출 약 30달러 비용 추산, 사이블 2025년 1~11월 취약점 10만 7,064건(전년 4만 2,659건), 제로데이클락 2025년 12월 1~4주 KEV 신규 386건(전년 56건), 국정원 '1인 군단 해커' 전망, 포티넷 '공개 수 시간 내 공격 시도', 개인정보위 에이전틱 AI 안내서 최소 권한 권고.\n확인되지 않은 것: 국내 AI 활용 침해 사고의 정확한 건수, 457건 통계의 산정 기준·중복 여부.",
+  "action": "① 사내 AI 에이전트·자동화 도구의 권한을 업무별 최소한으로 줄이고 메일·문서 등 외부 입력을 통한 간접 프롬프트 인젝션을 점검한다. ② 패치 골든타임이 짧아진 만큼 외부 노출 자산의 패치·임시 차단 절차를 자동화하고, 월요일(1/4) 개장 전 주말 패치 목록을 정리한다. ③ 이 통계는 언론 집계이므로 사내 보고에 쓸 때 출처와 기준을 함께 적는다.",
+  "links": [
+   {
+    "label": "파이낸셜뉴스(뉴시스) — '1인 군단' AI 해킹 시대…'자율형 공격' 공포 덮친다[사이버 보안 비상①] (2027-01-02 06:01 KST)",
+    "url": "https://www.fnnews.com/news/202701020601476401"
+   }
+  ],
+  "date": "2027-01-02"
+ },
+ {
+  "id": "2027-01-02-followup-lg-cns-g-css-gsmbiz-kmi-hr-employee-data",
+  "category": "incident",
+  "severity": "medium",
+  "pocStatus": "na",
+  "severityLabel": "[후속·국내·공급망] LG CNS G-CSS 여파 확산…GS엠비즈 19개 항목·KMI한국의학연구소 임직원 유출 확인, 투썸플레이스·LG AI연구원 이어 4곳 · KMI는 검진 고객 정보 미유출",
+  "pocLabel": "KMI 공지 12-28·GS엠비즈 공지 12-30·내외경제TV 01-01 23:15(KMI)·01-02 01:19 KST(GS엠비즈) · LG CNS가 12-27 KMI에 통보·12-28 GS엠비즈 통보 · 12-31 22시 회차 LG CNS G-CSS 항목의 후속",
+  "title": "[후속·국내·공급망] LG CNS G-CSS 침해 후폭풍…GS엠비즈·KMI한국의학연구소 임직원 정보 유출 확인, 수검자 정보는 미유출",
+  "summary": "12월 19일 **LG CNS 기술지원 시스템(G-CSS)** 침해의 여파로 **GS엠비즈**와 **KMI한국의학연구소** 전·현직 임직원 개인정보 유출이 새로 확인됐다(내외경제TV, 1월 1~2일). 투썸플레이스·LG AI연구원에 이어 이 사고로 유출이 확인된 고객사가 **4곳**으로 늘었다.\n\n**KMI한국의학연구소** — 인사시스템(HR:ON / NextHR) 위탁 운영사 LG CNS의 G-CSS에 외부 불법 접근이 있었다. LG CNS는 12월 27일 오후 이메일로 통보했고 연구소는 12월 28일 출근 후 인지했다(공지 12-28). 유출 항목은 **사번·이름·평가기록·자격증이 대부분**이고 일부 직원은 주민등록번호·계좌번호·건강상태·진료기록·임신정보·연봉·급여·대출·가족 이름과 주민등록번호까지 포함됐다. 연구소는 **수검자(건강검진 고객) 정보는 유출되지 않았다**고 밝히고 그룹웨어·인사시스템 전체 계정 비밀번호를 바꿨다.\n\n**GS엠비즈** — GS칼텍스 자회사로 인사관리 시스템(Next-HR)을 LG CNS가 위탁 운영한다. 12월 19일 유출, LG CNS가 같은 날 19:14 KISA에 침해사고 신고·12월 23일 00:58 개인정보보호위원회에 유출 신고를 마쳤고 GS엠비즈는 **9일 뒤인 12월 28일** 통보로 알았다(공지 12-30). 유출 항목은 **사번, 이름, 회사·휴대전화, 주소, 성별** 등이 대부분이고 일부 대상자에게 직급·근로경력·평가기록·근태기록·이메일·사진·생년월일·교육과정·현재연봉·급·상여금액 등 **모두 19종**이 포함됐다.\n\n**공통 주의** — 두 회사 모두 근무이력·평가·급여·연말정산을 언급하는 사칭 연락에 주의를 당부하고 비밀번호·계좌정보를 요구하지 않는다고 밝혔다.",
+  "pocDetail": "확인된 것: KMI 공지(2026-12-28) — 인사시스템 HR:ON/NextHR 위탁 운영사 LG CNS G-CSS 외부 불법 접근, LG CNS 12-19 19:14 확인·12-27 13:33 메일 통보·12-28 인지, 유출 항목(사번·이름·평가기록·자격증 다수, 일부 주민등록번호·계좌번호·건강상태·진료기록·임신정보·키·몸무게·종교·정당 가입·가족 정보·연봉·대출·급여), 수검자 정보 미유출, 전체 계정 비밀번호 변경. GS엠비즈 보도(내외경제TV 01-02 01:19 KST) — GS칼텍스 자회사, Next-HR(LG CNS 위탁), 12-19 유출, LG CNS 12-19 19:14 KISA 신고·12-23 00:58 개인정보위 신고, 12-28 통보·12-30 공지, 19개 항목. now-hacked·해킹트래커 교차 확인.\n확인되지 않은 것: 피해 인원, 침입 경로, 추가 악용·유출 사이트 등장 여부.",
+  "action": "① LG CNS 인사시스템(NextHR·HR:ON·G-CSS)을 이용하는 고객사 임직원은 주민등록번호가 포함된 경우 비대면 계좌개설 안심차단·명의도용 방지 서비스를 신청하고, 근무이력·급여를 언급하는 사칭 메일·전화를 경계한다. ② 해당 고객사는 계정 비밀번호를 교체하고 동일 비밀번호 사용처를 점검한다. ③ 인사시스템 위탁 운영사는 위탁사 계정 권한·접근 로그를 재점검하고 사고 통지 지연(9일)을 줄이는 절차를 마련한다.",
+  "links": [
+   {
+    "label": "KMI 한국의학연구소 — LG CNS 개인정보 유출 사고에 따른 임직원 개인정보 확인 및 유의사항 안내 (2026-12-28)",
+    "url": "https://www.kmi.or.kr/NOTI/50NW-10NOTCE/view/703000801589"
+   },
+   {
+    "label": "리뷰10K(내외경제TV 인용) — GS엠비즈, 전·현직 임직원 정보 유출…LG CNS 여파 계속 (01-02 01:19 KST)",
+    "url": "https://appzin.tistory.com/6640"
+   },
+   {
+    "label": "리뷰10K(내외경제TV 인용) — KMI 한국의학연구소, 전·현직 임직원 정보 유출…LG CNS 침해 여파 (01-01 23:15 KST)",
+    "url": "https://appzin.tistory.com/6634"
+   },
+   {
+    "label": "지금 털린 곳 — LG CNS 해킹 여파로 GS엠비즈 전·현직 임직원 개인정보 유출",
+    "url": "https://now-hacked.com/incidents/91181"
+   },
+   {
+    "label": "지금 털린 곳 — LG CNS 해킹 여파로 KMI한국의학연구소 임직원 개인정보 유출",
+    "url": "https://now-hacked.com/incidents/91155"
+   }
+  ],
+  "date": "2027-01-02"
+ },
+ {
+  "id": "2027-01-02-dong-a-university-2018-marathon-1443-applicants-other-agency-server",
+  "category": "incident",
+  "severity": "low",
+  "pocStatus": "na",
+  "pocLabel": "동아대 공지 2026-12-31·리뷰10K/뉴스 보도 01-02 00:20 KST · 2018년 마라톤 신청자 1,470건(중복 제외 1,443명) · 주민등록번호 149건·외국인등록번호 42건 · 12-30 확인 · 외부 공개·악용 정황 미확인",
+  "severityLabel": "[국내·교육] 동아대, 2018년 마라톤 신청자 1,443명 정보 타 기관 서버서 발견…주민등록번호 149건·외국인등록번호 42건·비밀번호 포함, 외주 개발사가 이전",
+  "title": "[국내·교육] 동아대 2018년 마라톤 신청자 1,443명 정보, 타 기관 서버서 발견…주민번호 149건 포함, 외주사 관리 소홀",
+  "summary": "**동아대학교**가 2018년 개최한 마라톤 대회 참가 신청자 인적정보가 **다른 기관 서버**에서 발견됐다고 12월 31일 공지했다(1월 2일 보도).\n\n**규모·항목** — 총 **1,470건(중복 제외 1,443명)**이다. 항목은 이름, 연락처, 성별, 이메일, **주민등록번호 149건, 외국인등록번호 42건**, 비밀번호, 생년월일, 주소, 혈액형, 소속, 학번·직번이며 개인마다 다르다. 당시 마라톤 신청 홈페이지를 만든 **외주 개발업체가 다른 기관 홈페이지 개발에 참여하는 과정에서 자료가 옮겨진 것**으로 파악됐다.\n\n**경위·조치** — 대학은 12월 30일 이 사실을 확인했고, 현재까지 **외부 공개나 해킹 악용 정황은 확인되지 않았다**며 관련 법령에 따라 유출에 준한 안내와 보호 조치를 진행 중이라고 밝혔다. 다만 공지에는 개발업체명·자료가 발견된 기관명·이전 시점·비밀번호 암호화 여부·2018년 행사 후 파기 이행 여부가 빠져 있고, 관계기관 신고와 개별 통지는 '검토' 단계로 적혀 있다.\n\n**맥락** — 동아대는 지난해 11월에도 도서관 전자책 대여 시스템 침해로 학번·교직원 번호·이름·최근 접속 IP 등 **6만 5,895건**이 유출되는 사고가 있어 외주·부속 시스템의 개인정보 파기·관리 점검이 과제로 남았다.",
+  "pocDetail": "확인된 것: 동아대 공지(2026-12-31) — 2018년 마라톤 신청자 자료가 타 기관 서버에서 발견, 2026-12-30 확인, 외주 개발업체가 타 기관 홈페이지 개발 중 이전, 총 1,470건(중복 제외 1,443명), 항목(이름·연락처·성별·이메일·주민등록번호 149건·외국인등록번호 42건·비밀번호·생년월일·주소·혈액형·소속·학번/직번), 외부 공개·악용 정황 미확인, 관계기관 신고·통지는 검토 단계. 리뷰10K(01-02 00:20 KST) — 업체명·타 기관명·이전 시점·암호화 여부·파기 이행 미공개 지적, 11월 도서관 전자책 6만 5,895건 사고 언급. 해킹트래커 12-31 최초 공개.\n확인되지 않은 것: 자료가 이전된 시점, 주민번호·비밀번호 암호화 여부, 2018년 이후 파기 의무 이행 여부, 피해자 개별 통지 시점.",
+  "action": "① 동아대 2018 마라톤 신청 경험자(교내외)는 주민등록번호가 포함됐을 수 있으므로 본인 명의 계좌 개설·명의도용 모니터링을 확인하고 동아대·동문 사칭 연락을 경계한다. ② 대학·기관은 행사 종료 후 개인정보 파기 의무 이행을 확인하고, 외주 개발사가 만든 구(舊) 홈페이지 자료가 다른 프로젝트로 이전되지 않았는지 점검한다. ③ 외주사와 개인정보 처리 위탁 계약에 파기·반환 조항을 재확인한다.",
+  "links": [
+   {
+    "label": "동아대학교 — 개인정보 유출 가능성에 대한 안내 및 사과문 (2026-12-31)",
+    "url": "https://donga.ac.kr/article/bbs-61/8584301"
+   },
+   {
+    "label": "리뷰10K — 동아대학교, 2018년 마라톤 1,443명 정보 유출…타 기관 서버서 발견 (01-02 00:20 KST)",
+    "url": "https://appzin.tistory.com/6638"
+   },
+   {
+    "label": "대한민국 해킹 트래커 — 동아대학교 마라톤 신청자료 외부 기관 서버에서 발견",
+    "url": "https://hacking-tracker.live/cases/dong-a-university-marathon-2026-12/"
+   }
+  ],
+  "date": "2027-01-02"
+ },
+ {
+  "id": "2027-01-02-followup-woongjin-it-wpms-password-extra-breach-reset",
+  "category": "incident",
+  "severity": "low",
+  "pocStatus": "na",
+  "severityLabel": "[후속·국내·IT] 웅진IT 해킹, WPMS 계정 암호화 비밀번호도 추가 유출…12-30 전체 사용자 비밀번호 초기화, 동일·유사 비밀번호 변경 당부",
+  "pocLabel": "데일리시큐 단독 01-01 13:02 KST · 웅진IT 공지 12-23 수정(12-31) · 12-10 사고 추정 · 유출 항목: 성명·사번·WPMS 암호화 비밀번호·일부 회사 이메일 · 12-27 회차 웅진 ERP 서버 악성코드 항목의 후속",
+  "title": "[후속·국내·IT] 웅진IT, 임직원 WPMS 계정 암호화 비밀번호 추가 유출…전체 비밀번호 초기화",
+  "summary": "IT 서비스 기업 **웅진(웅진IT)**이 12월 23일 공지한 개인정보 유출 안내문을 12월 31일 수정해 **WPMS 계정의 암호화된 비밀번호**가 추가로 유출됐다고 밝혔다(데일리시큐 단독, 1월 1일).\n\n**유출 항목** — 성명, 사번, **WPMS 계정의 암호화된 비밀번호**, 일부 임직원의 회사 이메일 주소다. 사고는 2026년 12월 10일 발생한 것으로 추정된다.\n\n**조치** — 회사는 서버 격리, 외부 접속 경로·악성 의심 IP 차단, 관계기관 신고를 했고 **12월 30일 WPMS 전체 사용자 비밀번호를 초기화**했다. 기존 WPMS 비밀번호와 같거나 비슷한 다른 업무시스템·외부 서비스 비밀번호도 바꾸라고 안내했다.\n\n**확인 안 된 것** — 전체 유출 인원, 침투 경로, 비밀번호 암호화 방식, 유출 규모는 공개되지 않았다. 공지에 고객사 정보·고객사 시스템 침해 사실은 없으나, ERP·클라우드·시스템 구축을 하는 IT 서비스 기업이라 공급망 영향 여부가 주목된다.",
+  "pocDetail": "확인된 것: 데일리시큐 01-01 13:02 KST — 웅진IT 공지(12-23 게시→12-31 수정), WPMS 계정 암호화 비밀번호 추가 유출, 유출 항목 성명·사번·암호화 비밀번호·일부 회사 이메일, 12-10 사고 추정, 서버 격리·악성 의심 IP 차단·관계기관 신고, 12-30 WPMS 전체 사용자 비밀번호 초기화·동일/유사 비밀번호 변경 안내, 피해 규모·경로·암호화 방식 미공개, 고객사 침해 미명시.\n확인되지 않은 것: 유출 인원, 암호화 방식·강도, 고객사 영향, 추가 계정 도용 여부.",
+  "action": "① 웅진IT 전·현직 직원은 WPMS와 같은 비밀번호를 쓰는 다른 계정을 바꾸고 2단계 인증을 켠다. ② 웅진IT 고객사는 웅진 계정을 통해 접근했던 시스템의 접근 로그를 점검하고 필요 시 비밀번호·키를 교체한다. ③ 암호화된 비밀번호라도 오프라인 크래킹 가능성이 있어 재사용 금지가 우선이다.",
+  "links": [
+   {
+    "label": "데일리시큐 — [단독] 웅진 해킹, 임직원 계정 비밀번호도 유출…31일 추가 확인 공식 공지 (2027-01-01 13:02 KST)",
+    "url": "https://www.dailysecu.com/news/articleView.html?idxno=210652"
+   }
+  ],
+  "date": "2027-01-02"
+ },
+ {
+  "id": "2027-01-02-korea-year-end-breach-notices-mainbiz-green-publisher-undongall-webskimming",
+  "category": "incident",
+  "severity": "low",
+  "pocStatus": "na",
+  "severityLabel": "[보완·국내·연쇄 유출] 새해 첫날~2일 새벽 국내 추가 유출 공지…메인비즈협회 상생플랫폼(12종, 일부 주민번호·계좌번호)·도서출판 그린(관리자 화면 무단 접속)·운동의모든것(11-23 악성코드·비정상 결제 화면)",
+  "pocLabel": "온울시리즈 유출 알림판 01-02 · CyberTissue 01-02 06:09 갱신 · 보안뉴스 01-01 · 각 기관 공지 12-31 기준 · 언론·집계 사이트 기반 보완 항목",
+  "title": "[보완·국내·연쇄 유출] 메인비즈협회·도서출판 그린·운동의모든것까지…연말연시 국내 유출 공지 추가 확인",
+  "summary": "1월 1일~2일 새벽 국내에서 추가로 확인된 유출 공지를 모은 것이다.\n\n**메인비즈협회(메인비즈 상생플랫폼)** — 12월 19~21일 외부 클라우드 서버의 상생플랫폼 침해가 확인됐다. 아이디, 성명, 기업명, 대표자명, 사업자등록번호, 전화, 이메일, 주소 등 **12종**과 **일부 첨부서류의 주민등록번호·생년월일·계좌번호**가 포함됐다.\n\n**도서출판 그린** — 12월 26일 오후 관리자 화면과 회사 이메일 계정에 외부 무단 접속이 있었다. 회원은 아이디·이름·재직 학교·학과·연락처, 거래처는 거래처명·대표자·담당자·사업자번호·잔액 등이 노출됐고 회사는 **비밀번호가 암호화되지 않은 채 보관됐다고 밝혀** 회원제 홈페이지 운영을 중단했다.\n\n**운동의모든것** — 11월 23일경 외부 침입과 악성코드 삽입으로 일부 회원·주문 고객의 이름·연락처·이메일·주소·암호화된 비밀번호가 유출됐다(12월 30일 점검에서 확인, 12월 31일 공지). **11월 23일~12월 28일 모바일 결제 때 비정상 결제 화면으로 연결된 고객**도 확인돼 문자·이메일로 안내했고, 카드정보 유출 여부는 밝히지 않았다. 회사는 KISA·개인정보위·결제대행사에 신고했다.\n\n세 사건 모두 **유출 인원은 공개되지 않았고**, 집계 사이트·언론 요약 기반이라 1차 공지 원문으로 확인되지 않은 항목은 확인 중으로 둔다.",
+  "pocDetail": "확인된 것: 온울시리즈(2027-01-02) — 메인비즈협회(상생플랫폼 외부 침해 12-19~21, 12종·일부 주민등록번호·생년월일·계좌번호), 도서출판 그린(관리자 화면·회사 이메일 무단 접속 12-26, 회원·거래처 정보, 비밀번호 미암호화 보관 주장), 운동의모든것(11-23 악성코드 삽입, 11-23~12-28 모바일 비정상 결제 화면, KISA·개인정보위·PG 신고). CyberTissue 01-02 06:09 — 운동의모든것 공지 원문·항목·조치·6월 8일 이전 사고 언급. 보안뉴스 01-01이 운동의모든것 언급.\n확인되지 않은 것: 기관 공지 원문 직접 확인(메인비즈협회·도서출판 그린), 유출 인원, 카드정보 유출 여부, 각 사건의 침입 경로.",
+  "action": "① 세 기관 회원·거래처는 같은 비밀번호를 쓰는 다른 사이트를 바꾸고 12월 하순 모바일 결제한 운동의모든것 고객은 카드 승인 내역을 확인한다. ② 소규모 쇼핑몰·협회 사이트는 결제 페이지 스크립트 변조(웹스키밍) 여부와 관리자 화면 접근 기록을 점검한다. ③ 연말연시 공지가 몰려 있으므로 자사·거래처 이름이 유출 집계에 올랐는지 확인한다.",
+  "links": [
+   {
+    "label": "온울시리즈 — 오늘의해킹: 2027년 1월 2일 해킹·개인정보 유출 사고 모음",
+    "url": "https://onulseries.com/hacking/"
+   },
+   {
+    "label": "CyberTissue Notes — 운동의모든것 홈페이지 악성코드 삽입·개인정보 유출, 비정상 결제 화면 연결 (2027-01-02)",
+    "url": "https://cybertissue.ai/2027/01/02/undongall-web-skimming-breach/"
+   }
+  ],
+  "date": "2027-01-02"
+ }
+]
