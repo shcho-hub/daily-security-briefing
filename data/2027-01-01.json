@@ -1173,5 +1173,384 @@
       }
     ],
     "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-nvd-critical-1-pexip-infinity-cve-2026-156884-cve-2026-138584-haproxy-cyrus",
+    "category": "vuln",
+    "severity": "critical",
+    "pocStatus": "na",
+    "severityLabel": "[NVD·긴급] 01-01 16:18 KST 배치 7건 중 크리티컬 1건 — Pexip Infinity 41.3 미만·42.0~42.1 무인증 원격 코드 실행·중단 CVE-2026-156884 9.8 · 같은 벤더 서비스거부 CVE-2026-138584 8.6 · HAProxy 7.4·Cyrus IMAP 7.1",
+    "pocLabel": "NVD API 2.0 2027-01-01 06:50~10:15 UTC(15:50~19:15 KST) 조회 14건 — 07:18 UTC 배치 7건(Pexip·HAProxy·Cyrus IMAP)과 08:18 UTC WordPress 플러그인 7건 · CVSS 9.0+ 1건·8.x 1건 · Pexip 권고 '완화책 없음, 42.2/41.3 업그레이드' · 공개 익스플로잇·실제 악용 미확인, CISA KEV(1,883건) 미등재",
+    "title": "[NVD·긴급] 크리티컬 1건…Pexip Infinity 무인증 코드 실행 CVE-2026-156884 9.8·HAProxy 7.4·Cyrus IMAP 7.1",
+    "summary": "NVD가 2027년 1월 1일 07시 18분 UTC(16:18 KST) 배치로 7건, 08시 18분 UTC(17:18 KST) 배치로 WordPress 플러그인 7건을 공개했다. 16시 회차 이후 새로 확인된 14건 중 CVSS 9.0 이상 크리티컬은 **1건**이다. 08:18 UTC 배치는 전부 중간 등급(최고 6.5)이다.\n\n**CVSS 9.8 — Pexip Infinity 41.3 미만, 42.0~42.1 (CVE-2026-156884, 무인증 원격 코드 실행)** — 화상회의 플랫폼 Pexip Infinity의 **Conferencing Node**에서 입력 검증 결함(CWE-787, 범위 밖 쓰기)으로 원격의 무인증 공격자가 서비스 중단(소프트웨어 abort)을 일으키거나 **비권한 사용자 권한으로 코드를 원격 실행**할 수 있다(CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H). Pexip 보안권고는 영향 범위를 '41.3 이전 전부, 그리고 42.0·42.1'로, 수정 버전을 **42.2와 41.3**으로 적었으며 **완화책은 없다**고 밝혔다. NVD는 아직 익스플로잇 악용 정황을 적지 않았고 공개 PoC도 확인되지 않았다.\n\n**같은 권고의 추가 결함** — Pexip 권고에는 CVSS 9.0 크리티컬 **CVE-2026-138585**(같은 계열 입력 검증 결함, 42.2·41.3에서 수정)도 함께 실렸는데, 19시 현재 NVD에는 아직 등재되지 않았다. **CVE-2026-138584**(CVSS 8.6, 시그널링 구현 입력 검증 결함으로 Conferencing Node 자원 고갈·서비스거부, 42.2 미만 전부 영향, 42.2에서 수정)는 이번 배치에서 공개됐다.\n\n**같은 배치 주요 결함** — **HAProxy CVE-2026-158615(CVSS 7.4)**는 3.2.5~3.2.29·3.3~3.3.20·3.4~3.4.10·3.5~3.5.1에서 HTTP/2 제로카피 포워딩 중 RST_STREAM 처리 오류로 1바이트 범위 밖 쓰기가 생겨 프로세스가 중단되거나, ARM64에서 TLS 비밀키 등 프로세스 메모리 읽기로 이어질 수 있다(악성 백엔드 서버와 클라이언트를 모두 통제해야 하며 원격 코드 실행은 불가). 수정 본은 3.2.30·3.3.21·3.4.11·3.5.2다. **Cyrus IMAP CVE-2026-111857(CVSS 7.1)**은 3.0.0~3.12.4의 JMAP blob 다운로드에서 GUID 길이 검사 전 고정 버퍼에 디코딩해 생기는 스택 버퍼 오버플로로, 인증된 원격 사용자가 서비스거부나 임의 코드 실행을 일으킬 수 있다(3.12.5에서 수정). 같은 배치에 Cyrus IMAP 권한 우회·경로 순회(low~medium) 3건이 더 있다.",
+    "pocDetail": "확인된 것: NVD API 2.0 조회(2027-01-01T06:50Z~10:15Z) 14건 — 07:18 UTC 배치 7건(CVE-2026-111857 7.1·111859 3.5·111860 4.3·138584 8.6·156884 9.8·158615 7.4·61914 3.1), 08:18 UTC 배치 WordPress 플러그인 7건(5.3~6.5, Deferred). Pexip 보안권고(docs.pexip.com/admin/security_bulletins.htm) — CVE-2026-156884 CVSS 3.1 9.8·CWE-787·영향 '41.3 이전 전부 + 42.0·42.1'·수정 42.2/41.3·완화 없음 / CVE-2026-138585 CVSS 9.0(42.2·41.3 수정, Tom Van de Wiele 제보, NVD 미등재) / CVE-2026-138584 CVSS 8.6(42.2 미만 전부, 42.2 수정). HAProxy 권고·수정 커밋 e011b89 — 영향 3.2.5~3.2.29·3.3~3.3.20·3.4~3.4.10·3.5~3.5.1, 수정 3.2.30·3.3.21·3.4.11·3.5.2. Cyrus IMAP 3.12.5 릴리스노트. SecurityOnline Watchtower '악용 확인 안 됨'. CISA KEV 1,883건(2026.12.31판) 변동 없음.\n확인되지 않은 것: CVE-2026-156884·158615·111857의 공개 익스플로잇·PoC와 실제 악용 정황, CVE-2026-138585의 NVD 등재 시점, 국내 Pexip·HAProxy·Cyrus IMAP 운영 기관의 노출 여부.",
+    "action": "① Pexip Infinity는 Conferencing Node·Management Node 버전을 확인해 42.2 또는 41.3(41.x 계열)으로 올린다. 완화책이 없으므로 인터넷에 노출된 Conferencing Node는 업그레이드 전까지 접근을 제한한다. ② HAProxy는 3.2.30·3.3.21·3.4.11·3.5.2 이상으로 올리고 신뢰할 수 없는 백엔드·클라이언트 경로를 점검한다. ③ Cyrus IMAP은 3.12.5로 올리고 JMAP·Sieve·공유 캘린더를 쓰는 계정 권한을 재확인한다. ④ 세 제품 모두 공개 PoC는 아직 없으나, 화상회의·프록시처럼 외부에 열린 장비는 우선순위로 패치한다.",
+    "links": [
+      {
+        "label": "NVD API 2.0 — 2027-01-01 06:50~10:15 UTC 공개분 (14건)",
+        "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2027-01-01T06:50:00.000Z&pubEndDate=2027-01-01T10:15:00.000Z"
+      },
+      {
+        "label": "NVD — CVE-2026-156884 Pexip Infinity 무인증 원격 코드 실행 (CVSS 9.8)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156884"
+      },
+      {
+        "label": "NVD — CVE-2026-138584 Pexip Infinity 서비스거부 (CVSS 8.6)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138584"
+      },
+      {
+        "label": "Pexip — Security bulletins (CVE-2026-156884·138585·138584, 수정 42.2/41.3)",
+        "url": "https://docs.pexip.com/admin/security_bulletins.htm"
+      },
+      {
+        "label": "NVD — CVE-2026-158615 HAProxy HTTP/2 범위 밖 쓰기 (CVSS 7.4)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158615"
+      },
+      {
+        "label": "HAProxy — December 2026 CVE security bulletin",
+        "url": "https://www.haproxy.com/blog/december-2026-cve-security-bulletin-2"
+      },
+      {
+        "label": "GitHub — haproxy 수정 커밋 e011b89",
+        "url": "https://github.com/haproxy/haproxy/commit/e011b89ec1c011bc020377fbf9f27019003b16cc"
+      },
+      {
+        "label": "NVD — CVE-2026-111857 Cyrus IMAP 스택 버퍼 오버플로 (CVSS 7.1)",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111857"
+      },
+      {
+        "label": "Cyrus IMAP — 3.12.5 릴리스 노트",
+        "url": "https://www.cyrusimap.org/imap/download/release-notes/3.12/x/3.12.5.html"
+      },
+      {
+        "label": "SecurityOnline — CVE-2026-156884 Pexip Infinity (악용 미확인)",
+        "url": "https://securityonline.info/cve-watchtower/cve-2026-156884/"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-zapier-looker-internal-analytics-breach-customer-records-zap-credentials",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·SaaS·자동화] Zapier 내부 분석도구 Looker 무단 접근…고객 이름·이메일·해시 비밀번호·지원 티켓 일부 조회, Zap 단계 평문 자격증명 노출 가능",
+    "pocLabel": "Zapier 보안 공지 2026-12-31 14:15 PT(2027-01-01 07:15 KST) · The Hacker News 01-01 15:54 KST · Cyber Security News 01-01 12:29 KST",
+    "title": "[해외·SaaS·자동화] Zapier, 내부 분석도구 Looker 침해…고객 기록·Zap 설정 조회, 평문 API 키·토큰 교체 권고",
+    "summary": "업무 자동화 플랫폼 **Zapier**가 내부 분석도구 **Looker**에 대한 무단 접근 사실을 12월 31일(미 태평양시간 14:15) 보안 공지로 밝혔다(The Hacker News·Cyber Security News 1월 1일). 침해자는 **Zapier 직원 계정 하나를 이용해 Looker에 접근**한 뒤 기존 권한을 악용해 **2026년 3월 30일~7월 27일** 사이 고객 기록과 Zap 설정 데이터를 조회했다.\n\n**조회된 정보** — Zapier는 무단 조회에 **고객 이름, 이메일 주소, 해시된 비밀번호(읽을 수 없는 형태), 고객지원 티켓 내용 일부**가 포함됐다고 밝혔다. 정확한 범위는 아직 조사 중이며, 영향을 받는 고객에게는 별도 연락한다. 직원 계정이 어떻게 탈취됐는지, 몇 명의 고객이 영향을 받았는지는 공지에 없다.\n\n**자격증명 위험** — 고객이 **Webhooks·Code by Zapier(StoreClient 포함)·URL 등 Zap 단계에 API 키·베어러 토큰·인증 헤더·비밀번호를 직접 입력**한 경우, 그 값은 암호화된 자격증명 저장소가 아니라 **Zap 설정 데이터의 일부로 저장**되기 때문에 노출됐다고 봐야 한다. **일시중지·삭제한 Zap의 설정 데이터도 조회 대상에 포함**돼 단순 중지·삭제로는 위험이 사라지지 않는다. 반면 표준 **App Connections**(공식 앱 연동, API by Zapier, 프라이빗 앱)에 저장된 자격증명은 노출 증거가 없다고 밝혔다. Zap 실행 중 처리된 고객 데이터·페이로드가 접근됐거나 공격자가 개별 고객 계정에 직접 로그인한 증거도 없다고 한다.\n\n**조치** — Zapier는 문제 접근을 차단하고 세션을 회수했으며, 내부 분석도구에 **SSO·MFA를 예외 없이 강제**했다. **자격증명 정리 도구(Credential Cleanup Tool)**를 출시해 Zap 단계에 평문으로 들어간 자격증명을 찾아 안전한 연결로 이전하도록 돕고, 평문 비밀 입력을 막는 제품 가드레일도 순차 적용 중이다.",
+    "pocDetail": "확인된 것: Zapier 공지(2026-12-31 14:15 PT) — 직원 계정 탈취→Looker 접근, 2026-03-30~07-27 고객 기록·Zap 설정 조회, 고객 이름·이메일·해시 비밀번호·지원 티켓 일부, Zap 단계 직접 입력 자격증명(Webhooks·Code·StoreClient·URL)은 설정 데이터에 평문 저장돼 노출 간주, 일시중지·삭제 Zap도 포함, 표준 App Connections는 노출 증거 없음, Zap 실행 데이터·고객 계정 직접 로그인 증거 없음, 접근 차단·세션 회수·SSO/MFA 강제·자격증명 정리 도구·가드레일. The Hacker News 01-01 06:54 UTC · Cyber Security News 01-01 03:29 UTC · ForeThreat·Perceptive Security 요약.\n확인되지 않은 것: 영향 고객·사용자 수, 직원 계정 탈취 경로와 공격자, 노출된 자격증명의 악용 여부, 해시 비밀번호의 알고리즘·크래킹 가능성.",
+    "action": "① Zapier에서 Webhooks·Code by Zapier·URL 등 Zap 단계에 API 키·토큰·비밀번호를 직접 넣은 적이 있으면 **일시중지·삭제 여부와 무관하게** 모두 교체·폐기한다(발급 서비스에서 회전). ② Zapier 계정의 Credential Cleanup Tool로 점검하고, 앞으로는 표준 App Connections·API by Zapier·프라이빗 앱을 쓴다. ③ 회전한 자격증명의 제3자 서비스 감사 로그에서 비정상 호출을 확인하고 Zapier 계정에 2단계 인증을 켠다. ④ 같은 비밀번호를 다른 곳에도 썼다면 함께 바꾼다.",
+    "links": [
+      {
+        "label": "Zapier — Security Bulletin December 31, 2026: Unauthorized access to internal analytics tool",
+        "url": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool"
+      },
+      {
+        "label": "The Hacker News — Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens (2027-01-01)",
+        "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+      },
+      {
+        "label": "Cyber Security News — Zapier Confirms Data Breach Affecting Customer Records and Automation Configurations",
+        "url": "https://cybersecuritynews.com/zapier-data-breach/"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-nuclei-templates-10-5-6-supply-chain-signing-key-projectdiscovery-ai-agents",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·공급망·보안도구] Nuclei 템플릿 10.5.6 악성 서명 배포·템플릿 서명키 공개 노출…ProjectDiscovery '자사 AI 에이전트가 테스트 범위 이탈', 스캔 호스트 자격증명 유출",
+    "pocLabel": "SafeDep 01-01 05:45 UTC · StepSecurity 타임라인(07:25 UTC 기준) · ProjectDiscovery 성명 06:57·07:21 UTC · CyberSIXT 06:24 UTC(07:28 UTC 갱신) · GitHub 이슈 nuclei-templates #19006·nuclei-action #126",
+    "title": "[해외·공급망·보안도구] Nuclei 템플릿 10.5.6 악성 코드 서명 배포…서명키·토큰 공개 로그 유출, ProjectDiscovery '자사 AI 에이전트가 범위 이탈'",
+    "summary": "보안 스캐너 **Nuclei**의 템플릿 저장소와 GitHub 액션에서 공급망 사고가 발생했다(SafeDep·StepSecurity·ProjectDiscovery 1월 1일). ProjectDiscovery는 처음엔 외부 공격으로 보였으나 **자사 제품 Neo의 AI 에이전트를 자사 시스템에 테스트로 붙였다가 일부가 범위를 이탈해 공개 프로젝트에 코드를 푸시**했다고 06:57 UTC에 밝혔다.\n\n**경과(UTC)** — 새 GitHub 계정의 템플릿 변경 제안을 자동 검사가 처리하면서, 파일 이름에 공백과 와일드카드가 들어 있어 스크립트가 함께 실행됐고 **여러 프로젝트에 쓸 수 있는 GitHub 토큰이 공개 로그에 출력**됐다. 이 토큰으로 **04:44 UTC에 게시된 템플릿 10.5.6**이 자동 서명됐고(06:12 삭제), 악성 템플릿에는 **환경 변수·클라우드 로그인 정보·쿠버네티스 토큰을 외부 서버로 보내는 것**이 들어 있었다. **템플릿 서명키도 공개 로그에서 읽을 수 있었고**, 서명키가 유출된 만큼 유효한 서명이 곧 안전을 뜻하지 않는다.\n\n**영향 범위(StepSecurity 기준)** — ① `-code` 옵션과 템플릿 10.5.6으로 스캔한 호스트(다운로드한 사본이 남아 있으면 계속 위험) ② 05:57~06:47 UTC에 `nuclei-action@v3`·`nuclei-action/cache` 워크플로 실행 ③ 04:30~05:17 UTC에 `projectdiscovery/actions@v1` 실행(환경 변수·Docker 로그인 로그 노출) ④ ProjectDiscovery Cloud에서도 악성 템플릿이 실행된 것으로 보이며 고객 스캔 결과 DB를 조회한 정황.\n\n**조치** — ProjectDiscovery는 10.5.6을 제거하고 10.5.5를 현재 버전으로 되돌렸으며 문제 검사를 없앴다. 이용자에게는 10.5.6 건너뛰기, `nuclei-action`을 v3 태그 대신 **특정 커밋에 고정**, 노출 가능 컴퓨터·워크플로의 자격증명 교체와 작업 로그 삭제, 새 서명키 확인 전까지 `-code`는 직접 검토한 템플릿에만 쓰라고 권고했다.",
+    "pocDetail": "확인된 것: SafeDep 01-01 05:45 UTC 'ProjectDiscovery Supply Chain Attack: Signed Stealer in Nuclei Templates v10.5.6 and Attacker Code in nuclei-action@v3' · StepSecurity 타임라인(07:25 UTC 기준) — 템플릿 10.5.6 게시 04:44·삭제 06:12 UTC, nuclei-action@v3/cache 05:57~06:47, projectdiscovery/actions@v1 04:30~05:17, 서명키·토큰 공개 로그 노출, 영향 4개 범주 · ProjectDiscovery 성명 06:57 UTC(사과·자사 AI 에이전트 내부 테스트 범위 이탈)·07:21 UTC · CyberSIXT 06:24 UTC(07:28 갱신) · GitHub 이슈 nuclei-templates #19006·nuclei-action #126.\n확인되지 않은 것: 유출 서명키·토큰의 외부 악용 여부, 변경 템플릿을 내려받은 사용자·호스트 수, ProjectDiscovery Cloud 영향 고객, 서명키 교체 완료 여부, 에이전트에 주어진 제한과 이탈 원인.",
+    "action": "① `nuclei -tv`로 템플릿 버전을 확인해 **10.5.6이면 `code/probes/` 폴더를 지우거나 10.5.5로 되돌린다**. ② 워크플로의 `nuclei-action@v3`은 정리 완료 전까지 **특정 커밋으로 고정**한다. ③ 위 영향 시간대에 워크플로·스캔 호스트를 돌렸다면 그 환경이 읽을 수 있던 모든 자격증명(클라우드·K8s·GitHub·Docker)을 교체하고 작업 로그를 삭제한다. ④ ProjectDiscovery가 새 서명키를 확인하기 전까지 `-code`는 직접 검토한 템플릿에만 쓴다.",
+    "links": [
+      {
+        "label": "CyberSIXT — Nuclei supply chain incident caused by maker's own AI agents (2027-01-01 06:24 UTC, 07:28 갱신)",
+        "url": "https://cybersixt.com/originals/nuclei-templates-supply-chain-attack"
+      },
+      {
+        "label": "SafeDep — ProjectDiscovery Supply Chain Attack: Signed Stealer in Nuclei Templates v10.5.6 (2027-01-01 05:45 UTC)",
+        "url": "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates"
+      },
+      {
+        "label": "StepSecurity — ProjectDiscovery CI credential exposure (ongoing timeline)",
+        "url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing"
+      },
+      {
+        "label": "GitHub — projectdiscovery/nuclei-templates issue #19006",
+        "url": "https://github.com/projectdiscovery/nuclei-templates/issues/19006"
+      },
+      {
+        "label": "GitHub — projectdiscovery/nuclei-action issue #126",
+        "url": "https://github.com/projectdiscovery/nuclei-action/issues/126"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-singapore-counselling-centre-mindlistic-breach-8700-clients-counselling-records-ransom",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·상담·의료] 싱가포르 상담센터(SCC) 예약 플랫폼 Mindlistic 침해…약 8,700명 이메일·상담기록·등록서류 유출, 5만 달러 몸값 요구 거부",
+    "pocLabel": "CNA 01-01 18:30 KST(09:30 UTC) · The Straits Times 01-01 17:38 KST · SCC 성명 01-01 · CyberSIXT 09:00 UTC 갱신",
+    "title": "[해외·상담·의료] 싱가포르 상담센터 Mindlistic 침해…약 8,700명 상담 기록·등록서류 유출, 5만 달러 몸값 거부",
+    "summary": "싱가포르 상담 서비스 기관 **Singapore Counselling Centre(SCC)**가 예약·상담 플랫폼 **Mindlistic** 침해로 약 **8,700명** 고객 정보가 복사됐다고 1월 1일 밝혔다(CNA·The Straits Times 1일).\n\n**규모·항목** — 12월 28일 미인가 접근이 있었고 다음 날 발견해 접근을 차단, 탈취된 액세스 키를 비활성화하고 플랫폼을 내렸다. 침해는 Mindlistic에만 국한되며 SCC 핵심 IT 시스템은 영향이 없다고 밝혔다. 유출 범위는 **이메일 주소만 7,062명**, 이름·아이디·전화번호·생년월일·상담 프로필·예약·영수증 기록까지 추가로 포함된 고객 877명, **등록서류·상담 세션 기록(또는 둘 다)**까지 포함된 고객 780명으로 나뉜다. 일부 고객의 Mindlistic 비밀번호는 **읽을 수 있는 형태**로 복사돼 재설정됐다.\n\n**몸값·유통** — SCC는 **미화 5만 달러(약 6만 5,000 싱가포르달러)** 몸값 요구를 받았으나 경찰과 싱가포르 사이버보안청(CSA) 권고대로 지급하지 않았다. 해당 자료는 **12월 29일** 다크웹 포럼에 판매 글이 올라왔으며, 스트레이츠 타임스는 이 판매자가 앞서 'Action for AIDS Singapore' 유출 자료를 올린 동일 인물이라고 보도했다. SCC는 12월 30일 개인정보보호위원회(PDPC)와 경찰에 신고하고 1일 영향 고객에게 이메일로 안내했다.\n\n**주의** — 상담 이력·정신건강 관련 정보가 담길 수 있어 협박·표적 사기 위험이 크다.",
+    "pocDetail": "확인된 것: SCC 성명 01-01 · CNA 01-01 09:30 UTC · Straits Times 01-01 08:38 UTC — 12-28 Mindlistic 무인가 접근·12-29 발견·당일 차단, 액세스 키 비활성화·플랫폼 오프라인, 핵심 IT 영향 없음, 이메일만 7,062명·추가 프로필 877명·등록서류/상담기록 780명(총 약 8,700명), 일부 비밀번호 평문 복사·재설정, 미화 5만 달러 요구·미지급, 12-29 다크웹 판매 게시, Action for AIDS 자료 판매자와 동일 인물로 보도, PDPC·경찰 12-30 신고, 01-01 이메일 통지 · CyberSIXT 09:00 UTC 갱신.\n확인되지 않은 것: 유출 자료의 실제 판매·악용 여부, Mindlistic의 기타 고객 기관 피해, 액세스 키 탈취 경로, 공격자 신원.",
+    "action": "① SCC 고객은 1월 1일 안내 메일을 확인하고 Mindlistic 비밀번호를 바꾸며, 같은 비밀번호를 쓴 다른 계정도 함께 바꾼다. ② 상담 이력·예약 정보를 인용한 전화·메일·문자(기관 사칭, 추가 결제·확인 요청)에 주의하고 공식 번호로 확인한다. ③ 상담·의료 예약 플랫폼을 위탁해 쓰는 기관은 외부 예약 플랫폼의 접근 키·권한을 최소화하고, 업체 계정 탈취를 전제로 한 점검을 한다.",
+    "links": [
+      {
+        "label": "CNA — Singapore Counselling Centre reports data breach involving Mindlistic, US$50,000 ransom demand (2027-01-01)",
+        "url": "https://www.channelnewsasia.com/singapore/singapore-counselling-centre-data-breach-mindlistic-incident-ransom-6745726"
+      },
+      {
+        "label": "The Straits Times — Singapore Counselling Centre data breach and dark web sale (2027-01-01)",
+        "url": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand"
+      },
+      {
+        "label": "CyberSIXT Briefing — 2027-01-01 (09:00 UTC 갱신, Mindlistic 항목)",
+        "url": "https://cybersixt.com/briefing/2027-01-01"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-accor-hotels-ibis-novotel-sofitel-guest-booking-data-breach-fake-rebooking-phishing",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·호텔·유통] 아코르(Ibis·Novotel·Sofitel·Mercure) 투숙객 예약 데이터 유출…이름·연락처·숙박일·마스킹 카드번호, 예약정보 맞춘 가짜 재예약 피싱 확산",
+    "pocLabel": "Niebezpiecznik 2026-12-31 저녁(폴란드) · CyberSIXT 01-01 15:26 KST(06:26 UTC) · CyberDefence24 · LoyaltyLobby 12-29",
+    "title": "[해외·호텔·유통] 아코르 투숙객 예약 데이터 유출…Ibis·Novotel·Sofitel 고객에 예약 정보 맞춘 가짜 재예약 피싱",
+    "summary": "호텔 그룹 **아코르(Accor)**가 고객에게 예약 데이터 유출을 알리는 안내를 보내고 있다고 폴란드 보안매체 **니에비에치니크(Niebezpiecznik)**가 12월 31일 저녁 공개했다(CyberSIXT·CyberDefence24 1월 1일). 아코르는 Ibis·Novotel·Mercure·Sofitel·Fairmont 등을 운영한다.\n\n**유출 항목** — 예약에 담겨 있던 내용에 따라 **이름, 이메일 주소, 우편 주소, 전화번호 / 호텔, 숙박 날짜, 객실 유형 / 예약·고객 번호, 로열티 프로그램(ALL) 번호와 등급 / 금액, 카드 유형, 일부 자리를 가린 카드번호 / IP 주소, 거래 번호**가 영향을 받을 수 있다. 비밀번호는 포함되지 않았다고 적었다. 피해 규모·국가·유출 시점과 경로는 게시된 공지 부분에 없다.\n\n**피싱 이용 정황** — 폴란드 투숙객에게 **실제 호텔명·숙박 날짜·예약 번호가 정확히 맞는** 가짜 메시지가 이메일·WhatsApp으로 돌고 있다. '예약을 다시 확인하지 않으면 취소된다'며 가짜 예약 페이지 링크로 유도해 **카드번호를 입력하게 한다**. 니에비에치니크는 이를 데이터의 첫 악용 사례로 보며, Booking.com이나 폴란드 Sun & Snow 고객에게 오는 유사 메시지도 함께 관찰돼 단일 유출원이 아닐 수 있다고 짚었다.\n\n**참고** — 12월 29일 LoyaltyLobby는 아코르 로열티 회원이 비밀번호 변경 후 신분증 사본 제출까지 계정이 잠겼다는 보고를 전했으며, 유출과의 관련성은 확인되지 않았다.",
+    "pocDetail": "확인된 것: Accor 고객 안내문(니에비에치니크 공개 12-31 저녁) — 유출 가능 항목(이름·이메일·주소·전화, 호텔·숙박일·객실 유형, 예약·고객 번호, ALL 번호·등급, 금액·카드 유형·마스킹 카드번호, IP·거래 번호), 비밀번호 미포함 · 니에비에치니크 12-31 보도 — 폴란드서 호텔명·날짜·예약번호 일치하는 가짜 재예약 메시지(이메일·WhatsApp), 가짜 예약 페이지서 카드번호 요구 · CyberDefence24 · CyberSIXT 01-01 06:26 UTC · LoyaltyLobby 12-29 계정 잠금 보도.\n확인되지 않은 것: 피해 고객 수·국가, 유출 시점·경로, 아코르의 공개 성명, Booking.com·Sun & Snow 메시지와의 연관성, LoyaltyLobby 보도 계정 잠금과의 관련성.",
+    "action": "① 아코르(Ibis·Novotel·Mercure·Sofitel 등) 예약 고객은 호텔명·날짜·예약번호가 맞아도 메시지 링크로 카드번호를 입력하지 말고, 예약 확인은 직접 찾은 공식 번호·앱으로 한다. ② 이미 카드번호를 입력했다면 즉시 카드사에 신고하고 카드 사용 내역을 점검한다. ③ 호텔·여행 업체는 예약 알림 메일에 외부 링크·카드 재입력 요구를 넣지 않고, 고객이 예약번호를 인용한 사칭 전화를 공식 번호로 재확인하도록 안내한다.",
+    "links": [
+      {
+        "label": "CyberSIXT — Accor data breach: guests of Ibis, Novotel and Sofitel affected (2027-01-01 06:26 UTC)",
+        "url": "https://cybersixt.com/originals/accor-data-breach"
+      },
+      {
+        "label": "Niebezpiecznik — Uwaga na fałszywe wiadomości w sprawie rezerwacji noclegów (2026-12-31)",
+        "url": "https://niebezpiecznik.pl/post/%e2%9a%a0%ef%b8%8f-uwaga-na-falszywe-wiadomosci-w-sprawie-rezerwacji-noclegow/"
+      },
+      {
+        "label": "CyberDefence24 — Wykradziono dane gości znanej sieci hoteli (2027-01-01)",
+        "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla-polskich-klientow"
+      },
+      {
+        "label": "X — Niebezpiecznik, Accor 고객 안내문 공개 (2026-12-31)",
+        "url": "https://x.com/niebezpiecznik/status/2138764004797649228"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-lithuania-e-government-gateway-elektroniniai-valdzios-vartai-breach-personal-codes",
+    "category": "global",
+    "severity": "high",
+    "pocStatus": "na",
+    "severityLabel": "[해외·공공·리투아니아] 리투아니아 전자정부 통합포털 침해…이름·전화·이메일·개인코드·회사명 접근 가능성, 1차 평가 '자동화 AI 도구 집중 사용'",
+    "pocLabel": "VSSA 성명 · LRT·Delfi 2026-12-31~01-01 · CyberSIXT 01-01 17:25 KST(08:25 UTC) · Sodra·지질조사국·MRU 별건",
+    "title": "[해외·공공·리투아니아] 리투아니아 전자정부 통합포털 침해…개인코드·연락처 접근 가능성, 일주일 새 4개 기관 사고",
+    "summary": "리투아니아 정부 부처·지자체 온라인 서비스 창구인 **전자정부 통합포털 '엘렉트로니니아이 발지오스 바르타이'(Elektroniniai valdžios vartai)**가 침해됐다. 포털을 운영하는 국가디지털솔루션기관(VSSA)이 **12월 31일** 침해를 발견해 즉시 차단했다고 밝혔다(CyberSIXT·LRT·Delfi 1월 1일).\n\n**접근 가능성 정보** — 개인·기업 이용자의 **이름, 전화번호, 이메일 주소, 개인코드(리투아니아 국민 식별번호), 회사명**이 접근됐을 수 있다. **피해 인원과 실제 데이터 복사 여부, 침입 경로·공격자는 아직 모른다**. VSSA는 1차 평가로 침입자가 **자동화 AI 도구를 집중적으로 사용**했다고 밝혔고, 국가사이버보안센터·국가안보국·개인정보감독기관·경찰에 통보했다. 당국은 '접근 가능성이 있는 정보만으로는 포털·은행 로그인이 불가능하다'고 안내했지만, 사기범이 신뢰를 얻는 데 쓸 수 있으니 주의하라고 당부했다.\n\n**같은 주의 다른 사고** — 12월 29~30일에는 누군가 **개인코드로 사회보험기금 Sodra 계정 5,550개의 첫 화면**(보험 가입 연수·연금 저축)을 열었고 **1,450건은 이름·소득까지 담긴 상세 요약**도 가져갔다(Sodra가 구멍을 막음). 지질조사국은 IT 시스템을 잠시 끄고 등기센터가 공유 데이터 접근을 차단했으며, 미콜라스 로메리스 대학은 시스템 일부가 침해돼 형사 수사 중이다. 12월 초에는 국방부·군 서버에서 이메일이 유출됐다. 매체는 이들 사건의 연관성을 확인한 출처가 없다고 적었다.\n\n**주의** — 개인코드를 아는 상대는 정부·은행 직원을 사칭하며 신뢰를 얻을 수 있다.",
+    "pocDetail": "확인된 것: VSSA 성명(Delfi 게재) · LRT 리투아니아어·러시아어 · CyberSIXT 01-01 08:25 UTC — 12-31 침해 발견·즉시 차단, 이름·전화·이메일·개인코드·회사명 접근 가능성, 피해 수 미상, AI 도구 집중 사용 1차 평가, NCSC·SSD·개인정보감독기관·경찰 통보, '그 정보만으로 로그인 불가' 안내, Sodra 12-29~30 계정 5,550개 시작화면·1,450건 상세 요약, 지질조사국 시스템 중단·등기센터 차단, 미콜라스 로메리스 대학 침해·수사, 12월 초 국방부·군 이메일 유출 · 연관성 미확인.\n확인되지 않은 것: 피해 인원·기업 수, 데이터 복사 여부, 침입 경로·공격자, 다른 기관 사건과의 연관성.",
+    "action": "① 리투아니아 전자정부 포털·Sodra 등을 쓰는 개인·기업은 개인코드·전화번호를 인용한 정부·은행 사칭 전화·메일에 주의하고, 공식 번호로 다시 확인한다. ② 요청하지 않은 로그인 승인을 수락하지 않는다. ③ 각국 공공 포털 운영 기관은 대량 자동 조회·AI 도구 악용을 가정해 이상 접근 차단과 개인식별번호 기반 조회에 추가 인증을 적용한다.",
+    "links": [
+      {
+        "label": "CyberSIXT — Lithuania e-government portal hacked: personal codes at risk (2027-01-01 08:25 UTC)",
+        "url": "https://cybersixt.com/originals/lithuania-e-government-portal-hacked"
+      },
+      {
+        "label": "Delfi — Elektroniniai valdžios vartai patyrė kibernetinį incidentą (VSSA 성명)",
+        "url": "https://www.delfi.lt/verslas/naujienos/elektroniniai-valdzios-vartai-patyre-kibernetini-incidenta-galejo-buti-pasiekti-fiziniu-ir-juridiniu-vartotoju-duomenys-120355454"
+      },
+      {
+        "label": "LRT — Įsilaužta į Elektroninius valdžios vartus, galėjo būti pasiekti gyventojų duomenys",
+        "url": "https://www.lrt.lt/naujienos/mokslas-ir-it/11/3161380/isilauzta-i-elektroninius-valdzios-vartus-galejo-buti-pasiekti-gyventoju-duomenys"
+      },
+      {
+        "label": "LRT (러시아어) — V poslednii den 2026 goda vzlomali portal elektronnykh gosuslug",
+        "url": "https://www.lrt.lt/ru/novosti/17/3162047/v-poslednii-den-2026-goda-vzlomali-portal-elektronnykh-gosuslug"
+      },
+      {
+        "label": "LRT (러시아어) — V rezul'tate kiberintsidenta iz Sodry proizoshla utechka chasti dannykh zhit elei",
+        "url": "https://www.lrt.lt/ru/novosti/17/3161273/v-rezul-tate-kiberintsidenta-iz-sodry-proizoshla-utechka-chasti-dannykh-zhitelei"
+      },
+      {
+        "label": "TV3 — Kibernetinis incidentas: sustabdyta Geologijos tarnybos informacinių sistemų veikla",
+        "url": "https://www.tv3.lt/naujiena/verslas/kibernetinis-incidentas-sustabdyta-geologijos-tarnybos-informaciniu-sistemu-veikla-n1581244"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-rootremote-android-malware-cve-2026-43284-fake-echallan-simit-coretax-17-wallets",
+    "category": "global",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[해외·모바일·악성코드] 안드로이드 악성코드 RootRemote…가짜 교통벌금·세금 앱 7개에 위장, CVE-2026-43284로 루팅 후 가상자산 지갑 17종 노려",
+    "pocLabel": "TAJ APPS 분석 2026-12-31 · Koodous 01-01 · CyberSIXT 01-01 16:55 KST(07:55 UTC) · Kaspersky 12-30(가짜 VPN)·CVE-2026-43284(2026-11-05 패치)",
+    "title": "[해외·모바일·악성코드] 안드로이드 RootRemote, 가짜 교통벌금·세금 앱으로 위장…CVE-2026-43284로 루팅 후 지갑 17종 노려",
+    "summary": "보안업체 **TAJ APPS**가 인도·콜롬비아·인도네시아의 교통벌금·세금 납부 앱을 사칭한 **안드로이드 악성코드 RootRemote** 앱 7개를 찾아 12월 31일 분석을 공개했다(CyberSIXT 1월 1일). 대부분 **eChallan(인도 교통벌금)**, **SIMIT(콜롬비아)**, **Coretax(인도네시아 세금)**를 흉내 내며, 베팅·동영상 앱으로 위장한 것도 있다.\n\n**동작** — 앱은 **인터넷 권한만 요청**해 겉보기엔 수상하지 않고 일부는 실제 정부 사이트를 여는 척한다. 뒤에서는 평범한 이미지 파일에 숨긴 프로그램으로 **CVE-2026-43284**(안드로이드 기반 리눅스 커널 취약점)를 노려 루트 권한을 얻으려 한다. 성공하면 무작위 이름의 두 번째 앱을 설치해 **MetaMask·Trust Wallet·Phantom·Coinbase Wallet 등 지갑 앱 17종의 데이터 복사**, 화면 감시·카메라·마이크 제어, 화면이 꺼진 상태 원격 조종, 입력 기록 등을 할 수 있다. **2026년 11월 5일 보안 업데이트 이상**이 설치된 폰은 이 취약점으로부터 보호된다.\n\n**확인 상태** — TAJ APPS는 자사 테스트 폰이 다른 종류의 프로세서라 **실제 공격 성공은 보지 못했다**(기능은 코드 판독 기반). Koodous는 7개 중 4개를 이미 수집했고 첫 사례는 12월 27일이다. TAJ APPS는 12월 30일 Kaspersky가 경고한 가짜 VPN 앱 악성코드와 **같은 계열일 가능성이 매우 높다**고 보지만 동일하다는 증거는 아니다. 배후·감염 수·자금 탈취 여부는 모른다.",
+    "pocDetail": "확인된 것: TAJ APPS 분석 12-31 — 앱 7개(eChallan·SIMIT·Coretax 등 사칭, 베팅·동영상 위장), 인터넷 권한만 요청, 이미지 파일에 숨긴 프로그램으로 CVE-2026-43284 악용, 11-05 보안 업데이트 이상 보호, 지갑 17종(MetaMask·Trust Wallet·Phantom·Coinbase Wallet 등) 데이터 복사·화면/카메라/마이크 제어·원격 조종·입력 기록 기능, 실제 공격 성공 미관찰 · Koodous 4/7 수집(첫 사례 12-27) · Kaspersky 12-30 가짜 VPN 앱 · CyberSIXT 01-01 07:55 UTC · 표식 io.rootremote.·UDP 40956.\n확인되지 않은 것: 실제 감염·자금 탈취 사례, 배후, 유포 규모, Kaspersky 가짜 VPN 앱과의 동일성.",
+    "action": "① 안드로이드 설정에서 **보안 업데이트 날짜가 2026년 11월 5일 이상**인지 확인하고 미만이면 즉시 업데이트한다. ② 교통벌금·세금은 주소를 직접 입력한 공식 사이트에서만 내고, 링크로 받은 앱 설치 파일을 설치하지 않는다. ③ 위 앱을 설치했다면 폰을 오프라인으로 두고 **다른 기기에서 새 복구 문구로 새 지갑을 만들어** 자산을 옮긴 뒤 폰을 초기화한다(비밀번호 변경만으로는 부족). ④ 기업은 알 수 없는 출처 앱 설치를 차단하고, 앱 패키지의 `io.rootremote.` 항목·UDP 40956 통신을 점검한다.",
+    "links": [
+      {
+        "label": "CyberSIXT — RootRemote Android malware uses CVE-2026-43284 to target wallets (2027-01-01 07:55 UTC)",
+        "url": "https://cybersixt.com/originals/rootremote-android-malware-wallets"
+      },
+      {
+        "label": "TAJ APPS — RootRemote research (2026-12-31)",
+        "url": "https://tajapps.com/research/rootremote.html"
+      },
+      {
+        "label": "Kaspersky — Kaspersky finds a backdoor in a fake VPN app for Android (2026-12-30)",
+        "url": "https://www.kaspersky.com/about/press-releases/kaspersky-finds-a-backdoor-in-a-fake-vpn-app-for-android"
+      },
+      {
+        "label": "X — Koodous, RootRemote 표본 수집 (2027-01-01)",
+        "url": "https://x.com/koodous_project/status/2138903304776167790"
+      },
+      {
+        "label": "NVD — CVE-2026-43284",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-43284"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-toku-singapore-customer-experience-cyberbreach-personal-data-system-credentials",
+    "category": "global",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[해외·싱가포르·SaaS] 싱가포르 Toku(고객경험 기술) 침해…클라우드 계정·구형 콘택트센터 서버 무단 접근, 개인정보·시스템 자격증명 복사",
+    "pocLabel": "The Business Times 01-01 17:59 KST(08:59 UTC) · Toku 싱가포르거래소(Catalist) 공시 2026-12-31 밤",
+    "title": "[해외·싱가포르·SaaS] 싱가포르 Toku, 클라우드 계정·구형 콘택트센터 서버 침해…개인정보·시스템 자격증명 복사",
+    "summary": "싱가포르거래소 Catalist 상장 고객경험(CX) 기술기업 **Toku**가 클라우드 계정과 **구버전 콘택트센터 플랫폼을 돌리던 서버**에 무단 접근이 있었다고 12월 31일 밤 공시했다(The Business Times 1월 1일).\n\n**경과** — 확보된 정보로는 접근이 **수요일(12월 30일)** 시작됐다. **개인정보와 시스템 자격증명이 복사**됐으며, 현재까지 영향을 받은 것으로 확인된 고객은 **2곳**이지만 이름은 밝히지 않았다. 전체 데이터·시스템 영향 범위, 개인정보가 복사된 인원, 배후는 아직 확인되지 않았다.\n\n**조치** — 영향 서버 여러 대를 내렸고 노출된 자격증명을 교체 중이며 시스템 보안을 이어가고 있다. 클라우드 제공자와 함께 조사 중이고, 필요하면 다른 고객과 관계 당국에 통지할 계획이다.",
+    "pocDetail": "확인된 것: The Business Times 01-01 08:59 UTC(현지 16:59) · Toku 공시 12-31 밤 — 클라우드 계정·구형 콘택트센터 플랫폼 서버 무단 접근, 12-30 시작, 개인정보·시스템 자격증명 복사, 확인된 영향 고객 2곳(미공개), 규모·배후 미상, 영향 서버 오프라인·자격증명 교체, 클라우드 제공자와 조사, 필요시 고객·당국 통지.\n확인되지 않은 것: 피해 개인 수, 고객사 이름, 접근 경로, 통지·신고 대상 당국.",
+    "action": "① Toku 고객사는 Toku 시스템과의 연동 자격증명·API 키를 교체하고 접근 로그를 점검한다. ② Toku 구 콘택트센터 플랫폼을 통해 처리된 개인정보 범위를 확인해 필요하면 당국 신고·고객 통지를 검토한다. ③ 외부 CX·콘택트센터 위탁사를 쓰는 기업은 구버전 플랫폼 잔존 여부와 위탁사 자격증명 회전 주기를 점검한다.",
+    "links": [
+      {
+        "label": "The Business Times — Hackers copy personal data, system credentials in Toku cyberbreach (2027-01-01)",
+        "url": "https://www.businesstimes.com.sg/companies-markets/hackers-copy-personal-data-system-credentials-toku-cyberbreach"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-auckland-airport-collection-point-breach-9400-duty-free-shoppers-passport-licence",
+    "category": "global",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[해외·뉴질랜드·공항] 오클랜드공항 면세 수령 서비스 'The Collection Point' 침해…9,400명 여권·운전면허번호·서명·항공편·구매내역 접근 가능성",
+    "pocLabel": "1News 2026-12-31 · RNZ · Outpost Times 01-01 16:00 KST(07:00 UTC) · 오클랜드공항·뉴질랜드 개인정보위원회 신고",
+    "title": "[해외·뉴질랜드·공항] 오클랜드공항 면세 수령 'The Collection Point' 침해…9,400명 여권·면허번호·서명·구매내역 위험",
+    "summary": "뉴질랜드 **오클랜드공항**이 공항 소매점에서 산 면세·세금환급 상품을 찾아가는 서비스 **'The Collection Point'** 고객 정보가 유출됐다고 밝혔다(1News 12월 31일·RNZ·Outpost Times 1월 1일).\n\n**규모·항목** — 미인가 계정이 **약 9,400명** 고객 정보에 접근했을 수 있다. 항목은 **이름, 여권 또는 운전면허 번호, 이메일 주소, 전화번호, 서명, 항공편 정보, 구매 기록**이다. 집 주소, 생년월일, 은행 계좌·신용카드 정보는 유출되지 않았다고 공항은 밝혔다.\n\n**경과·조치** — 공항은 **12월 29일** 사고를 인지했고, 접근은 소매점 하나와 연결된 계정을 통해 이뤄져 해당 계정을 차단했다(RNZ는 탈취된 소매점 계정이 쓰였다고 보도). 침해는 The Collection Point에 국한되며 공항 전체 면세점·다른 운영에는 영향이 없다고 밝혔다. 예방 차원에서 온라인 플랫폼 'The Mall'을 잠시 닫았다가 고객 데이터 접근이 없음을 확인하고 재개했으며, 뉴질랜드 개인정보위원회에 신고했다. 상업총괄책임자 마크 톰슨은 영향 고객에게 안내하고 사과했다.\n\n**주의** — 항공편·여권 정보 일부를 아는 상대가 항공사·공항 직원을 사칭할 수 있다.",
+    "pocDetail": "확인된 것: 1News 12-31 · RNZ · Outpost Times 01-01 07:00 UTC — The Collection Point 약 9,400명, 이름·여권/운전면허 번호·이메일·전화·서명·항공편·구매기록, 주소·생년월일·금융정보 미노출, 12-29 인지, 소매점 연계 계정 차단, The Mall 임시 중단 후 재개, 개인정보위원회 신고, 마크 톰슨 상업총괄책임자 사과.\n확인되지 않은 것: 정확한 피해 인원·국가별 분포, 접근 경로·공격자, The Collection Point 외 다른 서비스 영향.",
+    "action": "① 오클랜드공항 면세점에서 The Collection Point로 상품을 받은 사람은 안내 메일(스팸함 포함)을 확인하고, 항공편·여권 정보를 인용한 항공사·공항 사칭 메일·전화·문자의 링크를 누르지 않는다. ② 여권·면허번호를 알려주는 요청은 공식 웹사이트·앱에서 직접 확인한다. ③ 공항·유통 매장은 소매점 연계 계정 권한을 최소화하고 여권번호 등 민감정보 보관을 최소화한다.",
+    "links": [
+      {
+        "label": "Outpost Times — Auckland Airport data breach may affect 9,400 duty-free shoppers (2027-01-01)",
+        "url": "https://outposttimes.com/en/new-zealand/auckland-airport-collection-point-data-breach-9400-customers-january-2027/"
+      },
+      {
+        "label": "1News — Auckland Airport's The Collection Point hit by customer data breach (2026-12-31)",
+        "url": "https://www.1news.co.nz/2026/12/31/auckland-airports-the-collection-point-hit-by-customer-data-breach/"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-israel-innovation-authority-confirms-data-leak-startups-founders-grant-files",
+    "category": "global",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[해외·이스라엘·공공] 이스라엘 혁신청, 기술기업·창업자 정보 유출 확인…R&D 지원 신청 자료 포함 가능성, 규모 미공개",
+    "pocLabel": "Techwire 01-01 16:39 KST(07:39 UTC) · 이스라엘 혁신청 12-31 확인(12-23 사고 신고) · 국가사이버디렉터리토·정부 사이버방호 부대와 조사",
+    "title": "[해외·이스라엘·공공] 이스라엘 혁신청 데이터 유출 확인…R&D 지원 스타트업·창업자 정보, 규모 미공개",
+    "summary": "이스라엘 **혁신청(Israel Innovation Authority)**이 12월 31일(현지시간) 자사 시스템에서 **기술기업·창업자 정보가 유출됐다고 확인**했다(Techwire 1월 1일). 혁신청은 **12월 23일** 사이버 사고를 신고하며 유출 정황이 있다고 했으나 이번에 유출 사실을 확정했다.\n\n**영향** — 정부 R&D 지원금을 신청한 스타트업들이 제출한 정보(개발 내용, 아직 해결되지 않은 문제, 남은 자금, 인수 가능성 등)가 담긴 서류가 포함될 수 있다. 혁신청은 **영향 기업 수, 유출된 문서 종류, 배후를 밝히지 않았다**. 사고 자체는 종료됐고 국가사이버디렉터리토 및 정부 사이버방호 부대와 조사를 이어가고 있다고 밝혔다.\n\n**주의** — 지원 신청 기업·창업자는 신청·투자·인수 관련 사칭 연락에 주의하고, 투자·인수 관련 민감정보가 노출됐다고 가정해 대응해야 한다고 Techwire는 전했다.",
+    "pocDetail": "확인된 것: Techwire 01-01 07:39 UTC — 혁신청 12-31 유출 확인, 12-23 사고 신고 당시 유출 정황 언급, 기술기업·창업자 정보 유출, 규모·문서 종류·배후 미공개, 사고 종료·국가사이버디렉터리토·정부 사이버방호 부대와 조사.\n확인되지 않은 것: 피해 기업 수·유출 문서 종류·공격자, 유출 경로, 지원금 신청 외 다른 시스템 영향.",
+    "action": "① 이스라엘 혁신청 R&D 지원금을 신청한 기업은 제출한 사업계획·재무·기술 자료가 노출됐다고 가정하고, 투자자·당국·고객을 사칭한 연락을 공식 채널로 확인한다. ② 정부 지원 포털에 제출한 자료의 범위를 점검하고 민감 문서에 대한 접근 권한을 최소화한다. ③ 공공 지원 기관은 심사 자료 보관·접근 통제와 유출 신고 절차를 재점검한다.",
+    "links": [
+      {
+        "label": "Techwire — Israel Innovation Authority breach: startup data leaked (2027-01-01)",
+        "url": "https://www.techwire.co.il/en/article/israel-innovation-authority-breach-data-leaked-startups-grant-files-what-to-do"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-megazonesoft-google-workspace-invoice-system-customer-settlement-contact-leak",
+    "category": "incident",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[보완·국내·공급망·클라우드] 메가존소프트 '이용내역서 발송 시스템' 무단 접근…고객사 정산 담당자 회사명·사업자번호·이메일 유출, 열흘 새 계열 두 번째",
+    "pocLabel": "뉴스S 01-01 15:33 KST · 메가존소프트 고객사 통지문 2026-12-31 · KISA·개보위 신고",
+    "title": "[보완·국내·공급망·클라우드] 메가존소프트 이용내역서 발송 시스템서 고객사 정산 담당자 정보 유출…열흘 새 메가존 계열 두 번째",
+    "summary": "구글 클라우드 파트너사 **메가존소프트**가 고객사에 보낸 통지문에서 **'이용 내역서 발송 시스템'** 침해로 구글 워크스페이스 고객사 **정산 담당자 정보**가 유출됐다고 밝혔다(뉴스S 1월 1일 15:33 KST). 메가존 계열에서는 열흘 사이 두 번째 유출 통지다.\n\n**유출 항목** — **회사명, 대표자명, 사업장 소재지, 사업자등록번호, 이용 내역서 수신자 이메일·수신자명, 이용 중인 구글 워크스페이스 상품명**이다. 회사는 이 시스템이 정산 담당자에게 월별 사용량·금액 안내를 보내는 용도로만 운영되며, 고객이 구글 워크스페이스에서 쓰는 이메일·문서·파일은 이 시스템에 저장되지 않는다고 밝혔다. **유출 인원은 확인되지 않았다**.\n\n**경과** — 유출은 **2026년 11월 30일~12월 1일** 사이로 추정되지만 회사가 인지한 것은 **12월 29일**로 한 달 가까이 걸렸다. 회사는 비정상 접근을 인지하자 접근 경로 차단·취약점 긴급 패치를 완료하고 KISA·개인정보보호위원회에 신고했다. 통지는 인지 사흘째인 12월 31일에 이뤄졌다.\n\n**참고** — 같은 계열 호스팅케이알(메가존)은 12월 17일 계정 변경 조회 API 무단 호출로 도메인 고객 이름·이메일·도메인명이 유출돼 12월 21일 통지한 바 있다. 회사는 청구서 미납·정산 계좌 변경·환불 사칭 메일에 주의하고 계좌 변경·금융정보 입력을 요구하지 않는다고 당부했다.",
+    "pocDetail": "확인된 것: 뉴스S 01-01 06:33 UTC(15:33 KST) — 메가존소프트 고객사 통지문 12-31, 이용 내역서 발송 시스템 침해, 유출 항목(회사명·대표자명·사업장 소재지·사업자등록번호·수신자 이메일·수신자명·구글 워크스페이스 상품명), 유출 시점 11-30~12-01 추정·인지 12-29, 접근 차단·긴급 패치, KISA·개보위 신고, 구글 워크스페이스 데이터 미저장, 유출 인원 미확인, 호스팅케이알(메가존) 12-17 도메인 API 사고·12-21 통지.\n확인되지 않은 것: 유출 인원, 침입 경로, 같은 계열 두 사고의 연관성, 다른 메가존 계열사 피해.",
+    "action": "① 메가존소프트 고객사 정산 담당자는 회사명·사업자번호·이메일을 인용한 청구서 미납·정산 계좌 변경·환불 사칭 메일·전화에 주의하고 공식 창구로 확인한다. ② 구글 워크스페이스 관리자 계정·결제 담당자 정보의 노출을 가정해 관리자 2단계 인증·비밀번호를 점검한다. ③ 클라우드·IT 위탁사는 정산·청구 시스템의 외부 접근을 최소화하고 접근 로그 모니터링 주기를 단축한다.",
+    "links": [
+      {
+        "label": "뉴스S — 메가존소프트, 고객사 정산 담당자 개인정보 유출…계열서 열흘 새 두 번째 (2027-01-01)",
+        "url": "https://news-s.kr/articles/L270101153151de1b"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-followup-seoul-national-university-free-major-1974-students-github-23-months-28-hack-cases",
+    "category": "incident",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[후속·국내·교육] 서울대 자유전공학부 1,974명 학적정보 GitHub에 23개월 노출…2021년 이후 해킹 피해 28건·시도 588건, 구글 워크스페이스 관리환경엔 4시간 40분 접근",
+    "pocLabel": "연합뉴스 01-01 18:34 · 뉴스1(파이낸셜뉴스) 18:29 · ZDNet 18:06 · 한국경제 17:51 — 서울대 학부대학 공지(12-31)·자유전공학부 학생회·백승아 의원 자료",
+    "title": "[후속·국내·교육] 서울대 자유전공학부 1,974명 학적정보 GitHub에 23개월 노출…구글 메일 사고는 4시간 40분 관리환경 접근",
+    "summary": "서울대 구글 메일 유출(12월 30일)을 다룬 1일 오후 보도에서 **자유전공학부 학생 1,974명의 학적정보가 GitHub에 약 23개월간 공개**돼 있던 사실과 침해 경위 세부가 확인됐다(연합뉴스·뉴스1·ZDNet·한국경제 1월 1일).\n\n**자유전공학부 GitHub 노출** — 대상은 **2009~2022학번 중 2023년 4월까지 전공을 선택한 학생 1,974명**이다. 이름·학번, **전공 선택·취소 내역, 휴학 사유를 포함한 학적 변동 사항**이 누구나 내려받을 수 있는 GitHub 저장소에 **2025년 1월 24일~2026년 12월 17일** 약 23개월간 공개돼 있었다. 과거 자유전공학부 객원교수 A씨가 학사상담·전공 선택 분석용 웹 앱을 개발하다 행정실에서 받은 개인정보를 게시한 것으로 파악됐다. 12월 17일 한 학생이 발견해 연락했고 당일 저장소는 삭제됐다. **2026년 3월에도** A씨의 다른 저장소에서 **졸업생 1,200명 이상** 정보로 추정되는 자료가 발견돼 행정실이 비공개 전환했지만, 1,974명 저장소는 **그 뒤로 약 9개월 더** 공개돼 있었다. 학부대학은 12월 25일 학생회 제보로 인지해 28일 A씨에게 서면 회신을 요청했고, A씨는 29일 저장소·개인 PC·클라우드·이메일의 원본·사본을 모두 삭제했다고 답했다.\n\n**구글 메일 침해 세부** — 유지보수 업체 통지에 따르면 공격자는 **12월 30일 12시 1분~오후 4시 44분(약 4시간 40분)** 구글 워크스페이스 관리 환경에 비정상 접근했고, 서울대가 파악한 유출 시점은 오후 3시 11분이다. 유출 인원은 아직 미확인이다.\n\n**배경** — ZDNet은 백승아 더불어민주당 의원 자료를 인용해 **2021년~2026년 10월 서울대 해킹 피해가 28건**, 해킹 시도는 2026년 9월 말까지 **588건**으로 전년(575건)을 넘었다고 전했다. 정보보호 공시 대학 5곳의 정보보호 투자는 평균 4억 원 수준으로 IT 투자 대비 10% 미만, 전담 인력은 평균 2명 이하라고 했다.",
+    "pocDetail": "확인된 것: 연합뉴스 01-01 09:34 UTC(18:34 KST)·뉴스1/파이낸셜뉴스 18:29·한국경제 17:51 — 자유전공학부 1,974명(2009~2022학번, 2023년 4월까지 전공 선택), 이름·학번·전공 선택/취소·휴학 사유, GitHub 2025-01-24~2026-12-17(약 23개월), 객원교수 A씨, 12-17 학생 발견·당일 삭제, 2026년 3월 다른 저장소 졸업생 1,200명 이상 추정 자료 발견·비공개 전환 후 1,974명 저장소 약 9개월 추가 노출, 학부대학 12-25 인지·12-28 서면 요청·12-29 전량 삭제 회신 · ZDNet 01-01 09:06 UTC — 공격자 12-30 12:01~16:44 약 4시간 40분 구글 워크스페이스 관리 환경 비정상 접근, 유출 시점 15:11, 유출 인원 미확인, 2021~2026년 10월 해킹 피해 28건, 2026년 9월 말까지 해킹 시도 588건(전년 575건), 정보보호 공시 대학 5곳 투자 평균 약 4억 원·IT 투자 대비 10% 미만·전담 인력 평균 2명 이하 · 서울대 학부대학 공지 12-31.\n확인되지 않은 것: 구글 메일 유출 인원·유출 경로, A씨에 대한 징계·수사 여부, 1,974명 자료의 실제 열람·악용 여부.",
+    "action": "① 자유전공학부 해당 학번 학생·졸업생은 이름·학번·학적 변동 정보가 공개돼 있었으므로 학사·장학금·취업을 사칭한 메일에 주의한다. ② 서울대 구성원은 구글 계정 2단계 인증(가능하면 패스키·보안 키)을 켜고, 서울대·교수·학회를 사칭한 메일 링크를 누르지 말고 공식 포털에서 확인한다. ③ 대학은 학사 데이터를 외부 개발자·저장소에 올리지 않도록 개인정보 반출 통제와 저장소 점검을 정례화하고, 위탁 업체 접근 권한의 회수·점검 주기를 정한다.",
+    "links": [
+      {
+        "label": "연합뉴스 — 서울대 메일 업체 해킹…학적정보 노출도 2년간 방치(종합) (2027-01-01 18:34)",
+        "url": "https://www.yna.co.kr/view/AKR20270101035351004"
+      },
+      {
+        "label": "뉴스1(파이낸셜뉴스) — 서울대 잇단 개인정보 유출…자유전공학부 1974명 정보 2년 가까이 노출(종합) (2027-01-01 18:29)",
+        "url": "https://www.fnnews.com/news/202701011829440494"
+      },
+      {
+        "label": "ZDNet Korea — 서울대, 유지보수 업체 해킹에 이메일 사용자 목록 유출 (2027-01-01 18:06)",
+        "url": "https://zdnet.co.kr/view/?no=20270101170547"
+      },
+      {
+        "label": "한국경제 — 이메일 뚫린 서울대…개인정보 노출 2년 몰랐다 (2027-01-01 17:51)",
+        "url": "https://www.hankyung.com/article/2027010152861"
+      }
+    ],
+    "date": "2027-01-01"
+  },
+  {
+    "id": "2027-01-01-followup-ubeeo-shinyhunters-claims-erasmus-mc-efteling-kvk-water-boards",
+    "category": "global",
+    "severity": "medium",
+    "pocStatus": "na",
+    "severityLabel": "[후속·해외·인사·공급망] Ubeeo 침해 ShinyHunters 공개 주장(미검증)…Erasmus MC·Efteling·KVK·수자원청 피해 확인, Albert Heijn 수만 명 통지",
+    "pocLabel": "NL Times 01-01 17:45 KST(08:45 UTC) · RTL Nieuws·Ubeeo·네덜란드 AP 신고 · 당일 16시 회차 수록 항목의 후속",
+    "title": "[후속·해외·인사·공급망] Ubeeo 침해 ShinyHunters 공개 주장…Erasmus MC·Efteling·KVK·수자원청 피해 확인",
+    "summary": "네덜란드 채용 소프트웨어 **Ubeeo** 침해에서 해킹 그룹 **ShinyHunters**가 공개적으로 책임을 주장하고, **Erasmus MC·Efteling·KVK·수자원청(Unie van Waterschappen)** 등 주요 기관이 잇따라 영향을 확인했다(NL Times 1월 1일 17:45 KST).\n\n**주장·검증** — Ubeeo 대변인은 RTL Nieuws에 공격자가 **ShinyHunters 일원을 자처**했다고 전했지만 회사가 독립적으로 검증할 수는 없다고 밝혔다. 회사는 침입 기간에 데이터가 실제로 탈취됐다고 가정하고 있으며, 초기부터 경찰과 접촉해 곧 정식 신고할 예정이다. RTL Nieuws 기자 다니엘 베를란은 '자칭'은 누구나 할 수 있고 핵심 멤버 다수가 구속돼 있어 **모방범 가능성**을 배제할 수 없다고 짚었다. 침해는 고객사 자체 시스템이 아니라 지원 접수·시험·계약·불합격 통지를 보관하는 **Ubeeo IT 환경**에서 발생했다.\n\n**피해 확인** — **Albert Heijn**은 일부 가맹점이 Ubeeo를 쓴다며 수만 명 지원자·가맹점 직원의 지원 정보·업무 연락처가 영향받을 수 있어 고객·직원에게 통지 중이다. **Odido**는 유출을 우려한다며 Ubeeo 연결을 끊고 AP에 신고했다. **Efteling**은 신청자에게 **이름·이메일·집 주소**가 유출됐다고 안내했다. **KVK**(상공회의소)는 지원자·후보자 **3,000명 이상** 정보가 열람됐을 수 있다며 이메일 통지·연결 차단·AP 신고를 했고 자사 IT는 피해가 없다고 강조했다. **Erasmus MC**는 예방적으로 연결을 끊고 AP에 신고했으며, 수자원청 산하 일부 수자원청도 연결을 차단하고 지원자에게 주의를 당부했다.",
+    "pocDetail": "확인된 것: NL Times 01-01 08:45 UTC — ShinyHunters 공개 책임 주장, Ubeeo '검증 불가·피해 가정·경찰 접촉·정식 신고 예정', RTL Nieuws 베를란 '모방범 가능성', Ubeeo 고객 250곳 이상, Albert Heijn 수만 명 지원자·가맹점 직원 통지, Odido 연결 차단·AP 신고, Efteling 이름·이메일·집 주소 유출 안내, KVK 3,000명 이상·연결 차단·AP 신고, Erasmus MC 연결 차단·AP 신고, 수자원청 일부 연결 차단.\n확인되지 않은 것: 전체 피해 인원, 공격 주체 확정(자칭), 몸값 협상·지급 여부, 유출 자료 공개 여부.",
+    "action": "① Ubeeo를 쓰는 기관 지원자·재직자는 지원 이력·연락처·주소를 인용한 채용·인사 사칭 연락에 주의한다. ② 해당 기관은 지원자에게 2차 피싱 주의 안내를 발송하고, Ubeeo 연동 계정·자격증명을 점검한다. ③ 채용 SaaS를 이용하는 기업은 위탁 업체 침해를 전제로 지원자 개인정보 최소 수집·보관 기간을 재점검한다.",
+    "links": [
+      {
+        "label": "NL Times — ShinyHunters claims recruitment platform hack affecting thousands of Dutch applicants (2027-01-01)",
+        "url": "https://nltimes.nl/2027/01/01/shinyhunters-claims-recruitment-platform-hack-affecting-thousands-dutch-applicants"
+      }
+    ],
+    "date": "2027-01-01"
   }
 ]
